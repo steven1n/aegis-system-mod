@@ -1,4 +1,4 @@
-package gov.us.asm
+package mil.usn.asm
 
 import cpw.mods.fml.relauncher.Side
 import cpw.mods.fml.relauncher.SideOnly

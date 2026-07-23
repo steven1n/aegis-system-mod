@@ -1,4 +1,4 @@
-package gov.us.asm
+package mil.usn.asm
 
 import cpw.mods.fml.common.FMLCommonHandler
 import cpw.mods.fml.common.Mod
@@ -7,10 +7,10 @@ import cpw.mods.fml.common.event.FMLInitializationEvent
 import cpw.mods.fml.common.event.FMLPreInitializationEvent
 import cpw.mods.fml.common.event.FMLServerStartingEvent
 import cpw.mods.fml.relauncher.Side
-import gov.us.asm.AegisSystemMod.DOMAIN
-import gov.us.asm.AegisSystemMod.ModName
-import gov.us.asm.proxy.ASMProxy
-import gov.us.asm.registry.RegistryBlock
+import mil.usn.asm.AegisSystemMod.DOMAIN
+import mil.usn.asm.AegisSystemMod.ModName
+import mil.usn.asm.proxy.ASMProxy
+import mil.usn.asm.registry.RegistryBlock
 import net.minecraft.creativetab.CreativeTabs
 
 @Mod(modid = DOMAIN, name = ModName)
@@ -23,8 +23,8 @@ object AegisSystemMod {
     fun instance() = this
 
     @SidedProxy(
-        clientSide = "gov.us.asm.proxy.ASMClientProxy",
-        serverSide = "gov.us.asm.proxy.ASMCommonProxy",
+        clientSide = "mil.usn.asm.proxy.ASMClientProxy",
+        serverSide = "mil.usn.asm.proxy.ASMCommonProxy",
     )
     lateinit var proxy: ASMProxy
 

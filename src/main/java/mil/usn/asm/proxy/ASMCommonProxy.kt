@@ -1,6 +1,6 @@
-package gov.us.asm.proxy
+package mil.usn.asm.proxy
 
-class ASMClientProxy : ASMProxy() {
+class ASMCommonProxy : ASMProxy() {
     override fun init() {
     }
 

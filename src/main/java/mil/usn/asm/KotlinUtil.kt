@@ -1,4 +1,4 @@
-package gov.us.asm
+package mil.usn.asm
 
 import cpw.mods.fml.common.network.simpleimpl.MessageContext
 import cpw.mods.fml.relauncher.Side

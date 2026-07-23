@@ -1,11 +1,11 @@
-package gov.us.asm.gen
+package mil.usn.asm.gen
 
 import com.squareup.kotlinpoet.*
 import java.io.File
 
 object Vec2XGen {
     fun generates(base: File) {
-        generateVec2X(double, vec2D).writeTo(base)
+        generateVec2X(mil.usn.asm.gen.double, mil.usn.asm.gen.vec2D).writeTo(base)
     }
 
     private fun generateVec2X(elemType: TypeName, type: ClassName): FileSpec {

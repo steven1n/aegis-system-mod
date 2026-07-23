@@ -1,4 +1,4 @@
-package gov.us.asm.registry
+package mil.usn.asm.registry
 
 import cpw.mods.fml.common.registry.GameRegistry
 import net.minecraft.block.Block

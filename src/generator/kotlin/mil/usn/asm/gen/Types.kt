@@ -1,4 +1,4 @@
-package gov.us.asm.gen
+package mil.usn.asm.gen
 
 import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.ClassName

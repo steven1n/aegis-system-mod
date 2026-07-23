@@ -111,7 +111,7 @@ val generateCode by tasks.creating(JavaExec::class) {
     dependsOn(tasks[generator.classesTaskName])
     inputs.files(tasks[generator.classesTaskName].outputs)
     outputs.files(fileTree(generatedSourceDir).include("**/*.g.kt"))
-    mainClass.set("gov.us.asm.gen.Main")
+    mainClass.set("mil.usn.asm.gen.Main")
     classpath = generator.runtimeClasspath
     args(generatedSourceDir)
     tasks.compileKotlin.get().dependsOn(this)
