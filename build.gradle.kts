@@ -72,7 +72,7 @@ tasks.jar {
 val shadowModJar by tasks.creating(com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar::class) {
     dependsOn(tasks.reobf.get())
 
-    val basePkg = "xyz.fmdc.arw.libs"
+    val basePkg = "gov.us.asm.libs"
     relocate("kotlin.", "$basePkg.kotlin.")
     relocate("kotlinx.", "$basePkg.kotlinx.")
     relocate("org.intellij.lang.annotations.", "$basePkg.ij_annotations.")
@@ -111,7 +111,7 @@ val generateCode by tasks.creating(JavaExec::class) {
     dependsOn(tasks[generator.classesTaskName])
     inputs.files(tasks[generator.classesTaskName].outputs)
     outputs.files(fileTree(generatedSourceDir).include("**/*.g.kt"))
-    mainClass.set("xyz.fmdc.arw.gen.Main")
+    mainClass.set("gov.us.asm.gen.Main")
     classpath = generator.runtimeClasspath
     args(generatedSourceDir)
     tasks.compileKotlin.get().dependsOn(this)

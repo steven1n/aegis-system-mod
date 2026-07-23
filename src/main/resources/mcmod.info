@@ -1,7 +1,7 @@
 [
 {
-  "modid": "anti-raid-weapons",
-  "name": "Anti Raid Weapons",
+  "name": "Aegis System Mod",
+  "modid": "asm",
   "description": "#(TODO)",
   "version": "${version}",
   "mcversion": "${mcversion}",

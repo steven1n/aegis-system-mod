@@ -15,4 +15,4 @@ buildscript {
     }
 }
 
-rootProject.name = "anti-raid-weapons"
+rootProject.name = "aegis-system-mod"
