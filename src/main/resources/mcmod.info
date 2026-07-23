@@ -1,0 +1,16 @@
+[
+{
+  "name": "Aegis System Mod",
+  "modid": "asm",
+  "description": "#(TODO)",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": [],
+  "credits": "#(TODO)",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]
