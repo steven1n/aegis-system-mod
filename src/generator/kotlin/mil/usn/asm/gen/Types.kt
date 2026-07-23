@@ -6,10 +6,10 @@ import com.squareup.kotlinpoet.asClassName
 import com.squareup.kotlinpoet.asTypeName
 import java.io.Serializable
 
-val vec3D = ClassName("gov.us.asm.vector", "Vec3D")
-val vec3I = ClassName("gov.us.asm.vector", "Vec3I")
+val vec3D = ClassName("mil.usn.asm.vector", "Vec3D")
+val vec3I = ClassName("mil.usn.asm.vector", "Vec3I")
 
-val vec2D = ClassName("gov.us.asm.vector", "Vec2D")
+val vec2D = ClassName("mil.usn.asm.vector", "Vec2D")
 
 val serializable = Serializable::class.asClassName()
 

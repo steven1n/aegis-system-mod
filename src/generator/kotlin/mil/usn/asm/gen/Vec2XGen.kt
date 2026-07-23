@@ -9,7 +9,7 @@ object Vec2XGen {
     }
 
     private fun generateVec2X(elemType: TypeName, type: ClassName): FileSpec {
-        return FileSpec.builder(type.packageName, type.simpleName + ".g")
+        return FileSpec.builder(type.packageName, type.simpleName + "Gen")
             //@file:Suppress("RemoveRedundantCallsOfConversionMethods", "RemoveRedundantQualifierName", "unused")
             .addAnnotation(
                 AnnotationSpec.builder(Suppress::class)

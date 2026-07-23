@@ -72,7 +72,7 @@ tasks.jar {
 val shadowModJar by tasks.creating(com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar::class) {
     dependsOn(tasks.reobf.get())
 
-    val basePkg = "gov.us.asm.libs"
+    val basePkg = "mil.usn.asm.libs"
     relocate("kotlin.", "$basePkg.kotlin.")
     relocate("kotlinx.", "$basePkg.kotlinx.")
     relocate("org.intellij.lang.annotations.", "$basePkg.ij_annotations.")

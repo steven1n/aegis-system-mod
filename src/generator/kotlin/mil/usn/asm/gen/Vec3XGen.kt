@@ -11,7 +11,7 @@ object Vec3XGen {
 
     val vec3 = ClassName("net.minecraft.util", "Vec3")
     private fun generateVec3X(elemType: TypeName, type: ClassName, otherType: TypeName): FileSpec {
-        return FileSpec.builder(type.packageName, type.simpleName + ".g")
+        return FileSpec.builder(type.packageName, type.simpleName + "Gen")
             //@file:Suppress("RemoveRedundantCallsOfConversionMethods", "RemoveRedundantQualifierName", "unused")
             .addAnnotation(
                 AnnotationSpec.builder(Suppress::class)

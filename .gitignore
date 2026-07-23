@@ -29,3 +29,4 @@ bin/
 
 # generated files
 src/main/generated/**/*.g.*
+src/main/generated/
