@@ -8,5 +8,6 @@ object Main {
         val base = File(args[0])
         mil.usn.asm.gen.Vec3XGen.generates(base)
         mil.usn.asm.gen.Vec2XGen.generates(base)
+        mil.usn.asm.gen.Vec3IRangeGen.generates(base)
     }
 }
