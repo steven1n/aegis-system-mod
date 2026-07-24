@@ -45,22 +45,50 @@ data class LaunchingItemWeaponMissile(val missileType: LaunchableMissileType) : 
 }
 
 /**
- * Naval gun mount types. Rewritten from `enums/WeaponType.kt` (not fully
- * reverse-engineered during the original pass — reconstructed here from the
- * `weapon.*` package names and CD's `getListSPG`/`getTileNavGuns`-style
- * accessors seen during reverse engineering: CIWS Block 1B, the two 5-inch
- * Mk45 mods, OTO 127mm, and the two chaff/decoy launchers).
+ * Naval **gun** mount types — specifically the weapons driven by
+ * [mil.usn.asm.weapon.TileNavalGun] (manual/automatic aim via a connected
+ * fire-control radar, fed through [GunLIController]).
  *
- * TODO: verify memberID assignments against any remaining references once
- * the weapon module itself is rewritten; the values below are provisional.
+ * Rewritten from `weapon/WeaponType.kt`, confirmed via reverse engineering
+ * of the weapon module: there are exactly **4** naval-gun types. CIWS,
+ * chaff (Mk137), and Harpoon (Mk141) launchers are *not* naval guns in this
+ * mod's architecture and must not be added here — see the module-level
+ * note below for why.
+ *
+ * ## Why only 4, and why CIWS/Mk137/Mk141 don't belong here
+ *
+ * Reverse engineering the original `weapon` package revealed three
+ * genuinely different weapon architectures, only one of which uses this
+ * enum:
+ *  - **Naval guns** (`Oto76mm`/`Oto127mm`/`Mk45mod2`/`Mk45mod4`, listed
+ *    here): extend `TileNavalGun`, require a connected fire-control radar
+ *    (FCS-2 or SPQ-9) to power on, and are assigned targets through
+ *    `GunLIController` + manual-aim player interaction.
+ *  - **CIWS** (Block 1B): extends `TileAutoWeapon`, is a fully autonomous
+ *    point-defense system that queries the radar engine directly
+ *    (`EntityRadar.autoWeaponRadar`) and fires without any `GunLIController`
+ *    involvement at all.
+ *  - **Chaff (Mk137) / Harpoon (Mk141) launchers**: extend
+ *    `TileLauncherNormal`, i.e. they're architecturally "mini VLS" launchers
+ *    using the missile launching-item queue (`mqiLaunchSer`), not the gun
+ *    launching-item system — chaff fires immediately on right-click,
+ *    Harpoon is properly wired into the UYK44→WCS→CD command chain.
+ *
+ * So this `WeaponType` enum — and the `LaunchingItemWeapon` wrapper that
+ * uses it — should only ever be constructed for the 4 naval-gun types.
+ * CIWS/chaff/Harpoon need their own tagging scheme when their launching-item
+ * (or "fire immediately" / "missile-queue") mechanics are modeled.
+ * The `memberID` ordering below (1=Oto76mm, 2=Oto127mm, 3=Mk45Mod2, 4=Mk45Mod4)
+ * is directly confirmed from the original `WeaponType.Companion.getTypeOrNull`
+ * factory method. `guiString`/`color` exact values were not captured during
+ * reverse engineering (the constructor call site wasn't in the extracted
+ * material) — the ones below are placeholders pending real values.
  */
 enum class WeaponType(val memberID: Int, val guiString: String, val color: Int) {
-    CiwsBlock1B(0, "CIWS", 0xFF0000),
-    Mk455InchMod2(1, "Mk45 Mod2", 0xFF6600),
-    Mk455InchMod4(2, "Mk45 Mod4", 0xFF6600),
-    OtoM127mm(3, "OTO 127mm", 0xFFAA00),
-    Mk137ChLauncher(4, "Mk137 Chaff", 0x999999),
-    Mk141HmLauncher(5, "Mk141 Harpoon", 0x666666),
+    Oto76mm(1, "OTO 76mm", 0xFFAA00),
+    Oto127mm(2, "OTO 127mm", 0xFFAA00),
+    Mk45Mod2(3, "Mk45 Mod2", 0xFF6600),
+    Mk45Mod4(4, "Mk45 Mod4", 0xFF6600),
     ;
 
     companion object {
