@@ -1,12 +1,30 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
+buildscript {
+    repositories {
+        mavenCentral()
+        maven(url = "https://oss.sonatype.org/content/repositories/snapshots/") {
+            name = "ossrh-snapshot"
+        }
+        maven(url = "https://maven.minecraftforge.net/") {
+            name = "forge"
+        }
+    }
+    dependencies {
+        classpath("com.anatawa12.forge:ForgeGradle:1.2-1.0.+") {
+            isChanging = true
+        }
+    }
+}
+
 plugins {
     id("java-library")
     id("maven-publish")
-    id("forge")
     kotlin("jvm") version "1.7.0"
     id("com.github.johnrengelman.shadow") version "7.1.2"
 }
+
+apply(plugin = "forge")
 
 // These settings allow you to choose what version of Java you want to be compatible with. Forge 1.7.10 runs on Java 6 to 8.
 java {
@@ -17,10 +35,18 @@ java {
 version = project.property("version").toString()
 group = project.property("group").toString()
 
-minecraft {
-    version = "${project.property("minecraft_version")}-${project.property("forge_version")}"
-    runDir = "run"
-}
+// ForgeGradle 1.2's `minecraft` extension was written for Groovy and has no
+// Kotlin-DSL type-safe accessors (that requires the plugin be declared via
+// `plugins { id(...) }`, which this old-style plugin doesn't support). We
+// fall back to dynamic GroovyObject property access here instead of the
+// `minecraft { ... }` block syntax, which the Kotlin script compiler can't
+// resolve statically.
+val minecraftExt = project.extensions.getByName("minecraft") as groovy.lang.GroovyObject
+minecraftExt.setProperty("version", "${project.property("minecraft_version")}-${project.property("forge_version")}")
+minecraftExt.setProperty("runDir", "run")
+
+// Reused below wherever the original code referenced `project.minecraft.version`.
+val minecraftVersionStr = minecraftExt.getProperty("version") as String
 
 repositories {
     mavenCentral()
@@ -39,7 +65,7 @@ dependencies {
 tasks.processResources {
     // This will ensure that this task is redone when the versions change.
     inputs.property("version", project.version)
-    inputs.property("mcversion", project.minecraft.version)
+    inputs.property("mcversion", minecraftVersionStr)
 
     // Replace values in only mcmod.info.
     filesMatching("mcmod.info") {
@@ -47,7 +73,7 @@ tasks.processResources {
         expand(
             mapOf(
                 "version" to project.version,
-                "mcversion" to project.minecraft.version
+                "mcversion" to minecraftVersionStr
             )
         )
     }
@@ -70,7 +96,10 @@ tasks.jar {
 }
 
 val shadowModJar by tasks.creating(com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar::class) {
-    dependsOn(tasks.reobf.get())
+    // `reobf` is another ForgeGradle 1.2 task not known at script-compile
+    // time (same reason as the `minecraft` extension above) — look it up by
+    // name at runtime instead of `tasks.reobf`.
+    dependsOn(tasks.named("reobf"))
 
     val basePkg = "mil.usn.asm.libs"
     relocate("kotlin.", "$basePkg.kotlin.")
@@ -115,7 +144,9 @@ val generateCode by tasks.creating(JavaExec::class) {
     classpath = generator.runtimeClasspath
     args(generatedSourceDir)
     tasks.compileKotlin.get().dependsOn(this)
-    tasks.sourceMainJava.get().dependsOn(this)
+    // `sourceMainJava` is another ForgeGradle 1.2 task without a static
+    // Kotlin-DSL accessor — same fix as above, look it up by name.
+    tasks.named("sourceMainJava").get().dependsOn(this)
 }
 
 // This task creates a .jar file containing the source code of this mod.

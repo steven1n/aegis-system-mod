@@ -100,3 +100,31 @@ fun Vec3D.floor(): Vec3D = Vec3D(Math.floor(x), Math.floor(y), Math.floor(z))
 fun Vec3D.ceil(): Vec3D = Vec3D(Math.ceil(x), Math.ceil(y), Math.ceil(z))
 
 fun Vec3I.toVec3D(): Vec3D = Vec3D(x.toDouble(), y.toDouble(), z.toDouble())
+
+// ---------- Minecraft block-facing rotation ----------
+
+/**
+ * Rotates [vec] (assumed authored facing "south", Minecraft's canonical
+ * reference direction) around the Y axis to match the given block-facing
+ * [rotations] (in units of 90 degrees: 0=south, 1=west, 2=north, 3=east —
+ * matching Minecraft's `EnumFacing` horizontal rotation order), pivoting
+ * around [blockCenter].
+ *
+ * Rewritten from the original mod's `vector/UtilKt.kt` (used to reposition
+ * hitboxes/model offsets for blocks placed facing different directions, e.g.
+ * a SPY-1D array face's [mil.usn.asm.vector] offset, or a HitBox-to-core
+ * click coordinate transform).
+ */
+fun rotateFromSouthAroundBlockCenter(vec: Vec3D, blockCenter: Vec3D, rotations: Int): Vec3D {
+    val normalizedRotations = ((rotations % 4) + 4) % 4
+    val angle = normalizedRotations * (Math.PI / 2)
+    val relative = vec.minus(blockCenter)
+    val cos = Math.cos(angle)
+    val sin = Math.sin(angle)
+    val rotated = Vec3D(
+        relative.x * cos - relative.z * sin,
+        relative.y,
+        relative.x * sin + relative.z * cos,
+    )
+    return rotated.plus(blockCenter)
+}
