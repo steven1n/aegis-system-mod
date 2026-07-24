@@ -1,4 +1,4 @@
-package mil.usn.asm.toolStruct
+package mil.usn.asm.toolStruct.container
 
 /**
  * A fixed-size array that throws on read until each slot has been

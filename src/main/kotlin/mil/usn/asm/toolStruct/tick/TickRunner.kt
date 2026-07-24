@@ -1,4 +1,4 @@
-package mil.usn.asm.toolStruct
+package mil.usn.asm.toolStruct.tick
 
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.CoroutineContext

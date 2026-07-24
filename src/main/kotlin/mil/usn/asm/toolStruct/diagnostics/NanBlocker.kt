@@ -1,4 +1,4 @@
-package mil.usn.asm.toolStruct
+package mil.usn.asm.toolStruct.diagnostics
 
 import java.io.Closeable
 

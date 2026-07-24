@@ -1,4 +1,4 @@
-package mil.usn.asm.toolStruct
+package mil.usn.asm.toolStruct.math
 
 import kotlin.math.PI
 import kotlin.math.roundToInt

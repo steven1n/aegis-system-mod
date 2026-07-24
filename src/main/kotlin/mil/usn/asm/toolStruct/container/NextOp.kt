@@ -1,4 +1,4 @@
-package mil.usn.asm.toolStruct
+package mil.usn.asm.toolStruct.container
 
 /**
  * Abstracts "which direction to continue iterating" so the same traversal

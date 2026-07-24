@@ -1,4 +1,4 @@
-package mil.usn.asm.toolStruct
+package mil.usn.asm.toolStruct.math
 
 /**
  * A polynomial's coefficients, lowest-degree term first: `coef[0] + coef[1]*x

@@ -34,7 +34,7 @@ sealed class LaunchableMissileType(
     val launchCoolTimeModule: Int = 20,
     val launchCoolTimeVls: Int = 10,
     val implementationStatus: ImplementationStatus = ImplementationStatus.FULL,
-) {
+) : MissileItemKind {
     /** How faithfully this type's flight model has been (re)implemented. */
     enum class ImplementationStatus {
         /** Full, data-fitted flight model (currently: SM-2 only). */
