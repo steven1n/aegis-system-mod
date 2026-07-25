@@ -60,6 +60,21 @@ configurations.implementation.get().extendsFrom(shade)
 dependencies {
     shade(kotlin("stdlib-jdk8"))
     generator.implementationConfigurationName("com.squareup:kotlinpoet:1.12.0")
+
+    // 测试只在 test source set 里，不会被 shade 进发布 jar。
+    testImplementation(kotlin("test"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.9.3")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    // 默认只在失败时才有输出；这几套测试的价值在于"逐条断言可读"，所以显式打开。
+    testLogging {
+        events("passed", "skipped", "failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showStandardStreams = false
+    }
 }
 
 tasks.processResources {
