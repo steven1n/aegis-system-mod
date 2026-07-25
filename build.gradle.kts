@@ -85,6 +85,18 @@ tasks.withType<JavaCompile> {
 }
 
 tasks.jar {
+    manifest {
+        attributes(
+            // CoreMod 入口。没有这两条，ASMClassTransformer 永远不会被 FML 加载，
+            // 所有字节码注入静默失效（getLoadingPlayersAt 会抛
+            // "implement by core mod"）。
+            "FMLCorePlugin" to "mil.usn.asm.coreMod.ASMFMLLoadingPlugin",
+            // 本 jar 既是 coreMod 又是普通 mod，必须显式声明，否则 FML 只把它当
+            // coreMod 加载，@Mod 主类不会被注册。
+            "FMLCorePluginContainsFMLMod" to "true",
+        )
+    }
+
     shade.forEach { dep ->
         from(project.zipTree(dep)) {
             exclude("META-INF", "META-INF/**")

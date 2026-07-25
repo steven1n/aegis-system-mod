@@ -1,5 +1,7 @@
 package mil.usn.asm.tileentity
 
+import cpw.mods.fml.common.network.simpleimpl.IMessage
+import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.tileentity.TileEntity
 
@@ -13,11 +15,10 @@ import net.minecraft.tileentity.TileEntity
  *  - `updateEntity()` as an overridable per-tick hook
  *  - the `sendToLoadingPlayers` extension function, which is the mechanism
  *    behind CD's "only notify players actually watching this chunk"
- *    network optimization — it depends on the `getLoadingPlayersAt` method
+ *    network optimization — it goes through the `getLoadingPlayersAt` method
  *    injected into vanilla `PlayerManager` by this project's ASM coreMod
- *    (see `coreMod`/`hooks` modules), which isn't wired up yet since
- *    `network`/`coreMod` haven't been rewritten — left as a clearly-marked
- *    placeholder for now, same pattern as `cable/WorldAccess.kt`.
+ *    (see the `coreMod`/`hooks` modules). Fully wired up as of 2026-07-25,
+ *    now that both `network` (A-layer) and `coreMod` exist.
  */
 abstract class CustomTileEntity : TileEntity() {
 
@@ -45,14 +46,13 @@ abstract class CustomTileEntity : TileEntity() {
 }
 
 /**
- * TODO: depends on `coreMod`'s ASM-injected `PlayerManager.getLoadingPlayersAt`
- * and the `network` module's packet-sending infrastructure, neither of which
- * are rewritten yet. Wire this up once both exist; every call site only
- * depends on this function's signature.
+ * 把 [message] 只发给正在观察本 TileEntity 所在区块的玩家。
+ *
+ * 欠账已回补（2026-07-25）：`network` A 层提供发送通道，`coreMod` 注入的
+ * `PlayerManager.getLoadingPlayersAt` 提供"谁在看这个区块"的查询能力，两者都到位后
+ * 接通。客户端调用是无操作（世界不是 [net.minecraft.world.WorldServer] 时直接返回）。
  */
-fun <T> CustomTileEntity.sendToLoadingPlayers(message: T) {
-    // Placeholder: once `network`/`coreMod` are rewritten, this should look
-    // up the players currently watching this tile's chunk (via the
-    // coreMod-injected PlayerManager method) and send `message` to only
-    // those players, instead of broadcasting to everyone.
+fun CustomTileEntity.sendToLoadingPlayers(message: IMessage) {
+    val world = this.worldObj ?: return
+    PacketHandlerASM.sendPacketPlayersLoadingTheBlock(message, world, this.xCoord, this.zCoord)
 }

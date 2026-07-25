@@ -5,7 +5,10 @@ import cpw.mods.fml.common.network.simpleimpl.IMessage
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import cpw.mods.fml.relauncher.Side
+import mil.usn.asm.hooks.getLoadingPlayersAt
 import net.minecraft.entity.player.EntityPlayerMP
+import net.minecraft.world.World
+import net.minecraft.world.WorldServer
 
 /**
  * The mod's single SimpleImpl network channel and packet registry.
@@ -64,6 +67,23 @@ object PacketHandlerASM {
 
     fun sendPacketAround(message: IMessage, dimension: Int, x: Double, y: Double, z: Double, range: Double) {
         channel.sendToAllAround(message, NetworkRegistry.TargetPoint(dimension, x, y, z, range))
+    }
+
+    /**
+     * 只发给**正在观察该方块所在区块**的玩家。
+     *
+     * 这是全 mod 网络性能优化的核心手段：设备状态同步包非常密集，广播全服会白白
+     * 浪费带宽给根本看不见这个方块的玩家。依赖 coreMod 注入到原版 `PlayerManager`
+     * 上的 [mil.usn.asm.hooks.getLoadingPlayersAt]（原版没有这个查询 API）。
+     *
+     * 只能在服务端调用；[world] 必须是 [WorldServer]，否则直接返回不发包。
+     */
+    fun sendPacketPlayersLoadingTheBlock(message: IMessage, world: World, x: Int, z: Int) {
+        val server = world as? WorldServer ?: return
+        val watchers = server.playerManager.getLoadingPlayersAt(x shr 4, z shr 4)
+        for (player in watchers) {
+            channel.sendTo(message, player)
+        }
     }
 }
 
