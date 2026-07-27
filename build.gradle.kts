@@ -63,7 +63,7 @@ dependencies {
 
     // 测试只在 test source set 里，不会被 shade 进发布 jar。
     testImplementation(kotlin("test"))
-    testImplementation("org.junit.jupiter:junit-jupiter:5.9.3")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
