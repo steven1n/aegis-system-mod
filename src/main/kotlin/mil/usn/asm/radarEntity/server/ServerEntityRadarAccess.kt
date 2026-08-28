@@ -53,7 +53,7 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
     private val _onRemoveEntity = Subject<ServerRadarEntityData>()
     val onRemoveEntity: Observable<ServerRadarEntityData> by _onRemoveEntity
 
-    private val entityBasicInfoByEntityId = HashMap<Int, EntityBasicInfo>(IEntityRadarAccess.EXPECTED_TRACKED_ENTITIES)
+    private val entityBasicInfoByEntityId = HashMap<Int, mil.usn.asm.toolStruct.EntityBasicInfo>(IEntityRadarAccess.EXPECTED_TRACKED_ENTITIES)
     private val _recorders: MutableList<RadarDataRecorder> = ArrayList()
 
     init {
@@ -111,7 +111,7 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
         )
     }
 
-    override fun getUpdateMap(): Map<String, DebugPointData?> {
+    public override fun getUpdateMap(): Map<String, DebugPointData?> {
         return super.getUpdateMap()
     }
 
@@ -174,11 +174,11 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
         return entityByEntityId.containsKey(entityId)
     }
 
-    fun getEntityBasicInfo(entityId: Int): EntityBasicInfo? {
+    fun getEntityBasicInfo(entityId: Int): mil.usn.asm.toolStruct.EntityBasicInfo? {
         return entityBasicInfoByEntityId[entityId]
     }
 
-    fun setEntityBasicInfo(entityId: Int, info: EntityBasicInfo) {
+    fun setEntityBasicInfo(entityId: Int, info: mil.usn.asm.toolStruct.EntityBasicInfo) {
         entityBasicInfoByEntityId[entityId] = info
     }
 

@@ -58,7 +58,7 @@ class SingleServerRadarEntityData(
         }
     }
 
-    private fun checkCanInComplex() {
+    internal fun checkCanInComplex() {
         val allSingles = entityRadarAccess.entityList.asSequence().filterIsInstance<SingleServerRadarEntityData>()
         val threshold = 10.0 // ASMConfigCore or similar
         val newNear = allSingles
@@ -96,4 +96,5 @@ class SingleServerRadarEntityData(
     }
 
     override fun sync(radarData: ServerEntityRadarAccess) {}
+    fun updateRiders(riders: List<mil.usn.asm.toolStruct.EntityBasicInfo>, time: Long) {}
 }

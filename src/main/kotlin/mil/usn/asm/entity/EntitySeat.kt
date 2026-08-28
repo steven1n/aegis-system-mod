@@ -1,0 +1,2 @@
+package mil.usn.asm.entity
+class EntitySeat : net.minecraft.entity.Entity(null) { override fun entityInit() {} override fun readEntityFromNBT(p0: net.minecraft.nbt.NBTTagCompound?) {} override fun writeEntityToNBT(p0: net.minecraft.nbt.NBTTagCompound?) {} }

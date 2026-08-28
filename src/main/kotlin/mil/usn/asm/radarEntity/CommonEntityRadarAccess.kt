@@ -66,7 +66,7 @@ abstract class CommonEntityRadarAccess {
     }
 
     /** 标脏的调试点 → 其当前快照；已被删除的映射为 null。 */
-    protected open fun getUpdateMap(): Map<String, DebugPointData?> =
+    public open fun getUpdateMap(): Map<String, DebugPointData?> =
         debugPointUpdates.associateWith { id ->
             debugPointMap[id]?.let { DebugPointData(it) }
         }

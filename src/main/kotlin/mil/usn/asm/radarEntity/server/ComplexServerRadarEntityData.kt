@@ -17,6 +17,7 @@ class ComplexServerRadarEntityData(
     rea
 ) {
 
+    val isValidComplex = true
     private val _entityList = LinkedHashSet<SingleServerRadarEntityData>()
     val entityList: Set<SingleServerRadarEntityData> get() = _entityList
     
