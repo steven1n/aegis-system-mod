@@ -8,6 +8,10 @@ import mil.usn.asm.vector.Vec3D
 import java.io.DataInput
 import java.io.DataOutput
 import java.io.Serializable
+import mil.usn.asm.radarEntity.server.ServerRadarEntityData
+import mil.usn.asm.radarEntity.server.SingleServerRadarEntityData
+import mil.usn.asm.radarEntity.server.ComplexServerRadarEntityData
+
 
 abstract class ClientRadarEntityData(
     override var entityName: String,
@@ -61,6 +65,23 @@ abstract class ClientRadarEntityData(
     companion object {
         const val COMPLEX = 0
         const val SINGLE = 1
+
+        fun fromServer(server: ServerRadarEntityData): ClientRadarEntityData {
+            return when (server) {
+                is SingleServerRadarEntityData -> SingleClientRadarEntityData(
+                    server.entityName, server.status, server.trNo,
+                    server.entityPos, server.entityPosBuff1, server.entityTimeBuff1,
+                    server.entityID, server.trAlly.complexTrackNo
+                )
+                is ComplexServerRadarEntityData -> ComplexClientRadarEntityData(
+                    server.entityName, server.status, server.trNo,
+                    server.entityPos, server.entityPosBuff1, server.entityTimeBuff1,
+                    server.entityList.size
+                )
+                else -> error("Unknown ServerRadarEntityData type")
+            }
+        }
+
 
         // Placeholder
         fun readData(input: DataInput): ClientRadarEntityData {

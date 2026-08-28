@@ -14,5 +14,6 @@ class ModAegisSystem {
         }
 
         val INSTANCE = ModAegisSystem()
+        val ASMTabs: net.minecraft.creativetab.CreativeTabs? = null
     }
 }

@@ -39,9 +39,13 @@ object PacketHandlerASM {
      * ActsModeSet) — those get two `register` calls, matching the original.
      */
     fun init() {
-        // Intentionally empty until the message classes exist. See [PacketId]
-        // for the full reserved allocation table (the original mod's complete
-        // functional map of every client<->server interaction).
+        register(mil.usn.asm.network.radar.ClearRadarDataMessage.Companion, mil.usn.asm.network.radar.ClearRadarDataMessage::class.java, PacketId.CLEAR_RADAR_DATA, Side.SERVER)
+        register(mil.usn.asm.network.radar.RadarDataNewMessage.Companion, mil.usn.asm.network.radar.RadarDataNewMessage::class.java, PacketId.RADAR_DATA_NEW, Side.CLIENT)
+        register(mil.usn.asm.network.radar.RadarDataUpdateMessage.Companion, mil.usn.asm.network.radar.RadarDataUpdateMessage::class.java, PacketId.RADAR_DATA_UPDATE, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.LSDGuiOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDGuiOperationMessage::class.java, PacketId.LSD_GUI_OPERATION, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.LSDOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDOperationMessage::class.java, PacketId.LSD_OPERATION, Side.SERVER)
+        register(mil.usn.asm.network.tileSync.RadarEnabledMessage.Companion, mil.usn.asm.network.tileSync.RadarEnabledMessage::class.java, PacketId.RADAR_ENABLED, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.RequestRadarEnabledMessage.Companion, mil.usn.asm.network.tileSync.RequestRadarEnabledMessage::class.java, PacketId.REQUEST_RADAR_ENABLED, Side.SERVER)
     }
 
     fun <REQ : IMessage, REPLY : IMessage?> register(

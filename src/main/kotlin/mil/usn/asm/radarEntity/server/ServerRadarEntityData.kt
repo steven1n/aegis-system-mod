@@ -107,6 +107,7 @@ sealed class ServerRadarEntityData(
 
     /** 上一个采样点的位置。 */
     val entityPosBuff1: Vec3D get() = posBuff[1]
+    val entityTimeBuff1: Int get() = timeBuff[1]
 
     val entityX: Double get() = entityPos.x
     val entityY: Double get() = entityPos.y

@@ -3,54 +3,67 @@ package mil.usn.asm.toolStruct.launchingitem
 import mil.usn.asm.vector.Vec3D
 import java.io.Serializable
 
-/**
- * What a launching item is aimed at: either a fixed world-space point, or a
- * tracked radar contact (with separate server/client-side representations,
- * matching this project's consistent split between server-authoritative
- * data and client-display data — see `radarEntity`'s
- * `ServerRadarEntityData`/`ClientRadarEntityData`).
- *
- * Rewritten from `toolStruct/MissileTarget.kt` +
- * `MissileTargetEntity`/`MissileTargetEntityServer`/`MissileTargetEntityClient`/
- * `MissileTargetPosition`.
- */
+import mil.usn.asm.radarEntity.IRadarEntityData
+import mil.usn.asm.radarEntity.server.ServerRadarEntityData
+import mil.usn.asm.radarEntity.client.ClientRadarEntityData
+import java.io.ObjectInputStream
+import java.io.ObjectOutputStream
+import java.io.DataInput
+import java.io.DataOutput
+
 sealed class MissileTarget : Serializable {
     abstract val position: Vec3D
+    
+    fun writeData(out: DataOutput) {
+        when (this) {
+            is MissileTargetPosition -> {
+                out.writeByte(0)
+                out.writeDouble(this.target.x)
+                out.writeDouble(this.target.y)
+                out.writeDouble(this.target.z)
+            }
+            is MissileTargetEntityServer -> {
+                out.writeByte(1)
+                ClientRadarEntityData.fromServer(this.target).writeData(out)
+            }
+            is MissileTargetEntityClient -> {
+                out.writeByte(1)
+                this.target.writeData(out)
+            }
+        }
+    }
+    
+    companion object {
+        fun readData(input: DataInput): MissileTarget {
+            val tag = input.readByte().toInt()
+            return if (tag == 0) {
+                MissileTargetPosition(Vec3D(input.readDouble(), input.readDouble(), input.readDouble()))
+            } else if (tag == 1) {
+                MissileTargetEntityClient(ClientRadarEntityData.readData(input))
+            } else {
+                error("invalid tag: $tag")
+            }
+        }
+    }
 }
 
 data class MissileTargetPosition(val target: Vec3D) : MissileTarget() {
     override val position: Vec3D get() = target
 }
 
-sealed class MissileTargetEntity : MissileTarget()
-
-// TODO: [depends on radarEntity, not yet rewritten] These two need a real
-// `ServerRadarEntityData`/`ClientRadarEntityData` reference (from the
-// `radarEntity` module) to know the tracked contact's current position —
-// this project rewrites modules one at a time and hasn't reached
-// `radarEntity` yet. Come back here once it exists and:
-//   1. give `MissileTargetEntityServer`/`MissileTargetEntityClient` a real
-//      constructor parameter of that type instead of the placeholder `Any`
-//      below,
-//   2. implement `position` by reading the tracked contact's actual
-//      position instead of throwing,
-//   3. implement the original's `writeData`/`readData` (which converts a
-//      server-side target to client-representation format before writing,
-//      so the wire format is the same regardless of which side serializes
-//      it) and the original's deliberate ban on Java's default
-//      `writeObject`/`readObject` serialization for the server variant.
-// Everything elsewhere in this rewrite that only depends on the sealed
-// `MissileTarget`/`MissileTargetEntity` supertypes (not on these two
-// concretely) is unaffected by leaving them unfinished for now.
-
-@Deprecated("Placeholder pending the `radarEntity` module — see TODO above.")
-data class MissileTargetEntityServer(val placeholder: Any) : MissileTargetEntity() {
-    override val position: Vec3D
-        get() = error("MissileTargetEntityServer isn't wired up to a real radar contact yet (pending radarEntity module)")
+sealed class MissileTargetEntity : MissileTarget() {
+    abstract val target: IRadarEntityData
+    override val position: Vec3D get() = target.entityPos
 }
 
-@Deprecated("Placeholder pending the `radarEntity` module — see TODO above.")
-data class MissileTargetEntityClient(val placeholder: Any) : MissileTargetEntity() {
-    override val position: Vec3D
-        get() = error("MissileTargetEntityClient isn't wired up to a real radar contact yet (pending radarEntity module)")
+data class MissileTargetEntityServer(override val target: ServerRadarEntityData) : MissileTargetEntity() {
+    private fun writeObject(stream: ObjectOutputStream) {
+        throw IllegalStateException("serialize unsupported")
+    }
+
+    private fun readObject(stream: ObjectInputStream) {
+        throw IllegalStateException("serialize unsupported")
+    }
 }
+
+data class MissileTargetEntityClient(override val target: ClientRadarEntityData) : MissileTargetEntity()
