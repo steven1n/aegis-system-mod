@@ -73,7 +73,7 @@ public object EntityRadar {
       val addedEntityList = ERA.addedEntityList
       val updateEntityList = ERA.updateEntityList
       val delEntityList = ERA.delEntityList
-      val addUpIdTr: java.util.HashMap<Int, mil.usn.asm.toolStruct.EntityBasicInfo> = mil.usn.asm.ModAegisSystem.proxy as java.util.HashMap<Int, mil.usn.asm.toolStruct.EntityBasicInfo>
+      val addUpIdTr: HashMap<Int, EntityBasicInfo> = ModAegisSystem.proxy.getDataAddUPIDTr()
       val allActiveEntities = worldObj.loadedEntityList as List<Any>
       val sredUpdateConfig: SREDUpdateConfig = this.makeSREDUpdateConfigFromRadarSystemInfos(radarSysteminfos)
 
@@ -539,7 +539,7 @@ public object EntityRadar {
                                  maxRisk = var57
                                  pitchAtCurrentTarget = pitch
                                  yawAtCurrentTarget = yawx
-                                 currentTarget = var50 as T as T as T as T
+                                 currentTarget = var50 as T
                                  timeToCurrentTarget = timex + 1
                                  continue@label151
                               }

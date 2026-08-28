@@ -326,6 +326,9 @@ sealed class ServerRadarEntityData(
 
     abstract fun realEntities(world: World): List<Entity>
 
+    /** 该航迹的代表实体（Single 时就是自身实体，Complex 时取第一个成员）。 */
+    abstract val representativeEntity: Entity
+
     abstract fun sync(radarData: ServerEntityRadarAccess)
 
     open fun onRemove() {}

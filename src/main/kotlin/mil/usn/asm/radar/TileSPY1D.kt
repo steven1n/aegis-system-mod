@@ -25,7 +25,7 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
     private var posVec3D: Vec3D? = null
 
     override var power: Boolean = false
-        set
+        set(value) { field = value }
 
     val portContainer: PortsContainer<TileSPY1D> = PortsContainer(this)
 

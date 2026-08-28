@@ -1,10 +1,18 @@
 package mil.usn.asm
+
+import mil.usn.asm.toolStruct.EntityBasicInfo
+
 class ModAegisSystem {
+
+    interface ASMProxy {
+        fun getDataAddUPIDTr(): HashMap<Int, EntityBasicInfo>
+    }
+
     companion object {
-        val proxy: Any = object {
-            fun getDataAddUPIDTr(): java.util.HashMap<Int, mil.usn.asm.toolStruct.EntityBasicInfo> = java.util.HashMap()
+        val proxy: ASMProxy = object : ASMProxy {
+            override fun getDataAddUPIDTr(): HashMap<Int, EntityBasicInfo> = HashMap()
         }
-        
+
         val INSTANCE = ModAegisSystem()
     }
 }

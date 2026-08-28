@@ -1,2 +1,0 @@
-package mil.usn.asm.weapon
-class EntityBulletCIWS : net.minecraft.entity.Entity(null) { override fun entityInit() {} override fun readEntityFromNBT(p0: net.minecraft.nbt.NBTTagCompound?) {} override fun writeEntityToNBT(p0: net.minecraft.nbt.NBTTagCompound?) {} }

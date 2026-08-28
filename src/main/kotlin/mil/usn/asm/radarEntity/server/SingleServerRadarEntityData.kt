@@ -95,6 +95,8 @@ class SingleServerRadarEntityData(
         return listOf(entity)
     }
 
+    override val representativeEntity: Entity get() = entity
+
     override fun sync(radarData: ServerEntityRadarAccess) {}
     fun updateRiders(riders: List<mil.usn.asm.toolStruct.EntityBasicInfo>, time: Long) {}
 }

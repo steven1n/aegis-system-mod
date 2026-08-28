@@ -165,6 +165,8 @@ class ComplexServerRadarEntityData(
         return _entityList.map { it.entity }
     }
 
+    override val representativeEntity: Entity get() = _entityList.first().entity
+
     override fun sync(radarData: ServerEntityRadarAccess) {
         val list = _entityList.toList()
         _entityList.clear()

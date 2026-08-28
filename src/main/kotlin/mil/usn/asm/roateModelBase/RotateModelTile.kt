@@ -11,7 +11,7 @@ abstract class RotateModelTile : RotateModelTileBase() {
         if (this.rotateONOFF) {
             this.angle = this.angle - this.angleSPD
             if (this.angle <= 0) {
-                this.angle = 360.0F
+                this.angle += 360.0F
             }
         }
     }

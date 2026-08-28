@@ -1,5 +1,6 @@
 package mil.usn.asm.radarEntity.recording
 
-interface RadarDataRecorder {
-    fun onSendPacket(era: Any?, added: Any?, updated: Any?, deleted: Any?, map: Any?)
+class RadarDataRecorder {
+    fun saveRecordingData(): Any? = null
+    fun onSendPacket(var1: Any?, var2: Any?, var3: Any?, var4: Any?, var5: Any?) {}
 }
