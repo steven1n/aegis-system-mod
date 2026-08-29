@@ -14,6 +14,7 @@ import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 // import mil.usn.asm.gui.LSDEntityRadarGui
 
+@Suppress("UNUSED_VARIABLE")
 class LSDGuiOperationMessage : IMessage {
     private lateinit var op: Operation
 

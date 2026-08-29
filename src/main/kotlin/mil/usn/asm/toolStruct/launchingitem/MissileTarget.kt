@@ -11,7 +11,8 @@ import java.io.ObjectOutputStream
 import java.io.DataInput
 import java.io.DataOutput
 
-sealed class MissileTarget : Serializable {
+sealed @Suppress("UNUSED_PARAMETER")
+class MissileTarget : Serializable {
     abstract val position: Vec3D
     
     fun writeData(out: DataOutput) {
@@ -47,16 +48,19 @@ sealed class MissileTarget : Serializable {
     }
 }
 
-data class MissileTargetPosition(val target: Vec3D) : MissileTarget() {
+data @Suppress("UNUSED_PARAMETER")
+class MissileTargetPosition(val target: Vec3D) : MissileTarget() {
     override val position: Vec3D get() = target
 }
 
-sealed class MissileTargetEntity : MissileTarget() {
+sealed @Suppress("UNUSED_PARAMETER")
+class MissileTargetEntity : MissileTarget() {
     abstract val target: IRadarEntityData
     override val position: Vec3D get() = target.entityPos
 }
 
-data class MissileTargetEntityServer(override val target: ServerRadarEntityData) : MissileTargetEntity() {
+data @Suppress("UNUSED_PARAMETER")
+class MissileTargetEntityServer(override val target: ServerRadarEntityData) : MissileTargetEntity() {
     private fun writeObject(stream: ObjectOutputStream) {
         throw IllegalStateException("serialize unsupported")
     }
@@ -66,4 +70,5 @@ data class MissileTargetEntityServer(override val target: ServerRadarEntityData)
     }
 }
 
-data class MissileTargetEntityClient(override val target: ClientRadarEntityData) : MissileTargetEntity()
+data @Suppress("UNUSED_PARAMETER")
+class MissileTargetEntityClient(override val target: ClientRadarEntityData) : MissileTargetEntity()

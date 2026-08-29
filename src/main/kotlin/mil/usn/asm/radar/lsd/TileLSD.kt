@@ -21,6 +21,7 @@ import net.minecraft.nbt.NBTTagCompound
 import net.minecraft.util.AxisAlignedBB
 import java.util.Date
 
+@Suppress("UNUSED_VARIABLE")
 class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice, ICableUpdateTile {
 
     override val info = CableConnectableInfo(setOf(SignalKind.Gray))

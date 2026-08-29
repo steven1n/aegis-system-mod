@@ -1,5 +1,7 @@
 package mil.usn.asm.network.radar
 
+import mil.usn.asm.AegisSystemMod
+
 import cpw.mods.fml.common.network.simpleimpl.IMessage
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler
 import cpw.mods.fml.common.network.simpleimpl.MessageContext
@@ -80,11 +82,13 @@ class RadarDataUpdateMessage : IMessage {
 
     companion object : IMessageHandler<RadarDataUpdateMessage, IMessage> {
         override fun onMessage(message: RadarDataUpdateMessage, ctx: MessageContext): IMessage? {
-            val proxy = ModAegisSystem.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return null
+            val proxy = AegisSystemMod.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return null
             val radarData = proxy.radarData
 
-            message.addEntityList.forEach { radarData.addRadarEntity(it) }
-            message.addEntityList.forEach { it.update(it) }
+            message.addEntityList.forEach { 
+                it.erAccess = radarData
+                radarData.addRadarEntity(it) 
+            }
 
             message.upEntityList.forEach {
                 radarData.getEntityDataFromTrack(it.trNo)?.update(it)

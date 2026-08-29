@@ -22,6 +22,7 @@ import kotlin.collections.ArrayList
 import kotlin.collections.HashMap
 import kotlin.collections.LinkedHashSet
 
+@Suppress("UNUSED_VARIABLE", "UNUSED_PARAMETER", "UNUSED_VALUE")
 class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentification, ICableUpdateTile, ILink11Member {
 
     // --- Core state ---
@@ -182,10 +183,10 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     fun calcTimeToCollision(mui: mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem, longTarget: Double) {
         val missile = mui.missile ?: return
         var spd = missile.speed
-        var spd2 = 0.0
+        var spd2: Double
         val acceleration = missile.acceleration
         var distAcc = spd + acceleration
-        var longLaunchSquared = 0.0
+        var longLaunchSquared: Double
         val longTargetSquared = longTarget * longTarget
 
         val speedDiff = missile.speed - missile.missileType.predictedSpeed( missile.entityAge.toDouble(), missile.pos, mui.targetPos)

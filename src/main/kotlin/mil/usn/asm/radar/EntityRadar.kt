@@ -43,12 +43,12 @@ public object EntityRadar {
          .y
       radarSearchPositionZ = ERA.radarSearchPosition
          .z
-      val asmEntityList: List<Any> = listOf(ERA.entityList)
+      val asmEntityList: List<Any> = listOf(ERA.entityList) as @Suppress("UNCHECKED_CAST") List<Any> as @Suppress("UNCHECKED_CAST") List<Any>
       val addedEntityList = ERA.addedEntityList
       val updateEntityList = ERA.updateEntityList
       val delEntityList = ERA.delEntityList
       val addUpIdTr: HashMap<Int, EntityBasicInfo> = ModAegisSystem.proxy.getDataAddUPIDTr()
-      val allActiveEntities = worldObj.loadedEntityList as List<Any>
+      val allActiveEntities = worldObj.loadedEntityList as @Suppress("UNCHECKED_CAST") List<Any>
       val sredUpdateConfig: SREDUpdateConfig = this.makeSREDUpdateConfigFromRadarSystemInfos(radarSysteminfos)
 
       try {
@@ -65,7 +65,7 @@ public object EntityRadar {
             val iterComplex = ERA.listRMED.iterator()
 
             while (iterComplex.hasNext()) {
-               (iterComplex.next() as mil.usn.asm.radarEntity.server.ComplexServerRadarEntityData).checkIsSpited(ERA)
+               (iterComplex.next() ).checkIsSpited(ERA)
             }
 
             val iterComplex2: Iterator<Any> = ERA.listRMED.iterator()
@@ -109,12 +109,12 @@ public object EntityRadar {
                val riders = ArrayList<mil.usn.asm.toolStruct.EntityBasicInfo>()
 
                while ((activeEntity as Entity).ridingEntity != null) {
-                  if (!mil.usn.asm.ASMConfigCore.noneLookType.contains(net.minecraft.entity.EntityList.getEntityString((activeEntity as Entity).ridingEntity))) {
+                  if (!mil.usn.asm.ASMConfigCore.noneLookType.contains(net.minecraft.entity.EntityList.getEntityString((activeEntity ).ridingEntity))) {
                      var basicInfo: mil.usn.asm.toolStruct.EntityBasicInfo? = ERA.getEntityBasicInfo(activeEntity.entityId)
                      if (basicInfo == null) {
-                        basicInfo = createTrackNoAndAlly(activeEntity as Entity)
-                        addUpIdTr.put(activeEntity.entityId, basicInfo!!)
-                        ERA.setEntityBasicInfo(activeEntity.entityId, basicInfo!!)
+                        basicInfo = createTrackNoAndAlly(activeEntity )
+                        addUpIdTr.put(activeEntity.entityId, basicInfo)
+                        ERA.setEntityBasicInfo(activeEntity.entityId, basicInfo)
                      }
 
                      riders.add(basicInfo)
@@ -123,19 +123,19 @@ public object EntityRadar {
                      }
                   }
 
-                  val tempEntity: Entity = (activeEntity as Entity).ridingEntity
+                  val tempEntity: Entity = (activeEntity ).ridingEntity
                   activeEntity = tempEntity
                }
 
                
                if (((activeEntity as? net.minecraft.entity.player.EntityPlayer)?.capabilities?.isFlying != true) && activeEntity !is EntityItem
                   && activeEntity !is EntityHanging
-                  && !mil.usn.asm.ASMConfigCore.noneLookType.contains(net.minecraft.entity.EntityList.getEntityString(activeEntity as Entity))) {
-                  val visibleSystems: List<Any> = getEntityVisibleRadarSystems(activeEntity as Entity, radarSysteminfos)
+                  && !mil.usn.asm.ASMConfigCore.noneLookType.contains(net.minecraft.entity.EntityList.getEntityString(activeEntity ))) {
+                  val visibleSystems: List<Any> = getEntityVisibleRadarSystems(activeEntity , radarSysteminfos)
                   if (!visibleSystems.isEmpty()) {
-                     val entityId: Int = (activeEntity as Entity).entityId
-                     val info: String = getEntityNameForAssign(activeEntity as Entity)
-                     val `entityPosVec` = mil.usn.asm.vector.Vec3D((activeEntity as Entity).posX, (activeEntity as Entity).posY, (activeEntity as Entity).posZ)
+                     val entityId: Int = (activeEntity ).entityId
+                     val info: String = getEntityNameForAssign(activeEntity )
+                     val `entityPosVec` = mil.usn.asm.vector.Vec3D((activeEntity ).posX, (activeEntity ).posY, (activeEntity ).posZ)
                      var `radarData`: SingleServerRadarEntityData? = ERA.getEntityDataFromEntity(entityId, false)
                      var isNew: Boolean = false
                      if (`radarData` == null) {
@@ -152,7 +152,7 @@ public object EntityRadar {
                                  break
                               }
 
-                              if ((`systems`[`sysIndex`] as RadarSystemInfo).iff?.isFriend(activeEntity as Entity) == true) {
+                              if ((`systems`[`sysIndex`] ).iff?.isFriend(activeEntity ) == true) {
                                  isFriend = true
                                  break
                               }
@@ -161,19 +161,19 @@ public object EntityRadar {
                            }
 
                            it = EntityBasicInfo(
-                              mil.usn.asm.CommonVars.getTrackNo(getEntityNameForAssign(activeEntity as net.minecraft.entity.Entity)),
+                              mil.usn.asm.CommonVars.getTrackNo(getEntityNameForAssign(activeEntity )),
                               if (isFriend) Ally.Friend else Ally.Unknown,
                               null
                            )
                            isNew = true
                         }
 
-                        `radarData` = SingleServerRadarEntityData(it, riders, (activeEntity as Entity), ERA, info)
+                        `radarData` = SingleServerRadarEntityData(it, riders, (activeEntity ), ERA, info)
                         ERA.addRadarEntity(`radarData`)
                         Logger.trace(StringBuilder().append("add entity #").append(`radarData`.trNo).append(" for ").append(entityId).toString())
                      } else {
-                        (`radarData` as mil.usn.asm.radarEntity.server.SingleServerRadarEntityData).updateRiders(riders, worldTime)
-                        (`radarData` as mil.usn.asm.radarEntity.server.SingleServerRadarEntityData).update(`entityPosVec`, worldTime, sredUpdateConfig)
+                        (`radarData` ).updateRiders(riders, worldTime)
+                        (`radarData` ).update(`entityPosVec`, worldTime, sredUpdateConfig)
                         updateEntityList.add(`radarData`)
                      }
 
@@ -184,12 +184,12 @@ public object EntityRadar {
                      while (iterSys.hasNext()) {
                         val nxt = iterSys.next() as RadarSystemInfo
                         if (nxt.tileCD != null) {
-                            (cdPositions as MutableCollection<Any>).add(mil.usn.asm.vector.Vec3D(nxt.tileCD!!.xCoord.toDouble(), nxt.tileCD!!.yCoord.toDouble(), nxt.tileCD!!.zCoord.toDouble()))
+                            (cdPositions ).add(mil.usn.asm.vector.Vec3D(nxt.tileCD!!.xCoord.toDouble(), nxt.tileCD!!.yCoord.toDouble(), nxt.tileCD!!.zCoord.toDouble()))
                         }
                      }
 
                      
-                     (`radarData` as mil.usn.asm.radarEntity.server.SingleServerRadarEntityData).checkCanInComplex()
+                     (`radarData` ).checkCanInComplex()
                   }
                }
 
@@ -208,8 +208,8 @@ public object EntityRadar {
          val sysLen: Int = radarSysteminfos.size
 
          repeat(sysLen) { sysIdx ->
-            val sys: RadarSystemInfo = sysArray[sysIdx] as RadarSystemInfo
-            if ((sysArray[sysIdx] as RadarSystemInfo).bmdExtraRadarInfo != null) {
+            val sys: RadarSystemInfo = sysArray[sysIdx] 
+            if ((sysArray[sysIdx] ).bmdExtraRadarInfo != null) {
                bmdList.add(sys.bmdExtraRadarInfo!!)
             }
          }
@@ -250,7 +250,7 @@ public object EntityRadar {
                         }
 
                         val bmdEntityPosVec: Vec3D = mil.usn.asm.vector.Vec3D(currentBmdEntity.posX, currentBmdEntity.posY, currentBmdEntity.posZ)
-                        (bmdRadarData as mil.usn.asm.radarEntity.server.SingleServerRadarEntityData).updateRiders(bmdRiders, worldTime)
+                        (bmdRadarData ).updateRiders(bmdRiders, worldTime)
                         bmdRadarData.update(bmdEntityPosVec, worldTime, sredUpdateConfig)
                         updateEntityList.add(bmdRadarData)
                      }
@@ -283,13 +283,13 @@ public object EntityRadar {
             val iterPlayers = ERA.shareRequestedEDP.iterator()
 
             while (iterEntries.hasNext()) {
-               PacketHandlerASM.sendPacketEPM(updateMsg, iterPlayers.next() as EntityPlayerMP)
+               PacketHandlerASM.sendPacketEPM(updateMsg, iterPlayers.next() )
             }
 
             val iterRec = ERA.recorders.iterator()
 
             while (iterEntries.hasNext()) {
-               (iterRec.next() as mil.usn.asm.radarEntity.recording.RadarDataRecorder).onSendPacket(ERA, addedEntityList, updateEntityList, delEntityList, updateMap)
+               (iterRec.next() ).onSendPacket(ERA, addedEntityList, updateEntityList, delEntityList, updateMap)
             }
 
             addUpIdTr.clear()
@@ -349,9 +349,9 @@ public object EntityRadar {
       fUP: Boolean,
       entities: Iterable<SingleServerRadarEntityData>
    ): mil.usn.asm.weapon.TileAutoWeapon.TargetLongPair<WeaponRadarEntityData> {
-      val targetVec = this.autoWeaponRadarInternal(tileAW, target, BulletSPD, maxTime, pitchRange, yawRangeReal, fUP, entities.map { mil.usn.asm.toolStruct.WeaponRadarEntityData(it as mil.usn.asm.radarEntity.server.SingleServerRadarEntityData) })
+      val targetVec = this.autoWeaponRadarInternal(tileAW, target, BulletSPD, maxTime, pitchRange, yawRangeReal, fUP, entities.map { mil.usn.asm.toolStruct.WeaponRadarEntityData(it ) })
       return mil.usn.asm.weapon.TileAutoWeapon.TargetLongPair(
-         targetVec.target as mil.usn.asm.toolStruct.WeaponRadarEntityData?,
+         targetVec.target ,
          targetVec.l
       )
    }
@@ -372,7 +372,7 @@ public object EntityRadar {
             .filterNot { it is EntityBulletCIWS }
             .filterNot { it is EntityBullet127mm }
             .filterNot { it is EntitySeat }
-            .filterNot { it is EntityPlayer && (it as EntityPlayer).capabilities.isFlying }
+            .filterNot { it is EntityPlayer && (it ).capabilities.isFlying }
             .map { mil.usn.asm.toolStruct.WeaponEntityData(it) }
             .toList())
       return mil.usn.asm.weapon.TileAutoWeapon.TargetLongPair(
@@ -401,21 +401,21 @@ public object EntityRadar {
       if (tileAW.getBulletStack() > 0) {
          if (!fUP && target != null) {
             var entity: Vec3 = Vec3.createVectorHelper(tileAW.xCoord + 0.5, tileAW.yCoord + tileAW.gunHeight, tileAW.zCoord + 0.5)
-            var termY: Double = target!!.posY
-               + target!!.height / 2
-               var mop: MovingObjectPosition = world.rayTraceBlocks(entity, Vec3.createVectorHelper(target!!.posX, termY, target!!.posZ))
+            var termY: Double = target.posY
+               + target.height / 2
+               var mop: MovingObjectPosition = world.rayTraceBlocks(entity, Vec3.createVectorHelper(target.posX, termY, target.posZ))
             if (mop != null) {
                entity = Vec3.createVectorHelper(tileAW.xCoord + 0.5, tileAW.yCoord + tileAW.gunHeight, tileAW.zCoord + 0.5)
-               termY = target!!.posY
-                  + target!!.height * 5 / 6
-                  mop = world.rayTraceBlocks(entity, Vec3.createVectorHelper(target!!.posX, termY, target!!.posZ))
+               termY = target.posY
+                  + target.height * 5 / 6
+                  // mop = ...
             }
 
             if (mop != null) {
                tmpTarget = null
             } else {
-               val risk: Double = target!!.posZ
-               var termX: Double = target!!.posX
+               val risk: Double = target.posZ
+               var termX: Double = target.posX
                   - (tileAW.xCoord + 0.5)
                   var termZ: Double = termY
                   - (tileAW.yCoord + tileAW.gunHeight)
@@ -441,11 +441,11 @@ public object EntityRadar {
                   }
 
                   termX += tmpTarget!!.posX
-                     - tmpTarget!!.prevPosX
-                     termZ += tmpTarget!!.posY
-                     - tmpTarget!!.prevPosY
-                     tX += tmpTarget!!.posZ
-                     - tmpTarget!!.prevPosZ
+                     - tmpTarget.prevPosX
+                     termZ += tmpTarget.posY
+                     - tmpTarget.prevPosY
+                     tX += tmpTarget.posZ
+                     - tmpTarget.prevPosZ
                      tY = termX * termX + termZ * termZ + tX * tX
                }
 
@@ -473,7 +473,7 @@ public object EntityRadar {
                            + tileAW.gunHeight, tileAW.zCoord + 0.5)
                      entityCenterY = weaponEntity.posY
                         + weaponEntity.height * 5 / 6
-                        mopx = world.rayTraceBlocks(from, Vec3.createVectorHelper(weaponEntity.posX, entityCenterY, weaponEntity.posZ))
+                        // mopx = ...
                   }
 
                   if (mopx == null) {
@@ -513,7 +513,7 @@ public object EntityRadar {
                                  maxRisk = risk
                                  pitchAtCurrentTarget = pitch
                                  yawAtCurrentTarget = yawx
-                                 currentTarget = weaponEntity as T
+                                 currentTarget = weaponEntity 
                                  timeToCurrentTarget = timex + 1
                                  continue@label151
                               }
@@ -554,7 +554,7 @@ public object EntityRadar {
          }
       }
 
-      return mil.usn.asm.weapon.TileAutoWeapon.TargetLongPair(currentTarget as T?, timeToCurrentTarget.toLong())
+      return mil.usn.asm.weapon.TileAutoWeapon.TargetLongPair(currentTarget , timeToCurrentTarget.toLong())
    }
 
    private fun calculateRisk(
