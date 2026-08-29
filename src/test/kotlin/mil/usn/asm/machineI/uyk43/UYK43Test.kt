@@ -4,6 +4,7 @@ import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import mil.usn.asm.enums.RadarType
 import mil.usn.asm.datalink.Link11Mode
 import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+import mil.usn.asm.network.tileSync.UYKModeSetMessage
 import mil.usn.asm.radar.ops20.TileOPS20
 import mil.usn.asm.toolStruct.launchingitem.MissileId
 import mil.usn.asm.toolStruct.launchingitem.MissileLaunchingItem
@@ -12,6 +13,7 @@ import mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem
 import mil.usn.asm.vector.Vec3D
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.nbt.NBTTagCompound
+import io.netty.buffer.Unpooled
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -49,6 +51,24 @@ class UYK43Test {
 
             val decoded = mode.createTE()
             decoded.readFromNBT(encoded)
+            assertEquals(mode, decoded.mode)
+        }
+    }
+
+    @Test
+    fun `mode packet round trip preserves coordinates and mode`() {
+        UYK43Type.values().forEach { mode ->
+            val tile = mode.createTE().apply {
+                xCoord = 17
+                yCoord = 64
+                zCoord = -29
+            }
+            val encoded = Unpooled.buffer()
+            UYKModeSetMessage(tile, mode).toBytes(encoded)
+
+            val decoded = UYKModeSetMessage().apply { fromBytes(encoded) }
+
+            assertEquals(Vec3I(17, 64, -29), decoded.pos)
             assertEquals(mode, decoded.mode)
         }
     }

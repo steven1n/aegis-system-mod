@@ -39,7 +39,8 @@ abstract class TileEntityMessage : IMessage {
 
     constructor(tileEntity: TileEntity) {
         this.pos = Vec3I(tileEntity.xCoord, tileEntity.yCoord, tileEntity.zCoord)
-        if (ActsWorldResolver.installed.isActsWorld(tileEntity.worldObj)) {
+        val world = tileEntity.worldObj
+        if (world != null && ActsWorldResolver.installed.isActsWorld(world)) {
             this.actsPos = this.pos
         }
     }
