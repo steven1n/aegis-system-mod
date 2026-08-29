@@ -11,7 +11,7 @@ class TileSPY1DV5 : TileSPY1D() {
     override val powerName = "SPY-1D Radar"
 
     override val info: CableConnectableInfo
-        get() = CableConnectableInfo(setOf(SignalKind.White))
+        get() = CableConnectableInfo(setOf(SignalKind.Gray))
 
     @SideOnly(Side.CLIENT)
     override fun getRenderBoundingBox(): AxisAlignedBB {

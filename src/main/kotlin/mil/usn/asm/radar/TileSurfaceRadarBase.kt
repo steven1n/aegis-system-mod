@@ -16,13 +16,18 @@ import mil.usn.asm.toolStruct.power.IPowerControlledByUser
 import net.minecraft.nbt.NBTTagCompound
 
 abstract class TileSurfaceRadarBase : RotateModelTile(), CableDevice, IPowerControlledByUser, IRadarAntenna {
-    override val info = mil.usn.asm.cable.CableConnectableInfo(setOf())
+    override val info = mil.usn.asm.cable.CableConnectableInfo(setOf(SignalKind.White))
 
 
     override val portContainer: PortsContainer<TileSurfaceRadarBase> = PortsContainer(this)
     
     val uykPort: MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar> by lazy {
-        val p = MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar>(this, listOf(TileUYK44SurfaceRadar::class.java), SignalKind.White)
+        val p = MasterPort(
+            this,
+            listOf(TileUYK44SurfaceRadar::class.java),
+            SignalKind.White,
+            { it.surfaceRadarPort },
+        )
         portContainer.registerMaster(p)
         p
     }

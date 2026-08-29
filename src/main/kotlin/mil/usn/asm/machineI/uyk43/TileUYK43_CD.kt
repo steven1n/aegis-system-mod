@@ -13,9 +13,9 @@ import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import mil.usn.asm.radarEntity.server.ServerRadarEntityData
 import mil.usn.asm.toolStruct.IFriendIdentification
 import mil.usn.asm.toolStruct.launchingitem.MissileLaunchingItem
+import mil.usn.asm.toolStruct.launchingitem.MissileId
 import mil.usn.asm.toolStruct.launchingitem.MissileQueItem
 import mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem
-import mil.usn.asm.weapon.MissileId
 import net.minecraft.entity.player.EntityPlayerMP
 import net.minecraftforge.common.ForgeChunkManager
 import java.util.*
@@ -67,7 +67,7 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         }
 
     // --- Sub-Controllers ---
-    val liContainer = LIContainer<MissileLaunchingItem, MissileId>({ MissileId(0) }, "MissileLaunchingItem")
+    val liContainer = LIContainer<MissileLaunchingItem, MissileId>({ it.missileID }, "MissileLaunchingItem")
     val gunLI = GunLIController(this)
 
     // --- Ports ---
@@ -99,12 +99,15 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         
         liContainer.onAdd.subscribe {
             addLLI.add(it)
+            updateLI = true
         }
         liContainer.onRemove.subscribe {
             delLLI.add(it)
+            updateLI = true
         }
         liContainer.onReplace.subscribe {
             upLLI.add(it)
+            updateLI = true
         }
     }
 
@@ -114,8 +117,10 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
      * 只要有任意一台雷达设备处于通电和启用状态，即判定为雷达开启。
      */
     fun getThisRadarEnabled(): Boolean {
-        if (surfaceRadarPorts.connected().isNotEmpty()) return true
-        if (spyPort.hasConnection) return true
+        if (surfaceRadarPorts.connected().any { port ->
+                port.masterTile?.surfaceRadarPort?.masterTile?.power == true
+            }) return true
+        if (spyPort.connection?.slaveTile?.isOperational == true) return true
         return false
     }
 
@@ -126,7 +131,14 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         super.initEntity()
     }
 
-    override fun doSomethingPhase() {}
+    override fun doSomethingPhase() {
+        // A CD cannot remain on a Link11 channel after its link terminal is
+        // physically disconnected. The original performs this check in the
+        // cable business phase, after reset/connect have reached a stable state.
+        if (!linkPort.hasConnection && link11mode != Link11Mode.Single) {
+            setLink11SettingForcibly(Link11Mode.Single, 0)
+        }
+    }
 
     override fun onUpdate() {
         super.onUpdate()
@@ -146,7 +158,7 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         // Radar + Link11 fusion
         if (!worldObj.isRemote && getThisRadarEnabled() && link11mode != mil.usn.asm.datalink.Link11Mode.Join) {
             val radarInfos = mutableListOf<mil.usn.asm.datalink.RadarSystemInfo>()
-            radarInfos.add(mil.usn.asm.datalink.RadarSystemInfo())
+            radarInfos.add(getRadarSysteminfo())
             
             if (link11mode == mil.usn.asm.datalink.Link11Mode.Open) {
                 mil.usn.asm.datalink.Link11.getChannel(link11ChannelNum)?.participated?.forEach { member ->
@@ -183,24 +195,12 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         // Update Guns
         gunLI.update(shareRequestedEPMP)
 
-        // LaunchingItem Client sync
-        if (updateLI) {
-            if (addLLI.isNotEmpty() || upLLI.isNotEmpty() || delLLI.isNotEmpty()) {
-                // val msg = LaunchingItemUpdateToCliMessage(
-// this, ...
-                // // ... send ...
-                addLLI.clear()
-                upLLI.clear()
-                delLLI.clear()
-            }
-            addLLI.clear()
-            upLLI.clear()
-            delLLI.clear()
-            updateLI = false
-        }
+        // Keep LI deltas pending until Packet 19 is restored. Clearing these
+        // queues without sending (the former placeholder behavior) silently
+        // lost authoritative state and made later client resync impossible.
         
         // Mid-course guidance update for airborne missiles
-        val unregisterListMissiles = java.util.LinkedList<java.util.UUID>()
+        val unregisterListMissiles = pruneInactiveMissiles().toMutableSet()
         for ((uuid, mui) in listMissiles) {
             val missile = mui.missile ?: continue
             
@@ -209,10 +209,13 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
             if (!mui.needUpdate && mui.upDateCount < mui.interval) continue
             
             // missile target point update
-                updateMissileTargetPoint(mui, unregisterListMissiles)
+            if (!updateMissileTargetPoint(mui)) {
+                unregisterListMissiles.add(uuid)
+            }
             mui.needUpdate = false
             mui.upDateCount = 0
         }
+        unregisterListMissiles.forEach(listMissiles::remove)
     }
     override fun isFriend(entity: net.minecraft.entity.Entity): Boolean {
         if (worldObj.isRemote) return false
@@ -235,9 +238,8 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         r.iff = this
         
         val antennas = mutableListOf<mil.usn.asm.radar.IRadarAntenna>()
-        surfaceRadarPorts.connected().forEach { 
-            val slave = it.masterTile
-            if (slave != null) antennas.add(slave as mil.usn.asm.radar.IRadarAntenna)
+        surfaceRadarPorts.connected().mapNotNullTo(antennas) { cdPort ->
+            cdPort.masterTile?.surfaceRadarPort?.masterTile
         }
         
         val spy = spyPort.connection?.slaveTile
@@ -252,12 +254,23 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
      * 更新飞行中导弹的目标截获点坐标。
      * 根据目标的实时运动矢量(speed, pos)与导弹的运动参数解算出拦截点，并将最新的坐标写回到导弹实体中。
      */
-    fun updateMissileTargetPoint(mui: mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem, unregisterListMissiles: java.util.LinkedList<java.util.UUID>) {
+    fun updateMissileTargetPoint(mui: mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem): Boolean {
         val missile = mui.missile
         if (missile != null && !(missile as net.minecraft.entity.Entity).isDead) {
             // Placeholder: target is updated locally in original mod or via another packet
+            return true
         } else {
-            unregisterListMissiles.add(java.util.UUID.randomUUID()) // Stub
+            return false
         }
+    }
+
+    /** Remove missing or dead missile entities by their authoritative map UUID. */
+    internal fun pruneInactiveMissiles(): Set<UUID> {
+        val removed = listMissiles.filterValues { item ->
+            val missile = item.missile
+            missile == null || (missile as net.minecraft.entity.Entity).isDead
+        }.keys.toSet()
+        removed.forEach(listMissiles::remove)
+        return removed
     }
 }

@@ -19,7 +19,7 @@ import net.minecraft.nbt.NBTTagCompound
 import net.minecraft.util.AxisAlignedBB
 
 abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
-    override val info = mil.usn.asm.cable.CableConnectableInfo(setOf())
+    override val info = mil.usn.asm.cable.CableConnectableInfo(setOf(SignalKind.Gray))
 
     val enabled: Boolean = true
     private var posVec3D: Vec3D? = null
@@ -30,7 +30,12 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
     override val portContainer: PortsContainer<TileSPY1D> = PortsContainer(this)
 
     val uykPort: MasterPort<TileSPY1D, TileUYK43_SPY1D> by lazy {
-        val p = MasterPort<TileSPY1D, TileUYK43_SPY1D>(this, listOf(TileUYK43_SPY1D::class.java), SignalKind.Gray)
+        val p = MasterPort(
+            this,
+            listOf(TileUYK43_SPY1D::class.java),
+            SignalKind.Gray,
+            { it.availableRadarPort() },
+        )
         portContainer.registerMaster(p)
         p
     }

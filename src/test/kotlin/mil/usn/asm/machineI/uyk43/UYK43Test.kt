@@ -1,11 +1,24 @@
 package mil.usn.asm.machineI.uyk43
 
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
+import mil.usn.asm.enums.RadarType
+import mil.usn.asm.datalink.Link11Mode
+import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+import mil.usn.asm.radar.ops20.TileOPS20
+import mil.usn.asm.toolStruct.launchingitem.MissileId
+import mil.usn.asm.toolStruct.launchingitem.MissileLaunchingItem
+import mil.usn.asm.toolStruct.launchingitem.MissileTargetPosition
+import mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem
+import mil.usn.asm.vector.Vec3D
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.nbt.NBTTagCompound
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.UUID
 
 class UYK43Test {
     @Test
@@ -76,5 +89,77 @@ class UYK43Test {
 
         assertEquals(Vec3I(-31, 70, 4096), cd.erAccess.radarSearchPosition)
         assertEquals(cd, cd.erAccess.tileCD)
+    }
+
+    @Test
+    fun `WCS master connects to the CD slave port`() {
+        val cd = TileUYK43_CD()
+        val wcs = TileUYK43_WCS()
+
+        assertTrue(wcs.cdPort.tryConnectTo(sequenceOf(cd to cd.wcsPort)))
+        assertSame(wcs, cd.wcsPort.masterTile)
+        assertSame(cd, wcs.cdPort.connection?.slaveTile)
+    }
+
+    @Test
+    fun `surface radar chain contributes the physical powered antenna`() {
+        val radar = TileOPS20()
+        val terminal = TileUYK44SurfaceRadar()
+        val cd = TileUYK43_CD()
+        radar.power = false
+
+        assertTrue(radar.uykPort.tryConnectTo(sequenceOf(terminal to terminal.surfaceRadarPort)))
+        assertTrue(terminal.cdPort.tryConnectTo(sequenceOf(cd to cd.surfaceRadarPorts.availablePort())))
+        assertFalse(cd.getThisRadarEnabled(), "an unpowered antenna must not enable the radar system")
+
+        radar.power = true
+        val info = cd.getRadarSysteminfo()
+
+        assertTrue(cd.getThisRadarEnabled())
+        assertEquals(listOf(radar), info.radarAntennas)
+        assertSame(cd, info.tileCD)
+        assertSame(cd, info.iff)
+        assertEquals(RadarType.OPS20, info.radarType)
+        assertEquals(48, info.searchLength)
+    }
+
+    @Test
+    fun `launching item container keys by real missile id and marks sync dirty`() {
+        val cd = TileUYK43_CD()
+        val first = MissileLaunchingItem(MissileId(11), MissileTargetPosition(Vec3D(1.0, 2.0, 3.0)), null)
+        val second = MissileLaunchingItem(MissileId(22), MissileTargetPosition(Vec3D(4.0, 5.0, 6.0)), null)
+
+        assertTrue(cd.liContainer.addLaunchingItem(first))
+        assertTrue(cd.liContainer.addLaunchingItem(second))
+
+        assertSame(first, cd.liContainer.getLaunchingItemByItemId(MissileId(11)))
+        assertSame(second, cd.liContainer.getLaunchingItemByItemId(MissileId(22)))
+        assertTrue(cd.updateLI)
+        assertEquals(listOf(first, second), cd.addLLI)
+    }
+
+    @Test
+    fun `missing missile is removed by its stored UUID rather than a random UUID`() {
+        val cd = TileUYK43_CD()
+        val storedId = UUID.fromString("52e17b42-91d1-47a9-8e6f-0e23eeb2cf89")
+        cd.listMissiles[storedId] = MissileUpdateItem(Vec3D(1.0, 2.0, 3.0), null)
+
+        val removed = cd.pruneInactiveMissiles()
+
+        assertEquals(setOf(storedId), removed)
+        assertTrue(cd.listMissiles.isEmpty())
+    }
+
+    @Test
+    fun `CD business phase leaves Link11 when its terminal is disconnected`() {
+        val cd = TileUYK43_CD().apply {
+            link11mode = Link11Mode.Open
+            link11ChannelNum = 9
+        }
+
+        cd.doSomethingPhase()
+
+        assertEquals(Link11Mode.Single, cd.link11mode)
+        assertEquals(0, cd.link11ChannelNum)
     }
 }

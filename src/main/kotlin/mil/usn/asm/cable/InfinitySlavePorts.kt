@@ -34,5 +34,11 @@ class InfinitySlavePorts<Slave : CableDevice, Master : CableDevice>(
     /** All ports that currently have a connection (i.e. excluding the trailing free slot). */
     fun connected(): List<SlavePort<Slave, Master>> = ports.filter { it.hasConnection }
 
+    /** Port offered to a master that is searching for a free endpoint. */
+    fun availablePort(): SlavePort<Slave, Master> {
+        ensureTrailingFreeSlot()
+        return ports.first { !it.hasConnection }
+    }
+
     override fun iterator(): Iterator<SlavePort<Slave, Master>> = snapshot().iterator()
 }
