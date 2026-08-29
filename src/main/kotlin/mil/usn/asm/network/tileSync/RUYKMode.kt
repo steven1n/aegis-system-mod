@@ -10,6 +10,7 @@ import mil.usn.asm.network.PacketHandlerASM
 class RUYKMode : TileEntityMessage {
     constructor() : super()
     constructor(tile: TileUYK43) : super(tile)
+    constructor(tile: mil.usn.asm.machineI.uyk44.TileUYK44) : super(tile)
 
     override fun read(buf: io.netty.buffer.ByteBuf) {}
     override fun write(buf: io.netty.buffer.ByteBuf) {}
@@ -19,6 +20,8 @@ class RUYKMode : TileEntityMessage {
             val tile = message.getTileEntity(ctx)
             if (tile is TileUYK43) {
                 return UYKModeSetMessage(tile, tile.mode)
+            } else if (tile is mil.usn.asm.machineI.uyk44.TileUYK44) {
+                return UYK44ModeSetMessage(tile, tile.mode)
             }
             return null
         }

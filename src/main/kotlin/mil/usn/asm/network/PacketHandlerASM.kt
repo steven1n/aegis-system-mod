@@ -46,6 +46,12 @@ object PacketHandlerASM {
         register(mil.usn.asm.network.tileSync.LSDOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDOperationMessage::class.java, PacketId.LSD_OPERATION, Side.SERVER)
         register(mil.usn.asm.network.tileSync.RadarEnabledMessage.Companion, mil.usn.asm.network.tileSync.RadarEnabledMessage::class.java, PacketId.RADAR_ENABLED, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.RequestRadarEnabledMessage.Companion, mil.usn.asm.network.tileSync.RequestRadarEnabledMessage::class.java, PacketId.REQUEST_RADAR_ENABLED, Side.SERVER)
+        register(mil.usn.asm.network.tileSync.RUYKMode.Companion, mil.usn.asm.network.tileSync.RUYKMode::class.java, PacketId.R_UYK_MODE, Side.SERVER)
+        register(mil.usn.asm.network.tileSync.UYKModeSetMessage.Companion, mil.usn.asm.network.tileSync.UYKModeSetMessage::class.java, PacketId.UYK_MODE_SET, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.UYKModeSetMessage.Companion, mil.usn.asm.network.tileSync.UYKModeSetMessage::class.java, PacketId.UYK_MODE_SET, Side.SERVER)
+        register(mil.usn.asm.network.tileSync.UYK44ModeSetMessage.Companion, mil.usn.asm.network.tileSync.UYK44ModeSetMessage::class.java, PacketId.UYK44_MODE_SET, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.UYK44ModeSetMessage.Companion, mil.usn.asm.network.tileSync.UYK44ModeSetMessage::class.java, PacketId.UYK44_MODE_SET, Side.SERVER)
+
     }
 
     fun <REQ : IMessage, REPLY : IMessage?> register(

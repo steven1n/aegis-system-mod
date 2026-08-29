@@ -1,5 +1,8 @@
 package mil.usn.asm.machineI.uyk43
 
+import mil.usn.asm.machineI.uyk44.TileUYK44SatelliteTR
+import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+
 import mil.usn.asm.cable.*
 import mil.usn.asm.datalink.ILink11Member
 import mil.usn.asm.datalink.Link11Mode
@@ -13,8 +16,6 @@ import mil.usn.asm.toolStruct.launchingitem.MissileLaunchingItem
 import mil.usn.asm.toolStruct.launchingitem.MissileQueItem
 import mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem
 import mil.usn.asm.weapon.MissileId
-import mil.usn.asm.machineI.other.TileUYK44SatelliteTR
-import mil.usn.asm.machineI.other.TileUYK44SurfaceRadar
 import net.minecraft.entity.player.EntityPlayerMP
 import net.minecraftforge.common.ForgeChunkManager
 import java.util.*
@@ -133,9 +134,9 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
             radarInfos.add(mil.usn.asm.datalink.RadarSystemInfo())
             
             if (link11mode == mil.usn.asm.datalink.Link11Mode.Open) {
-                mil.usn.asm.datalink.Link11.getChannel(link11ChannelNum)?.participated?.forEach {
-                    if (it !== this) {
-                        radarInfos.add(it.getRadarSysteminfo())
+                mil.usn.asm.datalink.Link11.getChannel(link11ChannelNum)?.participated?.forEach { member ->
+                    if (member !== this) {
+                        radarInfos.add(member.getRadarSysteminfo())
                     }
                 }
             }
