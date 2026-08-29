@@ -1,6 +1,6 @@
 package mil.usn.asm.radar.ops28
 
-import mil.usn.asm.ModAegisSystem
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableBlock
 import mil.usn.asm.cable.SignalKind
@@ -17,7 +17,7 @@ import net.minecraft.world.World
 
 class BlockOPS28 : BlockContainer(Material.iron), ICableConnectableBlock {
     init {
-        this.setCreativeTab(ModAegisSystem.ASMTabs)
+        this.setCreativeTab(AegisSystemMod.ASMTabs)
         this.setBlockName("OPS28")
         this.setBlockTextureName("asm:ops_28")
     }

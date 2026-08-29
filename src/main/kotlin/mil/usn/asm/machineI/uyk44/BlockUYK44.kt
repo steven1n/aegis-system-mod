@@ -1,6 +1,6 @@
 package mil.usn.asm.machineI.uyk44
 
-import mil.usn.asm.ModAegisSystem
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableBlock
 import mil.usn.asm.cable.SignalKind
@@ -21,7 +21,7 @@ object BlockUYK44 : BlockContainer(Material.iron), ICableConnectableBlock {
 
     init {
         setBlockName("UYK-44")
-        setCreativeTab(ModAegisSystem.ASMTabs)
+        setCreativeTab(AegisSystemMod.ASMTabs)
         setBlockTextureName("asm:uyk_44")
     }
 

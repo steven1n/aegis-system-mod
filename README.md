@@ -12,11 +12,13 @@
 
 * **已验证基础**：向量、矩阵、枚举、部分`toolStruct`、observer、coreMod、
   cable纯逻辑和网络序列化已有实现与测试。
-* **测试/打包基线**：JDK 8下70个JUnit 5用例全绿，reobf、Kotlin relocation
+* **测试/打包基线**：JDK 8下74个JUnit 5用例全绿，reobf、Kotlin relocation
   和`assemble`通过；cable双向断连、禁用断连和返回值语义已有回归保护。
+* **启动与注册基线**：唯一Mod入口已接通Logger、配置、网络、事件、GUI路由和
+  客户端renderer；UYK43、UYK44及六种雷达已注册，Forge客户端可加载到主菜单。
 * **主要源码已迁入但未验收**：`radarEntity`、`radar`、`machineI.uyk43`和
-  `machineI.uyk44`已有主要类型与算法骨架，但启动注册、cable tick、
-  `EntityRadar`控制流、CD业务stub、网络安全与游戏内集成仍需稳定化。
+  `machineI.uyk44`已有主要类型与算法骨架，但cable tick、`EntityRadar`控制流、
+  CD业务stub、网络安全与游戏内集成仍需稳定化。
 * **当前开发目标**：先完成“最小可运行闭环”——启动并进入集成世界，放置
   UYK43/UYK44与雷达，建立电缆连接、探测和同步航迹、保存重载。达到该目标后
   再继续`machineI_other`和`machineO`。

@@ -1,37 +1,92 @@
 package mil.usn.asm.registry
 
 import cpw.mods.fml.common.registry.GameRegistry
-import net.minecraft.block.Block
-import net.minecraft.tileentity.TileEntity
 import mil.usn.asm.machineI.uyk43.BlockUYK43
 import mil.usn.asm.machineI.uyk43.TileUYK43
+import mil.usn.asm.machineI.uyk43.TileUYK43_ACTS
+import mil.usn.asm.machineI.uyk43.TileUYK43_ADS
+import mil.usn.asm.machineI.uyk43.TileUYK43_BMD
+import mil.usn.asm.machineI.uyk43.TileUYK43_CD
+import mil.usn.asm.machineI.uyk43.TileUYK43_GunFCS
+import mil.usn.asm.machineI.uyk43.TileUYK43_LINK
+import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
+import mil.usn.asm.machineI.uyk43.TileUYK43_WCS
 import mil.usn.asm.machineI.uyk44.BlockUYK44
-import mil.usn.asm.machineI.uyk44.TileUYK44
+import mil.usn.asm.machineI.uyk44.TileSimpleUYK44
+import mil.usn.asm.machineI.uyk44.TileUYK44CIWS
+import mil.usn.asm.machineI.uyk44.TileUYK44DataLINK11
+import mil.usn.asm.machineI.uyk44.TileUYK44GunFCS
+import mil.usn.asm.machineI.uyk44.TileUYK44HarpoonMissile
+import mil.usn.asm.machineI.uyk44.TileUYK44MissileFCS
+import mil.usn.asm.machineI.uyk44.TileUYK44MissileVLS
+import mil.usn.asm.machineI.uyk44.TileUYK44SatelliteTR
+import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+import mil.usn.asm.radar.ops20.BlockOPS20
+import mil.usn.asm.radar.ops20.TileOPS20
+import mil.usn.asm.radar.ops24b.BlockOPS24b
+import mil.usn.asm.radar.ops24b.TileOPS24b
+import mil.usn.asm.radar.ops28.BlockOPS28
+import mil.usn.asm.radar.ops28.TileOPS28
+import mil.usn.asm.radar.sps49.BlockSPS49
+import mil.usn.asm.radar.sps49.TileSPS49
+import mil.usn.asm.radar.spy1d_V5.BlockSPY1DV5
+import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
+import mil.usn.asm.radar.spy1d_V6.BlockSPY1DV6
+import mil.usn.asm.radar.spy1d_V6.TileSPY1DV6
+import net.minecraft.block.Block
+import net.minecraft.tileentity.TileEntity
 
+data class BlockRegistration(
+    val registryName: String,
+    val tileRegistryName: String,
+    val block: () -> Block,
+    val tileClass: Class<out TileEntity>,
+)
+
+data class TileRegistration(
+    val registryName: String,
+    val tileClass: Class<out TileEntity>,
+)
+
+/** The authoritative registration manifest for currently migrated blocks. */
 object RegistryBlock {
-    fun registerBlock() {
-        registerBlock(BlockUYK43, TileUYK43::class.java)
-        registerBlock(BlockUYK44, TileUYK44::class.java)
-        
-        // Register the derived tile entities manually since they share a block
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk43.TileUYK43_CD::class.java, "TileUYK43_CD")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk43.TileUYK43_WCS::class.java, "TileUYK43_WCS")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk43.TileUYK43_LINK::class.java, "TileUYK43_LINK")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D::class.java, "TileUYK43_SPY1D")
-        
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileSimpleUYK44::class.java, "TileSimpleUYK44")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44SatelliteTR::class.java, "TileUYK44SatelliteTR")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44DataLINK11::class.java, "TileUYK44DataLINK11")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44HarpoonMissile::class.java, "TileUYK44HarpoonMissile")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44MissileVLS::class.java, "TileUYK44MissileVLS")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44GunFCS::class.java, "TileUYK44GunFCS")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44MissileFCS::class.java, "TileUYK44MissileFCS")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44CIWS::class.java, "TileUYK44CIWS")
-        GameRegistry.registerTileEntity(mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar::class.java, "TileUYK44SurfaceRadar")
-    }
+    val blockRegistrations: List<BlockRegistration> = listOf(
+        BlockRegistration("UYK-43", "TileUYK43", { BlockUYK43 }, TileUYK43::class.java),
+        BlockRegistration("UYK-44", "TileSimpleUYK44", { BlockUYK44 }, TileSimpleUYK44::class.java),
+        BlockRegistration("OPS20", "TileOPS20", { BlockOPS20.INSTANCE }, TileOPS20::class.java),
+        BlockRegistration("OPS24B", "TileOPS24B", { BlockOPS24b.INSTANCE }, TileOPS24b::class.java),
+        BlockRegistration("OPS28Block", "TileOPS28", { BlockOPS28.INSTANCE }, TileOPS28::class.java),
+        BlockRegistration("SPS49Block", "TileSPS49", { BlockSPS49.INSTANCE }, TileSPS49::class.java),
+        BlockRegistration("SPY1D_V5", "Tile_SYP1D_V5", { BlockSPY1DV5.INSTANCE }, TileSPY1DV5::class.java),
+        BlockRegistration("SPY1D_V6", "Tile_SYP1D_V6", { BlockSPY1DV6.INSTANCE }, TileSPY1DV6::class.java),
+    )
 
-    private fun registerBlock(block: Block, tileEntityClass: Class<out TileEntity>) {
-        GameRegistry.registerBlock(block, block.unlocalizedName)
-        GameRegistry.registerTileEntity(tileEntityClass, block.unlocalizedName)
+    val additionalTileRegistrations: List<TileRegistration> = listOf(
+        TileRegistration("TileUYK43_ADS", TileUYK43_ADS::class.java),
+        TileRegistration("TileUYK43_CD", TileUYK43_CD::class.java),
+        TileRegistration("TileUYK43_LINK", TileUYK43_LINK::class.java),
+        TileRegistration("TileUYK43_SPY1D", TileUYK43_SPY1D::class.java),
+        TileRegistration("TileUYK43_WCS", TileUYK43_WCS::class.java),
+        TileRegistration("TileUYK43_GunFCS", TileUYK43_GunFCS::class.java),
+        TileRegistration("TileUYK43_BMD", TileUYK43_BMD::class.java),
+        TileRegistration("TileUYK43_ACTS", TileUYK43_ACTS::class.java),
+        TileRegistration("TileUYK44SatelliteTR", TileUYK44SatelliteTR::class.java),
+        TileRegistration("TileUYK44DataLINK11", TileUYK44DataLINK11::class.java),
+        TileRegistration("TileUYK44HarpoonMissile", TileUYK44HarpoonMissile::class.java),
+        TileRegistration("TileUYK44MissileVLS", TileUYK44MissileVLS::class.java),
+        TileRegistration("TileUYK44GunFCS", TileUYK44GunFCS::class.java),
+        TileRegistration("TileUYK44MissileFCS", TileUYK44MissileFCS::class.java),
+        TileRegistration("TileUYK44CIWS", TileUYK44CIWS::class.java),
+        TileRegistration("TileUYK44SurfaceRadar", TileUYK44SurfaceRadar::class.java),
+    )
+
+    fun registerAll() {
+        blockRegistrations.forEach { entry ->
+            GameRegistry.registerBlock(entry.block(), entry.registryName)
+            GameRegistry.registerTileEntity(entry.tileClass, entry.tileRegistryName)
+        }
+        additionalTileRegistrations.forEach { entry ->
+            GameRegistry.registerTileEntity(entry.tileClass, entry.registryName)
+        }
     }
 }

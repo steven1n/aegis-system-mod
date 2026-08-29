@@ -55,7 +55,7 @@ abstract class TileUYK44(initialMode: UYK44Type) : CustomTileEntity(), CableDevi
     }
 }
 
-class TileSimpleUYK44(mode: UYK44Type) : TileUYK44(mode) {
+class TileSimpleUYK44(mode: UYK44Type = UYK44Type.None) : TileUYK44(mode) {
     override val info: CableConnectableInfo
         get() = CableConnectableInfo(setOf()) // Just an empty info for dummy tiles
 }

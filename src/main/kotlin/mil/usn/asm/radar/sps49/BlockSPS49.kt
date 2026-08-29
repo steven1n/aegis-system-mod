@@ -1,6 +1,6 @@
 package mil.usn.asm.radar.sps49
 
-import mil.usn.asm.ModAegisSystem
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableBlock
 import mil.usn.asm.cable.SignalKind
@@ -17,7 +17,7 @@ import net.minecraft.world.World
 
 class BlockSPS49 : BlockContainer(Material.iron), ICableConnectableBlock {
     init {
-        this.setCreativeTab(ModAegisSystem.ASMTabs)
+        this.setCreativeTab(AegisSystemMod.ASMTabs)
         this.setBlockName("SPS49")
         this.setBlockTextureName("asm:an_sps_49")
     }

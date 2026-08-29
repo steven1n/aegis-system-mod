@@ -1,6 +1,6 @@
 package mil.usn.asm.radar.spy1d_V5
 
-import mil.usn.asm.ModAegisSystem
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableBlock
 import mil.usn.asm.cable.SignalKind
@@ -16,9 +16,9 @@ import net.minecraft.world.World
 
 class BlockSPY1DV5 : BlockContainer(Material.iron), ICableConnectableBlock {
     init {
-        this.setCreativeTab(ModAegisSystem.ASMTabs)
+        this.setCreativeTab(AegisSystemMod.ASMTabs)
         this.setBlockName("SPY1DV5")
-        this.setBlockTextureName("asm:spy_1_d_v_5")
+        this.setBlockTextureName("asm:spy")
     }
 
     override fun getConnectableInfo(pos: Vec3I): CableConnectableInfo = CableConnectableInfo(setOf(SignalKind.White))

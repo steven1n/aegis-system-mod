@@ -1,6 +1,6 @@
 package mil.usn.asm.radar.ops24b
 
-import mil.usn.asm.ModAegisSystem
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableBlock
 import mil.usn.asm.cable.SignalKind
@@ -17,9 +17,9 @@ import net.minecraft.world.World
 
 class BlockOPS24b : BlockContainer(Material.iron), ICableConnectableBlock {
     init {
-        this.setCreativeTab(ModAegisSystem.ASMTabs)
+        this.setCreativeTab(AegisSystemMod.ASMTabs)
         this.setBlockName("OPS24b")
-        this.setBlockTextureName("asm:ops_24_b")
+        this.setBlockTextureName("asm:ops_24b")
     }
 
     override fun getConnectableInfo(pos: Vec3I): CableConnectableInfo {

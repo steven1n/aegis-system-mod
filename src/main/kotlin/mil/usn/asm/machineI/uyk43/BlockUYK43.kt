@@ -1,6 +1,6 @@
 package mil.usn.asm.machineI.uyk43
 
-import mil.usn.asm.ModAegisSystem
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableBlock
 import mil.usn.asm.cable.SignalKind
@@ -21,7 +21,7 @@ object BlockUYK43 : BlockContainer(Material.iron), ICableConnectableBlock {
 
     init {
         this.setBlockName("UYK-43")
-        this.setCreativeTab(ModAegisSystem.ASMTabs)
+        this.setCreativeTab(AegisSystemMod.ASMTabs)
         this.setBlockTextureName("asm:uyk_43")
     }
 
@@ -33,7 +33,7 @@ object BlockUYK43 : BlockContainer(Material.iron), ICableConnectableBlock {
     }
 
     override fun onBlockActivated(world: World, x: Int, y: Int, z: Int, player: EntityPlayer?, side: Int, hitX: Float, hitY: Float, hitZ: Float): Boolean {
-        player?.let { it.openGui(ModAegisSystem.INSTANCE, GuiId.UYK43.ordinal, world, x, y, z) }
+        player?.let { it.openGui(AegisSystemMod, GuiId.UYK43.ordinal, world, x, y, z) }
         return true
     }
 

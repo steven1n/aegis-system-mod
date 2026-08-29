@@ -1,6 +1,7 @@
 package mil.usn.asm.coreMod
 
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin.MCVersion
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin.SortingIndex
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin.TransformerExclusions
 
@@ -21,6 +22,7 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin.TransformerExclusions
     "mil.usn.asm.coreMod",
 )
 @SortingIndex(1100)
+@MCVersion("1.7.10")
 class ASMFMLLoadingPlugin : IFMLLoadingPlugin {
 
     override fun getASMTransformerClass(): Array<String> =

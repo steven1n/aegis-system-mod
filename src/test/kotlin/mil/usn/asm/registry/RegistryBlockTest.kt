@@ -1,0 +1,56 @@
+package mil.usn.asm.registry
+
+import mil.usn.asm.AegisSystemMod
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertSame
+
+class RegistryBlockTest {
+    @Test
+    fun `manifest contains the two consoles and all six migrated radars`() {
+        assertEquals(
+            setOf(
+                "UYK-43",
+                "UYK-44",
+                "OPS20",
+                "OPS24B",
+                "OPS28Block",
+                "SPS49Block",
+                "SPY1D_V5",
+                "SPY1D_V6",
+            ),
+            RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
+        )
+    }
+
+    @Test
+    fun `block and tile registry names are unique`() {
+        val blockNames = RegistryBlock.blockRegistrations.map { it.registryName }
+        assertEquals(blockNames.size, blockNames.toSet().size)
+
+        val tileNames = RegistryBlock.blockRegistrations.map { it.tileRegistryName } +
+            RegistryBlock.additionalTileRegistrations.map { it.registryName }
+        assertEquals(tileNames.size, tileNames.toSet().size)
+    }
+
+    @Test
+    fun `every registered tile can be restored through a no-arg constructor`() {
+        val tileClasses = RegistryBlock.blockRegistrations.map { it.tileClass } +
+            RegistryBlock.additionalTileRegistrations.map { it.tileClass }
+
+        tileClasses.forEach { tileClass ->
+            assertNotNull(
+                tileClass.getDeclaredConstructor(),
+                "${tileClass.name} must have a no-arg constructor for NBT loading",
+            )
+        }
+    }
+
+    @Test
+    fun `every registered block uses the authoritative creative tab`() {
+        RegistryBlock.blockRegistrations.forEach { entry ->
+            assertSame(AegisSystemMod.ASMTabs, entry.block().creativeTabToDisplayOn)
+        }
+    }
+}

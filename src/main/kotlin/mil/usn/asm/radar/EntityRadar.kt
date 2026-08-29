@@ -1,7 +1,7 @@
 package mil.usn.asm.radar
 
 import mil.usn.asm.Logger
-import mil.usn.asm.ModAegisSystem
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.block.seat.EntitySeat
 import mil.usn.asm.datalink.BmdExtraRadarInfo
 import mil.usn.asm.datalink.RadarSystemInfo
@@ -47,7 +47,7 @@ public object EntityRadar {
       val addedEntityList = ERA.addedEntityList
       val updateEntityList = ERA.updateEntityList
       val delEntityList = ERA.delEntityList
-      val addUpIdTr: HashMap<Int, EntityBasicInfo> = ModAegisSystem.proxy.getDataAddUPIDTr()
+      val addUpIdTr: HashMap<Int, EntityBasicInfo> = AegisSystemMod.proxy.dataAddUPIDTr
       val allActiveEntities = worldObj.loadedEntityList as @Suppress("UNCHECKED_CAST") List<Any>
       val sredUpdateConfig: SREDUpdateConfig = this.makeSREDUpdateConfigFromRadarSystemInfos(radarSysteminfos)
 
