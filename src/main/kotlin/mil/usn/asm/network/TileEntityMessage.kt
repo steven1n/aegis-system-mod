@@ -35,6 +35,10 @@ abstract class TileEntityMessage : IMessage {
     var actsPos: Vec3I? = null
         private set
 
+    /** Physical host-world position used for C2S reach/permission checks. */
+    internal val serverAccessPos: Vec3I
+        get() = actsPos ?: pos
+
     constructor()
 
     constructor(tileEntity: TileEntity) {
@@ -54,9 +58,16 @@ abstract class TileEntityMessage : IMessage {
     }
 
     final override fun fromBytes(buf: ByteBuf) {
+        buf.requireReadableBytes(13, "tile message header")
         pos = buf.readVec3I()
-        if (buf.readBoolean()) actsPos = buf.readVec3I()
+        actsPos = if (buf.readBoolean()) {
+            buf.requireReadableBytes(12, "ACTS position")
+            buf.readVec3I()
+        } else {
+            null
+        }
         read(buf)
+        require(!buf.isReadable) { "unexpected ${buf.readableBytes()} trailing packet bytes" }
     }
 
     /** Subclass payload serialization (everything after the pos/actsPos header). */

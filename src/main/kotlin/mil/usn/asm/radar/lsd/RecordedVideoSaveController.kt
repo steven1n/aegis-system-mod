@@ -2,6 +2,7 @@ package mil.usn.asm.radar.lsd
 
 import mil.usn.asm.Logger
 import mil.usn.asm.radarEntity.recording.RecordingData
+import mil.usn.asm.network.isSafeRecordingName
 import com.google.gson.Gson
 import net.minecraftforge.common.DimensionManager
 import java.io.File
@@ -24,6 +25,7 @@ class RecordedVideoSaveController {
     }
 
     fun saveRecorded(name: String, data: RecordingData) {
+        require(isSafeRecordingName(name)) { "recording name must be a safe basename" }
         if (recordedVideoLocation.exists() && !recordedVideoLocation.isDirectory) {
             recordedVideoLocation.delete()
         }
@@ -42,6 +44,7 @@ class RecordedVideoSaveController {
     }
 
     fun getRecorded(name: String): RecordingData? {
+        if (!isSafeRecordingName(name)) return null
         if (!recordedVideoLocation.exists() || !recordedVideoLocation.isDirectory) {
             return null
         }

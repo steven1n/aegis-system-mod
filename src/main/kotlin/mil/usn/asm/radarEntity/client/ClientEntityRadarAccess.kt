@@ -69,6 +69,15 @@ class ClientEntityRadarAccess : CommonEntityRadarAccess(), IEntityRadarAccess<Cl
         listRMED.clear()
     }
 
+    /** Client proxy lifetime exceeds a world; no radar state may cross that boundary. */
+    fun reset() {
+        clearRadarData()
+        entityBasicInfoByEntityId.clear()
+        clearDebugPoints()
+        radarSearchPosition = Vec3I(0, 0, 0)
+        dataUpdate = false
+    }
+
     fun getEntityBasicInfo(entityId: Int): EntityBasicInfo? {
         return entityBasicInfoByEntityId[entityId]
     }

@@ -8,6 +8,7 @@ import mil.usn.asm.network.tileSync.CableConnectionDataPacketMessage
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.client.Minecraft
 import net.minecraft.entity.player.EntityPlayerMP
+import net.minecraft.world.World
 import java.util.Collections
 
 /** Server authority for the complete Packet 96 connection snapshot. */
@@ -42,6 +43,14 @@ object CableConnectionSyncServer {
         players.forEach(::sendTo)
     }
 
+    /** A snapshot is world-bound and must never survive that world unloading. */
+    fun onWorldUnload(world: World) {
+        cachedPackets = emptyList()
+        synchronized(requestedPlayers) {
+            requestedPlayers.removeAll { it.worldObj === world }
+        }
+    }
+
     internal fun createPackets(devices: Iterable<CableDevice>): List<CableConnectionDataPacketMessage> {
         val id = synchronized(this) {
             val value = nextPacketId
@@ -68,5 +77,9 @@ object CableConnectionSyncClient {
         ) { position: Vec3I ->
             world.getTileEntity(position.x, position.y, position.z) as? CableDevice
         }
+    }
+
+    fun reset() {
+        accumulator.clear()
     }
 }

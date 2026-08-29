@@ -7,17 +7,26 @@ import mil.usn.asm.cable.*
 import mil.usn.asm.datalink.ILink11Member
 import mil.usn.asm.datalink.Link11Mode
 import mil.usn.asm.enums.ActsMode
-import mil.usn.asm.enums.predictedSpeed
+import mil.usn.asm.enums.MissileLaunchSyncAuto
+import mil.usn.asm.network.PacketHandlerASM
+import mil.usn.asm.network.li.LaunchingItemDataNewMessage
+import mil.usn.asm.network.li.LaunchingItemUpdateToCliMessage
+import mil.usn.asm.radarEntity.Ally
+import mil.usn.asm.radarEntity.RadarEntityStatus
 import mil.usn.asm.radarEntity.server.IEntityRadarAccess
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import mil.usn.asm.radarEntity.server.ServerRadarEntityData
+import mil.usn.asm.radarEntity.server.SingleServerRadarEntityData
 import mil.usn.asm.toolStruct.IFriendIdentification
 import mil.usn.asm.toolStruct.launchingitem.MissileLaunchingItem
 import mil.usn.asm.toolStruct.launchingitem.MissileId
 import mil.usn.asm.toolStruct.launchingitem.MissileQueItem
+import mil.usn.asm.toolStruct.launchingitem.MissileTargetEntity
+import mil.usn.asm.toolStruct.launchingitem.MissileTargetEntityServer
 import mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem
+import mil.usn.asm.vector.Vec3D
 import net.minecraft.entity.player.EntityPlayerMP
-import net.minecraftforge.common.ForgeChunkManager
+import net.minecraft.nbt.NBTTagCompound
 import java.util.*
 import kotlin.collections.ArrayList
 import kotlin.collections.HashMap
@@ -98,15 +107,15 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         }
         
         liContainer.onAdd.subscribe {
-            addLLI.add(it)
+            enqueueLatest(addLLI, it)
             updateLI = true
         }
         liContainer.onRemove.subscribe {
-            delLLI.add(it)
+            enqueueLatest(delLLI, it)
             updateLI = true
         }
         liContainer.onReplace.subscribe {
-            upLLI.add(it)
+            enqueueLatest(upLLI, it)
             updateLI = true
         }
     }
@@ -171,16 +180,7 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         }
 
         // Auto target assignment throttling (distributing load over 100 ticks)
-        if (operatingMode.isAuto()) {
-            autoAddTimer++
-            if (autoAddTimer >= 100) {
-                autoAddTimer = 0
-            }
-            if (true) {
-                    // Placeholder for actual WCS assignment logic if it doesn't already happen elsewhere
-                    // Will iterate listTargetEntity and update threat priorities
-                }
-        }
+        if (!worldObj.isRemote) updateAutomaticWcsTargets()
 
         if (worldObj.isRemote) return
 
@@ -195,15 +195,11 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         // Update Guns
         gunLI.update(shareRequestedEPMP)
 
-        // Keep LI deltas pending until Packet 19 is restored. Clearing these
-        // queues without sending (the former placeholder behavior) silently
-        // lost authoritative state and made later client resync impossible.
+        syncLaunchingItemDeltas()
         
         // Mid-course guidance update for airborne missiles
         val unregisterListMissiles = pruneInactiveMissiles().toMutableSet()
         for ((uuid, mui) in listMissiles) {
-            val missile = mui.missile ?: continue
-            
             // Interval check
             mui.upDateCount++
             if (!mui.needUpdate && mui.upDateCount < mui.interval) continue
@@ -231,6 +227,30 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         // // ... send ...
     }
 
+    override fun readFromNBT(compound: NBTTagCompound) {
+        super.readFromNBT(compound)
+        link11mode = Link11Mode.values().getOrNull(compound.getInteger(NBT_NET_MODE))
+            ?: Link11Mode.Single
+        link11ChannelNum = compound.getInteger(NBT_NET_CHANNEL).coerceAtLeast(0)
+        operatingMode = if (compound.hasKey(NBT_OPERATING_MODE)) {
+            OperatingMode.values()
+                .firstOrNull { it.memberID == compound.getInteger(NBT_OPERATING_MODE) }
+                ?: OperatingMode.HalfAuto
+        } else {
+            OperatingMode.HalfAuto
+        }
+        actsMode = ActsMode.values().getOrNull(compound.getInteger(NBT_ACTS_MODE))
+            ?: ActsMode.Normal
+    }
+
+    override fun writeToNBT(compound: NBTTagCompound) {
+        super.writeToNBT(compound)
+        compound.setInteger(NBT_NET_MODE, link11mode.ordinal)
+        compound.setInteger(NBT_NET_CHANNEL, link11ChannelNum)
+        compound.setInteger(NBT_OPERATING_MODE, operatingMode.memberID)
+        compound.setInteger(NBT_ACTS_MODE, actsMode.ordinal)
+    }
+
     override fun getRadarSysteminfo(): mil.usn.asm.datalink.RadarSystemInfo {
         val r = mil.usn.asm.datalink.RadarSystemInfo()
         r.tileCD = this
@@ -250,27 +270,197 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         return r
     }
 
-            private /**
+    /**
      * 更新飞行中导弹的目标截获点坐标。
      * 根据目标的实时运动矢量(speed, pos)与导弹的运动参数解算出拦截点，并将最新的坐标写回到导弹实体中。
      */
-    fun updateMissileTargetPoint(mui: mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem): Boolean {
-        val missile = mui.missile
-        if (missile != null && !(missile as net.minecraft.entity.Entity).isDead) {
-            // Placeholder: target is updated locally in original mod or via another packet
+    fun updateMissileTargetPoint(mui: MissileUpdateItem): Boolean {
+        val missile = mui.missile ?: return false
+        if (!missile.isOperational) return false
+
+        val target = mui.trackedTarget
+        val worldTime = worldObj?.totalWorldTime ?: 0L
+        if (target != null &&
+            target.status != RadarEntityStatus.Found &&
+            target.notFoundAt >= 0L &&
+            worldTime - target.notFoundAt > TARGET_LOST_GRACE_TICKS
+        ) return false
+
+        val targetPosition = target?.entityPos ?: mui.targetPos
+        val targetVelocity = target?.let {
+            runCatching { it.motion }.getOrNull()?.takeIf { motion -> motion.isFinite() }
+        } ?: Vec3D(0.0, 0.0, 0.0)
+        val solution = MissileGuidanceSolver.solve(missile, targetPosition, targetVelocity) ?: return false
+        val aim = solution.aim
+
+        if (aim.targetPosY <= -400.0) {
+            val firstLowTick = mui.yLessThanMinus400At
+            if (firstLowTick == null) {
+                mui.yLessThanMinus400At = worldTime
+            } else if (worldTime - firstLowTick >= TARGET_BELOW_WORLD_GRACE_TICKS) {
+                return false
+            }
             return true
-        } else {
-            return false
         }
+        if (aim.targetPosY <= 0.0) return true
+
+        val aimPoint = Vec3D(aim.targetPosX, aim.targetPosY, aim.targetPosZ)
+        if (!missile.acceptGuidanceTarget(aimPoint)) return false
+        mui.targetPos = aimPoint
+        mui.timeToCollision = solution.ticksToCollision
+        mui.speedAtCollision = aim.speed
+        mui.yLessThanMinus400At = null
+        mui.tightenIntervalIfClose(solution.ticksToCollision)
+        return true
     }
 
     /** Remove missing or dead missile entities by their authoritative map UUID. */
     internal fun pruneInactiveMissiles(): Set<UUID> {
         val removed = listMissiles.filterValues { item ->
             val missile = item.missile
-            missile == null || (missile as net.minecraft.entity.Entity).isDead
+            missile == null || !missile.isOperational
         }.keys.toSet()
         removed.forEach(listMissiles::remove)
         return removed
+    }
+
+    private fun Vec3D.isFinite(): Boolean = x.isFinite() && y.isFinite() && z.isFinite()
+
+    private fun enqueueLatest(queue: MutableList<MissileLaunchingItem>, item: MissileLaunchingItem) {
+        queue.removeAll { it.missileID == item.missileID }
+        queue.add(item)
+    }
+
+    internal fun nextMissileId(): MissileId {
+        while (liContainer.getLaunchingItemByItemId(MissileId(_nextMissileId), false) != null) {
+            _nextMissileId = if (_nextMissileId == Int.MAX_VALUE) 1 else _nextMissileId + 1
+        }
+        val result = MissileId(_nextMissileId)
+        _nextMissileId = if (_nextMissileId == Int.MAX_VALUE) 1 else _nextMissileId + 1
+        return result
+    }
+
+    /** Applies one bounded slice of the original 100-tick automatic target scan. */
+    internal fun assignAutomaticTargets(
+        candidates: Collection<ServerRadarEntityData>,
+        maxAttempts: Int,
+    ): List<MissileLaunchingItem> {
+        if (!operatingMode.isAuto() || !wcsPort.hasConnection || maxAttempts <= 0) return emptyList()
+
+        val assignedTracks = liContainer.listLaunchingItem.asSequence()
+            .mapNotNull { (it.target as? MissileTargetEntity)?.target?.trNo }
+            .toHashSet()
+        val added = ArrayList<MissileLaunchingItem>()
+        candidates.asSequence()
+            .filter { it.trNo !in assignedTracks && it.trNo !in tryAdded }
+            .take(maxAttempts)
+            .forEach { target ->
+                tryAdded.add(target.trNo)
+                if (target.ally != Ally.Enemy || !target.status.isVisibleFromRadar) return@forEach
+                if (target is SingleServerRadarEntityData && target.registerComplex != null) return@forEach
+                if (!liContainer.canAddLI()) return@forEach
+
+                val item = MissileLaunchingItem(
+                    nextMissileId(),
+                    MissileTargetEntityServer(target),
+                    null,
+                ).also { it.isAddedByAuto = true }
+                if (liContainer.addLaunchingItem(item)) {
+                    assignedTracks.add(target.trNo)
+                    added.add(item)
+                }
+            }
+        return added
+    }
+
+    private fun updateAutomaticWcsTargets() {
+        if (!operatingMode.isAuto() ||
+            !wcsPort.hasConnection ||
+            !getThisRadarEnabled() ||
+            link11mode == mil.usn.asm.datalink.Link11Mode.Join
+        ) {
+            autoAddTimer = 0
+            tryAdded.clear()
+            return
+        }
+        autoAddTimer++
+        val candidates = erAccess.entityList
+        val attempts = if (autoAddTimer >= AUTO_ASSIGN_CYCLE_TICKS) {
+            Int.MAX_VALUE
+        } else {
+            (candidates.size + AUTO_ASSIGN_CYCLE_TICKS - 1) / AUTO_ASSIGN_CYCLE_TICKS
+        }
+        assignAutomaticTargets(candidates, attempts)
+        if (autoAddTimer >= AUTO_ASSIGN_CYCLE_TICKS) {
+            autoAddTimer = 0
+            tryAdded.clear()
+        }
+    }
+
+    fun replaceLaunchingItemsFromNetwork(items: Collection<MissileLaunchingItem>) {
+        require(items.size <= liContainer.limit) { "too many launching items: ${items.size}" }
+        liContainer.clear()
+        items.forEach { liContainer.addLaunchingItem(it.clone()) }
+        clearPendingLaunchingItemDeltas()
+    }
+
+    fun applyLaunchingItemDelta(mode: MissileLaunchSyncAuto, items: Collection<MissileLaunchingItem>) {
+        when (mode) {
+            MissileLaunchSyncAuto.Add -> items.forEach { item ->
+                val copy = item.clone()
+                if (liContainer.getLaunchingItemByItemId(copy.missileID, false) == null) {
+                    liContainer.addLaunchingItem(copy)
+                } else {
+                    liContainer.replaseLaunchingItem(copy, false)
+                }
+            }
+            MissileLaunchSyncAuto.Update -> items.forEach { item ->
+                liContainer.replaseLaunchingItem(item.clone(), false)
+            }
+            MissileLaunchSyncAuto.Del -> liContainer.removeLaunchingItems(items.map { it.missileID })
+        }
+        clearPendingLaunchingItemDeltas()
+    }
+
+    fun requestShareLIData(player: EntityPlayerMP) {
+        if (!shareRequestedEPMP.contains(player)) shareRequestedEPMP.add(player)
+        PacketHandlerASM.sendPacketEPM(
+            LaunchingItemDataNewMessage(this, liContainer.listLaunchingItem),
+            player,
+        )
+    }
+
+    fun unRequestLIData(player: EntityPlayerMP) {
+        shareRequestedEPMP.remove(player)
+    }
+
+    private fun syncLaunchingItemDeltas() {
+        if (!updateLI) return
+        val packets = listOf(
+            LaunchingItemUpdateToCliMessage(this, addLLI, MissileLaunchSyncAuto.Add),
+            LaunchingItemUpdateToCliMessage(this, upLLI, MissileLaunchSyncAuto.Update),
+            LaunchingItemUpdateToCliMessage(this, delLLI, MissileLaunchSyncAuto.Del),
+        )
+        shareRequestedEPMP.forEach { player ->
+            packets.forEach { PacketHandlerASM.sendPacketEPM(it, player) }
+        }
+        clearPendingLaunchingItemDeltas()
+    }
+
+    internal fun clearPendingLaunchingItemDeltas() {
+        addLLI.clear()
+        upLLI.clear()
+        delLLI.clear()
+        updateLI = false
+    }
+
+    private companion object {
+        const val NBT_NET_MODE = "NetMode"
+        const val NBT_NET_CHANNEL = "NetChannelNum"
+        const val NBT_OPERATING_MODE = "operatingMode"
+        const val NBT_ACTS_MODE = "actsMode"
+        const val AUTO_ASSIGN_CYCLE_TICKS = 100
+        const val TARGET_LOST_GRACE_TICKS = 100L
+        const val TARGET_BELOW_WORLD_GRACE_TICKS = 100L
     }
 }

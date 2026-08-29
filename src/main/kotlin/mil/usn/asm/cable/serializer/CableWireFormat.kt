@@ -27,6 +27,9 @@ object CableWireFormat {
 
     /** Matches the original mod's chunk size for cable-state sync packets. */
     const val CHUNK_SIZE = 200
+    const val MAX_CHUNKS = 8192
+    const val MAX_COMPRESSED_BYTES = CHUNK_SIZE * MAX_CHUNKS
+    const val MAX_EXPANDED_BYTES = 16 * 1024 * 1024
 
     fun compress(data: ByteArray): ByteArray {
         val out = ByteArrayOutputStream()
@@ -34,11 +37,26 @@ object CableWireFormat {
         return out.toByteArray()
     }
 
-    fun decompress(compressed: ByteArray): ByteArray =
-        GZIPInputStream(compressed.inputStream()).use { it.readBytes() }
+    fun decompress(compressed: ByteArray): ByteArray {
+        require(compressed.size <= MAX_COMPRESSED_BYTES) { "cable snapshot is too large" }
+        val output = ByteArrayOutputStream(minOf(MAX_EXPANDED_BYTES, 8192))
+        GZIPInputStream(compressed.inputStream()).use { gzip ->
+            val buffer = ByteArray(8192)
+            var total = 0
+            while (true) {
+                val read = gzip.read(buffer)
+                if (read < 0) break
+                total += read
+                require(total <= MAX_EXPANDED_BYTES) { "expanded cable snapshot is too large" }
+                output.write(buffer, 0, read)
+            }
+        }
+        return output.toByteArray()
+    }
 
     /** Splits [data] into fixed-[CHUNK_SIZE] byte arrays (the last one may be shorter). */
     fun chunk(data: ByteArray): List<ByteArray> {
+        require(data.size <= MAX_COMPRESSED_BYTES) { "compressed cable snapshot is too large" }
         if (data.isEmpty()) return listOf(ByteArray(0))
         val chunks = mutableListOf<ByteArray>()
         var offset = 0
@@ -52,7 +70,11 @@ object CableWireFormat {
 
     /** Reassembles chunks produced by [chunk] back into the original byte array, in order. */
     fun reassemble(chunks: List<ByteArray>): ByteArray {
-        val total = chunks.sumOf { it.size }
+        require(chunks.size in 1..MAX_CHUNKS) { "invalid cable chunk count: ${chunks.size}" }
+        require(chunks.all { it.size <= CHUNK_SIZE }) { "oversized cable chunk" }
+        val totalLong = chunks.sumOf { it.size.toLong() }
+        require(totalLong <= MAX_COMPRESSED_BYTES) { "compressed cable snapshot is too large" }
+        val total = totalLong.toInt()
         val result = ByteArray(total)
         var offset = 0
         for (c in chunks) {
@@ -93,6 +115,17 @@ class ChunkedPacketAccumulator {
 
     /** Feed one incoming chunk. Returns the fully reassembled+decompressed bytes once all chunks for [packetId] have arrived, else null. */
     fun receive(packetId: Int, chunkIndex: Int, totalChunks: Int, chunk: ByteArray): ByteArray? {
+        require(totalChunks in 1..CableWireFormat.MAX_CHUNKS) { "invalid cable chunk count" }
+        require(chunkIndex in 0 until totalChunks) { "invalid cable chunk index" }
+        require(chunk.size <= CableWireFormat.CHUNK_SIZE) { "oversized cable chunk" }
+        if (packetId !in pending && pending.size >= 4) {
+            pending.clear()
+            expectedCounts.clear()
+        }
+        val previousCount = expectedCounts[packetId]
+        require(previousCount == null || previousCount == totalChunks) {
+            "cable chunk count changed within one packet"
+        }
         val chunksForPacket = pending.getOrPut(packetId) { mutableMapOf() }
         chunksForPacket[chunkIndex] = chunk
         expectedCounts[packetId] = totalChunks
@@ -111,12 +144,22 @@ class ChunkedPacketAccumulator {
      * the channel, so no explicit index is present on the wire.
      */
     fun receive(signedPacketId: Int, chunk: ByteArray): ByteArray? {
+        require(chunk.size <= CableWireFormat.CHUNK_SIZE) { "oversized cable chunk" }
         val finalChunk = signedPacketId < 0
         val packetId = if (finalChunk) signedPacketId.inv() else signedPacketId
+        if (packetId !in legacyPending) legacyPending.clear()
         val chunks = legacyPending.getOrPut(packetId) { mutableListOf() }
+        require(chunks.size < CableWireFormat.MAX_CHUNKS) { "too many cable chunks" }
         chunks.add(chunk)
         if (!finalChunk) return null
         legacyPending.remove(packetId)
         return CableWireFormat.decode(chunks)
+    }
+
+    /** Drop every incomplete packet when the client leaves a world. */
+    fun clear() {
+        pending.clear()
+        expectedCounts.clear()
+        legacyPending.clear()
     }
 }

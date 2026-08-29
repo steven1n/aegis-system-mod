@@ -7,6 +7,6 @@ class OPS24bRenderer : TileEntitySpecialRenderer() {
     private val model = OPS24bModel()
     
     override fun renderTileEntityAt(tile: TileEntity, x: Double, y: Double, z: Double, f: Float) {
-        // Render logic to be done later
+        // BlockOPS24b currently provides the visible textured fallback.
     }
 }

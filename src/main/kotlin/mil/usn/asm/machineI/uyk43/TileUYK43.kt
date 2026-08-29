@@ -16,6 +16,7 @@ import cpw.mods.fml.relauncher.SideOnly
 
 open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity(), mil.usn.asm.cable.CableDevice {
     private var currentMode: UYK43Type = initialMode
+    private var pendingModeNbt: NBTTagCompound? = null
 
     var mode: UYK43Type
         get() = currentMode
@@ -33,6 +34,7 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
     override val info: CableConnectableInfo = CableConnectableInfo(setOf())
 
     override fun onUpdate() {
+        if (installPendingModeReplacement()) return
         super.onUpdate()
         if (this.init) {
             if (this.worldObj.isRemote) {
@@ -67,12 +69,34 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
             val ordinal = compound.getInteger("mode")
             val values = UYK43Type.values()
             val newMode = if (ordinal in values.indices) values[ordinal] else UYK43Type.None
-            if (this.mode != newMode) {
-                this.mode = newMode
-                this.sendToLoadingPlayers(UYKModeSetMessage(this, newMode))
-            }
+            currentMode = newMode
+            pendingModeNbt = if (runtimeMatchesMode(newMode)) null else compound.copy() as NBTTagCompound
         }
     }
+
+    /**
+     * Rehydrates legacy/base-tile saves as the concrete subtype selected by
+     * their NBT. Normal saves already carry the concrete TileEntity id, but
+     * early rewrite worlds only persisted `mode` on `TileUYK43`.
+     */
+    private fun installPendingModeReplacement(): Boolean {
+        val replacement = createPendingModeReplacement() ?: return false
+        val world = worldObj ?: return false
+        replacement.setWorldObj(world)
+        world.setTileEntity(xCoord, yCoord, zCoord, replacement)
+        world.markBlockForUpdate(xCoord, yCoord, zCoord)
+        world.scheduleBlockUpdate(xCoord, yCoord, zCoord, blockType, 20)
+        TickEventManager.setUpdateAuto(world.isRemote)
+        return true
+    }
+
+    internal fun createPendingModeReplacement(): TileUYK43? {
+        val nbt = pendingModeNbt ?: return null
+        pendingModeNbt = null
+        return currentMode.createTE().also { replacement -> replacement.readFromNBT(nbt) }
+    }
+
+    private fun runtimeMatchesMode(mode: UYK43Type): Boolean = mode.createTE().javaClass == javaClass
 
     /** Create the concrete terminal represented by [mode] before installing it into the world. */
     fun createNewTileEntityWithMode(mode: UYK43Type, world: World): TileUYK43 {

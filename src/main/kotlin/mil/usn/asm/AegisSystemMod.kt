@@ -6,12 +6,14 @@ import cpw.mods.fml.common.event.FMLInitializationEvent
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent
 import cpw.mods.fml.common.event.FMLPreInitializationEvent
 import cpw.mods.fml.common.event.FMLServerStartingEvent
+import cpw.mods.fml.common.event.FMLServerStoppedEvent
 import cpw.mods.fml.common.network.NetworkRegistry
 import cpw.mods.fml.common.registry.GameRegistry
 import mil.usn.asm.AegisSystemMod.DOMAIN
 import mil.usn.asm.AegisSystemMod.ModName
 import mil.usn.asm.AegisSystemMod.VERSION
 import mil.usn.asm.gui.ASMGuiHandler
+import mil.usn.asm.datalink.Link11
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.proxy.ASMProxy
 import mil.usn.asm.registry.RegistryBlock
@@ -82,5 +84,13 @@ object AegisSystemMod {
     @Mod.EventHandler
     @Suppress("UNUSED_PARAMETER")
     fun serverLoad(event: FMLServerStartingEvent) {
+        Link11.init()
+    }
+
+    /** Link11 channels hold Tile references and must never survive a server world set. */
+    @Mod.EventHandler
+    @Suppress("UNUSED_PARAMETER")
+    fun serverStopped(event: FMLServerStoppedEvent) {
+        Link11.init()
     }
 }

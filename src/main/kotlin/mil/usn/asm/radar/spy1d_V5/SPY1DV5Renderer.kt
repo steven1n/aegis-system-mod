@@ -7,6 +7,6 @@ class SPY1DV5Renderer : TileEntitySpecialRenderer() {
     private val model = SPY1DV5Model()
     
     override fun renderTileEntityAt(tile: TileEntity, x: Double, y: Double, z: Double, f: Float) {
-        // Render logic to be done later
+        // BlockSPY1DV5 currently provides the visible textured fallback.
     }
 }

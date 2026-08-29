@@ -50,11 +50,31 @@ class UYK44Test {
     }
 
     @Test
+    fun `legacy simple tile NBT materializes the selected concrete subtype`() {
+        val encoded = NBTTagCompound().apply {
+            setInteger("x", -8)
+            setInteger("y", 72)
+            setInteger("z", 31)
+            setInteger("mode", UYK44Type.CIWS.ordinal)
+        }
+        val legacyBase = TileSimpleUYK44(UYK44Type.None)
+
+        legacyBase.readFromNBT(encoded)
+        val restored = legacyBase.createPendingModeReplacement()
+
+        assertInstanceOf(TileUYK44CIWS::class.java, restored)
+        assertEquals(UYK44Type.CIWS, restored?.mode)
+        assertEquals(-8, restored?.xCoord)
+        assertEquals(72, restored?.yCoord)
+        assertEquals(31, restored?.zCoord)
+    }
+
+    @Test
     fun `BlockUYK44 metadata rotation calculation`() {
         // Just verify basic static properties
         val block = BlockUYK44
         assertFalse(block.renderAsNormalBlock(), "Should not render as normal block")
         assertFalse(block.isOpaqueCube(), "Should not be opaque")
-        assertEquals(-1, block.getRenderType(), "Render type should be -1 for custom TESR/models")
+        assertEquals(0, block.getRenderType(), "Textured fallback must remain visible until the custom model is restored")
     }
 }

@@ -9,6 +9,7 @@ import mil.usn.asm.cable.CableDevice
 import mil.usn.asm.cable.TileCable
 import mil.usn.asm.cable.WorldCableConnectionResolver
 import mil.usn.asm.cable.serializer.CableConnectionSyncServer
+import mil.usn.asm.cable.serializer.CableConnectionSyncClient
 import mil.usn.asm.hooks.PlayerLoadChunkEvent
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage
@@ -108,6 +109,12 @@ object TickEventManager {
     @SubscribeEvent
     fun onWorldUnload(event: WorldEvent.Unload) {
         getParts(event.world.isRemote).removeWorld(event.world)
+        if (event.world.isRemote) {
+            CableConnectionSyncClient.reset()
+            AegisSystemMod.proxy.onWorldUnload(event.world)
+        } else {
+            CableConnectionSyncServer.onWorldUnload(event.world)
+        }
     }
 
     private fun partsFor(tile: ICableUpdateTile): SidedParts {

@@ -11,19 +11,22 @@ import net.minecraft.nbt.NBTTagCompound
 
 abstract class TileUYK44(initialMode: UYK44Type) : CustomTileEntity(), CableDevice {
     private var _mode: UYK44Type = initialMode
+    private var pendingModeNbt: NBTTagCompound? = null
 
     var mode: UYK44Type
         get() = _mode
         set(value) {
             if (_mode != value) {
                 _mode = value
-                worldObj.setTileEntity(xCoord, yCoord, zCoord, value.createTE())
-                worldObj.markBlockForUpdate(xCoord, yCoord, zCoord)
+                val world = worldObj ?: return
+                world.setTileEntity(xCoord, yCoord, zCoord, value.createTE())
+                world.markBlockForUpdate(xCoord, yCoord, zCoord)
                 TickEventManager.setUpdate()
             }
         }
 
     override fun initEntity() {
+        if (installPendingModeReplacement()) return
         if (worldObj.isRemote) {
             PacketHandlerASM.sendPacketServer(RUYKMode(this))
         } else {
@@ -48,11 +51,28 @@ abstract class TileUYK44(initialMode: UYK44Type) : CustomTileEntity(), CableDevi
             val idx = compound.getInteger("mode")
             val values = UYK44Type.values()
             val newMode = if (idx in values.indices) values[idx] else UYK44Type.None
-            if (_mode != newMode) {
-                _mode = newMode
-            }
+            _mode = newMode
+            pendingModeNbt = if (runtimeMatchesMode(newMode)) null else compound.copy() as NBTTagCompound
         }
     }
+
+    private fun installPendingModeReplacement(): Boolean {
+        val replacement = createPendingModeReplacement() ?: return false
+        val world = worldObj ?: return false
+        replacement.setWorldObj(world)
+        world.setTileEntity(xCoord, yCoord, zCoord, replacement)
+        world.markBlockForUpdate(xCoord, yCoord, zCoord)
+        TickEventManager.setUpdateAuto(world.isRemote)
+        return true
+    }
+
+    internal fun createPendingModeReplacement(): TileUYK44? {
+        val nbt = pendingModeNbt ?: return null
+        pendingModeNbt = null
+        return _mode.createTE().also { replacement -> replacement.readFromNBT(nbt) }
+    }
+
+    private fun runtimeMatchesMode(mode: UYK44Type): Boolean = mode.createTE().javaClass == javaClass
 }
 
 class TileSimpleUYK44(mode: UYK44Type = UYK44Type.None) : TileUYK44(mode) {

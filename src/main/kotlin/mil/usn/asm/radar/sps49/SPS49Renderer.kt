@@ -7,6 +7,6 @@ class SPS49Renderer : TileEntitySpecialRenderer() {
     private val model = SPS49Model()
     
     override fun renderTileEntityAt(tile: TileEntity, x: Double, y: Double, z: Double, f: Float) {
-        // Render logic to be done later
+        // BlockSPS49 currently provides the visible textured fallback.
     }
 }

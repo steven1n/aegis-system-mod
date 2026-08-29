@@ -11,14 +11,14 @@ import mil.usn.asm.matrix.Mat3x3D
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.network.tileSync.RPowerMessage
 import mil.usn.asm.tileentity.CustomTileEntity
-import mil.usn.asm.toolStruct.power.IPower
+import mil.usn.asm.toolStruct.power.IPowerControlledByUser
 import mil.usn.asm.vector.Vec3D
 import cpw.mods.fml.relauncher.Side
 import cpw.mods.fml.relauncher.SideOnly
 import net.minecraft.nbt.NBTTagCompound
 import net.minecraft.util.AxisAlignedBB
 
-abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
+abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPowerControlledByUser {
     override val info = mil.usn.asm.cable.CableConnectableInfo(setOf(SignalKind.Gray))
 
     val enabled: Boolean = true
@@ -29,16 +29,14 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
 
     override val portContainer: PortsContainer<TileSPY1D> = PortsContainer(this)
 
-    val uykPort: MasterPort<TileSPY1D, TileUYK43_SPY1D> by lazy {
-        val p = MasterPort(
+    /** Fixed wire-format ports must exist before the first Packet 96 snapshot is decoded. */
+    val uykPort: MasterPort<TileSPY1D, TileUYK43_SPY1D> =
+        MasterPort(
             this,
             listOf(TileUYK43_SPY1D::class.java),
             SignalKind.Gray,
             { it.availableRadarPort() },
-        )
-        portContainer.registerMaster(p)
-        p
-    }
+        ).also(portContainer::registerMaster)
 
     override fun invalidate() {
         TickEventManager.unRegisterCableTickUpdate(this)
@@ -50,7 +48,7 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
         TickEventManager.registerCableTickUpdate(this)
         TickEventManager.setUpdate()
         if (this.worldObj?.isRemote == true) {
-            // PacketHandlerASM.sendPacketServer(RPowerMessage(this))
+            PacketHandlerASM.sendPacketServer(RPowerMessage(this))
         }
         super.validate()
     }
@@ -86,10 +84,7 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
 
     companion object {
         fun getPosDiff(meta: Int): Vec3D {
-            // Assuming Tool.getAngFromMeta_Math exists, otherwise stub it for now
-            // Tool is in mil.usn.asm.toolStruct.Tool
-            // Math.toRadians(-Tool.INSTANCE.getAngFromMeta_Math(meta) + 90.0 + 45.0)
-            // We can calculate using meta (0..3 usually for directions)
+            // Equivalent to the original cardinal metadata conversion.
             val ang = meta * -90.0
             val rad = Math.toRadians(ang + 90.0 + 45.0)
             return Mat3x3D.rotateMatrix(rad, 0.0, 1.0, 0.0) * Vec3D(0.0, 0.5, 2.5)

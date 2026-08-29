@@ -1,6 +1,7 @@
 package mil.usn.asm.proxy
 
 import mil.usn.asm.toolStruct.EntityBasicInfo
+import net.minecraft.world.World
 
 abstract class ASMProxy {
     val noneAssignEntityType = hashSetOf<String>()
@@ -8,4 +9,6 @@ abstract class ASMProxy {
     
     abstract fun init()
     abstract fun callRegisterRenderer()
+
+    open fun onWorldUnload(world: World) = Unit
 }

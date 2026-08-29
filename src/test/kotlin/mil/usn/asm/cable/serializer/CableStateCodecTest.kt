@@ -6,6 +6,8 @@ import mil.usn.asm.cable.MasterPort
 import mil.usn.asm.cable.PortsContainer
 import mil.usn.asm.cable.SignalKind
 import mil.usn.asm.cable.SlavePort
+import mil.usn.asm.radar.ops20.TileOPS20
+import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
 import mil.usn.asm.vector.Vec3I
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -81,5 +83,41 @@ class CableStateCodecTest {
 
         assertTrue(target.slave.accept)
         assertSame(target, source.master.connection?.slaveTile)
+    }
+
+    @Test
+    fun `radar fixed ports exist before a client snapshot touches their getters`() {
+        val serverSurface = TileOPS20().apply {
+            xCoord = 10
+            yCoord = 64
+            zCoord = 10
+            uykPort.accept = false
+        }
+        val serverSpy = TileSPY1DV5().apply {
+            xCoord = 20
+            yCoord = 70
+            zCoord = 20
+            uykPort.accept = false
+        }
+        val encoded = CableStateCodec.encode(listOf(serverSurface, serverSpy))
+
+        // Fresh client instances deliberately never access `uykPort` before
+        // applying Packet 96. This was the real crash path when the port was lazy.
+        val clientSurface = TileOPS20().apply {
+            xCoord = 10
+            yCoord = 64
+            zCoord = 10
+        }
+        val clientSpy = TileSPY1DV5().apply {
+            xCoord = 20
+            yCoord = 70
+            zCoord = 20
+        }
+        val clients = listOf(clientSurface, clientSpy)
+
+        CableStateCodec.apply(encoded, clients, clients.associateBy { it.pos }::get)
+
+        assertFalse(clientSurface.uykPort.accept)
+        assertFalse(clientSpy.uykPort.accept)
     }
 }

@@ -26,10 +26,11 @@ object PacketHandlerASM {
     /** Channel name must match the original for protocol compatibility. */
     private val channel: SimpleNetworkWrapper =
         NetworkRegistry.INSTANCE.newSimpleChannel("AegisSystemMod")
+    private val registeredKeys = linkedSetOf<Pair<Side, Int>>()
 
     /**
-     * Registers every message type on the channel. Currently a no-op: the
-     * concrete message classes are ported per-module. When porting a message
+     * Registers every message type currently owned by a migrated module.
+     * Remaining reserved IDs are enabled together with their business module. When porting a message
      * class, add a line here of the form:
      *
      *     register(Foo.Companion, Foo::class.java, PacketId.FOO, PacketId.FOO_SIDE)
@@ -39,11 +40,16 @@ object PacketHandlerASM {
      * ActsModeSet) — those get two `register` calls, matching the original.
      */
     fun init() {
+        register(mil.usn.asm.network.li.LaunchingItemDataNewMessage.Companion, mil.usn.asm.network.li.LaunchingItemDataNewMessage::class.java, PacketId.LAUNCHING_ITEM_DATA_NEW, Side.CLIENT)
+        register(mil.usn.asm.network.li.LaunchingItemUpdateToCliMessage.Companion, mil.usn.asm.network.li.LaunchingItemUpdateToCliMessage::class.java, PacketId.LAUNCHING_ITEM_UPDATE_TO_CLI, Side.CLIENT)
         register(mil.usn.asm.network.radar.ClearRadarDataMessage.Companion, mil.usn.asm.network.radar.ClearRadarDataMessage::class.java, PacketId.CLEAR_RADAR_DATA, Side.SERVER)
         register(mil.usn.asm.network.radar.RadarDataNewMessage.Companion, mil.usn.asm.network.radar.RadarDataNewMessage::class.java, PacketId.RADAR_DATA_NEW, Side.CLIENT)
         register(mil.usn.asm.network.radar.RadarDataUpdateMessage.Companion, mil.usn.asm.network.radar.RadarDataUpdateMessage::class.java, PacketId.RADAR_DATA_UPDATE, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.LSDGuiOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDGuiOperationMessage::class.java, PacketId.LSD_GUI_OPERATION, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.LSDOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDOperationMessage::class.java, PacketId.LSD_OPERATION, Side.SERVER)
+        register(mil.usn.asm.network.tileSync.PowerMessage.Companion, mil.usn.asm.network.tileSync.PowerMessage::class.java, PacketId.POWER, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.PowerMessage.Companion, mil.usn.asm.network.tileSync.PowerMessage::class.java, PacketId.POWER, Side.SERVER)
+        register(mil.usn.asm.network.tileSync.RPowerMessage.Companion, mil.usn.asm.network.tileSync.RPowerMessage::class.java, PacketId.R_POWER, Side.SERVER)
         register(mil.usn.asm.network.tileSync.RadarEnabledMessage.Companion, mil.usn.asm.network.tileSync.RadarEnabledMessage::class.java, PacketId.RADAR_ENABLED, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.RequestRadarEnabledMessage.Companion, mil.usn.asm.network.tileSync.RequestRadarEnabledMessage::class.java, PacketId.REQUEST_RADAR_ENABLED, Side.SERVER)
         register(mil.usn.asm.network.tileSync.RUYKMode.Companion, mil.usn.asm.network.tileSync.RUYKMode::class.java, PacketId.R_UYK_MODE, Side.SERVER)
@@ -54,6 +60,10 @@ object PacketHandlerASM {
         register(mil.usn.asm.network.tileSync.CableConnectionDataPacketMessage.Companion, mil.usn.asm.network.tileSync.CableConnectionDataPacketMessage::class.java, PacketId.CABLE_CONNECTION_DATA_PACKET, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage.Companion, mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage::class.java, PacketId.REQUEST_CABLE_CONNECTION_DATA, Side.SERVER)
 
+        check(
+            registeredKeys.filter { it.first == Side.SERVER }.map { it.second }.toSet() ==
+                ServerPacketPolicies.active.map(ServerPacketPolicy::discriminator).toSet(),
+        ) { "server packet registrations and security policies differ" }
     }
 
     fun <REQ : IMessage, REPLY : IMessage?> register(
@@ -62,6 +72,14 @@ object PacketHandlerASM {
         discriminator: Int,
         side: Side,
     ) {
+        check(registeredKeys.add(side to discriminator)) {
+            "duplicate packet discriminator $discriminator on $side"
+        }
+        if (side == Side.SERVER) {
+            check(ServerPacketPolicies.byDiscriminator(discriminator) != null) {
+                "server packet $discriminator has no security policy"
+            }
+        }
         channel.registerMessage(handler, messageType, discriminator, side)
     }
 

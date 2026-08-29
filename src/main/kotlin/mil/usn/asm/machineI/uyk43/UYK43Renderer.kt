@@ -7,7 +7,7 @@ import net.minecraft.tileentity.TileEntity
 
 @SideOnly(Side.CLIENT)
 class UYK43Renderer : TileEntitySpecialRenderer() {
-    // TODO: implement IParallelModelLoad
+    // The block uses render type 0 as a visible fallback until MQO loading returns.
     private val model = UYK43Model()
 
     override fun renderTileEntityAt(tile: TileEntity?, x: Double, y: Double, z: Double, partialTicks: Float) {

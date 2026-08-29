@@ -19,6 +19,7 @@ import mil.usn.asm.vector.Vec3I
 import net.minecraft.entity.player.EntityPlayerMP
 import java.lang.ref.ReferenceQueue
 import java.lang.ref.WeakReference
+import java.util.concurrent.CopyOnWriteArrayList
 
 class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<ServerRadarEntityData> {
 
@@ -38,7 +39,7 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
     lateinit var tileCD: TileUYK43_CD
         internal set
 
-    val shareRequestedPlayers: MutableList<EntityPlayerMP> = ArrayList()
+    val shareRequestedPlayers = CopyOnWriteArrayList<EntityPlayerMP>()
 
     private val entityByEntityId = HashMap<Int, SingleServerRadarEntityData>(IEntityRadarAccess.EXPECTED_TRACKED_ENTITIES)
     private val entityByTrackNo = HashMap<Int, ServerRadarEntityData>(IEntityRadarAccess.EXPECTED_TRACKED_ENTITIES)
@@ -71,6 +72,11 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
 
     @Deprecated(message = "don't call this", level = DeprecationLevel.ERROR)
     fun clearNowRadarData() {
+        clearRadarData()
+    }
+
+    /** Clears the authoritative radar picture; callers must already be on the server thread. */
+    fun clearRadarData() {
         entityByEntityId.clear()
         entityByTrackNo.clear()
         entityBasicInfoByEntityId.clear()
@@ -82,13 +88,14 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
         get() = shareRequestedPlayers.toSet()
 
     fun radarDataRequestShare(playerMP: EntityPlayerMP) {
-        shareRequestedPlayers.add(playerMP)
+        if (shareRequestedPlayers.addIfAbsent(playerMP)) {
+            sendRadarDataNewMessageTo(playerMP)
+        }
     }
 
     fun radarDataRequestShare(playerMPs: Collection<EntityPlayerMP>) {
         for (playerMP in playerMPs) {
-            shareRequestedPlayers.add(playerMP)
-            sendRadarDataNewMessageTo(playerMP)
+            radarDataRequestShare(playerMP)
         }
     }
 
@@ -203,7 +210,8 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
 
     companion object EventHandler {
         private val queue = ReferenceQueue<ServerEntityRadarAccess>()
-        private val references = ArrayList<WeakReference<ServerEntityRadarAccess>>()
+        /** Written by Tile construction and the cleaner thread, read by FML's logout thread. */
+        private val references = CopyOnWriteArrayList<WeakReference<ServerEntityRadarAccess>>()
 
         init {
             ReferenceThread.start()
@@ -211,13 +219,12 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
 
         @SubscribeEvent
         fun onPlayerLoggedOut(event: PlayerLoggedOutEvent) {
-            val iterator = references.iterator()
-            while (iterator.hasNext()) {
-                val access = iterator.next().get()
+            for (reference in references) {
+                val access = reference.get()
                 if (access != null) {
                     access.shareRequestedPlayers.removeAll { it.entityId == event.player.entityId }
                 } else {
-                    iterator.remove()
+                    references.remove(reference)
                 }
             }
         }

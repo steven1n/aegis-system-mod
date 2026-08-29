@@ -16,6 +16,7 @@ import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
 import mil.usn.asm.radar.spy1d_V6.SPY1DV6Renderer
 import mil.usn.asm.radar.spy1d_V6.TileSPY1DV6
 import mil.usn.asm.radarEntity.client.ClientEntityRadarAccess
+import net.minecraft.world.World
 
 class ASMClientProxy : ASMProxy() {
     val radarData = ClientEntityRadarAccess()
@@ -31,5 +32,9 @@ class ASMClientProxy : ASMProxy() {
         ClientRegistry.bindTileEntitySpecialRenderer(TileSPS49::class.java, SPS49Renderer())
         ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV5::class.java, SPY1DV5Renderer())
         ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV6::class.java, SPY1DV6Renderer())
+    }
+
+    override fun onWorldUnload(world: World) {
+        if (world.isRemote) radarData.reset()
     }
 }

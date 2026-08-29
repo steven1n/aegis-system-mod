@@ -4,8 +4,11 @@ import cpw.mods.fml.common.network.simpleimpl.IMessage
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler
 import cpw.mods.fml.common.network.simpleimpl.MessageContext
 import io.netty.buffer.ByteBuf
+import mil.usn.asm.TickEventManager
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.UYK43Type
+import mil.usn.asm.network.ServerPacketGuard
+import mil.usn.asm.network.ServerTileAction
 import mil.usn.asm.network.TileEntityMessage
 import mil.usn.asm.tileentity.sendToLoadingPlayers
 import cpw.mods.fml.relauncher.Side
@@ -33,12 +36,21 @@ class UYKModeSetMessage : TileEntityMessage {
 
     companion object : IMessageHandler<UYKModeSetMessage, IMessage> {
         override fun onMessage(message: UYKModeSetMessage, ctx: MessageContext): IMessage? {
-            val tile = message.getTileEntity(ctx)
-            if (tile is TileUYK43) {
-                if (ctx.side == Side.SERVER) {
+            if (ctx.side == Side.SERVER) {
+                val player = ctx.serverHandler.playerEntity
+                TickEventManager.onServerTick {
+                    if (!ServerPacketGuard.canMutateTile(player, message, ServerTileAction.MODE_CHANGE)) {
+                        return@onServerTick
+                    }
+                    val tile = message.getTileEntity(ctx) as? TileUYK43 ?: return@onServerTick
                     tile.sendToLoadingPlayers(message)
+                    tile.mode = message.mode
                 }
-                tile.mode = message.mode
+            } else if (ctx.side == Side.CLIENT) {
+                TickEventManager.onClientTick {
+                    val tile = message.getTileEntity(ctx) as? TileUYK43 ?: return@onClientTick
+                    tile.mode = message.mode
+                }
             }
             return null
         }

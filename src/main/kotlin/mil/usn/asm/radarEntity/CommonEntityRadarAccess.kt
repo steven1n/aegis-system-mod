@@ -60,9 +60,16 @@ abstract class CommonEntityRadarAccess {
     /** 从线格式整体重建（客户端收到全量包时用）。 */
     protected fun setDebugPoints(debugPoints: List<DebugPointData>) {
         debugPointMap.clear()
+        debugPointUpdates.clear()
         for (debugPoint in debugPoints) {
             debugPointMap[debugPoint.id] = DebugPointInfo(this, debugPoint)
         }
+    }
+
+    /** Drop both the current points and pending deltas when changing worlds. */
+    protected fun clearDebugPoints() {
+        debugPointMap.clear()
+        debugPointUpdates.clear()
     }
 
     /** 标脏的调试点 → 其当前快照；已被删除的映射为 null。 */

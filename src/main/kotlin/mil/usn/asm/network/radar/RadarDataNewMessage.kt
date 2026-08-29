@@ -5,17 +5,20 @@ import mil.usn.asm.AegisSystemMod
 import cpw.mods.fml.common.network.simpleimpl.IMessage
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler
 import cpw.mods.fml.common.network.simpleimpl.MessageContext
+import cpw.mods.fml.relauncher.Side
 import io.netty.buffer.ByteBuf
+import mil.usn.asm.TickEventManager
+import mil.usn.asm.network.NetworkPayloadLimits
+import mil.usn.asm.network.checkedNetworkCount
+import mil.usn.asm.network.readBoundedGzip
+import mil.usn.asm.network.requireFullyConsumed
 import mil.usn.asm.radarEntity.client.ClientRadarEntityData
 import mil.usn.asm.radarEntity.debugPoint.DebugPointData
 import mil.usn.asm.radarEntity.debugPoint.DebugPointInfo
 import mil.usn.asm.radarEntity.server.ServerRadarEntityData
 import mil.usn.asm.vector.Vec3I
-import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
-import java.io.DataInputStream
 import java.io.DataOutputStream
-import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
 class RadarDataNewMessage : IMessage {
@@ -31,26 +34,36 @@ class RadarDataNewMessage : IMessage {
     }
 
     override fun fromBytes(buf: ByteBuf) {
-        val bytes = buf.readBytes(buf.readableBytes()).array()
-        DataInputStream(GZIPInputStream(ByteArrayInputStream(bytes))).use { dis ->
-            val size = dis.readInt()
+        buf.readBoundedGzip().use { dis ->
+            val size = checkedNetworkCount(
+                dis.readInt(),
+                NetworkPayloadLimits.MAX_RADAR_ENTITIES,
+                "radar entity",
+            )
             val list = mutableListOf<ClientRadarEntityData>()
             for (i in 0 until size) {
                 list.add(ClientRadarEntityData.readData(dis))
             }
             entityList = list
             
-            val dpSize = dis.readInt()
+            val dpSize = checkedNetworkCount(
+                dis.readInt(),
+                NetworkPayloadLimits.MAX_DEBUG_POINTS,
+                "debug point",
+            )
             val dpList = mutableListOf<DebugPointData>()
             for (i in 0 until dpSize) {
                 dpList.add(DebugPointData.readData(dis))
             }
             debugPoints = dpList
             radarSearchPosition = Vec3I(dis.readInt(), dis.readInt(), dis.readInt())
+            dis.requireFullyConsumed()
         }
     }
 
     override fun toBytes(buf: ByteBuf) {
+        require(entityList.size <= NetworkPayloadLimits.MAX_RADAR_ENTITIES)
+        require(debugPoints.size <= NetworkPayloadLimits.MAX_DEBUG_POINTS)
         val baos = ByteArrayOutputStream()
         DataOutputStream(GZIPOutputStream(baos)).use { dos ->
             dos.writeInt(entityList.size)
@@ -63,15 +76,22 @@ class RadarDataNewMessage : IMessage {
             dos.writeInt(radarSearchPosition.y)
             dos.writeInt(radarSearchPosition.z)
         }
-        buf.writeBytes(baos.toByteArray())
+        val compressed = baos.toByteArray()
+        require(compressed.size <= NetworkPayloadLimits.MAX_COMPRESSED_RADAR_BYTES)
+        buf.writeBytes(compressed)
     }
 
     companion object : IMessageHandler<RadarDataNewMessage, IMessage> {
         override fun onMessage(message: RadarDataNewMessage, ctx: MessageContext): IMessage? {
-            val proxy = AegisSystemMod.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return null
-            val radarData = proxy.radarData
-            
-            radarData.onRadarDataNewMessage(message.entityList, message.debugPoints, message.radarSearchPosition)
+            if (ctx.side != Side.CLIENT) return null
+            TickEventManager.onClientTick {
+                val proxy = AegisSystemMod.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return@onClientTick
+                proxy.radarData.onRadarDataNewMessage(
+                    message.entityList,
+                    message.debugPoints,
+                    message.radarSearchPosition,
+                )
+            }
             return null
         }
     }

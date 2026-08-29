@@ -3,8 +3,10 @@ package mil.usn.asm.network.tileSync
 import cpw.mods.fml.common.network.simpleimpl.IMessage
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler
 import cpw.mods.fml.common.network.simpleimpl.MessageContext
+import cpw.mods.fml.relauncher.Side
 import io.netty.buffer.ByteBuf
 import mil.usn.asm.Logger
+import mil.usn.asm.TickEventManager
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.network.TileEntityMessage
 
@@ -26,13 +28,16 @@ class RadarEnabledMessage : TileEntityMessage {
 
     companion object : IMessageHandler<RadarEnabledMessage, IMessage> {
         override fun onMessage(message: RadarEnabledMessage, ctx: MessageContext): IMessage? {
-            val tile = message.getTileEntity(ctx) as? TileUYK43_CD
-            if (tile != null) {
-                tile._radarEnabledCli = message.radarEnabled
-                tile.updateLI = true
-                tile.markDirty()
-            } else {
-                Logger.error("RadarEnabledMessage: ${message.pos} is not TileCD")
+            if (ctx.side != Side.CLIENT) return null
+            TickEventManager.onClientTick {
+                val tile = message.getTileEntity(ctx) as? TileUYK43_CD
+                if (tile != null) {
+                    tile._radarEnabledCli = message.radarEnabled
+                    tile.updateLI = true
+                    tile.markDirty()
+                } else {
+                    Logger.error("RadarEnabledMessage: ${message.pos} is not TileCD")
+                }
             }
             return null
         }

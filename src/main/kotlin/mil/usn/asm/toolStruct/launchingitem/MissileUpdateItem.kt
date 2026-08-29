@@ -2,6 +2,7 @@ package mil.usn.asm.toolStruct.launchingitem
 
 import mil.usn.asm.vector.Vec3D
 import mil.usn.asm.missile.entity.EntityMissile
+import mil.usn.asm.radarEntity.server.ServerRadarEntityData
 
 /**
  * The real-time physical flight state of one *currently airborne* missile —
@@ -17,6 +18,8 @@ import mil.usn.asm.missile.entity.EntityMissile
 class MissileUpdateItem(
     var targetPos: Vec3D,
     val missile: EntityMissile? = null,
+    /** Authoritative moving radar track; null for a fixed XYZ target. */
+    var trackedTarget: ServerRadarEntityData? = null,
 ) : Comparable<MissileUpdateItem> {
 
     /** Guidance-update interval in ticks; shrinks as the missile nears impact (see [tightenIntervalIfClose]). */

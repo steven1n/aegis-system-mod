@@ -7,6 +7,6 @@ class OPS20Renderer : TileEntitySpecialRenderer() {
     private val model = OPS20Model()
     
     override fun renderTileEntityAt(tile: TileEntity, x: Double, y: Double, z: Double, f: Float) {
-        // Render logic to be done later
+        // BlockOPS20 currently provides the visible textured fallback.
     }
 }

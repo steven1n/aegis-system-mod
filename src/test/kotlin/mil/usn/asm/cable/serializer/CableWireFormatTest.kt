@@ -133,4 +133,35 @@ class CableWireFormatTest {
 
         assertContentEquals(multiChunkPayload, assertNotNull(result))
     }
+
+    @Test
+    fun `world reset discards incomplete legacy chunks before packet ids are reused`() {
+        val accumulator = ChunkedPacketAccumulator()
+        val staleChunks = CableWireFormat.encode(multiChunkPayload)
+        assertTrue(staleChunks.size > 1)
+        assertEquals(null, accumulator.receive(77, staleChunks.first()))
+
+        accumulator.clear()
+
+        val freshPayload = "fresh world".toByteArray()
+        val freshChunks = CableWireFormat.encode(freshPayload)
+        assertEquals(1, freshChunks.size)
+        assertContentEquals(freshPayload, accumulator.receive(77.inv(), freshChunks.single()))
+    }
+
+    @Test
+    fun `world reset also discards indexed partial packets`() {
+        val accumulator = ChunkedPacketAccumulator()
+        val staleChunks = CableWireFormat.encode(multiChunkPayload)
+        assertEquals(null, accumulator.receive(12, 0, staleChunks.size, staleChunks.first()))
+
+        accumulator.clear()
+
+        val freshPayload = "indexed fresh world".toByteArray()
+        val freshChunks = CableWireFormat.encode(freshPayload)
+        assertContentEquals(
+            freshPayload,
+            accumulator.receive(12, 0, freshChunks.size, freshChunks.single()),
+        )
+    }
 }

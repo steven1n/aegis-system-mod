@@ -3,6 +3,7 @@ package mil.usn.asm.machineI.uyk43
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import mil.usn.asm.enums.RadarType
 import mil.usn.asm.datalink.Link11Mode
+import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
 import mil.usn.asm.network.tileSync.UYKModeSetMessage
 import mil.usn.asm.radar.ops20.TileOPS20
@@ -13,6 +14,7 @@ import mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem
 import mil.usn.asm.vector.Vec3D
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.nbt.NBTTagCompound
+import net.minecraft.tileentity.TileEntity
 import io.netty.buffer.Unpooled
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -53,6 +55,24 @@ class UYK43Test {
             decoded.readFromNBT(encoded)
             assertEquals(mode, decoded.mode)
         }
+    }
+
+    @Test
+    fun `legacy base tile NBT materializes the selected concrete subtype`() {
+        val encoded = NBTTagCompound().apply {
+            setInteger("x", 14)
+            setInteger("y", 65)
+            setInteger("z", -22)
+            setInteger("mode", UYK43Type.CD.ordinal)
+        }
+        val legacyBase = TileUYK43()
+
+        legacyBase.readFromNBT(encoded)
+        val restored = legacyBase.createPendingModeReplacement()
+
+        assertInstanceOf(TileUYK43_CD::class.java, restored)
+        assertEquals(UYK43Type.CD, restored?.mode)
+        assertEquals(Vec3I(14, 65, -22), restored?.pos)
     }
 
     @Test
@@ -181,5 +201,44 @@ class UYK43Test {
 
         assertEquals(Link11Mode.Single, cd.link11mode)
         assertEquals(0, cd.link11ChannelNum)
+    }
+
+    @Test
+    fun `CD NBT round trip preserves operating and data link state`() {
+        TileEntity.addMapping(TileUYK43_CD::class.java, "test:TileUYK43_CD")
+        val source = TileUYK43_CD().apply {
+            operatingMode = OperatingMode.FullAuto
+            link11mode = Link11Mode.Open
+            link11ChannelNum = 37
+            actsMode = ActsMode.ACTS
+        }
+        val encoded = NBTTagCompound()
+        source.writeToNBT(encoded)
+
+        val restored = TileUYK43_CD()
+        restored.readFromNBT(encoded)
+
+        assertEquals(OperatingMode.FullAuto, restored.operatingMode)
+        assertEquals(Link11Mode.Open, restored.link11mode)
+        assertEquals(37, restored.link11ChannelNum)
+        assertEquals(ActsMode.ACTS, restored.actsMode)
+    }
+
+    @Test
+    fun `CD invalid NBT state uses safe defaults`() {
+        val encoded = NBTTagCompound().apply {
+            setInteger("NetMode", Int.MAX_VALUE)
+            setInteger("NetChannelNum", -9)
+            setInteger("operatingMode", Int.MAX_VALUE)
+            setInteger("actsMode", Int.MAX_VALUE)
+        }
+        val restored = TileUYK43_CD()
+
+        restored.readFromNBT(encoded)
+
+        assertEquals(OperatingMode.HalfAuto, restored.operatingMode)
+        assertEquals(Link11Mode.Single, restored.link11mode)
+        assertEquals(0, restored.link11ChannelNum)
+        assertEquals(ActsMode.Normal, restored.actsMode)
     }
 }

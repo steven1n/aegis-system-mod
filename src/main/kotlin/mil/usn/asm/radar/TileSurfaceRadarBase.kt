@@ -21,16 +21,14 @@ abstract class TileSurfaceRadarBase : RotateModelTile(), CableDevice, IPowerCont
 
     override val portContainer: PortsContainer<TileSurfaceRadarBase> = PortsContainer(this)
     
-    val uykPort: MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar> by lazy {
-        val p = MasterPort(
+    /** Fixed wire-format ports must exist before the first Packet 96 snapshot is decoded. */
+    val uykPort: MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar> =
+        MasterPort(
             this,
             listOf(TileUYK44SurfaceRadar::class.java),
             SignalKind.White,
             { it.surfaceRadarPort },
-        )
-        portContainer.registerMaster(p)
-        p
-    }
+        ).also(portContainer::registerMaster)
 
     abstract val radarType: RadarType
 
@@ -62,7 +60,7 @@ abstract class TileSurfaceRadarBase : RotateModelTile(), CableDevice, IPowerCont
         TickEventManager.registerCableTickUpdate(this)
         TickEventManager.setUpdate()
         if (this.worldObj?.isRemote == true) {
-            // PacketHandlerASM.sendPacketServer(RPowerMessage(this))
+            PacketHandlerASM.sendPacketServer(RPowerMessage(this))
         }
         super.validate()
     }
