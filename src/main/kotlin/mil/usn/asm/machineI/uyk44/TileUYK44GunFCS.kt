@@ -8,6 +8,11 @@ import mil.usn.asm.machineO.spq_9.TileSPQ9
 import mil.usn.asm.weapon.TileNavalGun
 import mil.usn.asm.TickEventManager
 
+/**
+ * UYK-44 型舰炮火控系统计算机（Gun Fire Control System）。
+ * 作为中间件，动态读取下挂舰炮(TileNavalGun)的通信协议与火控需求型号（FCSType），
+ * 自动在 FCS（火控雷达）与 SPQ-9（海面追踪雷达）端口之间进行状态与数据的路由切换。
+ */
 class TileUYK44GunFCS : TileUYK44(UYK44Type.GunFCS) {
     override val info = CableConnectableInfo(setOf())
 

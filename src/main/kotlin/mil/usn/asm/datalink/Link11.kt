@@ -3,6 +3,12 @@ package mil.usn.asm.datalink
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 
+/**
+ * Link-11 战术数据链全局控制器。
+ * 用于实现同一个频段/信道内的所有 CD 控制台的雷达视野共享。
+ * 当多台终端加入同一信道时，后续加入的终端会直接复用 masterCD 的雷达追踪器引用（EntityRadar），
+ * 从而实现全网目标数据的“有机融合”与无缝分发。
+ */
 class Link11Channel(val masterCD: TileUYK43_CD) {
     val participated = mutableListOf<TileUYK43_CD>()
     val participatedSize: Int get() = participated.size

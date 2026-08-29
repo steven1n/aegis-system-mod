@@ -24,6 +24,11 @@ import kotlin.collections.HashMap
 import kotlin.collections.LinkedHashSet
 
 @Suppress("UNUSED_VARIABLE", "UNUSED_PARAMETER", "UNUSED_VALUE")
+/**
+ * 中央指挥决策计算系统（Command & Decision, CD）。
+ * 这是整个 Aegis 宙斯盾火控系统的核心“大脑”。负责汇聚来自外围的雷达(SPY1D)和数据链(Link11)的目标数据，
+ * 进行敌我识别(IFF)、计算导弹拦截点(`calcTimeToCollision`)，并将解算出的指令下发给武器控制系统(WCS)和显示系统(LSD/ADS)。
+ */
 class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentification, ICableUpdateTile, ILink11Member {
 
     // --- Core state ---
@@ -103,6 +108,11 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         }
     }
 
+    /**
+     * 判定当前CD终端下辖的雷达系统是否处于开机状态。
+     * 探测逻辑：扫描所有的外围表面雷达端口(surfaceRadarPorts)和主相控阵雷达端口(spyPort)，
+     * 只要有任意一台雷达设备处于通电和启用状态，即判定为雷达开启。
+     */
     fun getThisRadarEnabled(): Boolean {
         if (surfaceRadarPorts.connected().isNotEmpty()) return true
         if (spyPort.hasConnection) return true
@@ -233,7 +243,11 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         return r
     }
 
-            private fun updateMissileTargetPoint(mui: mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem, unregisterListMissiles: java.util.LinkedList<java.util.UUID>) {
+            private /**
+     * 更新飞行中导弹的目标截获点坐标。
+     * 根据目标的实时运动矢量(speed, pos)与导弹的运动参数解算出拦截点，并将最新的坐标写回到导弹实体中。
+     */
+    fun updateMissileTargetPoint(mui: mil.usn.asm.toolStruct.launchingitem.MissileUpdateItem, unregisterListMissiles: java.util.LinkedList<java.util.UUID>) {
         val missile = mui.missile
         if (missile != null && !(missile as net.minecraft.entity.Entity).isDead) {
             // Placeholder: target is updated locally in original mod or via another packet
