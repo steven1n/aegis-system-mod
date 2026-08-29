@@ -50,7 +50,7 @@ class BlockOPS28 : BlockContainer(Material.iron), ICableConnectableBlock {
     override fun isOpaqueCube(): Boolean = false
     override fun renderAsNormalBlock(): Boolean = false
     override fun createNewTileEntity(world: World, metadata: Int): TileEntity = TileOPS28()
-    override fun getRenderType(): Int = 0
+    override fun getRenderType(): Int = -1
 
     companion object {
         val INSTANCE = BlockOPS28()

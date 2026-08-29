@@ -75,6 +75,6 @@ class UYK44Test {
         val block = BlockUYK44
         assertFalse(block.renderAsNormalBlock(), "Should not render as normal block")
         assertFalse(block.isOpaqueCube(), "Should not be opaque")
-        assertEquals(0, block.getRenderType(), "Textured fallback must remain visible until the custom model is restored")
+        assertEquals(-1, block.getRenderType(), "UYK44 is rendered by its registered TESR model")
     }
 }

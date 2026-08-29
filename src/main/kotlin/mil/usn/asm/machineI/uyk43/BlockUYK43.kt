@@ -70,6 +70,6 @@ object BlockUYK43 : BlockContainer(Material.iron), ICableConnectableBlock {
     
     override fun renderAsNormalBlock(): Boolean = false
     override fun isOpaqueCube(): Boolean = false
-    /** Visible textured fallback until the original MQO model loader is restored. */
-    override fun getRenderType(): Int = 0
+    /** Rendered exclusively by [UYK43Renderer]. */
+    override fun getRenderType(): Int = -1
 }

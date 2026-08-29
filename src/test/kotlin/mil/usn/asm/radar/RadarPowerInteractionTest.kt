@@ -38,7 +38,7 @@ class RadarPowerInteractionTest {
     }
 
     @Test
-    fun `all P0 terminals and radars have a visible fallback render type`() {
+    fun `all P0 terminals and radars use their registered TESR model`() {
         val renderTypes = listOf(
             BlockUYK43.getRenderType(),
             BlockUYK44.getRenderType(),
@@ -50,6 +50,6 @@ class RadarPowerInteractionTest {
             BlockSPY1DV6.INSTANCE.getRenderType(),
         )
 
-        assertTrue(renderTypes.all { it == 0 })
+        assertTrue(renderTypes.all { it == -1 })
     }
 }

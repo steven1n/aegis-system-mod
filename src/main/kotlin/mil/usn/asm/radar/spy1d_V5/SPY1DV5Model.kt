@@ -1,15 +1,13 @@
 package mil.usn.asm.radar.spy1d_V5
 
-import net.minecraft.client.model.ModelBase
-import net.minecraft.client.model.ModelRenderer
-import net.minecraft.entity.Entity
+import mil.usn.asm.AegisSystemMod.DOMAIN
+import mil.usn.asm.modelLoader.DirectionModelParallelLoad
+import mil.usn.asm.modelLoader.MetasequoiaObject
+import net.minecraft.util.ResourceLocation
 
-class SPY1DV5Model : ModelBase() {
-    val box = ModelRenderer(this, 0, 0).apply {
-        addBox(-8f, -8f, -8f, 16, 16, 16)
-    }
-
-    override fun render(entity: Entity?, f: Float, f1: Float, f2: Float, f3: Float, f4: Float, f5: Float) {
-        box.render(f5)
-    }
+class SPY1DV5Model : DirectionModelParallelLoad<TileSPY1DV5>(
+    ResourceLocation(DOMAIN, "models/spy_1d_v_5block.mqo"),
+    ResourceLocation(DOMAIN, "textures/models/wgb.png"),
+) {
+    override fun renderModel(tile: TileSPY1DV5, model: MetasequoiaObject, partialTicks: Float) = model.renderAll()
 }

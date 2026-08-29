@@ -1,15 +1,13 @@
 package mil.usn.asm.radar.ops20
 
-import net.minecraft.client.model.ModelBase
-import net.minecraft.client.model.ModelRenderer
-import net.minecraft.entity.Entity
+import mil.usn.asm.AegisSystemMod.DOMAIN
+import mil.usn.asm.modelLoader.DirectionModelParallelLoad
+import mil.usn.asm.modelLoader.MetasequoiaObject
+import net.minecraft.util.ResourceLocation
 
-class OPS20Model : ModelBase() {
-    val box = ModelRenderer(this, 0, 0).apply {
-        addBox(-8f, -8f, -8f, 16, 16, 16)
-    }
-
-    override fun render(entity: Entity?, f: Float, f1: Float, f2: Float, f3: Float, f4: Float, f5: Float) {
-        box.render(f5)
-    }
+class OPS20Model : DirectionModelParallelLoad<TileOPS20>(
+    ResourceLocation(DOMAIN, "models/ops_20.mqo"),
+    ResourceLocation(DOMAIN, "textures/models/wgb.png"),
+) {
+    override fun renderModel(tile: TileOPS20, model: MetasequoiaObject, partialTicks: Float) = model.renderAll()
 }

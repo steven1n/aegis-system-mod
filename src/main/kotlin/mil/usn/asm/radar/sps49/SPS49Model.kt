@@ -1,15 +1,19 @@
 package mil.usn.asm.radar.sps49
 
-import net.minecraft.client.model.ModelBase
-import net.minecraft.client.model.ModelRenderer
-import net.minecraft.entity.Entity
+import mil.usn.asm.AegisSystemMod.DOMAIN
+import mil.usn.asm.modelLoader.DirectionModelParallelLoad
+import mil.usn.asm.modelLoader.MetasequoiaObject
+import net.minecraft.util.ResourceLocation
+import org.lwjgl.opengl.GL11
 
-class SPS49Model : ModelBase() {
-    val box = ModelRenderer(this, 0, 0).apply {
-        addBox(-8f, -8f, -8f, 16, 16, 16)
-    }
-
-    override fun render(entity: Entity?, f: Float, f1: Float, f2: Float, f3: Float, f4: Float, f5: Float) {
-        box.render(f5)
+class SPS49Model : DirectionModelParallelLoad<TileSPS49>(
+    ResourceLocation(DOMAIN, "models/an_sps_49.mqo"),
+    ResourceLocation(DOMAIN, "textures/models/wgb.png"),
+) {
+    override fun renderModel(tile: TileSPS49, model: MetasequoiaObject, partialTicks: Float) {
+        GL11.glScalef(0.42f, 0.42f, 0.42f)
+        model.renderOnly("obj1")
+        GL11.glRotatef(tile.angle, 0f, 1f, 0f)
+        model.renderOnly("obj2", "obj3")
     }
 }

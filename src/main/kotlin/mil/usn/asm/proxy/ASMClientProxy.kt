@@ -3,6 +3,9 @@ package mil.usn.asm.proxy
 import cpw.mods.fml.client.registry.ClientRegistry
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.UYK43Renderer
+import mil.usn.asm.machineI.uyk44.TileUYK44
+import mil.usn.asm.machineI.uyk44.UYK44Renderer
+import mil.usn.asm.modelLoader.CustomModelLoader
 import mil.usn.asm.radar.ops20.OPS20Renderer
 import mil.usn.asm.radar.ops20.TileOPS20
 import mil.usn.asm.radar.ops24b.OPS24bRenderer
@@ -16,6 +19,7 @@ import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
 import mil.usn.asm.radar.spy1d_V6.SPY1DV6Renderer
 import mil.usn.asm.radar.spy1d_V6.TileSPY1DV6
 import mil.usn.asm.radarEntity.client.ClientEntityRadarAccess
+import mil.usn.asm.toolStruct.capability.IParallelModelLoad
 import net.minecraft.world.World
 
 class ASMClientProxy : ASMProxy() {
@@ -25,13 +29,30 @@ class ASMClientProxy : ASMProxy() {
     }
 
     override fun callRegisterRenderer() {
-        ClientRegistry.bindTileEntitySpecialRenderer(TileUYK43::class.java, UYK43Renderer())
-        ClientRegistry.bindTileEntitySpecialRenderer(TileOPS20::class.java, OPS20Renderer())
-        ClientRegistry.bindTileEntitySpecialRenderer(TileOPS24b::class.java, OPS24bRenderer())
-        ClientRegistry.bindTileEntitySpecialRenderer(TileOPS28::class.java, OPS28Renderer())
-        ClientRegistry.bindTileEntitySpecialRenderer(TileSPS49::class.java, SPS49Renderer())
-        ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV5::class.java, SPY1DV5Renderer())
-        ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV6::class.java, SPY1DV6Renderer())
+        CustomModelLoader.init()
+
+        val uyk43 = UYK43Renderer()
+        val uyk44 = UYK44Renderer()
+        val ops20 = OPS20Renderer()
+        val ops24b = OPS24bRenderer()
+        val ops28 = OPS28Renderer()
+        val sps49 = SPS49Renderer()
+        val spy1dV5 = SPY1DV5Renderer()
+        val spy1dV6 = SPY1DV6Renderer()
+
+        ClientRegistry.bindTileEntitySpecialRenderer(TileUYK43::class.java, uyk43)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileUYK44::class.java, uyk44)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileOPS20::class.java, ops20)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileOPS24b::class.java, ops24b)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileOPS28::class.java, ops28)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileSPS49::class.java, sps49)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV5::class.java, spy1dV5)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV6::class.java, spy1dV6)
+
+        // Parse all currently registered models during initialization so missing/corrupt resources
+        // fail once with a useful startup error. Display lists are still created on the render thread.
+        listOf<IParallelModelLoad>(uyk43, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6)
+            .forEach(IParallelModelLoad::loadModel)
     }
 
     override fun onWorldUnload(world: World) {

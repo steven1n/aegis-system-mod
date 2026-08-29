@@ -1,12 +1,13 @@
 package mil.usn.asm.radar.ops24b
 
+import mil.usn.asm.toolStruct.capability.IParallelModelLoad
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer
 import net.minecraft.tileentity.TileEntity
 
-class OPS24bRenderer : TileEntitySpecialRenderer() {
+class OPS24bRenderer : TileEntitySpecialRenderer(), IParallelModelLoad {
     private val model = OPS24bModel()
-    
-    override fun renderTileEntityAt(tile: TileEntity, x: Double, y: Double, z: Double, f: Float) {
-        // BlockOPS24b currently provides the visible textured fallback.
+    override fun loadModel() = model.loadModel()
+    override fun renderTileEntityAt(tile: TileEntity, x: Double, y: Double, z: Double, partialTicks: Float) {
+        if (tile is TileOPS24b) model.render(tile, x, y, z, partialTicks)
     }
 }
