@@ -18,7 +18,7 @@ class BlockSPY1DV5 : BlockContainer(Material.iron), ICableConnectableBlock {
     init {
         this.setCreativeTab(ModAegisSystem.ASMTabs)
         this.setBlockName("SPY1DV5")
-        this.setBlockTextureName("aegissystemmod:spy_1_d_v_5")
+        this.setBlockTextureName("asm:spy_1_d_v_5")
     }
 
     override fun getConnectableInfo(pos: Vec3I): CableConnectableInfo = CableConnectableInfo(setOf(SignalKind.White))

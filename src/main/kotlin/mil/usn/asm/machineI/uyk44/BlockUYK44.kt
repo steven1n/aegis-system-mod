@@ -22,7 +22,7 @@ object BlockUYK44 : BlockContainer(Material.iron), ICableConnectableBlock {
     init {
         setBlockName("UYK-44")
         setCreativeTab(ModAegisSystem.ASMTabs)
-        setBlockTextureName("aegissystemmod:uyk_44")
+        setBlockTextureName("asm:uyk_44")
     }
 
     override fun getConnectableInfo(pos: mil.usn.asm.vector.Vec3I): CableConnectableInfo {

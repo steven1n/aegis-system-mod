@@ -19,7 +19,7 @@ class BlockOPS24b : BlockContainer(Material.iron), ICableConnectableBlock {
     init {
         this.setCreativeTab(ModAegisSystem.ASMTabs)
         this.setBlockName("OPS24b")
-        this.setBlockTextureName("aegissystemmod:ops_24_b")
+        this.setBlockTextureName("asm:ops_24_b")
     }
 
     override fun getConnectableInfo(pos: Vec3I): CableConnectableInfo {

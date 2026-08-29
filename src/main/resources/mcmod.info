@@ -1,6 +1,6 @@
 [
   {
-    "modid": "AegisSystemMod",
+    "modid": "asm",
     "name": "Aegis System Mod",
     "description": "Extending Minecraft with Aegis System 
 Created by Minecraft Defence Force, a term for this mod. 
@@ -15,7 +15,7 @@ this mod is created with Kotlin, a programming language and library sponsored an
       "anatawa12"
     ],
     "credits": "Created by Minecraft Defence Force.",
-    "logoFile": "assets/aegissystemmod/logo.png",
+    "logoFile": "assets/asm/logo.png",
     "screenshots": [],
     "dependencies": []
   }
