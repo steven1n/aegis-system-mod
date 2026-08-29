@@ -1,16 +1,22 @@
 [
-{
-  "name": "Aegis System Mod",
-  "modid": "asm",
-  "description": "#(TODO)",
-  "version": "${version}",
-  "mcversion": "${mcversion}",
-  "url": "",
-  "updateUrl": "",
-  "authorList": [],
-  "credits": "#(TODO)",
-  "logoFile": "",
-  "screenshots": [],
-  "dependencies": []
-}
+  {
+    "modid": "AegisSystemMod",
+    "name": "Aegis System Mod",
+    "description": "Extending Minecraft with Aegis System 
+Created by Minecraft Defence Force, a term for this mod. 
+this mod is created with Kotlin, a programming language and library sponsored and developed by JetBrains licensed under Apache License 2.0",
+    "mcversion": "1.7.10",
+    "url": "http://blog.livedoor.jp/minecraft_boueibu/",
+    "updateUrl": "",
+    "authorList": [
+      "rachel",
+      "kuma",
+      "kiukiki",
+      "anatawa12"
+    ],
+    "credits": "Created by Minecraft Defence Force.",
+    "logoFile": "assets/aegissystemmod/logo.png",
+    "screenshots": [],
+    "dependencies": []
+  }
 ]

@@ -1,0 +1,74 @@
+{
+  "missilelaunch": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:launch_missile4"
+      }
+    ]
+  },
+  "missilelaunch_tctm": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:launch_missile_tctm"
+      }
+    ]
+  },
+  "ciws_start": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:ciws01"
+      }
+    ]
+  },
+  "ciws_launch": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:ciws02"
+      }
+    ]
+  },
+  "ciws_stop": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:ciws03"
+      }
+    ]
+  },
+  "oto_launch": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:127mm_1"
+      }
+    ]
+  },
+  "oto_reload": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:127mm_2"
+      }
+    ]
+  },
+  "oto_emission0": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:127mm_3"
+      }
+    ]
+  },
+  "oto_emission1": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "aegissystemmod:127mm_4"
+      }
+    ]
+  }
+}

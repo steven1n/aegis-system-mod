@@ -1,0 +1,76 @@
+﻿# suppress inspection "UnusedProperty" for whole file
+itemGroup.aegissystemmodtab=イージスシステムMOD
+
+
+tile.Cable.0.name=白色ケーブル
+tile.Cable.1.name=灰色ケーブル
+tile.Cable.2.name=黒色ケーブル
+
+entity.AegisSystemMod.Seat.name=Seat
+
+tile.ClearBoard.name=クリアボード
+tile.electric.name=コントローラー
+tile.fire.name=射撃管制コントローラー
+
+tile.UYK-43.name=UYK-43
+tile.UYK-44.name=UYK-44
+
+tile.BMD_L.name=BMD_L
+tile.BMD_R.name=BMD_R
+tile.FCS-2.name=FCS-2
+tile.FCS-2-31.name=FCS-2-31
+tile.NOLQ-2,ECM.name=NOLQ-2,ECM
+tile.Nora-1.name=NORA-1
+tile.NORQ-1.name=NORQ-1
+tile.ORQ1.name=ORQ-1
+tile.SPG-62.name=SPG-62
+tile.SPQ-9.name=AN/SPQ-9
+tile.STR-antenna.name=STR-antenna
+tile.TACAN.name=TACAN
+tile.USC-42.name=USC-42
+
+tile.Computer.name=RadarComputer
+tile.OPS20.name=OPS-20
+tile.OPS24B.name=OPS-24B
+tile.OPS28.name=OPS-28
+tile.SPS49.name=AN-SPS-49
+tile.RadarGui.name=レーダーモニター
+tile.SPY-1D(V)5.name=SPY-1D(V)5
+tile.SPY-1D(V)6.name=SPY-1D(V)6
+
+tile.CIWSBlock1B.name=CIWS Block1B
+tile.Mk.137 ChaffLauncher.name=Mk.137 ChaffLauncher
+tile.Mk.141.name=Mk.141 HarponMissileLauncher
+tile.OtoMelara127mmGun.name=OtoMelara127mm gun
+tile.Mk45_5inchGun_Mod2.name=Mk45 5inch gun mod 2
+tile.Mk45_5inchGun_Mod4.name=Mk45 5inch gun mod 4
+tile.Mk.158VLS.name=Mk.158VLS
+tile.Mk.159VLS.name=Mk.159VLS
+
+
+item.Item_Used_Canister13.name=Used Mk.13 canister
+item.Item_Used_Canister14.name=Used Mk.14 canister
+item.Item_Used_Canister15.name=Used Mk.15 canister
+item.Item_Used_Canister25.name=Used Mk.25 canister
+item.Item_Used_Canister214.name=Used Mk.214 canister
+item.Item_Used_Canister21.name=Used Mk.21 canister
+item.Item_SM-2.name=Mk.13 canister with SM-2
+item.Item_TcTM.name=Mk.14 canister with TcTM
+item.Item_ASR.name=Mk.15 canister with ASROC
+item.Item_ESSM.name=Mk.25 canister with ESSM
+item.Item_SRBOC.name=Mk.214 canister with SRBOC
+item.Item_SM-3.name=Mk.21 canister with SM-3
+item.Item_SM-2_Block4.name=Mk.13 canister with SM-2 Block4
+
+item.ItemBulletCIWS.name=Bullet of CIWS
+item.Item_Bullet_127.name=Bullet of Oto 127mm Gun
+item.Item_Bullet_5inch.name=Bullet of Mk45 5inch Gun
+
+entity.AegisSystemMod.SM-2.name=SM-2 Block3B
+
+CIWS\ remaining\ bullet=残弾数
+
+operatingMode.Manual=マニュアル
+operatingMode.HalfAuto=半自動
+operatingMode.FullAuto=全自動
+
