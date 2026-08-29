@@ -47,7 +47,7 @@ sealed class ServerRadarEntityData(
     override val trNo: Int = trNo
 
     /** 哪些雷达系统当前能看见这条航迹（按雷达方块坐标记）。 */
-    lateinit var visibleSystems: Set<Vec3I>
+    var visibleSystems: Set<Vec3I> = emptySet()
         internal set
 
     final override var status: RadarEntityStatus = RadarEntityStatus.Found

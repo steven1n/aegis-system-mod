@@ -28,7 +28,8 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
 
     internal var isUpdatedAllEntities: Boolean = true
     internal var updateI: Int = 0
-    internal var updateAllEntityListCnt: Int = ASMConfigCore.rsUptime
+    internal var updateAllEntityListCnt: Int =
+        runCatching { ASMConfigCore.rsUptime }.getOrDefault(0)
     
     internal val addedEntityList: ArrayList<ServerRadarEntityData> = ArrayList()
     internal val updateEntityList: ArrayList<ServerRadarEntityData> = ArrayList()

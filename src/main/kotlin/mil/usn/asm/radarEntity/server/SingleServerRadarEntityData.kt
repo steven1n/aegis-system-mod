@@ -1,9 +1,9 @@
 package mil.usn.asm.radarEntity.server
 
-import mil.usn.asm.CommonVars
+import mil.usn.asm.ASMConfigCore
+import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.radarEntity.ISingleRadarEntityData
 import mil.usn.asm.radarEntity.Ally
-import mil.usn.asm.radarEntity.TargetKind
 import mil.usn.asm.radarEntity.RadarEntityStatus
 import mil.usn.asm.toolStruct.EntityBasicInfo
 import mil.usn.asm.vector.Vec3D
@@ -11,12 +11,12 @@ import net.minecraft.entity.Entity
 
 class SingleServerRadarEntityData(
     val trAlly: EntityBasicInfo,
-    val rider: MutableList<EntityBasicInfo>,
+    riders: MutableList<EntityBasicInfo>,
     val entity: Entity,
     rea: ServerEntityRadarAccess,
     entityName: String = entity.commandSenderName ?: "Unknown"
 ) : ServerRadarEntityData(
-    CommonVars.getTrackNo(entityName), 
+    trAlly.trackNo,
     entityName, 
     Vec3D(entity.posX, entity.posY, entity.posZ), 
     entity.worldObj?.totalWorldTime ?: 0L, 
@@ -30,9 +30,15 @@ class SingleServerRadarEntityData(
 
     var spd: Double = 0.0
         private set
+
+    var rider: MutableList<EntityBasicInfo> = riders
+        internal set
         
     var registerComplex: ComplexServerRadarEntityData? = null
-        internal set
+        internal set(value) {
+            field = value
+            rider.forEach { it.complexTrackNo = value?.trNo }
+        }
 
     var nearEntities: Set<SingleServerRadarEntityData> = emptySet()
         internal set
@@ -46,33 +52,57 @@ class SingleServerRadarEntityData(
         }
 
     init {
+        AegisSystemMod.proxy.dataAddUPIDTr[entityID] = trAlly
+        rider.add(trAlly)
         ally = trAlly.ally
-        checkCanInComplex()
-    }
-
-    fun updateByNewValue(entity: Entity?, entityInfo: EntityBasicInfo, config: SREDUpdateConfig) {
-        if (entity != null) {
-            this.entityHeight = entity.height
-            update(Vec3D(entity.posX, entity.posY, entity.posZ), entity.worldObj.totalWorldTime, config)
-            checkCanInComplex()
+        trAlly.complexTrackNo?.let { complexTrackNo ->
+            (entityRadarAccess.getEntityDataFromTrack(complexTrackNo) as? ComplexServerRadarEntityData)
+                ?.registerEntity(this)
         }
     }
 
-    internal fun checkCanInComplex() {
-        val allSingles = entityRadarAccess.entityList.asSequence().filterIsInstance<SingleServerRadarEntityData>()
-        val threshold = 10.0 // ASMConfigCore or similar
-        val newNear = allSingles
-            .filter { it != this && !it.isRemoved }
-            .filter { (it.entityPos - this.entityPos).norm < threshold }
+    fun update(update: SingleServerRadarEntityData, radarData: ServerEntityRadarAccess) {
+        ally = update.ally
+        spd = update.spd
+        rider = update.rider
+        entityHeight = update.entityHeight
+        update.registerComplex?.let { oldComplex ->
+            (radarData.getEntityDataFromTrack(oldComplex.trNo) as? ComplexServerRadarEntityData)
+                ?.registerEntity(this)
+        }
+    }
+
+    internal fun checkCanInComplex(
+        era: ServerEntityRadarAccess,
+        firstUpdate: Boolean,
+        createComplex: (Iterable<SingleServerRadarEntityData>) -> ComplexServerRadarEntityData,
+    ) {
+        val newNear = era.entityList.asSequence()
+            .filterIsInstance<SingleServerRadarEntityData>()
+            .filter { it.status.isVisibleFromRadar }
+            .filterNot { it.trNo == trNo }
+            .filter { (entityPos - it.entityPos).norm < NEAR_DISTANCE }
             .toSet()
 
-        this.nearEntities = newNear
+        nearEntities = newNear
         for (other in newNear) {
             other.nearEntities = other.nearEntities + this
         }
+
+        if (!firstUpdate || registerComplex != null) return
+        val closest = newNear.minByOrNull { (it.entityPos - entityPos).normPow2 } ?: return
+        val complex = closest.registerComplex
+        if (complex == null) {
+            createComplex(newNear.filter { it.registerComplex == null } + this)
+        } else {
+            complex.registerEntity(this)
+        }
     }
 
-    val isRemoved: Boolean get() = this.status == RadarEntityStatus.Lost
+    val isLost: Boolean
+        get() = status == RadarEntityStatus.Lost ||
+            lostCnt >= runCatching { ASMConfigCore.rsLost }.getOrDefault(Int.MAX_VALUE)
+    val isRemoved: Boolean get() = status == RadarEntityStatus.Lost
 
     override fun onRemove() {
         super.onRemove()
@@ -80,23 +110,35 @@ class SingleServerRadarEntityData(
             other.nearEntities = other.nearEntities - this
         }
         nearEntities = emptySet()
-        registerComplex?.checkIsSpited(entityRadarAccess as ServerEntityRadarAccess)
+        registerComplex?.checkIsSpited(entityRadarAccess::createComplex)
     }
 
     override fun realEntityPos(world: net.minecraft.world.World): Vec3D {
-        return Vec3D(entity.posX, entity.posY, entity.posZ)
+        val current = world.getEntityByID(entityID)
+        return current?.let { Vec3D(it.posX, it.posY, it.posZ) } ?: entityPos
     }
 
     override fun realEntityMotion(world: net.minecraft.world.World): Vec3D {
-        return Vec3D(entity.motionX, entity.motionY, entity.motionZ)
+        val current = world.getEntityByID(entityID)
+        return current?.let { Vec3D(it.motionX, it.motionY, it.motionZ) } ?: motion
     }
 
     override fun realEntities(world: net.minecraft.world.World): List<Entity> {
-        return listOf(entity)
+        return listOfNotNull(world.getEntityByID(entityID))
     }
 
     override val representativeEntity: Entity get() = entity
 
     override fun sync(radarData: ServerEntityRadarAccess) {}
-    fun updateRiders(riders: List<mil.usn.asm.toolStruct.EntityBasicInfo>, time: Long) {}
+    fun updateRiders(riders: List<mil.usn.asm.toolStruct.EntityBasicInfo>, time: Long) {
+        if (lastUpdateTime == time) {
+            rider.addAll(riders)
+        } else {
+            rider = riders.toMutableList()
+        }
+    }
+
+    private companion object {
+        const val NEAR_DISTANCE = 5.0
+    }
 }

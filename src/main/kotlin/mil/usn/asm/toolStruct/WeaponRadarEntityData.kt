@@ -1,33 +1,29 @@
 package mil.usn.asm.toolStruct
 
 import mil.usn.asm.radarEntity.server.ServerRadarEntityData
-import mil.usn.asm.radarEntity.server.SingleServerRadarEntityData
-import mil.usn.asm.radarEntity.server.ComplexServerRadarEntityData
-import net.minecraft.entity.Entity
 
 /**
  * **三大"统一双重表示"适配器模式之三**（见 AI_ONBOARDING.md 1.5 节）。
  *
  * 目标来自雷达航迹而非直接可见实体时，武器使用此适配器统一访问目标位置信息。
- * 从 [ServerRadarEntityData] 取出代表实体列表的第一个作为委托实体。
+ * 位置、速度与状态直接读取 [ServerRadarEntityData]，不会退回可能过期的实体快照。
  */
-class WeaponRadarEntityData : WeaponEntityData {
+class WeaponRadarEntityData(baseEntity: ServerRadarEntityData) : WeaponEntityData() {
+    var baseEntity: ServerRadarEntityData = baseEntity
+        internal set
 
-    val type: Int
-    val sred: ServerRadarEntityData
+    override val posX: Double get() = baseEntity.entityX
+    override val posY: Double get() = baseEntity.entityY
+    override val posZ: Double get() = baseEntity.entityZ
+    override val height: Float get() = baseEntity.entityHeight
+    override val lastTickPosX: Double get() = baseEntity.prevTickPos.x
+    override val lastTickPosY: Double get() = baseEntity.prevTickPos.y
+    override val lastTickPosZ: Double get() = baseEntity.prevTickPos.z
+    override val prevPosX: Double get() = baseEntity.prevTickPos.x
+    override val prevPosY: Double get() = baseEntity.prevTickPos.y
+    override val prevPosZ: Double get() = baseEntity.prevTickPos.z
+    override val entityString: String get() = baseEntity.entityName
+    override val isDead: Boolean get() = baseEntity.status.isVisibleFromRadar
 
-    constructor(sred: SingleServerRadarEntityData) : super(sred.representativeEntity) {
-        this.type = 0
-        this.sred = sred
-    }
-
-    constructor(sred: ComplexServerRadarEntityData) : super(sred.representativeEntity) {
-        this.type = 1
-        this.sred = sred
-    }
-
-    constructor(sred: ServerRadarEntityData) : super(sred.representativeEntity) {
-        this.type = if (sred is ComplexServerRadarEntityData) 1 else 0
-        this.sred = sred
-    }
+    override fun canAttackWithItem(): Boolean = true
 }

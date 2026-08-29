@@ -30,7 +30,7 @@ class AngleRange(min: Double, max: Double) {
         private fun normalize(angle: Double): Double {
             var a = angle % 360.0
             if (a > 180.0) a -= 360.0
-            if (a <= -180.0) a += 360.0
+            if (a < -180.0) a += 360.0
             return a
         }
     }

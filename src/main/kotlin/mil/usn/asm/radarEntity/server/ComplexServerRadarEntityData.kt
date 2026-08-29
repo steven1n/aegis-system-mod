@@ -2,179 +2,156 @@ package mil.usn.asm.radarEntity.server
 
 import mil.usn.asm.CommonVars
 import mil.usn.asm.radarEntity.Ally
-import mil.usn.asm.radarEntity.RadarEntityStatus
 import mil.usn.asm.vector.Vec3D
+import mil.usn.asm.vector.average
 import net.minecraft.entity.Entity
+import net.minecraft.world.World
 
+/** A formation track made from connected groups of nearby single tracks. */
 class ComplexServerRadarEntityData(
-    rea: ServerEntityRadarAccess,
-    entities: Iterable<SingleServerRadarEntityData>
+    era: ServerEntityRadarAccess,
+    entities: Iterable<SingleServerRadarEntityData>,
 ) : ServerRadarEntityData(
-    CommonVars.getTrackNo("Complex"), 
-    "Complex", 
-    Vec3D(0.0, 0.0, 0.0), 
-    0L, 
-    rea
+    newComplexId(era, entities),
+    "Complex",
+    Vec3D(Double.NaN, Double.NaN, Double.NaN),
+    0L,
+    era,
 ) {
-
-    val isValidComplex = true
     private val _entityList = LinkedHashSet<SingleServerRadarEntityData>()
     val entityList: Set<SingleServerRadarEntityData> get() = _entityList
-    
-    override var entityHeight: Float = 0f
-        private set
-        
-    override var ally: Ally = Ally.Unknown
 
-    init {
-        for (e in entities) {
-            registerEntity(e)
+    override var ally: Ally = entities.groupBy { it.ally }
+        .maxByOrNull { it.value.size }
+        ?.key
+        ?: Ally.Unknown
+        set(value) {
+            _entityList.forEach { it.ally = value }
+            field = value
         }
-        updateComplexValues()
-    }
+
+    override val entityHeight: Float
+        get() {
+            if (_entityList.isEmpty()) return 0f
+            val highest = _entityList.maxOf { it.entityY + it.entityHeight }
+            val lowest = _entityList.minOf { it.entityY }
+            return (highest - lowest).toFloat()
+        }
+
+    val isValidComplex: Boolean get() = _entityList.size > 1
+    val isNotValidComplex: Boolean get() = !isValidComplex
 
     fun registerEntity(entity: SingleServerRadarEntityData) {
-        entity.registerComplex = this
+        entity.registerComplex?.takeIf { it !== this }?.unregisterEntity(entity)
         _entityList.add(entity)
-        updateComplexValues()
+        entity.registerComplex = this
+        entity.ally = ally
     }
 
-    fun removeEntity(entity: SingleServerRadarEntityData) {
-        entity.registerComplex = null
-        _entityList.remove(entity)
-        if (_entityList.size <= 1) {
-            entityRadarAccess.lostRadarEntityByTrack(trNo)
-        } else {
-            updateComplexValues()
+    fun tryRegisterEntity(entity: SingleServerRadarEntityData) {
+        if (_entityList.any { (it.entityPos - entity.entityPos).norm < NEAR_DISTANCE }) {
+            registerEntity(entity)
         }
     }
 
-    private fun updateComplexValues() {
-        if (_entityList.isEmpty()) return
-        
-        var sumX = 0.0
-        var sumY = 0.0
-        var sumZ = 0.0
-        var highest = Float.MIN_VALUE
-        var lowest = Float.MAX_VALUE
-        
-        for (e in _entityList) {
-            sumX += e.entityPos.x
-            sumY += e.entityPos.y
-            sumZ += e.entityPos.z
-            if (e.entityPos.y.toFloat() > highest) highest = e.entityPos.y.toFloat()
-            if (e.entityPos.y.toFloat() < lowest) lowest = e.entityPos.y.toFloat()
-        }
-        
-        val n = _entityList.size.toDouble()
-        val avgPos = Vec3D(sumX / n, sumY / n, sumZ / n)
-        this.entityHeight = highest - lowest
-        // Assume update uses current time from world
-        update(avgPos, 0L, SREDUpdateConfig.default) 
+    fun unregisterEntity(entity: SingleServerRadarEntityData) {
+        if (_entityList.remove(entity)) entity.registerComplex = null
     }
 
-    val isRemoved: Boolean get() = this.status == RadarEntityStatus.Lost
+    fun unregisterAllEntity() {
+        val iterator = _entityList.iterator()
+        while (iterator.hasNext()) {
+            val entity = iterator.next()
+            iterator.remove()
+            entity.registerComplex = null
+        }
+    }
 
-    fun checkIsSpited(rea: ServerEntityRadarAccess) {
-        val entitySet = _entityList.toMutableSet()
-        entitySet.removeIf { it.isRemoved }
-        
-        val sets = mutableSetOf<Set<SingleServerRadarEntityData>>()
-        
-        while (entitySet.isNotEmpty()) {
-            val first = entitySet.first()
+    fun update(worldTime: Long, config: SREDUpdateConfig) {
+        update(_entityList.map { it.entityPos }.average(), worldTime, config)
+        visibleSystems = _entityList.flatMapTo(LinkedHashSet()) { it.visibleSystems }
+    }
+
+    /** Rebuild connected components after members move apart. */
+    fun checkIsSpited(createComplex: (Iterable<SingleServerRadarEntityData>) -> ComplexServerRadarEntityData) {
+        val remaining = _entityList
+            .filter { !it.isLost && it.status.isVisibleFromRadar }
+            .toMutableSet()
+        val groups = ArrayList<Set<SingleServerRadarEntityData>>()
+
+        while (remaining.isNotEmpty()) {
             val group = LinkedHashSet<SingleServerRadarEntityData>()
-            val queue = mutableListOf(first)
-            
+            val queue = ArrayDeque<SingleServerRadarEntityData>()
+            queue.add(remaining.first())
             while (queue.isNotEmpty()) {
-                val current = queue.removeAt(0)
-                if (group.add(current)) {
-                    entitySet.remove(current)
-                    for (near in current.nearEntities) {
-                        if (near in entitySet && near !in queue) {
-                            queue.add(near)
-                        }
-                    }
-                }
+                val current = queue.removeFirst()
+                if (!remaining.remove(current) || !group.add(current)) continue
+                current.nearEntities
+                    .filter { it in remaining }
+                    .forEach(queue::addLast)
             }
-            sets.add(group)
+            if (group.isNotEmpty()) groups.add(group)
         }
-        
-        val sortedSets = sets.sortedByDescending { it.size }
-        if (sortedSets.isEmpty()) {
-            rea.lostRadarEntityByTrack(trNo)
+
+        if (groups.isEmpty()) {
+            unregisterAllEntity()
             return
         }
-        
-        val largest = sortedSets[0]
-        _entityList.clear()
-        _entityList.addAll(largest)
-        
-        if (_entityList.size <= 1) {
-            for (e in _entityList) {
-                e.registerComplex = null
-            }
-            rea.lostRadarEntityByTrack(trNo)
-        } else {
-            updateComplexValues()
-        }
-        
-        for (i in 1 until sortedSets.size) {
-            val group = sortedSets[i]
-            if (group.size > 1) {
-                rea.createComplex(group)
-            } else {
-                for (e in group) {
-                    e.registerComplex = null
-                }
-            }
+        if (groups.size == 1) return
+        val sortedGroups = groups.sortedByDescending { it.size }
+        unregisterAllEntity()
+        sortedGroups.first().forEach(::registerEntity)
+
+        for (group in sortedGroups.drop(1)) {
+            if (group.size <= 1) continue
+            val existing = group.asSequence()
+                .mapNotNull { it.registerComplex }
+                .filterNot { it === this }
+                .maxByOrNull { it.entityList.size }
+            val destination = existing ?: createComplex(group)
+            group.forEach(destination::registerEntity)
         }
     }
 
-    override fun realEntityPos(world: net.minecraft.world.World): Vec3D {
-        if (_entityList.isEmpty()) return Vec3D(0.0, 0.0, 0.0)
-        var sumX = 0.0
-        var sumY = 0.0
-        var sumZ = 0.0
-        for(e in _entityList) {
-            val p = e.realEntityPos(world)
-            sumX += p.x
-            sumY += p.y
-            sumZ += p.z
-        }
-        val s = _entityList.size.toDouble()
-        return Vec3D(sumX / s, sumY / s, sumZ / s)
-    }
+    override fun realEntityPos(world: World): Vec3D = _entityList.mapNotNull { member ->
+        world.getEntityByID(member.entityID)?.let { Vec3D(it.posX, it.posY, it.posZ) }
+    }.average()
 
-    override fun realEntityMotion(world: net.minecraft.world.World): Vec3D {
-        if (_entityList.isEmpty()) return Vec3D(0.0, 0.0, 0.0)
-        var sumX = 0.0
-        var sumY = 0.0
-        var sumZ = 0.0
-        for(e in _entityList) {
-            val p = e.realEntityMotion(world)
-            sumX += p.x
-            sumY += p.y
-            sumZ += p.z
-        }
-        val s = _entityList.size.toDouble()
-        return Vec3D(sumX / s, sumY / s, sumZ / s)
-    }
+    override fun realEntityMotion(world: World): Vec3D = _entityList.mapNotNull { member ->
+        world.getEntityByID(member.entityID)?.let { Vec3D(it.motionX, it.motionY, it.motionZ) }
+    }.average()
 
-    override fun realEntities(world: net.minecraft.world.World): List<Entity> {
-        return _entityList.map { it.entity }
-    }
+    override fun realEntities(world: World): List<Entity> =
+        _entityList.flatMap { it.realEntities(world) }
 
-    override val representativeEntity: Entity get() = _entityList.first().entity
+    override val representativeEntity: Entity get() = _entityList.first().representativeEntity
+
+    override fun onRemove() = unregisterAllEntity()
 
     override fun sync(radarData: ServerEntityRadarAccess) {
-        val list = _entityList.toList()
-        _entityList.clear()
-        for(e in list) {
-            val fromEra = radarData.getEntityDataFromEntity(e.entityID, false)
-            if (fromEra != null) {
-                registerEntity(fromEra)
+        val oldMembers = _entityList.toList()
+        unregisterAllEntity()
+        oldMembers.forEach { old ->
+            radarData.getEntityDataFromEntity(old.entityID, false)?.let { current ->
+                registerEntity(current)
+                current.update(old, radarData)
             }
+        }
+    }
+
+    private companion object {
+        const val NEAR_DISTANCE = 5.0
+
+        fun newComplexId(
+            era: ServerEntityRadarAccess,
+            entities: Iterable<SingleServerRadarEntityData>,
+        ): Int {
+            val reusable = entities.groupBy { it.trAlly.complexTrackNo }
+                .filterKeys { it != null }
+                .maxByOrNull { it.value.size }
+                ?.key
+            if (reusable != null && !era.containsEntityByTrack(reusable)) return reusable
+            return CommonVars.trNoMax++
         }
     }
 }
