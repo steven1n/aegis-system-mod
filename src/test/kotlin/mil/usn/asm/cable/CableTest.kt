@@ -51,7 +51,7 @@ class CableTest {
         val slave = b.slave
         master.tryConnectTo(sequenceOf(b to slave))
 
-        assertFalse(master.tryConnectTo(sequenceOf(b to slave)), "重复连接应返回 false")
+        assertTrue(master.tryConnectTo(sequenceOf(b to slave)), "已有连接意味着无需继续搜索")
     }
 
     @Test
@@ -65,6 +65,21 @@ class CableTest {
         master.tryConnectTo(sequenceOf(b to slave))
 
         master.disconnect()
+
+        assertFalse(master.hasConnection, "master 应已断开")
+        assertFalse(slave.hasConnection, "slave 应已断开")
+    }
+
+    @Test
+    fun `从 slave 侧 disconnect 同样清除两侧连接`() {
+        val a = FakeDevice(Vec3I(0, 0, 0))
+        val b = FakeDevice(Vec3I(1, 0, 0))
+        val master = MasterPort<FakeDevice, FakeDevice>(
+            a, listOf(FakeDevice::class.java), SignalKind.White, { it.slave }
+        )
+        val slave = b.slave
+        master.tryConnectTo(sequenceOf(b to slave))
+
         slave.disconnect()
 
         assertFalse(master.hasConnection, "master 应已断开")
@@ -72,14 +87,82 @@ class CableTest {
     }
 
     @Test
-    fun `InfinitySlavePorts 始终保留恰好一个空闲尾槽`() {
+    fun `任一端口停止接受连接都会释放两侧`() {
         val a = FakeDevice(Vec3I(0, 0, 0))
-        val infinity = InfinitySlavePorts<FakeDevice, FakeDevice>(a)
+        val b = FakeDevice(Vec3I(1, 0, 0))
+        val master = MasterPort<FakeDevice, FakeDevice>(
+            a, listOf(FakeDevice::class.java), SignalKind.White, { it.slave }
+        )
+        val slave = b.slave
+
+        master.tryConnectTo(sequenceOf(b to slave))
+        master.accept = false
+        assertFalse(master.hasConnection, "master 停止接受后应释放连接")
+        assertFalse(slave.hasConnection, "master 停止接受后也应释放 slave")
+
+        master.accept = true
+        master.tryConnectTo(sequenceOf(b to slave))
+        slave.accept = false
+        assertFalse(master.hasConnection, "slave 停止接受后也应释放 master")
+        assertFalse(slave.hasConnection, "slave 停止接受后应释放连接")
+    }
+
+    @Test
+    fun `禁用端口返回完成但不会建立连接`() {
+        val a = FakeDevice(Vec3I(0, 0, 0))
+        val b = FakeDevice(Vec3I(1, 0, 0))
+        val master = MasterPort<FakeDevice, FakeDevice>(
+            a, listOf(FakeDevice::class.java), SignalKind.White, { it.slave }
+        )
+        master.accept = false
+
+        assertTrue(master.tryConnectTo(sequenceOf(b to b.slave)), "禁用端口无需继续搜索")
+        assertFalse(master.hasConnection)
+        assertFalse(b.slave.hasConnection)
+    }
+
+    @Test
+    fun `没有可用 slave 时返回失败`() {
+        val a = FakeDevice(Vec3I(0, 0, 0))
+        val b = FakeDevice(Vec3I(1, 0, 0))
+        val master = MasterPort<FakeDevice, FakeDevice>(
+            a, listOf(FakeDevice::class.java), SignalKind.White, { it.slave }
+        )
+        b.slave.accept = false
+
+        assertFalse(master.tryConnectTo(sequenceOf(b to b.slave)))
+        assertFalse(master.hasConnection)
+    }
+
+    @Test
+    fun `连接事件在两端各发送一次建立与断开通知`() {
+        val a = FakeDevice(Vec3I(0, 0, 0))
+        val b = FakeDevice(Vec3I(1, 0, 0))
+        val master = MasterPort<FakeDevice, FakeDevice>(
+            a, listOf(FakeDevice::class.java), SignalKind.White, { it.slave }
+        )
+        val masterEvents = mutableListOf<Boolean>()
+        val slaveEvents = mutableListOf<Boolean>()
+        master.onChangeConnection.add { connected -> masterEvents.add(connected) }
+        b.slave.onChangeConnection.add { connected -> slaveEvents.add(connected) }
+
+        master.tryConnectTo(sequenceOf(b to b.slave))
+        master.disconnect()
+
+        assertEquals(listOf(true, false), masterEvents)
+        assertEquals(listOf(true, false), slaveEvents)
+    }
+
+    @Test
+    fun `InfinitySlavePorts 始终保留恰好一个空闲尾槽`() {
+        val slaveOwner = FakeDevice(Vec3I(0, 0, 0))
+        val masterOwner = FakeDevice(Vec3I(9, 9, 9))
+        val infinity = InfinitySlavePorts<FakeDevice, FakeDevice>(slaveOwner)
+        val master = MasterPort<FakeDevice, FakeDevice>(masterOwner)
 
         assertEquals(1, infinity.snapshot().size, "全新实例应只有一个空闲槽")
 
-        val dummyDevice = FakeDevice(Vec3I(9, 9, 9))
-        infinity.snapshot().first().bindTo(dummyDevice)
+        master.tryConnectTo(sequenceOf(slaveOwner to infinity.snapshot().first()))
 
         assertEquals(2, infinity.snapshot().size, "唯一的槽被占用后应自动长出新槽")
         assertFalse(infinity.snapshot()[1].hasConnection, "新长出的槽应是空闲的")
