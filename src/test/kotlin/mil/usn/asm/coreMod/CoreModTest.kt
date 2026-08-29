@@ -47,6 +47,11 @@ class CoreModTest {
             methods["attackEntityFrom(L$DAMAGE_SOURCE;F)Z"]
                 ?.any { it.startsWith("CALL mil/usn/asm/hooks/EntityAttackEventKt.fireLivingAttackEvent") } == true,
         )
+        assertTrue(
+            methods["attackEntityFrom(L$DAMAGE_SOURCE;F)Z"]
+                ?.any { it.startsWith("CALL mil/usn/asm/hooks/EntityAttackEventKt.finishLivingAttackEvent") } == true,
+            "每条原方法退出路径都必须关闭本次攻击调用链作用域",
+        )
     }
 
     @Test
