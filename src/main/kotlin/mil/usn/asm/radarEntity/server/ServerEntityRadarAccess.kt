@@ -63,8 +63,7 @@ class ServerEntityRadarAccess() : CommonEntityRadarAccess(), IEntityRadarAccess<
 
     constructor(tileCD: TileUYK43_CD) : this() {
         this.tileCD = tileCD
-        // assume tileCD has pos, for now use 0
-        this.radarSearchPosition = Vec3I(0, 0, 0)
+        this.radarSearchPosition = tileCD.pos
     }
 
     override val entityList: Collection<ServerRadarEntityData>

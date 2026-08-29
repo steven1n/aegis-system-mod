@@ -7,6 +7,8 @@ import io.netty.buffer.ByteBuf
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.UYK43Type
 import mil.usn.asm.network.TileEntityMessage
+import mil.usn.asm.tileentity.sendToLoadingPlayers
+import cpw.mods.fml.relauncher.Side
 
 class UYKModeSetMessage : TileEntityMessage {
     var mode: UYK43Type = UYK43Type.None
@@ -33,6 +35,9 @@ class UYKModeSetMessage : TileEntityMessage {
         override fun onMessage(message: UYKModeSetMessage, ctx: MessageContext): IMessage? {
             val tile = message.getTileEntity(ctx)
             if (tile is TileUYK43) {
+                if (ctx.side == Side.SERVER) {
+                    tile.sendToLoadingPlayers(message)
+                }
                 tile.mode = message.mode
             }
             return null

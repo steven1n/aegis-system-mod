@@ -119,6 +119,13 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         return false
     }
 
+    override fun initEntity() {
+        // Coordinates are not reliable during construction. Bind the radar
+        // access on first world tick, after Forge has installed this tile.
+        erAccess = ServerEntityRadarAccess(this)
+        super.initEntity()
+    }
+
     override fun doSomethingPhase() {}
 
     override fun onUpdate() {

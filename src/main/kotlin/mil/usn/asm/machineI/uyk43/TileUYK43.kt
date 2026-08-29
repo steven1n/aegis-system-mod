@@ -1,21 +1,34 @@
 package mil.usn.asm.machineI.uyk43
 
 import mil.usn.asm.cable.CableConnectableInfo
-import mil.usn.asm.cable.ICableConnectableTile
+import mil.usn.asm.TickEventManager
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.network.tileSync.RUYKMode
 import mil.usn.asm.network.tileSync.UYKModeSetMessage
 import mil.usn.asm.tileentity.CustomTileEntity
 import mil.usn.asm.tileentity.sendToLoadingPlayers
 import net.minecraft.nbt.NBTTagCompound
-import net.minecraft.tileentity.TileEntity
 import net.minecraft.util.AxisAlignedBB
 import net.minecraft.util.EnumFacing
 import net.minecraft.world.World
 import cpw.mods.fml.relauncher.Side
 import cpw.mods.fml.relauncher.SideOnly
 
-open class TileUYK43(var mode: UYK43Type = UYK43Type.None) : CustomTileEntity(), mil.usn.asm.cable.CableDevice {
+open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity(), mil.usn.asm.cable.CableDevice {
+    private var currentMode: UYK43Type = initialMode
+
+    var mode: UYK43Type
+        get() = currentMode
+        set(value) {
+            if (currentMode == value) return
+
+            currentMode = value
+            val world = worldObj ?: return
+            world.setTileEntity(xCoord, yCoord, zCoord, createNewTileEntityWithMode(value, world))
+            world.markBlockForUpdate(xCoord, yCoord, zCoord)
+            world.scheduleBlockUpdate(xCoord, yCoord, zCoord, blockType, 20)
+            TickEventManager.setUpdate()
+        }
     private var init: Boolean = true
     override val info: CableConnectableInfo = CableConnectableInfo(setOf())
 
@@ -59,6 +72,11 @@ open class TileUYK43(var mode: UYK43Type = UYK43Type.None) : CustomTileEntity(),
                 this.sendToLoadingPlayers(UYKModeSetMessage(this, newMode))
             }
         }
+    }
+
+    /** Create the concrete terminal represented by [mode] before installing it into the world. */
+    fun createNewTileEntityWithMode(mode: UYK43Type, world: World): TileUYK43 {
+        return mode.createTE().also { it.setWorldObj(world) }
     }
 
     fun getCableExtendedLong(side: EnumFacing): Double {
