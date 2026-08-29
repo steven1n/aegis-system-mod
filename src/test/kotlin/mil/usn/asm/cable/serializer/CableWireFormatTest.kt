@@ -119,4 +119,18 @@ class CableWireFormatTest {
         assertContentEquals(payloadA, assertNotNull(resultA, "包 A 应重组成功"))
         assertContentEquals(payloadB, assertNotNull(resultB, "包 B 应重组成功"))
     }
+
+    @Test
+    fun `原版负 packetId 终止标记能完成多分片重组`() {
+        val encoded = CableWireFormat.encode(multiChunkPayload)
+        val accumulator = ChunkedPacketAccumulator()
+        var result: ByteArray? = null
+
+        encoded.forEachIndexed { index, chunk ->
+            val signedId = if (index == encoded.lastIndex) 42.inv() else 42
+            result = accumulator.receive(signedId, chunk) ?: result
+        }
+
+        assertContentEquals(multiChunkPayload, assertNotNull(result))
+    }
 }

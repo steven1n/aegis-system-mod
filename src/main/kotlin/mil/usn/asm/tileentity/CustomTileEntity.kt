@@ -1,6 +1,8 @@
 package mil.usn.asm.tileentity
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage
+import mil.usn.asm.TickEventManager
+import mil.usn.asm.cable.ICableUpdateTile
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.tileentity.TileEntity
@@ -25,15 +27,21 @@ abstract class CustomTileEntity : TileEntity() {
     var isInited: Boolean = false
         private set
 
-    val pos: Vec3I get() = Vec3I(this.xCoord, this.yCoord, this.zCoord)
+    open val pos: Vec3I get() = Vec3I(this.xCoord, this.yCoord, this.zCoord)
 
     open fun initEntity() {}
 
     fun tryInitEntity() {
         if (!isInited) {
+            if (this is ICableUpdateTile) TickEventManager.registerCableTickUpdate(this)
             initEntity()
             isInited = true
         }
+    }
+
+    override fun invalidate() {
+        if (this is ICableUpdateTile) TickEventManager.unRegisterCableTickUpdate(this)
+        super.invalidate()
     }
 
     /** Per-tick hook for subclasses to override — kept distinct from the real, inherited `TileEntity.updateEntity()` below to avoid a signature clash. */

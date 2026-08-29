@@ -43,6 +43,13 @@ class PortsContainer<Self : CableDevice>(private val owner: Self, vararg ports: 
     fun allPorts(): Triple<List<MasterPort<Self, *>>, List<SlavePort<Self, *>>, List<InfinitySlavePorts<Self, *>>> =
         Triple(masterPorts.toList(), slavePorts.toList(), infinitySlavePorts.toList())
 
+    /** Drop every finite and dynamically-grown connection before a full client restore. */
+    fun disconnectAll() {
+        masterPorts.forEach { it.disconnect() }
+        slavePorts.forEach { it.disconnect() }
+        infinitySlavePorts.forEach { ports -> ports.snapshot().forEach { it.disconnect() } }
+    }
+
     /** Validate and atomically release every stale connection before reconnecting. */
     fun doResetPhase() {
         masterPorts.forEach { it.checkValid(resolver) }

@@ -1,6 +1,7 @@
 package mil.usn.asm.registry
 
 import mil.usn.asm.AegisSystemMod
+import mil.usn.asm.cable.TileCable
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -23,6 +24,12 @@ class RegistryBlockTest {
             ),
             RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
         )
+    }
+
+    @Test
+    fun `physical cable has a no arg tile and three metadata kinds`() {
+        assertNotNull(TileCable::class.java.getDeclaredConstructor().newInstance())
+        assertEquals(3, mil.usn.asm.cable.CableKind.values().size)
     }
 
     @Test

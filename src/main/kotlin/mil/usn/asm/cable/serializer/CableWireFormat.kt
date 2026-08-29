@@ -89,6 +89,7 @@ fun interface ChunkedPacketSink {
 class ChunkedPacketAccumulator {
     private val pending = mutableMapOf<Int, MutableMap<Int, ByteArray>>()
     private val expectedCounts = mutableMapOf<Int, Int>()
+    private val legacyPending = mutableMapOf<Int, MutableList<ByteArray>>()
 
     /** Feed one incoming chunk. Returns the fully reassembled+decompressed bytes once all chunks for [packetId] have arrived, else null. */
     fun receive(packetId: Int, chunkIndex: Int, totalChunks: Int, chunk: ByteArray): ByteArray? {
@@ -102,5 +103,20 @@ class ChunkedPacketAccumulator {
         pending.remove(packetId)
         expectedCounts.remove(packetId)
         return CableWireFormat.decode(orderedChunks)
+    }
+
+    /**
+     * Original Packet 96 framing: every non-final chunk carries [packetId],
+     * while the final chunk carries its bitwise inverse. Chunks are ordered by
+     * the channel, so no explicit index is present on the wire.
+     */
+    fun receive(signedPacketId: Int, chunk: ByteArray): ByteArray? {
+        val finalChunk = signedPacketId < 0
+        val packetId = if (finalChunk) signedPacketId.inv() else signedPacketId
+        val chunks = legacyPending.getOrPut(packetId) { mutableListOf() }
+        chunks.add(chunk)
+        if (!finalChunk) return null
+        legacyPending.remove(packetId)
+        return CableWireFormat.decode(chunks)
     }
 }

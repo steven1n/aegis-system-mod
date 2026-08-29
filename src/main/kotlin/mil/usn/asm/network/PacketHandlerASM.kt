@@ -51,6 +51,8 @@ object PacketHandlerASM {
         register(mil.usn.asm.network.tileSync.UYKModeSetMessage.Companion, mil.usn.asm.network.tileSync.UYKModeSetMessage::class.java, PacketId.UYK_MODE_SET, Side.SERVER)
         register(mil.usn.asm.network.tileSync.UYK44ModeSetMessage.Companion, mil.usn.asm.network.tileSync.UYK44ModeSetMessage::class.java, PacketId.UYK44_MODE_SET, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.UYK44ModeSetMessage.Companion, mil.usn.asm.network.tileSync.UYK44ModeSetMessage::class.java, PacketId.UYK44_MODE_SET, Side.SERVER)
+        register(mil.usn.asm.network.tileSync.CableConnectionDataPacketMessage.Companion, mil.usn.asm.network.tileSync.CableConnectionDataPacketMessage::class.java, PacketId.CABLE_CONNECTION_DATA_PACKET, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage.Companion, mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage::class.java, PacketId.REQUEST_CABLE_CONNECTION_DATA, Side.SERVER)
 
     }
 

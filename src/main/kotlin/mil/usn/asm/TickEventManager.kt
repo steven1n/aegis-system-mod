@@ -4,6 +4,14 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent
 import cpw.mods.fml.common.gameevent.TickEvent
 import cpw.mods.fml.relauncher.Side
 import mil.usn.asm.cable.ICableUpdateTile
+import mil.usn.asm.cable.CableConnectionMaker
+import mil.usn.asm.cable.CableDevice
+import mil.usn.asm.cable.TileCable
+import mil.usn.asm.cable.WorldCableConnectionResolver
+import mil.usn.asm.cable.serializer.CableConnectionSyncServer
+import mil.usn.asm.hooks.PlayerLoadChunkEvent
+import mil.usn.asm.network.PacketHandlerASM
+import mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage
 import net.minecraft.tileentity.TileEntity
 import net.minecraft.world.World
 import net.minecraftforge.event.world.WorldEvent
@@ -19,7 +27,7 @@ import java.util.concurrent.ConcurrentLinkedQueue
  */
 object TickEventManager {
     val clientParts = SidedParts(Side.CLIENT)
-    val serverParts = SidedParts(Side.SERVER)
+    val serverParts = SidedParts(Side.SERVER, afterUpdate = CableConnectionSyncServer::publish)
 
     fun registerCableTickUpdate(tile: ICableUpdateTile) {
         partsFor(tile).registerCableTickUpdate(tile)
@@ -31,6 +39,14 @@ object TickEventManager {
 
     fun unRegisterCableTickUpdateCli(x: Int, y: Int, z: Int) {
         clientParts.unRegisterCableTickUpdateWithPos(x, y, z)
+    }
+
+    fun registerCable(cable: TileCable) {
+        getParts(cable.worldObj?.isRemote ?: false).registerCable(cable)
+    }
+
+    fun unRegisterCable(cable: TileCable) {
+        getParts(cable.worldObj?.isRemote ?: false).unRegisterCable(cable)
     }
 
     fun resetCableTickUpdate(isRemote: Boolean) {
@@ -75,6 +91,18 @@ object TickEventManager {
     @SubscribeEvent
     fun onServerTick(event: TickEvent.ServerTickEvent) {
         serverParts.onSidedTick(event.phase)
+        if (event.phase == TickEvent.Phase.END) CableConnectionSyncServer.flushRequests()
+    }
+
+    @SubscribeEvent
+    fun onWorldLoad(event: WorldEvent.Load) {
+        if (!event.world.isRemote) return
+        onClientTick { PacketHandlerASM.sendPacketServer(RequestCableConnectionDataMessage()) }
+    }
+
+    @SubscribeEvent
+    fun onPlayerLoadChunk(event: PlayerLoadChunkEvent) {
+        CableConnectionSyncServer.request(event.playerMP)
     }
 
     @SubscribeEvent
@@ -89,10 +117,12 @@ object TickEventManager {
 
     class SidedParts internal constructor(
         val side: Side,
+        private val afterUpdate: (List<ICableUpdateTile>) -> Unit = {},
         private val tileIsActive: (ICableUpdateTile) -> Boolean = ::isActiveTile,
     ) {
         private val actions = ConcurrentLinkedQueue<() -> Unit>()
         private val cableTickUpdateTiles = linkedSetOf<ICableUpdateTile>()
+        private val cables = linkedSetOf<TileCable>()
 
         @Volatile
         var needUpdate: Boolean = false
@@ -134,6 +164,16 @@ object TickEventManager {
             needUpdate = true
         }
 
+        fun registerCable(cable: TileCable) {
+            synchronized(cables) { cables.add(cable) }
+            setUpdate()
+        }
+
+        fun unRegisterCable(cable: TileCable) {
+            synchronized(cables) { cables.remove(cable) }
+            setUpdate()
+        }
+
         fun onTick(action: () -> Unit) {
             actions.offer(action)
         }
@@ -153,11 +193,15 @@ object TickEventManager {
                 cableTickUpdateTiles.toList()
             }
 
+            rebuildCableNetworksAndResolvers(snapshot)
+
             // Keep phase barriers: every old connection is validated before
             // any new connection is created, and business logic runs last.
             snapshot.forEach(ICableUpdateTile::doResetPhase)
             snapshot.forEach(ICableUpdateTile::doConnectPhase)
             snapshot.forEach(ICableUpdateTile::doSomethingPhase)
+
+            afterUpdate(snapshot)
 
             bCheck += 1
             needUpdate = false
@@ -168,6 +212,9 @@ object TickEventManager {
                 cableTickUpdateTiles.removeAll { (it as? TileEntity)?.worldObj === world }
             }
             if (removed) setUpdate()
+            synchronized(cables) {
+                cables.removeAll { it.worldObj === world }
+            }
             if (side == Side.CLIENT) actions.clear()
         }
 
@@ -175,15 +222,50 @@ object TickEventManager {
             synchronized(cableTickUpdateTiles) {
                 cableTickUpdateTiles.clear()
             }
+            synchronized(cables) { cables.clear() }
             actions.clear()
             needUpdate = false
             bCheck = 0
+        }
+
+        fun snapshotCableDevices(): List<CableDevice> = synchronized(cableTickUpdateTiles) {
+            cableTickUpdateTiles.filterIsInstance<CableDevice>()
+                .filter { it.portContainer != null }
         }
 
         private fun drainActions() {
             while (true) {
                 val action = actions.poll() ?: return
                 action()
+            }
+        }
+
+        private fun rebuildCableNetworksAndResolvers(tiles: List<ICableUpdateTile>) {
+            val activeCables = synchronized(cables) {
+                cables.removeAll { !isActiveCable(it) }
+                cables.toList()
+            }
+            val remaining = activeCables.toMutableSet()
+            while (remaining.isNotEmpty()) {
+                val start = remaining.first()
+                val world = start.worldObj
+                if (world == null) {
+                    remaining.remove(start)
+                    continue
+                }
+                val component = CableConnectionMaker.rebuildFrom(start) { position ->
+                    world.getTileEntity(position.x, position.y, position.z) as? TileCable
+                }
+                remaining.removeAll(component)
+            }
+
+            tiles.filterIsInstance<CableDevice>().forEach { device ->
+                val tile = device as? TileEntity ?: return@forEach
+                val world = tile.worldObj ?: return@forEach
+                device.portContainer?.resolver = WorldCableConnectionResolver(
+                    cableAt = { position -> world.getTileEntity(position.x, position.y, position.z) as? TileCable },
+                    deviceAt = { position -> world.getTileEntity(position.x, position.y, position.z) as? CableDevice },
+                )
             }
         }
 
@@ -194,6 +276,12 @@ object TickEventManager {
                 val world = tileEntity.worldObj ?: return false
                 if (tileEntity.isInvalid) return false
                 return world.getTileEntity(tileEntity.xCoord, tileEntity.yCoord, tileEntity.zCoord) === tileEntity
+            }
+
+            private fun isActiveCable(cable: TileCable): Boolean {
+                val world = cable.worldObj ?: return false
+                if (cable.isInvalid) return false
+                return world.getTileEntity(cable.xCoord, cable.yCoord, cable.zCoord) === cable
             }
         }
     }

@@ -254,4 +254,19 @@ class CableTest {
 
         assertFalse(master.hasConnection)
     }
+
+    @Test
+    fun `a cable that cannot carry the signal splits that signal network`() {
+        val left = TileCable(Vec3I(0, 0, 0), CableKind.White)
+        val barrier = TileCable(Vec3I(1, 0, 0), CableKind.Gray)
+        val right = TileCable(Vec3I(2, 0, 0), CableKind.White)
+        val cables = listOf(left, barrier, right).associateBy(TileCable::pos)
+
+        CableConnectionMaker.rebuildFrom(left, cables::get)
+
+        assertTrue(left.networkFor(SignalKind.White) != null)
+        assertTrue(right.networkFor(SignalKind.White) != null)
+        assertFalse(left.networkFor(SignalKind.White) === right.networkFor(SignalKind.White))
+        assertEquals(null, barrier.networkFor(SignalKind.White))
+    }
 }

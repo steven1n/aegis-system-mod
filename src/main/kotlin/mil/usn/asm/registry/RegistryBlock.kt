@@ -21,6 +21,9 @@ import mil.usn.asm.machineI.uyk44.TileUYK44MissileFCS
 import mil.usn.asm.machineI.uyk44.TileUYK44MissileVLS
 import mil.usn.asm.machineI.uyk44.TileUYK44SatelliteTR
 import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+import mil.usn.asm.cable.BlockCable
+import mil.usn.asm.cable.ItemBlockCable
+import mil.usn.asm.cable.TileCable
 import mil.usn.asm.radar.ops20.BlockOPS20
 import mil.usn.asm.radar.ops20.TileOPS20
 import mil.usn.asm.radar.ops24b.BlockOPS24b
@@ -93,6 +96,8 @@ object RegistryBlock {
         additionalTileRegistrations.forEach { entry ->
             GameRegistry.registerTileEntity(entry.tileClass, entry.registryName)
         }
+        GameRegistry.registerBlock(BlockCable, ItemBlockCable::class.java, "Cable")
+        GameRegistry.registerTileEntity(TileCable::class.java, "TileCable")
     }
 
     fun legacyBlockFor(registryName: String): Block? = when (registryName) {

@@ -132,6 +132,19 @@ class MasterPort<Master : CableDevice, Slave : CableDevice>(
         connection?.disconnect()
     }
 
+    /** Restore the authoritative server state without running topology search. */
+    @Suppress("UNCHECKED_CAST")
+    internal fun restoreConnection(accept: Boolean, target: CableDevice?) {
+        disconnect()
+        this.accept = accept
+        if (!accept || target == null) return
+        if (slaveTypes != null && slaveTypes.none { it.isInstance(target) }) return
+        val getter = getSlavePort ?: return
+        val slave = getter(target as Slave)
+        if (!slave.accept || slave.hasConnection) return
+        Connection(this, slave, signalKind)
+    }
+
     internal fun attach(connection: Connection<Master, Slave>) {
         require(accept) { "master port is not accepting connections" }
         check(this.connection == null) { "master port already has a connection" }
@@ -178,6 +191,10 @@ class SlavePort<Slave : CableDevice, Master : CableDevice>(
 
     fun disconnect() {
         connection?.disconnect()
+    }
+
+    internal fun restoreAccept(accept: Boolean) {
+        this.accept = accept
     }
 
     internal fun checkValid(resolver: CableConnectionResolver): Boolean {

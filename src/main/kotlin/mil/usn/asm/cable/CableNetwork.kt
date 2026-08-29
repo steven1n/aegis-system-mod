@@ -1,5 +1,7 @@
 package mil.usn.asm.cable
 
+import mil.usn.asm.TickEventManager
+import mil.usn.asm.tileentity.CustomTileEntity
 import mil.usn.asm.vector.Vec3I
 import mil.usn.asm.vector.down
 import mil.usn.asm.vector.east
@@ -33,10 +35,25 @@ class CableNetwork(val signalKind: SignalKind) {
  * [CableConnectionMaker] whenever the physical cable topology might have
  * changed (block placed/broken nearby).
  */
-class TileCable(
-    val pos: Vec3I,
-    val kind: CableKind,
-) {
+class TileCable() : CustomTileEntity(), ICableConnectableTile {
+    private var detachedPos: Vec3I? = null
+    private var detachedKind: CableKind? = null
+
+    /** Constructor for topology tests that do not create a Minecraft World. */
+    constructor(pos: Vec3I, kind: CableKind) : this() {
+        detachedPos = pos
+        detachedKind = kind
+    }
+
+    override val pos: Vec3I
+        get() = detachedPos ?: super.pos
+
+    val kind: CableKind
+        get() = detachedKind ?: CableKind.values().getOrElse(blockMetadata) { CableKind.White }
+
+    override val info: CableConnectableInfo
+        get() = CableConnectableInfo(carriedSignals)
+
     private val networks: MutableMap<SignalKind, CableNetwork> = mutableMapOf()
 
     fun networkFor(signal: SignalKind): CableNetwork? = networks[signal]
@@ -52,6 +69,17 @@ class TileCable(
     /** Which [SignalKind]s this specific cable block can carry, from its [kind]. */
     val carriedSignals: Set<SignalKind>
         get() = SignalKind.values().filter { kind in it.cables }.toSet()
+
+    override fun initEntity() {
+        TickEventManager.registerCable(this)
+        TickEventManager.setUpdateAuto(worldObj?.isRemote ?: false)
+    }
+
+    override fun invalidate() {
+        TickEventManager.unRegisterCable(this)
+        TickEventManager.setUpdateAuto(worldObj?.isRemote ?: false)
+        super.invalidate()
+    }
 }
 
 /**
@@ -69,10 +97,11 @@ class TileCable(
  */
 object CableConnectionMaker {
 
-    fun rebuildFrom(start: TileCable, lookupCableAt: (Vec3I) -> TileCable?) {
+    fun rebuildFrom(start: TileCable, lookupCableAt: (Vec3I) -> TileCable?): Set<TileCable> {
         val allCables = floodFill(start, lookupCableAt)
         allCables.forEach { it.clearNetworks() }
-        assignNetworks(allCables)
+        assignNetworks(allCables, lookupCableAt)
+        return allCables
     }
 
     private fun floodFill(start: TileCable, lookupCableAt: (Vec3I) -> TileCable?): Set<TileCable> {
@@ -98,13 +127,26 @@ object CableConnectionMaker {
      * A [CableKind.Black] cable participates in both its groups (it's the
      * "universal" cable, matching [SignalKind.cables]).
      */
-    private fun assignNetworks(cables: Set<TileCable>) {
+    private fun assignNetworks(cables: Set<TileCable>, lookupCableAt: (Vec3I) -> TileCable?) {
         for (signal in SignalKind.values()) {
-            val membersForSignal = cables.filter { signal in it.carriedSignals }
-            if (membersForSignal.isEmpty()) continue
-            val network = CableNetwork(signal)
-            network.members.addAll(membersForSignal)
-            membersForSignal.forEach { it.setNetwork(signal, network) }
+            val remaining = cables.filterTo(linkedSetOf()) { signal in it.carriedSignals }
+            while (remaining.isNotEmpty()) {
+                val network = CableNetwork(signal)
+                val queue = ArrayDeque<TileCable>()
+                queue.add(remaining.first())
+
+                while (queue.isNotEmpty()) {
+                    val cable = queue.removeFirst()
+                    if (!remaining.remove(cable)) continue
+                    network.members.add(cable)
+                    cable.setNetwork(signal, network)
+                    cable.pos.sixNeighbors()
+                        .asSequence()
+                        .mapNotNull(lookupCableAt)
+                        .filter { it in remaining && signal in it.carriedSignals }
+                        .forEach(queue::add)
+                }
+            }
         }
     }
 }
