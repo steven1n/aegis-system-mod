@@ -5,6 +5,17 @@ import net.minecraft.world.World
 
 /** Anything a [MasterPort]/[SlavePort] pair can connect: a cable-aware, cable-updatable tile. */
 interface CableDevice : ICableConnectableTile, ICableUpdateTile {
+    /** Devices still being migrated may have no declared ports yet. */
+    val portContainer: PortsContainer<out CableDevice>?
+        get() = null
+
+    override fun doResetPhase() {
+        portContainer?.doResetPhase()
+    }
+
+    override fun doConnectPhase() {
+        portContainer?.doConnectPhase()
+    }
 }
 
 /**
@@ -54,6 +65,21 @@ class Connection<Master : CableDevice, Slave : CableDevice>(
         if (slaveTileFromWorld !== slaveTile) return false
         return reachable(masterTile.pos, slaveTile.pos, signalKind)
     }
+
+    fun isValid(resolver: CableConnectionResolver): Boolean {
+        if (!from.accept || !to.accept) return false
+        val masterTE = masterTile as? net.minecraft.tileentity.TileEntity
+        val slaveTE = slaveTile as? net.minecraft.tileentity.TileEntity
+        if ((masterTE == null) != (slaveTE == null)) return false
+        if (masterTE != null && slaveTE != null) {
+            if (masterTE.isInvalid || slaveTE.isInvalid) return false
+            val world = masterTE.worldObj ?: return false
+            if (slaveTE.worldObj !== world) return false
+            if (world.getTileEntity(masterTile.pos.x, masterTile.pos.y, masterTile.pos.z) !== masterTile) return false
+            if (world.getTileEntity(slaveTile.pos.x, slaveTile.pos.y, slaveTile.pos.z) !== slaveTile) return false
+        }
+        return resolver.isReachable(masterTile.pos, slaveTile.pos, signalKind)
+    }
 }
 
 /**
@@ -90,6 +116,16 @@ class MasterPort<Master : CableDevice, Slave : CableDevice>(
             return true
         }
         return false
+    }
+
+    internal fun tryConnectTo(resolver: CableConnectionResolver): Boolean =
+        tryConnectTo(resolver.reachableSlaves(this))
+
+    internal fun checkValid(resolver: CableConnectionResolver): Boolean {
+        val current = connection ?: return false
+        val valid = current.isValid(resolver)
+        if (!valid) current.disconnect()
+        return valid
     }
 
     fun disconnect() {
@@ -142,6 +178,13 @@ class SlavePort<Slave : CableDevice, Master : CableDevice>(
 
     fun disconnect() {
         connection?.disconnect()
+    }
+
+    internal fun checkValid(resolver: CableConnectionResolver): Boolean {
+        val current = connection ?: return false
+        val valid = current.isValid(resolver)
+        if (!valid) current.disconnect()
+        return valid
     }
 
     internal fun detach(connection: Connection<Master, Slave>): Boolean {

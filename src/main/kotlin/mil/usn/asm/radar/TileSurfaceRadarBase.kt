@@ -19,7 +19,7 @@ abstract class TileSurfaceRadarBase : RotateModelTile(), CableDevice, IPowerCont
     override val info = mil.usn.asm.cable.CableConnectableInfo(setOf())
 
 
-    val portContainer: PortsContainer<TileSurfaceRadarBase> = PortsContainer(this)
+    override val portContainer: PortsContainer<TileSurfaceRadarBase> = PortsContainer(this)
     
     val uykPort: MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar> by lazy {
         val p = MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar>(this, listOf(TileUYK44SurfaceRadar::class.java), SignalKind.White)

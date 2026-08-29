@@ -18,6 +18,7 @@ import mil.usn.asm.registry.RegistryBlock
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import net.minecraft.creativetab.CreativeTabs
 import net.minecraft.item.Item
+import net.minecraftforge.common.MinecraftForge
 
 @Mod(modid = DOMAIN, name = ModName, version = VERSION)
 object AegisSystemMod {
@@ -56,6 +57,8 @@ object AegisSystemMod {
         eventBus.register(TickEventManager)
         eventBus.register(ASMConfigCore.EventHandler)
         eventBus.register(ServerEntityRadarAccess)
+        // World unload events live on the Forge bus, not the FML tick bus.
+        MinecraftForge.EVENT_BUS.register(TickEventManager)
 
         proxy.callRegisterRenderer()
         proxy.init()

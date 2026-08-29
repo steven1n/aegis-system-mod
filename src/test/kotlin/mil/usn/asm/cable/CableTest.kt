@@ -192,4 +192,66 @@ class CableTest {
         assertTrue(d3 in visited, "应到达 2 跳外的 d3")
         assertTrue(d4 in visited, "应到达分支上的 d4")
     }
+
+    @Test
+    fun `PortsContainer reset phase disconnects a link no longer reachable`() {
+        val a = FakeDevice(Vec3I(0, 0, 0))
+        val b = FakeDevice(Vec3I(3, 0, 0))
+        val master = MasterPort(a, listOf(FakeDevice::class.java), SignalKind.White) { it.slave }
+        val container = PortsContainer(a, master)
+        master.tryConnectTo(sequenceOf(b to b.slave))
+        container.resolver = object : CableConnectionResolver {
+            override fun <Master : CableDevice, Slave : CableDevice> reachableSlaves(
+                port: MasterPort<Master, Slave>,
+            ): Sequence<Pair<Slave, SlavePort<Slave, Master>>> = emptySequence()
+
+            override fun isReachable(from: Vec3I, to: Vec3I, signal: SignalKind) = false
+        }
+
+        container.doResetPhase()
+
+        assertFalse(master.hasConnection)
+        assertFalse(b.slave.hasConnection)
+    }
+
+    @Test
+    fun `world resolver connects devices touching one physical cable network`() {
+        val a = FakeDevice(Vec3I(0, 0, 0))
+        val b = FakeDevice(Vec3I(3, 0, 0))
+        val firstCable = TileCable(Vec3I(1, 0, 0), CableKind.White)
+        val secondCable = TileCable(Vec3I(2, 0, 0), CableKind.White)
+        val cables = mapOf(firstCable.pos to firstCable, secondCable.pos to secondCable)
+        val devices = mapOf(a.pos to a, b.pos to b)
+        CableConnectionMaker.rebuildFrom(firstCable, cables::get)
+
+        val master = MasterPort(a, listOf(FakeDevice::class.java), SignalKind.White) { it.slave }
+        val container = PortsContainer(a, master)
+        container.resolver = WorldCableConnectionResolver(cables::get, devices::get)
+
+        container.doConnectPhase()
+
+        assertTrue(master.hasConnection)
+        assertSame(b, master.connection?.slaveTile)
+        assertTrue(master.connection?.isValid(container.resolver) == true)
+    }
+
+    @Test
+    fun `world resolver refuses devices on different cable components`() {
+        val a = FakeDevice(Vec3I(0, 0, 0))
+        val b = FakeDevice(Vec3I(4, 0, 0))
+        val leftCable = TileCable(Vec3I(1, 0, 0), CableKind.White)
+        val rightCable = TileCable(Vec3I(3, 0, 0), CableKind.White)
+        val cables = mapOf(leftCable.pos to leftCable, rightCable.pos to rightCable)
+        val devices = mapOf(a.pos to a, b.pos to b)
+        CableConnectionMaker.rebuildFrom(leftCable, cables::get)
+        CableConnectionMaker.rebuildFrom(rightCable, cables::get)
+
+        val master = MasterPort(a, listOf(FakeDevice::class.java), SignalKind.White) { it.slave }
+        val container = PortsContainer(a, master)
+        container.resolver = WorldCableConnectionResolver(cables::get, devices::get)
+
+        container.doConnectPhase()
+
+        assertFalse(master.hasConnection)
+    }
 }

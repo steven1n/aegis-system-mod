@@ -37,7 +37,7 @@ class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice, ICa
         private set
         
     private val seatsBacked: Array<EntitySeat?> = arrayOfNulls(1)
-    val portContainer: PortsContainer<TileLSD> = PortsContainer(this)
+    override val portContainer: PortsContainer<TileLSD> = PortsContainer(this)
     val adsPort: MasterPort<TileLSD, TileUYK43_ADS> = MasterPort<TileLSD, TileUYK43_ADS>(this, listOf(TileUYK43_ADS::class.java), SignalKind.Gray) { it.lsdPorts.last() }.also {
         portContainer.registerMaster(it)
     }
@@ -145,6 +145,4 @@ class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice, ICa
     override fun getViewCenterZ(): Double = viewCenter.y
 
     override fun doSomethingPhase() {}
-    override fun doResetPhase() {}
-    override fun doConnectPhase() {}
 }

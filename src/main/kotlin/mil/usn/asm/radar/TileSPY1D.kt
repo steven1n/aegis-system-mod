@@ -27,7 +27,7 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
     override var power: Boolean = false
         set(value) { field = value }
 
-    val portContainer: PortsContainer<TileSPY1D> = PortsContainer(this)
+    override val portContainer: PortsContainer<TileSPY1D> = PortsContainer(this)
 
     val uykPort: MasterPort<TileSPY1D, TileUYK43_SPY1D> by lazy {
         val p = MasterPort<TileSPY1D, TileUYK43_SPY1D>(this, listOf(TileUYK43_SPY1D::class.java), SignalKind.Gray)

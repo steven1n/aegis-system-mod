@@ -80,7 +80,7 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     val satellitePort = SlavePort<TileUYK43_CD, TileUYK44SatelliteTR>(this)
     val surfaceRadarPorts = InfinitySlavePorts<TileUYK43_CD, TileUYK44SurfaceRadar>(this)
 
-    val portContainer = PortsContainer(this, bmdPort, wcsPort, adsPort, spyPort, linkPort, actsPort, satellitePort, surfaceRadarPorts)
+    override val portContainer = PortsContainer(this, bmdPort, wcsPort, adsPort, spyPort, linkPort, actsPort, satellitePort, surfaceRadarPorts)
     override val info = CableConnectableInfo(setOf(SignalKind.Gray, SignalKind.White))
 
     var erAccess: ServerEntityRadarAccess = ServerEntityRadarAccess()
@@ -119,8 +119,6 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         return false
     }
 
-    override fun doResetPhase() {}
-    override fun doConnectPhase() {}
     override fun doSomethingPhase() {}
 
     override fun onUpdate() {
