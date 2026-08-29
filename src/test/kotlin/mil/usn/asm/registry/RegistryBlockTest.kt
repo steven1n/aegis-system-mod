@@ -4,6 +4,7 @@ import mil.usn.asm.AegisSystemMod
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertSame
 
 class RegistryBlockTest {
@@ -52,5 +53,13 @@ class RegistryBlockTest {
         RegistryBlock.blockRegistrations.forEach { entry ->
             assertSame(AegisSystemMod.ASMTabs, entry.block().creativeTabToDisplayOn)
         }
+    }
+
+    @Test
+    fun `early rewrite block names have explicit world migration targets`() {
+        RegistryBlock.legacyBlockRegistryNames.forEach { legacyName ->
+            assertNotNull(RegistryBlock.legacyBlockFor(legacyName))
+        }
+        assertNull(RegistryBlock.legacyBlockFor("asm:not-a-real-block"))
     }
 }

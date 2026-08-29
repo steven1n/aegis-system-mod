@@ -3,9 +3,11 @@ package mil.usn.asm
 import cpw.mods.fml.common.Mod
 import cpw.mods.fml.common.SidedProxy
 import cpw.mods.fml.common.event.FMLInitializationEvent
+import cpw.mods.fml.common.event.FMLMissingMappingsEvent
 import cpw.mods.fml.common.event.FMLPreInitializationEvent
 import cpw.mods.fml.common.event.FMLServerStartingEvent
 import cpw.mods.fml.common.network.NetworkRegistry
+import cpw.mods.fml.common.registry.GameRegistry
 import mil.usn.asm.AegisSystemMod.DOMAIN
 import mil.usn.asm.AegisSystemMod.ModName
 import mil.usn.asm.AegisSystemMod.VERSION
@@ -15,6 +17,7 @@ import mil.usn.asm.proxy.ASMProxy
 import mil.usn.asm.registry.RegistryBlock
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import net.minecraft.creativetab.CreativeTabs
+import net.minecraft.item.Item
 
 @Mod(modid = DOMAIN, name = ModName, version = VERSION)
 object AegisSystemMod {
@@ -57,6 +60,20 @@ object AegisSystemMod {
         proxy.callRegisterRenderer()
         proxy.init()
         Logger.info("AegisSystemMod initialization complete")
+    }
+
+    /** Preserve worlds created by the early rewrite's accidental tile.* block IDs. */
+    @Mod.EventHandler
+    fun missingMappings(event: FMLMissingMappingsEvent) {
+        event.get().forEach { mapping ->
+            val block = RegistryBlock.legacyBlockFor(mapping.name) ?: return@forEach
+            when (mapping.type) {
+                GameRegistry.Type.BLOCK -> mapping.remap(block)
+                GameRegistry.Type.ITEM -> mapping.remap(Item.getItemFromBlock(block))
+                else -> return@forEach
+            }
+            Logger.info("Remapped legacy registry name {}", mapping.name)
+        }
     }
 
     @Mod.EventHandler

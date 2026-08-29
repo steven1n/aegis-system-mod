@@ -50,6 +50,11 @@ data class TileRegistration(
 
 /** The authoritative registration manifest for currently migrated blocks. */
 object RegistryBlock {
+    val legacyBlockRegistryNames: Set<String> = setOf(
+        "asm:tile.UYK-43",
+        "asm:tile.UYK-44",
+    )
+
     val blockRegistrations: List<BlockRegistration> = listOf(
         BlockRegistration("UYK-43", "TileUYK43", { BlockUYK43 }, TileUYK43::class.java),
         BlockRegistration("UYK-44", "TileSimpleUYK44", { BlockUYK44 }, TileSimpleUYK44::class.java),
@@ -88,5 +93,11 @@ object RegistryBlock {
         additionalTileRegistrations.forEach { entry ->
             GameRegistry.registerTileEntity(entry.tileClass, entry.registryName)
         }
+    }
+
+    fun legacyBlockFor(registryName: String): Block? = when (registryName) {
+        "asm:tile.UYK-43" -> BlockUYK43
+        "asm:tile.UYK-44" -> BlockUYK44
+        else -> null
     }
 }
