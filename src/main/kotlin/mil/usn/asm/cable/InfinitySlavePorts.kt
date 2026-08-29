@@ -13,7 +13,7 @@ import mil.usn.asm.vector.Vec3I
  * that keeps sprouting a new empty socket as soon as the last one is used.
  */
 class InfinitySlavePorts<Slave : CableDevice, Master : CableDevice>(
-    private val ownerPos: Vec3I,
+    private val owner: Slave,
 ) : Sequence<SlavePort<Slave, Master>> {
 
     private val ports: MutableList<SlavePort<Slave, Master>> = mutableListOf()
@@ -27,7 +27,7 @@ class InfinitySlavePorts<Slave : CableDevice, Master : CableDevice>(
     private fun ensureTrailingFreeSlot() {
         val last = ports.lastOrNull()
         if (last == null || last.hasConnection) {
-            ports.add(SlavePort(ownerPos))
+            ports.add(SlavePort(owner))
         }
     }
 

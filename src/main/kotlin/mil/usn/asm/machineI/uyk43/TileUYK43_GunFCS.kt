@@ -1,5 +1,10 @@
 package mil.usn.asm.machineI.uyk43
 
-class TileUYK43_GunFCS : TileUYK43(UYK43Type.GunFCS) {
-    // TODO: Implement TileUYK43_GunFCS Master/Slave ports and specific logic
+import mil.usn.asm.cable.CableDevice
+
+class TileUYK43_GunFCS : TileUYK43(UYK43Type.GunFCS), CableDevice {
+    override fun doResetPhase() {}
+    override fun doConnectPhase() {}
+    override fun doSomethingPhase() {}
+    override fun onUpdate() {}
 }

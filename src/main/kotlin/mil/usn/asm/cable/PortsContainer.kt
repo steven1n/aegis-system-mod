@@ -10,7 +10,16 @@ package mil.usn.asm.cable
  * builder, consistent with how the original project implements lazy
  * traversal elsewhere (e.g. range iteration, formation-split detection).
  */
-class PortsContainer<Self : CableDevice>(private val owner: Self) {
+class PortsContainer<Self : CableDevice>(private val owner: Self, vararg ports: Any) {
+    init {
+        for (port in ports) {
+            when (port) {
+                is MasterPort<*, *> -> registerMaster(port as MasterPort<Self, *>)
+                is SlavePort<*, *> -> registerSlave(port as SlavePort<Self, *>)
+                is InfinitySlavePorts<*, *> -> registerInfinitySlaves(port as InfinitySlavePorts<Self, *>)
+            }
+        }
+    }
 
     private val masterPorts = mutableListOf<MasterPort<Self, *>>()
     private val slavePorts = mutableListOf<SlavePort<Self, *>>()

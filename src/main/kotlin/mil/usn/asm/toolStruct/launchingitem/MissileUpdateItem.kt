@@ -1,6 +1,7 @@
 package mil.usn.asm.toolStruct.launchingitem
 
 import mil.usn.asm.vector.Vec3D
+import mil.usn.asm.missile.entity.EntityMissile
 
 /**
  * The real-time physical flight state of one *currently airborne* missile —
@@ -15,11 +16,13 @@ import mil.usn.asm.vector.Vec3D
  */
 class MissileUpdateItem(
     var targetPos: Vec3D,
+    val missile: EntityMissile? = null,
 ) : Comparable<MissileUpdateItem> {
 
     /** Guidance-update interval in ticks; shrinks as the missile nears impact (see [tightenIntervalIfClose]). */
     var interval: Int = 50
-        private set
+    var upDateCount: Int = 0
+    var needUpdate: Boolean = true
 
     var timeToCollision: Int = Int.MAX_VALUE
     var speedAtCollision: Double = 0.0

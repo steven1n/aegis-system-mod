@@ -15,11 +15,13 @@ import mil.usn.asm.toolStruct.IPower
 import mil.usn.asm.toolStruct.ISeat
 import mil.usn.asm.toolStruct.RadarViewer
 import mil.usn.asm.vector.Vec2D
+import mil.usn.asm.radarEntity.recording.RadarDataRecorder
+import mil.usn.asm.radarEntity.recording.RecordingDataPlayer
 import net.minecraft.nbt.NBTTagCompound
 import net.minecraft.util.AxisAlignedBB
-import net.minecraft.util.EnumFacing
+import java.util.Date
 
-class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice {
+class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice, ICableUpdateTile {
 
     override val info = CableConnectableInfo(setOf(SignalKind.Gray))
     var viewRadarScale: Int = 6000
@@ -28,21 +30,21 @@ class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice {
     override var power: Boolean = false
     private var init: Boolean = true
     
+    val controller = RecordedVideoSaveController()
+    
     var mode: LSDMode = LSDMode.ShowRadarOnly
         private set
         
     private val seatsBacked: Array<EntitySeat?> = arrayOfNulls(1)
     val portContainer: PortsContainer<TileLSD> = PortsContainer(this)
-    val adsPort: MasterPort<TileLSD, TileUYK43_ADS> by lazy {
-        val p = MasterPort<TileLSD, TileUYK43_ADS>(this.pos, listOf(TileUYK43_ADS::class.java), SignalKind.Gray)
-        portContainer.registerMaster(p)
-        p
+    val adsPort: MasterPort<TileLSD, TileUYK43_ADS> = MasterPort<TileLSD, TileUYK43_ADS>(this, listOf(TileUYK43_ADS::class.java), SignalKind.Gray) { it.lsdPorts.last() }.also {
+        portContainer.registerMaster(it)
     }
 
     val tileCD: TileUYK43_CD?
-        get() = adsPort.connection?.slavePos?.let { pos ->
+        get() = adsPort.connection?.slaveTile?.pos?.let { pos ->
             val ads = worldObj.getTileEntity(pos.x, pos.y, pos.z) as? TileUYK43_ADS
-            ads?.cdPort?.masterPos?.let { cdPos ->
+            ads?.cdPort?.masterTile?.pos?.let { cdPos ->
                 worldObj.getTileEntity(cdPos.x, cdPos.y, cdPos.z) as? TileUYK43_CD
             }
         }
@@ -58,18 +60,23 @@ class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice {
     override fun initEntity() {}
 
     fun showRadarOnly() {
-        onChangeMode(mode)
+        val old = mode
         mode = LSDMode.ShowRadarOnly
+        onChangeMode(old)
     }
 
     fun recordingRadar() {
-        onChangeMode(mode)
-        // mode = LSDMode.RecordingRadar(...)
+        val old = mode
+        mode = LSDMode.RecordingRadar(RadarDataRecorder(), Date())
+        onChangeMode(old)
     }
 
     fun recordedRadar(name: String) {
-        onChangeMode(mode)
-        // mode = LSDMode.RecordedRadar(...)
+        val data = controller.getRecorded(name) ?: return
+        val old = mode
+        // For server-side playback we'd need ClientEntityRadarAccess, but for now we'll stub player init
+        // mode = LSDMode.RecordedRadar(RecordingDataPlayer(erAccess as ClientEntityRadarAccess, data), false)
+        onChangeMode(old)
     }
 
     fun pause() {
@@ -87,27 +94,34 @@ class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice {
     }
 
     fun playingSpeed(speed: Int) {
-        // Implementation later
+        val m = mode
+        if (m is LSDMode.RecordedRadar) {
+            m.player.speed = speed
+        }
     }
 
-    fun showRecordedDataNames() {
-        // Implementation later
+    fun showRecordedDataNames(): List<String> {
+        return controller.getAllRecordedDataNames()
     }
 
     private fun onChangeMode(before: LSDMode) {
-        // Handle transitions
         if (before is LSDMode.RecordingRadar) {
             val data = before.recorder.saveRecordingData()
             erAccess.removeRecorder(before.recorder)
-            // TODO: controller.saveRecorded(before.startAt, data)
+            controller.saveRecorded(before.startAt, data)
+        }
+        
+        val current = mode
+        if (current is LSDMode.RecordingRadar) {
+            erAccess.addRecorder(current.recorder)
         }
     }
 
     override fun getRenderBoundingBox(): AxisAlignedBB {
-        return AxisAlignedBB.getBoundingBox(
-            xCoord.toDouble(), yCoord.toDouble(), zCoord.toDouble(),
-            xCoord + 1.0, yCoord + 1.0, zCoord + 1.0
-        )
+        val x = xCoord.toDouble()
+        val y = yCoord.toDouble()
+        val z = zCoord.toDouble()
+        return AxisAlignedBB.getBoundingBox(x - 2, y, z - 2, x + 3, y + 2, z + 3) // Large console bounding box
     }
 
     override fun setSeat(id: Int, seat: EntitySeat) {
@@ -130,5 +144,6 @@ class TileLSD : CustomTileEntity(), RadarViewer, IPower, ISeat, CableDevice {
     override fun getViewCenterZ(): Double = viewCenter.y
 
     override fun doSomethingPhase() {}
-
-    }
+    override fun doResetPhase() {}
+    override fun doConnectPhase() {}
+}

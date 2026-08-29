@@ -30,7 +30,7 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
     val portContainer: PortsContainer<TileSPY1D> = PortsContainer(this)
 
     val uykPort: MasterPort<TileSPY1D, TileUYK43_SPY1D> by lazy {
-        val p = MasterPort<TileSPY1D, TileUYK43_SPY1D>(this.pos, listOf(TileUYK43_SPY1D::class.java), SignalKind.Gray)
+        val p = MasterPort<TileSPY1D, TileUYK43_SPY1D>(this, listOf(TileUYK43_SPY1D::class.java), SignalKind.Gray)
         portContainer.registerMaster(p)
         p
     }
@@ -69,11 +69,11 @@ abstract class TileSPY1D : CustomTileEntity(), CableDevice, IPower {
     }
 
     fun getPos(): Vec3D {
-        if (this.posVec3D == null) {
+        if (posVec3D == null) {
             val vec = getPosDiff(this.getBlockMetadata())
-            this.posVec3D = Vec3D(vec.x + xCoord + 0.5, vec.y + yCoord + 1.5, vec.z + zCoord + 0.5)
+            posVec3D = Vec3D(vec.x + xCoord + 0.5, vec.y + yCoord + 1.5, vec.z + zCoord + 0.5)
         }
-        return this.posVec3D!!
+        return posVec3D!!
     }
 
     override val powerCategory: PowerCategory

@@ -1,5 +1,11 @@
 package mil.usn.asm.machineI.uyk43
 
-class TileUYK43_WCS : TileUYK43(UYK43Type.WCS) {
-    // TODO: Implement TileUYK43_WCS Master/Slave ports and specific logic
+import mil.usn.asm.cable.CableDevice
+import mil.usn.asm.cable.MasterPort
+
+class TileUYK43_WCS : TileUYK43(UYK43Type.WCS), CableDevice {
+    override fun doResetPhase() {}
+    override fun doConnectPhase() {}
+    override fun doSomethingPhase() {}
+    override fun onUpdate() {}
 }

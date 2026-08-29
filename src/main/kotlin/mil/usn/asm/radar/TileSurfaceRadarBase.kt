@@ -22,7 +22,7 @@ abstract class TileSurfaceRadarBase : RotateModelTile(), CableDevice, IPowerCont
     val portContainer: PortsContainer<TileSurfaceRadarBase> = PortsContainer(this)
     
     val uykPort: MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar> by lazy {
-        val p = MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar>(this.pos, listOf(TileUYK44SurfaceRadar::class.java), SignalKind.White)
+        val p = MasterPort<TileSurfaceRadarBase, TileUYK44SurfaceRadar>(this, listOf(TileUYK44SurfaceRadar::class.java), SignalKind.White)
         portContainer.registerMaster(p)
         p
     }
@@ -33,11 +33,11 @@ abstract class TileSurfaceRadarBase : RotateModelTile(), CableDevice, IPowerCont
         var cd: TileUYK43_CD? = null
         val uykConnection = uykPort.connection
         if (uykConnection != null && this.worldObj != null) {
-            val uyk = this.worldObj.getTileEntity(uykConnection.slavePos.x, uykConnection.slavePos.y, uykConnection.slavePos.z) as? TileUYK44SurfaceRadar
+            val uyk = this.worldObj.getTileEntity(uykConnection.slaveTile.pos.x, uykConnection.slaveTile.pos.y, uykConnection.slaveTile.pos.z) as? TileUYK44SurfaceRadar
             if (uyk != null) {
                 val cdConnection = uyk.cdPort.connection
                 if (cdConnection != null) {
-                    cd = this.worldObj.getTileEntity(cdConnection.slavePos.x, cdConnection.slavePos.y, cdConnection.slavePos.z) as? TileUYK43_CD
+                    cd = this.worldObj.getTileEntity(cdConnection.slaveTile.pos.x, cdConnection.slaveTile.pos.y, cdConnection.slaveTile.pos.z) as? TileUYK43_CD
                 }
             }
         }

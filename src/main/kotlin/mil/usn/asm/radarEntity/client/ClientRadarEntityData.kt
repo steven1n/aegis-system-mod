@@ -60,7 +60,25 @@ abstract class ClientRadarEntityData(
         updateValuesFromERA()
     }
 
-    abstract fun writeData(output: DataOutput)
+    open fun writeData(output: DataOutput) {
+        output.writeUTF(this.entityName)
+        output.writeByte(this.status.id)
+        output.writeInt(this.trNo)
+        output.writeDouble(this.posBuff0.x)
+        output.writeDouble(this.posBuff0.y)
+        output.writeDouble(this.posBuff0.z)
+        output.writeDouble(this.posBuff1.x)
+        output.writeDouble(this.posBuff1.y)
+        output.writeDouble(this.posBuff1.z)
+        output.writeInt(this.timeBuff1)
+        if (this is ComplexClientRadarEntityData) {
+            output.writeByte(0)
+            this.writeThisData(output)
+        } else if (this is SingleClientRadarEntityData) {
+            output.writeByte(1)
+            this.writeThisData(output)
+        }
+    }
 
     companion object {
         const val COMPLEX = 0
@@ -83,9 +101,23 @@ abstract class ClientRadarEntityData(
         }
 
 
-        // Placeholder
         fun readData(input: DataInput): ClientRadarEntityData {
-            throw UnsupportedOperationException("readData")
+            val entityName = input.readUTF()
+            val statusId = input.readByte().toInt()
+            val status = RadarEntityStatus.values().firstOrNull { it.id == statusId } ?: RadarEntityStatus.Found
+            val trNo = input.readInt()
+            val posBuff0 = mil.usn.asm.vector.Vec3D(input.readDouble(), input.readDouble(), input.readDouble())
+            val posBuff1 = mil.usn.asm.vector.Vec3D(input.readDouble(), input.readDouble(), input.readDouble())
+            val timeBuff1 = input.readInt()
+            
+            val tag = input.readByte().toInt()
+            return if (tag == 0) {
+                ComplexClientRadarEntityData.readThisData(input, entityName, status, trNo, posBuff0, posBuff1, timeBuff1)
+            } else if (tag == 1) {
+                SingleClientRadarEntityData.readThisData(input, entityName, status, trNo, posBuff0, posBuff1, timeBuff1)
+            } else {
+                error("invalid tag: $tag")
+            }
         }
     }
 }
