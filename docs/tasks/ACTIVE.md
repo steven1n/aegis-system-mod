@@ -16,9 +16,10 @@ WP-M1-QA-003
 WP-M2-AUDIT-001 may run in parallel as read-only research.
 ```
 
-`WP-M1-ENG-002` is ready for assignment. `WP-M2-AUDIT-001` is complete and its accepted findings are
-in `docs/reports/KNOWN_ISSUES.md` and `docs/tasks/BACKLOG.md`. The accepted console visual-state
-contract is in `docs/specifications/rendering.md`; implementation must not widen it.
+`WP-M1-ENG-002` is complete at `fd7851b`. `WP-M1-QA-003` is in QA against that commit.
+`WP-M2-AUDIT-001` is complete and its accepted findings are in `docs/reports/KNOWN_ISSUES.md` and
+`docs/tasks/BACKLOG.md`. The accepted console visual-state contract is in
+`docs/specifications/rendering.md`; implementation and QA must not widen it.
 
 ## WP-M1-ARCH-001 — Define console visual-state contract
 
@@ -82,7 +83,7 @@ required unless a verification helper is added (which is outside this package).
 
 ## WP-M1-ENG-002 — Implement accepted console visual states
 
-- **Status:** READY
+- **Status:** COMPLETE
 - **Owner role:** Engineering Lead / Implementation
 - **Subsystem:** UYK43/UYK44 client rendering
 - **Dependencies:** `WP-M1-ARCH-001`
@@ -159,9 +160,18 @@ git diff --check
 Return only: summary; files changed; commands and exit status; acceptance criteria result; unresolved
 issues; architecture questions. Do not attach full logs or claim runtime GL verification.
 
+### IMPLEMENTATION RESULT
+
+- **Commit:** `fd7851b`
+- JDK 8 focused visual-state/model tests and the full test task passed; `git diff --check` passed.
+- Seven authorized implementation/test files changed. Packet, NBT, registry, assets, item icons, and
+  unrelated renderers were not changed.
+- Runtime OpenGL, reload, icon, rotation, and client synchronization acceptance remains owned by
+  `WP-M1-QA-003`.
+
 ## WP-M1-QA-003 — Visual regression and resource reload acceptance
 
-- **Status:** BLOCKED
+- **Status:** QA
 - **Owner role:** QA
 - **Subsystem:** client rendering/runtime
 - **Dependencies:** `WP-M1-ENG-002`
