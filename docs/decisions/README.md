@@ -11,4 +11,5 @@ Index:
 - `ADR-001-repository-system-of-record.md` — current engineering state belongs in this repository.
 - `ADR-002-server-authoritative-runtime.md` — server owns mutable gameplay state.
 - `ADR-003-wire-and-save-compatibility.md` — packet IDs, NBT, registry names are contracts.
+- `ADR-004-spy1d-multiblock-proxy-compatibility.md` — proposed SPY-1D proxy, registry, NBT, and rollout contract.
 - `ADR-TEMPLATE.md` — required format for new decisions.
