@@ -11,12 +11,16 @@ WP-M1-ARCH-001
       ↓
 WP-M1-ENG-002
       ↓
-WP-M1-QA-003
+WP-M1-QA-003 (BLOCKED)
+      ↓
+WP-M1-ARCH-004
 
 WP-M2-AUDIT-001 may run in parallel as read-only research.
 ```
 
-`WP-M1-ENG-002` is complete at `fd7851b`. `WP-M1-QA-003` is in QA against that commit.
+`WP-M1-ENG-002` is complete at `fd7851b`. `WP-M1-QA-003` is blocked against that commit by
+`KI-007`, a reproducible UYK43 mode-replacement lifecycle crash. `WP-M1-ARCH-004` is READY for an
+Architect ruling before any production fix is assigned.
 `WP-M2-AUDIT-001` is complete and its accepted findings are in `docs/reports/KNOWN_ISSUES.md` and
 `docs/tasks/BACKLOG.md`. The accepted console visual-state contract is in
 `docs/specifications/rendering.md`; implementation and QA must not widen it.
@@ -171,7 +175,7 @@ issues; architecture questions. Do not attach full logs or claim runtime GL veri
 
 ## WP-M1-QA-003 — Visual regression and resource reload acceptance
 
-- **Status:** QA
+- **Status:** BLOCKED
 - **Owner role:** QA
 - **Subsystem:** client rendering/runtime
 - **Dependencies:** `WP-M1-ENG-002`
@@ -235,6 +239,78 @@ git diff --check
 Return only: summary; files/report artifacts changed; commands and exit status; each acceptance result;
 runtime scene/screenshot references; unresolved risks; architecture questions. Diagnose failures but
 do not modify production code while acting as QA.
+
+### QA RESULT
+
+- JDK 8 `clean test assemble` passed at implementation commit `fd7851b` with board HEAD `04ce6e4`:
+  169/169 tests passed and all three JAR artifacts were produced.
+- Forge loaded four Mods, the integrated client/server handshake completed, low-light console states
+  and original 2D item icons were observed, and an in-client resource reload rebuilt both atlases
+  without a new MQO, texture, OpenGL, or display-list failure.
+- OPS-28 ON/OFF and smooth motion passed in the copied integration world. SPS-49 was not independently
+  completed and is not claimed as accepted.
+- UYK43 `None -> SPY1` through the ordinary GUI/server message path crashed the integrated server in
+  `TileUYK43.mode`: replacing the Tile invalidates the old instance before its `blockType` is passed to
+  `scheduleBlockUpdate`. This blocks the complete UYK43 state matrix and Packet 71 rejoin acceptance.
+- Production Kotlin was not changed. Reproduction, hashes, screenshots, stack trace and command
+  results are recorded in `docs/reports/evidence/WP-M1-QA-003.md`; active defect is `KI-007`.
+
+## WP-M1-ARCH-004 — Rule UYK43 mode-replacement lifecycle repair
+
+- **Status:** READY
+- **Owner role:** Chief Architect
+- **Subsystem:** UYK43 Tile lifecycle and mode synchronization
+- **Dependencies:** failed acceptance evidence from `WP-M1-QA-003`
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Confirm the lifecycle root cause of `KI-007` and define the smallest safe repair contract for UYK43
+mode replacement on both logical sides, without changing public protocol, NBT, registration, authority,
+or accepted visual behavior.
+
+### READ FIRST
+
+- `AGENTS.md`, `ARCHITECTURE.md`, `docs/specifications/rendering.md`
+- ADR-002 and ADR-003
+- `docs/reports/evidence/WP-M1-QA-003.md` and `docs/reports/KNOWN_ISSUES.md` (`KI-007`)
+- `TileUYK43.kt`, `UYKModeSetMessage.kt`, related mode/NBT tests and Forge Tile lifecycle code
+
+### SCOPE
+
+- architecture analysis and a bounded ruling in this work package or an ADR if required
+- exact implementation/test file scope for a follow-up Engineering package
+- read-only inspection of production Kotlin, Forge behavior, and archive evidence
+
+### DO NOT CHANGE
+
+- production Kotlin while acting as Architect
+- packet IDs, direction, payload, audience, guard, or security policy
+- NBT keys, Tile/Block registration names, save compatibility, model/assets, item rendering, or radar
+  behavior
+- module ownership, new dependencies, or client/server authority without an explicit ADR proposal
+
+### ACCEPTANCE CRITERIA
+
+1. Confirm or reject the invalidated-old-Tile / null-`blockType` root cause with source and runtime
+   evidence.
+2. Define the required ordering and ownership for replacement, block update scheduling, client/server
+   convergence, and NBT rehydration.
+3. State whether a repair is possible without changing protocol, persistence, registry, public API,
+   authority, or lifecycle contract; escalate any such change as an ADR instead of assuming it.
+4. Name exact authorized implementation and test files plus failure/regression cases for Engineering.
+5. Define JDK 8 automated and real-client verification sufficient to unblock `WP-M1-QA-003`.
+
+### VERIFY
+
+Inspect the current setter/message path, Forge 1.7.10 Tile invalidation semantics, related tests and the
+preserved crash stack. No production build is required unless the ruling adds a documentation-only
+verification helper.
+
+### REPORT
+
+Return only: conclusion; evidence; lifecycle/authority contract; exact Engineering scope; required
+tests/runtime checks; files changed and commit; unresolved questions requiring the user.
 
 ## WP-M2-AUDIT-001 — Audit selectable weapons against runtime implementations
 

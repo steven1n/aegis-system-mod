@@ -60,8 +60,26 @@ spawned, registered, fired, or persisted end to end.
 - **Severity:** visual correctness
 - **State:** architecture risk resolved by `WP-M1-ARCH-001`; no longer blocks `WP-M1-ENG-002`
 - **Accepted contract:** `docs/specifications/rendering.md`
-- **Remaining risk:** implementation and real-client GL/resource-reload behavior still require
-  `WP-M1-ENG-002` and `WP-M1-QA-003` acceptance.
+- **Remaining risk:** `WP-M1-ENG-002` is implemented; full real-client acceptance remains blocked in
+  `WP-M1-QA-003` by the separate lifecycle defect `KI-007`.
+
+### KI-007 — UYK43 GUI mode change crashes the integrated server
+
+- **Severity:** high; blocks ordinary UYK43 mode selection and M1 runtime acceptance
+- **State:** reproducible; `WP-M1-QA-003` BLOCKED; Architect ruling READY as `WP-M1-ARCH-004`
+- **Reproduction:** in the JDK 8 integration client, open an existing UYK43 in `None` mode and choose
+  `SPY1`. The guarded C2S handler reaches `UYKModeSetMessage.onMessage`, then `TileUYK43.mode`.
+- **Failure:** `WorldServer.scheduleBlockUpdateWithPriority` throws `NullPointerException` after
+  `world.setTileEntity(...)` replaces/invalidates the old Tile and the setter subsequently supplies
+  that old instance's now-null `blockType` to `world.scheduleBlockUpdate(...)`.
+- **Affected scope:** ordinary GUI mode changes; the same setter also runs client-side convergence and
+  is involved in mode/NBT replacement. Complete SPY-1D visual and Packet 71 rejoin acceptance cannot
+  proceed until lifecycle ordering is ruled and repaired.
+- **Evidence:** `docs/reports/evidence/WP-M1-QA-003.md`; preserved crash report SHA-256
+  `1a58b1ef429602b5f3b166ea17d52da773260414a07c1c999281bc67593b666d`.
+- **Owner / next action:** Chief Architect confirms lifecycle/authority contract in
+  `WP-M1-ARCH-004`; only then may Engineering receive a bounded repair package. QA must not repair it
+  opportunistically.
 
 ## Migration and reconstruction risks
 
