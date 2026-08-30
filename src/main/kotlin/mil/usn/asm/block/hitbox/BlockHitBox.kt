@@ -2,7 +2,6 @@ package mil.usn.asm.block.hitbox
 
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableBlock
-import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.block.Block
 import net.minecraft.block.BlockContainer
@@ -17,7 +16,7 @@ import net.minecraft.world.World
 
 object BlockHitBox : BlockContainer(Material.iron), ICableConnectableBlock {
     val INSTANCE: BlockHitBox get() = this
-    init { setBlockName("HitBoxBlock"); setCreativeTab(AegisSystemMod.ASMTabs) }
+    init { setBlockName("HitBoxBlock") }
 
     override fun createNewTileEntity(world: World, metadata: Int): TileEntity = TileHitBox()
     override fun hasTileEntity(metadata: Int) = true

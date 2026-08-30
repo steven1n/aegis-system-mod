@@ -5,6 +5,7 @@ import mil.usn.asm.cable.TileCable
 import mil.usn.asm.block.hitbox.ItemBigBlock
 import mil.usn.asm.block.hitbox.ItemBlockHitBox
 import mil.usn.asm.block.hitbox.TileHitBox
+import mil.usn.asm.block.hitbox.BlockHitBox
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -68,9 +69,10 @@ class RegistryBlockTest {
 
     @Test
     fun `every registered block uses the authoritative creative tab`() {
-        RegistryBlock.blockRegistrations.forEach { entry ->
+        RegistryBlock.blockRegistrations.filter { it.registryName != "HitBoxBlock" }.forEach { entry ->
             assertSame(AegisSystemMod.ASMTabs, entry.block().creativeTabToDisplayOn)
         }
+        assertNull(BlockHitBox.INSTANCE.creativeTabToDisplayOn)
     }
 
     @Test

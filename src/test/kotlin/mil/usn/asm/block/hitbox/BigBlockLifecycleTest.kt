@@ -5,6 +5,8 @@ import net.minecraft.tileentity.TileEntity
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertFalse
+import mil.usn.asm.cable.CableDevice
 
 class BigBlockLifecycleTest {
     @Test fun `proxy persists only an explicit core link and missing keys fail closed`() {
@@ -14,5 +16,10 @@ class BigBlockLifecycleTest {
         val restored = TileHitBox().apply { readFromNBT(tag) }
         assertEquals(BigBlockPos(4, 70, -3), restored.corePos)
         assertNull(TileHitBox().apply { readFromNBT(NBTTagCompound()) }.corePos)
+    }
+
+    @Test fun `proxy is an alias rather than a ticking cable device`() {
+        assertFalse(CableDevice::class.java.isAssignableFrom(TileHitBox::class.java))
+        assertNull(TileHitBox().resolveCableDevice())
     }
 }
