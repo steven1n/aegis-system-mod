@@ -15,6 +15,69 @@ scope an item in `ACTIVE.md` before delegation.
 | BL-P1-GUN-SELECTION | Resolve the four historical naval-gun entries before restoring a current selectable gun GUI, against concrete platform/projectile/fire paths | Requires Gun LI protocol and gun/CIWS ownership decision |
 | BL-P1-CIWS | Resolve the selectable CIWS mode and bullet stub into a complete bounded runtime outcome | Requires autonomous targeting, projectile/effect, registration, and persistence contract |
 | BL-P1-COEFF | Recover/verify failed `Coefficients` decompilation before dependent physics work | Bytecode evidence required |
+| BL-P1-CABLE-VISUAL-CONTINUITY | Restore topology-derived, visually continuous Cable-to-Cable and Cable-to-device joins, including connected/disconnected geometry, collision, and selection, without changing cable topology semantics | Requires Architect gates for client visual-state derivation, renderer/Block bounds ownership, and any protocol/resource lifecycle impact; preserve ADR-002/ADR-003 and original item views; focused Forge client QA required |
+
+### BL-P1-CABLE-VISUAL-CONTINUITY — bounded candidate definition
+
+This is a research-backed candidate, not an authorization to implement. It must keep the
+current Aegis-System-Mod topology and protocol semantics unchanged. The current conclusion is
+based on player/runtime-reachable current code; archive UYQ-21 behavior is evidence only and does
+not authorize a detached cosmetic shell.
+
+#### Required coverage
+
+1. **Cable-to-Cable join:** derive the visible center plus one arm for each connected direction
+   from the current six-neighbor physical topology. Exercise disconnected, connected, and
+   four-way/five-way/six-way junctions. Four-way and five-way cases are subsets of the six-way
+   direction set; the historical renderer explicitly iterates all `EnumFacing` values.
+2. **Cable-to-device join:** cover the endpoint segment between a cable and a neighboring
+   `ICableConnectableTile`, including connected and disconnected states. The historical contract
+   used `getCableExtendedLong(side)`; the current `ICableConnectableTile` interface does not
+   expose that visual contract, so its replacement or preservation requires an Architect ruling.
+3. **Collision and selection:** make rendered connection geometry agree with ray selection and
+   collision behavior, including removal/disconnection and all six directions. Do not treat a
+   render-only arm as sufficient.
+4. **Client state:** use state derived from authoritative current topology. The current
+   `CableConnectionSync`/Packet 96 path synchronizes cable-device port connections, while
+   `CableConnectionMaker` and `WorldCableConnectionResolver` own physical six-neighbor and
+   reachability semantics. Any new client data, packet payload, NBT, or discriminator requires
+   an ADR/Architect approval; do not infer or alter topology to serve rendering.
+5. **Lifecycle and item view:** verify resource reload leaves no stale renderer/display-list
+   state, and preserve the original three metadata item variants and their inventory/hand/drop
+   views. A missing current cable renderer must not be papered over by changing registration or
+   item semantics without approval.
+
+#### Evidence and current-file inventory
+
+Current implementation/topology inputs are
+`src/main/kotlin/mil/usn/asm/cable/BlockCable.kt:20-73`,
+`src/main/kotlin/mil/usn/asm/cable/CableNetwork.kt:38-154`,
+`src/main/kotlin/mil/usn/asm/cable/CableConnectionResolver.kt:40-77`,
+`src/main/kotlin/mil/usn/asm/cable/CableInterfaces.kt:14-24`,
+`src/main/kotlin/mil/usn/asm/cable/serializer/CableConnectionSync.kt:14-76`,
+`src/main/kotlin/mil/usn/asm/network/PacketHandlerASM.kt:60-61`,
+`src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:99-100`,
+`src/main/kotlin/mil/usn/asm/proxy/ASMClientProxy.kt:31-56`, and
+`src/main/kotlin/mil/usn/asm/machineI/uyk43/TileUYK43.kt:115-121`.
+Relevant regression inputs are
+`src/test/kotlin/mil/usn/asm/cable/CableTest.kt`,
+`src/test/kotlin/mil/usn/asm/cable/serializer/CableStateCodecTest.kt`,
+`src/test/kotlin/mil/usn/asm/cable/serializer/CableWireFormatTest.kt`, and
+`src/test/kotlin/mil/usn/asm/network/CableConnectionPacketTest.kt`.
+Historical evidence is
+`/Users/akiyama/IdeaProjects/ASM-Recovere/decompile_clean/asm/block/cable/RenderCable.kt`,
+`/Users/akiyama/IdeaProjects/ASM-Recovere/decompile_clean/asm/block/cable/BlockCable.kt`,
+and `/Users/akiyama/IdeaProjects/ASM-Recovere/docs/cable/cable.md`.
+
+#### Architect gates and QA
+
+Before promotion, the Architect must decide whether client geometry is derived locally from
+current world topology or requires an extension of the existing snapshot, whether Block bounds
+and renderer ownership may change, and whether any packet/NBT/registration or resource-loader
+contract is affected. The promoted package must include focused topology/geometry assertions and
+a Forge client smoke pass for disconnected, connected, four-way, five-way, and six-way cases,
+Cable-to-device extension, ray selection, collision, resource reload, and inventory/hand/drop
+item views. QA must also verify that no cosmetic state creates or changes a cable connection.
 
 ## Priority 2 — Runtime vertical slices
 
