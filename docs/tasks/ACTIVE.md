@@ -16,7 +16,8 @@ WP-M1-QA-003
 WP-M2-AUDIT-001 may run in parallel as read-only research.
 ```
 
-`WP-M1-ENG-002` and `WP-M2-AUDIT-001` are ready for assignment. The accepted console visual-state
+`WP-M1-ENG-002` is ready for assignment. `WP-M2-AUDIT-001` is complete and its accepted findings are
+in `docs/reports/KNOWN_ISSUES.md` and `docs/tasks/BACKLOG.md`. The accepted console visual-state
 contract is in `docs/specifications/rendering.md`; implementation must not widen it.
 
 ## WP-M1-ARCH-001 — Define console visual-state contract
@@ -227,7 +228,7 @@ do not modify production code while acting as QA.
 
 ## WP-M2-AUDIT-001 — Audit selectable weapons against runtime implementations
 
-- **Status:** READY
+- **Status:** COMPLETE
 - **Owner role:** Back Office / Engineering Lead (read-only)
 - **Subsystem:** GUI, enums, weapon/missile registration
 - **Dependencies:** none
@@ -258,3 +259,11 @@ provides exact source/evidence references.
 
 Repository search plus focused tests only if needed to prove reachability; report commands and exit
 status without full logs.
+
+### AUDIT CONCLUSION
+
+- Current rewrite classification: 0 `IMPLEMENTED`, 2 `SELECTABLE_BUT_MISSING`, 11
+  `DEFINED_NOT_REACHABLE`, 3 `PARTIAL`, and 0 `UNCERTAIN`.
+- Historical UYQ-21 selection entries are recorded separately and do not count as current player
+  reachability.
+- No production code, packet, NBT, registry, selection list, test, or asset was changed.

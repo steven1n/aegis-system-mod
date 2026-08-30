@@ -2,26 +2,66 @@
 
 ## Active product defects
 
-### KI-001 — ESSM can be selectable without a runtime implementation
+### KI-001 — Historical ESSM entry has no current runtime path
 
-- **Severity:** high when the selection path becomes reachable
-- **State:** open; audit package `WP-M2-AUDIT-001`
-- **Risk:** player selection may silently fail because no corresponding entity/launch branch exists.
+- **Severity:** deferred; becomes player-facing only if the historical UYQ-21 GUI is restored
+- **State:** audit complete; not currently reachable in the rewrite
+- **Risk:** restoring the historical entry without a corresponding entity/launch branch would create
+  a selectable-but-missing defect.
 - **Rule:** do not guess whether to hide or implement it; this is a user product decision after audit.
 
-### KI-002 — Other selectable missile types may have the same mismatch
+### KI-002 — Historical weapon entries lack current routes or runtime slices
 
-- **Severity:** unknown until audit
-- **State:** open
-- **Candidates:** SM-3, SM2 Block 4, SRBOC, VLA and any additional GUI-exposed types.
+- **Severity:** deferred; current player impact is limited to the reachable UYK44 mode gaps
+- **State:** audit complete; historical-only entries are not current selectable entries
+- **Candidates:** SM-3, SM2 Block 4, SRBOC, TcTM, SM-2, four naval-gun entries and any future GUI route.
 
-### KI-003 — Console screen lighting contract is not yet authoritative
+### KI-006 — WP-M2-AUDIT-001 selectable weapon/runtime audit
+
+- **State:** audited; open runtime gaps are listed below. This report does not decide whether a
+  missing choice is hidden or implemented.
+- **Classification rule:** the **current conclusion** uses only a player-reachable path in the
+  current `Aegis-System-Mod` rewrite. A historical UYQ-21 entry is recorded separately as evidence
+  and does not automatically make the current type `SELECTABLE_BUT_MISSING`.
+- **Scope note:** “historical UYQ-21 entry” refers to the archive's decompiled
+  `UYQ21MissileLaunchSetGui`/`UYQ21GunLaunchSetGui`. In the current rewrite those GUI IDs remain in
+  `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/gui/GuiId.kt`, but
+  `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/gui/ASMGuiHandler.kt` routes only UYK43/44 and logs
+  all other IDs as not migrated.
+- **Evidence rule:** current source/registration is authoritative for present runtime status;
+  archive decompilation is historical evidence only. A model, enum, or archive class is not counted
+  as a current runtime implementation.
+
+| 类型 | 玩家入口 | 服务端处理 | 发射平台 | 实体/效果 | 注册 | 当前结论 | 证据 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ESSM | 当前无可达入口；历史 UYQ-21 GUI 曾列出 | 当前无武器分配 C2S handler；`Aegis-System-Mod/src/main/kotlin/mil/usn/asm/network/PacketHandlerASM.kt:init` 无该消息 | 当前无具体 VLS/module branch | 当前无 `EntityMissile` concrete class/effect | 仅有类型定义；无实体注册 | `DEFINED_NOT_REACHABLE` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchableMissileType.kt:321-343`; `ASM-Recovere/decompile_clean/asm/gui/UYQ21MissileLaunchSetGui.kt:60-68`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/gui/ASMGuiHandler.kt:62-69` |
+| SM-3 | 当前无 GUI route；仅有类型定义 | 当前无武器 C2S handler | 当前无分支 | 当前无 concrete entity/effect | 当前无实体注册 | `DEFINED_NOT_REACHABLE` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchableMissileType.kt:64-70,275-310`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/network/PacketHandlerASM.kt:42-67`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:61-100` |
+| SM-2 Block 4 | 当前无 GUI route；仅有类型定义 | 当前无武器 C2S handler | 当前无分支 | 当前无 concrete entity/effect | 当前无实体注册 | `DEFINED_NOT_REACHABLE` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchableMissileType.kt:64-70,248-273`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/network/PacketHandlerASM.kt:42-67`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:61-100` |
+| SRBOC | 当前无 GUI route；仅有类型定义 | 当前无 handler | 当前无分支 | 当前无 concrete entity/effect | 当前无实体注册 | `DEFINED_NOT_REACHABLE` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchableMissileType.kt:406-425`; `ASM-Recovere/decompile_clean/asm/missile/entity/EntitySRBOC.kt` 为历史证据，不是当前注册证据 |
+| VLA | 当前 UYK44 模式按钮可达；历史 UYQ-21 GUI 另列 | UYK44 模式 packet 只改变终端模式；无武器 launch handler | `UYK44Type.VLA` falls back to `TileSimpleUYK44` (no launcher) | 无 current concrete missile entity/effect | 无 VLA entity/launcher registration | `SELECTABLE_BUT_MISSING` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/UYK44Type.kt:3-17`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/TileUYK44.kt:16-22,73-84`; `ASM-Recovere/decompile_clean/asm/gui/UYQ21MissileLaunchSetGui.kt:60-68` |
+| TcTM | 当前无可达入口；历史 UYQ-21 GUI 曾列出 | 当前无武器 launch handler | 当前无 concrete platform | 当前无 concrete entity/effect | 当前无 entity registration | `DEFINED_NOT_REACHABLE` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchableMissileType.kt:375-404`; `ASM-Recovere/decompile_clean/asm/gui/UYQ21MissileLaunchSetGui.kt:60-68`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk43/TileUYK43_CD.kt:200-214` 仅消费已有 `EntityMissile` |
+| SM-2 | 当前无可达入口；历史 UYQ-21 GUI 曾列出 | 当前 CD 有 queue/sync 数据结构，但无 current spawn/launch handler | 当前无 concrete VLS | 当前无 concrete `EntitySM2` | 当前无 entity registration | `DEFINED_NOT_REACHABLE` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk43/TileUYK43_CD.kt:50-60,200-214`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/toolStruct/launchingitem/MissileLaunchingItem.kt:31-82` 仅为数据/持久化；`ASM-Recovere/decompile_clean/asm/gui/UYQ21MissileLaunchSetGui.kt:60-68` |
+| Harpoon | 当前 UYK44 `HarpoonMissile` 模式按钮可达 | UYK44 mode packet 可选模式；无 Harpoon fire C2S handler | `TileUYK44HarpoonMissile` 只有 ports；`TileHMLauncher` 为空 cable stub | 无 Harpoon entity/effect | UYK44 bridge Tile 已注册；HMLauncher 未注册 | `PARTIAL` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/UYK44Type.kt:9-17`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/TileUYK44HarpoonMissile.kt:9-14`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/weapon/mk141HMLauncher/TileHMLauncher.kt:1-7`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:81-88` |
+| Tomahawk | 当前 UYK44 `TomahawkMissile` 模式按钮可达 | UYK44 mode packet 只改变终端模式；无 weapon handler | 模式创建默认 `TileSimpleUYK44` | 无 missile type、entity 或 effect | 无 Tomahawk runtime registration | `SELECTABLE_BUT_MISSING` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/UYK44Type.kt:3-17`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/TileUYK44.kt:73-84`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:81-88` |
+| VLS / VLS missile selection | 当前 UYK44 `MissileVLS` 模式按钮可达 | UYK44 mode packet 只改变终端模式；无 VLS inventory/launch C2S path | `TileUYK44MissileVLS` 仅连接 abstract `TileVLS` | 无 current VLS missile entity/effect | UYK44 bridge Tile 已注册；无 concrete VLS registration | `PARTIAL` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/TileUYK44MissileVLS.kt:9-13`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/weapon/vls/TileVLS.kt:1-5`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:81-88`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/network/PacketHandlerASM.kt:42-67` |
+| Oto 76mm | 当前无可达入口；历史 UYQ-21 gun GUI 曾列出 | 当前无 gun selection/fire C2S path | 当前无 concrete `TileNavalGun` | 当前无 projectile/effect path | 当前无 gun Tile/entity registration | `DEFINED_NOT_REACHABLE` | `ASM-Recovere/decompile_clean/asm/gui/UYQ21GunLaunchSetGui.kt:98-100`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchingItemWeaponType.kt:87-95`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/weapon/TileNavalGun.kt:4-7`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:61-100` |
+| Oto 127mm | 当前无可达入口；历史 UYQ-21 gun GUI 曾列出 | 当前无 gun selection/fire C2S path | 当前无 concrete `TileNavalGun` | `EntityBullet127mm` 为空 Entity stub 且未注册 | 当前无 projectile registration | `DEFINED_NOT_REACHABLE` | `ASM-Recovere/decompile_clean/asm/gui/UYQ21GunLaunchSetGui.kt:98-100`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/weapon/otoM127mm/bullet127/EntityBullet127mm.kt:5-10`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchingItemWeaponType.kt:87-95` |
+| Mk45 Mod2 | 当前无可达入口；历史 UYQ-21 gun GUI 曾列出 | 当前无 gun selection/fire C2S path | 当前无 concrete `TileNavalGun` | 当前无 projectile/effect path | 当前无 gun/projectile registration | `DEFINED_NOT_REACHABLE` | `ASM-Recovere/decompile_clean/asm/gui/UYQ21GunLaunchSetGui.kt:98-100`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/weapon/TileNavalGun.kt:4-7`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:61-100` |
+| Mk45 Mod4 | 当前无可达入口；历史 UYQ-21 gun GUI 曾列出 | 当前无 gun selection/fire C2S path | 当前无 concrete `TileNavalGun` | 当前无 projectile/effect path | 当前无 gun/projectile registration | `DEFINED_NOT_REACHABLE` | `ASM-Recovere/decompile_clean/asm/gui/UYQ21GunLaunchSetGui.kt:98-100`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/weapon/TileNavalGun.kt:4-7`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:61-100` |
+| CIWS | 当前 UYK44 `CIWS` 模式按钮可达 | UYK44 mode packet 只改变终端模式；无 CIWS firing handler | `TileUYK44CIWS` 只有 generic cable/WCS ports | `EntityBulletCIWS` 仅有空 Entity/NBT overrides | UYK44 bridge Tile 已注册；bullet 未注册 | `PARTIAL` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/UYK44Type.kt:16-17`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/TileUYK44CIWS.kt:9-13`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/weapon/ciwsBlock1B/bulletCIWS/EntityBulletCIWS.kt:5-10`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:81-88` |
+| 舰炮选择入口（四型） | 当前无可达 gun GUI；历史 UYQ-21 gun GUI 另列；`WeaponType` 定义存在 | 当前无 gun selection/fire C2S path；packet IDs 仅保留在预留表 | 当前 `TileUYK44GunFCS` 只做 ports route，仍需 concrete `TileNavalGun` | 当前无完整 projectile/effect path | 仅 `TileUYK44GunFCS` bridge Tile 注册 | `DEFINED_NOT_REACHABLE` | `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/machineI/uyk44/TileUYK44GunFCS.kt:16-50`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/enums/LaunchingItemWeaponType.kt:87-95`; `ASM-Recovere/decompile_clean/asm/gui/UYQ21GunLaunchSetGui.kt:98-130`; `Aegis-System-Mod/src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt:85-87` |
+
+The audit also confirms that current tests prove data serialization, mode/NBT replacement, and
+guidance behavior for supplied test doubles; they do not prove a real weapon can be selected,
+spawned, registered, fired, or persisted end to end.
+
+### KI-003 — Console screen lighting contract defined
 
 - **Severity:** visual correctness
-- **State:** blocks `WP-M1-ENG-002`
-- **Risk:** implementing emissive/off states from appearance alone could attach them to the wrong Tile
-  state or introduce unnecessary network state.
-- **Owner:** `WP-M1-ARCH-001`.
+- **State:** architecture risk resolved by `WP-M1-ARCH-001`; no longer blocks `WP-M1-ENG-002`
+- **Accepted contract:** `docs/specifications/rendering.md`
+- **Remaining risk:** implementation and real-client GL/resource-reload behavior still require
+  `WP-M1-ENG-002` and `WP-M1-QA-003` acceptance.
 
 ## Migration and reconstruction risks
 

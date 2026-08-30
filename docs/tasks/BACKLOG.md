@@ -7,8 +7,13 @@ scope an item in `ACTIVE.md` before delegation.
 
 | Candidate ID | Outcome | Dependency / architecture gate |
 |---|---|---|
-| BL-P1-ESSM | Prevent selectable ESSM from silently failing, by removal or implementation | Requires `WP-M2-AUDIT-001` and user product decision |
-| BL-P1-SELECT | Reconcile every selectable weapon list with registered runtime support | Requires audit table; protocol changes escalate |
+| BL-P1-ESSM | Resolve the historical ESSM entry before restoring any current player-selectable path, by implementing it or explicitly accepting unsupported behavior | Requires audit evidence and user product decision |
+| BL-P1-SELECT | Reconcile current player-reachable weapon modes separately from historical UYQ-21 selectable lists and registered runtime support | Requires audit table; protocol changes escalate |
+| BL-P1-TCTM | Resolve the historical TcTM entry before restoring a current player-selectable path, by providing a launch/entity path or explicitly accepting unsupported behavior | Requires audit evidence; launch semantics and persistence/network contract require Architect review |
+| BL-P1-VLA | Resolve VLA selectable entries and the UYK44 VLA mode against a bounded runtime outcome | Requires ASW target/effect decision and Architect/User acceptance |
+| BL-P1-HARPOON-TOMAHAWK | Resolve Harpoon and Tomahawk UYK44 selectable modes against bounded launcher/entity/effect paths | Requires launcher ownership, packet, NBT, and product decision; no detached mode-only implementation |
+| BL-P1-GUN-SELECTION | Resolve the four historical naval-gun entries before restoring a current selectable gun GUI, against concrete platform/projectile/fire paths | Requires Gun LI protocol and gun/CIWS ownership decision |
+| BL-P1-CIWS | Resolve the selectable CIWS mode and bullet stub into a complete bounded runtime outcome | Requires autonomous targeting, projectile/effect, registration, and persistence contract |
 | BL-P1-COEFF | Recover/verify failed `Coefficients` decompilation before dependent physics work | Bytecode evidence required |
 
 ## Priority 2 — Runtime vertical slices
@@ -19,6 +24,8 @@ scope an item in `ACTIVE.md` before delegation.
 | BL-WPN-GUN | Restore naval gun/CIWS control loop and entities | GunLI contract and targeting acceptance |
 | BL-MSL-SM3 | Add SM-3 runtime and validated flight parameters | Parameter ADR; do not infer masked constructor values |
 | BL-MSL-ESSM | Add ESSM runtime and short-range maneuver behavior | Product decision and physics specification |
+| BL-MSL-SM2-BLOCK4 | Add SM-2 Block 4 runtime and validate its simplified/current flight model | Parameter evidence/ADR; no enum or packet changes without approval |
+| BL-MSL-SRBOC | Resolve SRBOC's defined-but-unreachable placeholder against a countermeasure runtime decision | Countermeasure ownership and effect specification |
 
 ## Priority 3 — Consoles and presentation
 
