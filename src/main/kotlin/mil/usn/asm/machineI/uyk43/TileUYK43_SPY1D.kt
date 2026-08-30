@@ -7,6 +7,8 @@ import mil.usn.asm.cable.SignalKind
 import mil.usn.asm.cable.SlavePort
 import mil.usn.asm.radar.TileSPY1D
 import mil.usn.asm.enums.PowerCategory
+import mil.usn.asm.network.PacketHandlerASM
+import mil.usn.asm.network.tileSync.RPowerMessage
 import mil.usn.asm.toolStruct.power.IPowerControlledByUser
 import mil.usn.asm.vector.Vec3D
 import net.minecraft.entity.Entity
@@ -62,6 +64,12 @@ class TileUYK43_SPY1D : TileUYK43(UYK43Type.SPY1), CableDevice, mil.usn.asm.rada
     override val portContainer = PortsContainer(this, cdPort, *spy1dPorts.toTypedArray())
     override fun doSomethingPhase() {}
     override fun onUpdate() {}
+
+    override fun initEntity() {
+        super.initEntity()
+        val world = worldObj ?: return
+        if (world.isRemote) PacketHandlerASM.sendPacketServer(RPowerMessage(this))
+    }
 
     override fun readFromNBT(compound: NBTTagCompound) {
         super.readFromNBT(compound)
