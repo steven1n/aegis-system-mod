@@ -1,0 +1,14 @@
+# Architecture Decision Records
+
+Status values: `Proposed`, `Accepted`, `Superseded`, `Rejected`.
+
+An ADR is required before changing public APIs, module ownership/dependencies, wire protocol, NBT or
+registry compatibility, Forge lifecycle/thread authority, or an already accepted decision. Small local
+implementation details do not require an ADR.
+
+Index:
+
+- `ADR-001-repository-system-of-record.md` — current engineering state belongs in this repository.
+- `ADR-002-server-authoritative-runtime.md` — server owns mutable gameplay state.
+- `ADR-003-wire-and-save-compatibility.md` — packet IDs, NBT, registry names are contracts.
+- `ADR-TEMPLATE.md` — required format for new decisions.

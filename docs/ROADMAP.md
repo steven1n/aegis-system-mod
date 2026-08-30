@@ -1,0 +1,67 @@
+# Delivery Roadmap
+
+## Status vocabulary
+
+- `COMPLETE`: accepted with evidence.
+- `CURRENT`: the milestone receiving new work.
+- `NEXT`: ordered but not admitted to active implementation.
+- `FUTURE`: direction only; requires later decomposition.
+
+## M0 — Minimum playable runtime (`COMPLETE`)
+
+Delivered: Forge lifecycle and registration, Cable world topology and synchronization, radar detection
+and tracks, UYK43/UYK44 mode runtime, WCS/launching-item minimum loop, NBT persistence, packet
+security, world cleanup, and repeatable client/server smoke runs.
+
+Acceptance evidence: commits through `10a1d69`; details in `docs/tasks/COMPLETED.md`.
+
+## M1 — Rendering and visual-state fidelity (`CURRENT`)
+
+Already delivered:
+
+- safe MQO import, Forge adapter, CPU cache, render-thread display lists, and reload disposal;
+- real world models/textures for UYK43, UYK44 and six radars;
+- direction transforms, SPS-49 scale, OPS-28/SPS-49 rotating parts and smooth interpolation;
+- original texture icons retained for handheld, inventory, and dropped items.
+
+Remaining milestone outcome:
+
+- define and implement evidence-backed powered/off/emissive console screen states;
+- create a reproducible visual regression scene covering world models, original item icons, rotation,
+  and resource reload;
+- keep runtime logs free of new model, texture, display-list, and OpenGL failures.
+
+M1 does not include detached render shells for devices whose Block/Tile/runtime is not migrated.
+
+## M2 — Player-triggered correctness defects (`NEXT`)
+
+- Remove or implement selectable weapon types whose runtime entity does not exist, beginning with
+  ESSM.
+- Audit every selectable missile/weapon list against registered runtime implementations.
+- Close remaining confirmed decompilation defects that can affect reachable gameplay.
+
+Gate: M1 acceptance, unless a player-data or crash severity issue promotes an M2 item.
+
+## M3 — Weapon and missile runtime (`FUTURE`)
+
+- Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
+- Restore associated packet IDs, GUIs, persistence, renderers, and effects with each owning runtime.
+- Validate disputed missile parameters against bytecode evidence before implementation.
+
+## M4 — Additional consoles, sensors, and UI (`FUTURE`)
+
+- Migrate `machineI_other`, `machineO`, LSD recording/playback, radar PPI UI, toast framework, and
+  remaining device types.
+- Treat display-only original devices explicitly as props; do not invent gameplay without a decision.
+
+## M5 — Hardening and extensions (`FUTURE`)
+
+- Performance profiling and optional model pre-baking.
+- Recording keyframes and bounded reverse playback.
+- IR/thermal guidance, energy/fuel accounting, and other user-approved extensions.
+
+## Milestone admission rule
+
+The General Contractor moves work from `BACKLOG.md` to `ACTIVE.md` only when dependencies,
+architecture questions, file ownership, acceptance criteria, and verification are explicit. A future
+idea is not permission for an Implementation Agent to begin speculative work.

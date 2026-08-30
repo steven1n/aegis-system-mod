@@ -1,0 +1,32 @@
+# GUI Specification
+
+## Current scope
+
+The rewrite currently provides the GUI router and minimum UYK43/UYK44 mode-selection flow. The full
+original `newGui`, radar PPI, launch-control pages, inventory pages, and toast framework are not yet
+migrated and must be restored as bounded vertical slices.
+
+## Authority and security
+
+- A GUI displays client state and submits requests; it does not authoritatively mutate server state.
+- Server handlers revalidate player, world/chunk, distance, Tile type/mode, permissions, active GUI
+  capability, enum/value bounds, and request rate.
+- Closing/reopening a GUI must not create a second source of persistent state.
+- GUI IDs and packet contracts are compatibility surfaces.
+
+## Restoration order
+
+1. Define shared layout/input primitives and ownership.
+2. Restore one production screen with focused interaction tests.
+3. Restore radar PPI clipping/track presentation against the client radar cache.
+4. Restore launch-control screens alongside implemented weapon runtime.
+5. Restore toast notifications on top of the accepted shared GUI framework.
+
+Do not restore a selection control for an unsupported runtime type without an explicit disabled/error
+behavior. Do not copy decompiler-generated UI loops without checking suspicious control flow.
+
+## Verification
+
+Each GUI package specifies persistence across reopen where applicable, server rejection cases, screen
+resize/input behavior, and a runtime interaction path. Screenshot appearance alone is not proof that
+the server accepted or persisted an action.
