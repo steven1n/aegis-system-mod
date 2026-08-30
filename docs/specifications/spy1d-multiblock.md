@@ -163,7 +163,8 @@ The following is the accepted implementation contract if ADR-004 is accepted:
    add a 3D item renderer.
 2. **DECISION:** The server is the only mutation authority. The client may return handled for hand
    animation but must not install or remove blocks. Normal Block/Tile chunk updates and the proxy Tile's
-   vanilla S35 description packet synchronize clients; no SimpleImpl packet is added.
+   vanilla S35 description packet synchronize clients; no SimpleImpl packet is added. After server-side
+   `linkTo` sets `cx/cy/cz`, it must call `markDirty` and `world.markBlockForUpdate` for that proxy.
 3. **CONFIRMED/DECISION:** Before mutation, reject zero stack, invalid side, any Y outside `0..255`, any
    cell the player cannot edit, any non-replaceable/otherwise unplaceable cell, and any exact component
    AABB colliding with an entity. Check every occupied cell, not only the core.
@@ -191,19 +192,95 @@ placement behavior.
 - **DECISION:** A proxy may act only when the target is V5/V6, its metadata-derived occupied set contains
   this proxy cell, and this cell's Tile points to that target. Invalid/orphan state fails closed: no
   collision delegation to an arbitrary block, no arbitrary destruction, and no item drop.
-- **CONFIRMED/DECISION:** Core and valid proxies contribute the core's rotated component boxes to
-  `addCollisionBoxesToList`; Minecraft's search AABB filters them. Core and valid proxies return the
-  rotated full selection envelope. Proxy activation and pick-block delegate to the owning core.
+- **CONFIRMED/DECISION:** Core and valid proxies explicitly override the MCP method
+  `addCollisionBoxesToList`; a method named `func_149743_a` does not override it in this development
+  namespace. The override contributes only the core's rotated component boxes which intersect the
+  search AABB. Both Blocks return `null` from `getCollisionBoundingBoxFromPool`; the rotated full
+  envelope is returned only by `getSelectedBoundingBoxFromPool`. Proxy activation and pick-block
+  delegate to the owning core.
 - **DECISION:** Breaking the core removes only proxies whose Tile links back to that exact core. Breaking
   a valid proxy destroys the owning core once; core cleanup then removes all siblings. Cleanup is
   idempotent under Forge's replacement-before-`breakBlock` order. Proxies drop nothing. The core drops
   exactly one ordinary V5/V6 item; creative behavior remains vanilla.
 - **CONFIRMED:** All six cells adjacent to each core belong to both variants' proxy set. A non-Cable proxy
   would make the core unreachable by physical cable after faithful proxy restoration.
-- **DECISION (ADR-004):** A valid proxy Tile forwards Cable capability to the same core Tile but never
-  becomes a second device, port, or network member. This restores the original access-surface behavior
-  without changing Cable traversal code, signal kinds, or core power semantics. Invalid proxies expose
-  no Cable capability. No file under `mil/usn/asm/cable` is in Engineering scope.
+- **DECISION (ADR-004 addendum):** A valid proxy Tile implements `CableDeviceAlias`, resolving its
+  coordinate to the actual core `CableDevice`; it does not implement `CableDevice` or register for Cable
+  updates. Resolver owner-network lookup and candidate lookup both canonicalize proxy coordinates to the
+  core. Concrete `slaveTypes` and `getSlavePort` therefore receive `TileSPY1D`, never `TileHitBox`, and
+  multiple proxies deduplicate to one core identity. Invalid proxies expose no endpoint.
+
+## Integration addendum — exact collision and Cable dispatch
+
+**CONFIRMED:** Forge 1.7.10 `Block` exposes
+`addCollisionBoxesToList(World, int, int, int, AxisAlignedBB, List, Entity)`. `javap` of candidate
+`8d99162` shows its core/proxy classes declare a separate `func_149743_a` and inherit the real method;
+therefore the component-box code is currently unreachable. The singular collision method is not a
+multi-box dispatcher and must not return the selection envelope.
+
+**CONFIRMED:** Current `TickEventManager` supplies
+`deviceAt = world.getTileEntity(...) as? CableDevice`. `TileHitBox` implementing only
+`ICableConnectableTile` returns null. Making it a `CableDevice` would still fail
+`MasterPort.slaveTypes.none { it.isInstance(candidate) }`, and its absence from the real core's
+`PortsContainer` would make connection construction/serialization invalid.
+
+**DECISION:** Introduce the following single alias boundary:
+
+- `CableDeviceAlias.resolveCableDevice(): CableDevice?` is a coordinate adapter, not a device marker.
+- `TileHitBox.resolveCableDevice` first performs the normal ownership/membership validation, then returns
+  the installed core Tile only when it is a valid `CableDevice` in the same world.
+- `TickEventManager` owns the world lookup that unwraps direct devices and aliases. It also snapshots
+  distinct active `CableNetwork` identities by signal after the normal cable rebuild.
+- `WorldCableConnectionResolver` replaces its `cableAt` constructor dependency with the exact seams
+  `deviceAt: (Vec3I) -> CableDevice?` (already canonicalized) and
+  `networksForSignal: (SignalKind) -> Sequence<CableNetwork>`. A logical device
+  touches every network containing a cable adjacent to either its core coordinate or any valid alias
+  coordinate. Candidate scanning returns the canonical core, deduplicates by identity, then applies
+  signal, concrete type, and slave-port filters. `isReachable` compares touched networks for the two
+  canonical core endpoints.
+- Proxy aliases are never added to `cableTickUpdateTiles`, `snapshotCableDevices`, Packet 96 records, or
+  any `PortsContainer`. Connection endpoints and serialized positions remain the core Tile coordinates.
+
+This is the smallest valid adapter because it fixes both the active SPY master port's starting network
+and discovery of a remote SPY through a proxy; changing only `deviceAt` fixes the latter but not the
+former. It adds no packet, NBT key, registry name, or logical topology member.
+
+## Proxy link synchronization and drop contract
+
+- **DECISION:** `TileHitBox.linkTo` is server-only, sets the core coordinate, calls `markDirty`, and calls
+  `world.markBlockForUpdate` after the Tile is installed. The ensuing vanilla S35 description packet is
+  the only link synchronization. Client receipt replaces/clears the local link atomically.
+- **DECISION:** After a successful structure commit, after core/proxy teardown, and after rollback,
+  `BigBlockPlacement` marks the server Cable topology dirty once. It must not schedule 102/139 topology
+  rebuilds or make proxies tick.
+- **DECISION:** Direct core harvesting uses vanilla drops. `BlockHitBox.removedByPlayer` resolves the
+  core before mutation and, on the server, calls
+  `world.func_147480_a(coreX, coreY, coreZ, !player.capabilities.isCreativeMode)`. Core cleanup removes
+  every proxy, including the selected cell. Survival creates exactly one core item; creative creates
+  none; the proxy item never drops. An invalid proxy removes only itself with zero drops. `breakBlock`
+  remains an idempotent non-player fallback and must not create an extra item.
+
+## Engineering rework scope for candidate `8d99162`
+
+Modify exactly these production files; the remainder of candidate `8d99162` is outside this addendum:
+
+- `src/main/kotlin/mil/usn/asm/block/hitbox/BigBlockContainer.kt`
+- `src/main/kotlin/mil/usn/asm/block/hitbox/BlockHitBox.kt`
+- `src/main/kotlin/mil/usn/asm/block/hitbox/TileHitBox.kt`
+- `src/main/kotlin/mil/usn/asm/block/hitbox/BigBlockPlacement.kt`
+- `src/main/kotlin/mil/usn/asm/cable/CableInterfaces.kt`
+- `src/main/kotlin/mil/usn/asm/cable/CableConnectionResolver.kt`
+- `src/main/kotlin/mil/usn/asm/TickEventManager.kt`
+
+Modify exactly these tests and add the one named test file:
+
+- `src/test/kotlin/mil/usn/asm/block/hitbox/BigBlockLifecycleTest.kt`
+- `src/test/kotlin/mil/usn/asm/block/hitbox/BigBlockPlacementTest.kt`
+- `src/test/kotlin/mil/usn/asm/cable/CableTest.kt`
+- new `src/test/kotlin/mil/usn/asm/block/hitbox/BigBlockCollisionDispatchTest.kt`
+
+No change to `CableStateCodec`, `Ports.kt`, core SPY Tile classes, registry, geometry tables, packets,
+NBT, assets, or radar behavior is authorized by this rework.
 
 ## Registry, save, and rollout contract
 
@@ -249,6 +326,12 @@ Modify only:
 - `src/main/kotlin/mil/usn/asm/radar/spy1d_V6/BlockSPY1DV6.kt`
 - `src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt`
 
+The ADR-004 integration addendum additionally authorizes modification of exactly:
+
+- `src/main/kotlin/mil/usn/asm/cable/CableInterfaces.kt`
+- `src/main/kotlin/mil/usn/asm/cable/CableConnectionResolver.kt`
+- `src/main/kotlin/mil/usn/asm/TickEventManager.kt`
+
 `BigBlockGeometry` owns the immutable tables and pure rotation/cell computation;
 `BigBlockPlacement` owns preflight/transaction/rollback; `BigBlockContainer` owns core collision,
 selection, and cleanup; proxy classes own only validated delegation. Reflection-instantiated Item/Tile
@@ -268,11 +351,17 @@ Modify only:
 - `src/test/kotlin/mil/usn/asm/registry/RegistryBlockTest.kt`
 - `src/test/kotlin/mil/usn/asm/radar/SPY1DPlacementContractTest.kt` if it exists at implementation
   start; otherwise create it at that exact path.
+- `src/test/kotlin/mil/usn/asm/cable/CableTest.kt`
+
+The addendum authorizes creation of exactly:
+
+- `src/test/kotlin/mil/usn/asm/block/hitbox/BigBlockCollisionDispatchTest.kt`
 
 ### Do not change
 
-No Cable package file, packet, core/proxy names beyond ADR-004, core NBT, asset, renderer/model transform,
-radar range/physics/power logic, other Block/Tile placement, item icon, or automatic legacy-world scan.
+No Cable package file except the two addendum files above; no packet, core/proxy names beyond ADR-004,
+core NBT, asset, renderer/model transform, radar range/physics/power logic, other Block/Tile placement,
+item icon, Cable state codec/port type, or automatic legacy-world scan.
 
 ### Automated acceptance (JDK 8)
 
@@ -290,6 +379,16 @@ radar range/physics/power logic, other Block/Tile placement, item icon, or autom
   inherited `asm:spy` item icon behavior.
 - Assert a Cable touching a valid proxy resolves the same single core device; orphan proxy resolves none;
   existing core Cable behavior and all Cable topology tests remain unchanged.
+- Reflectively assert that core and proxy override `addCollisionBoxesToList` itself and do not rely on an
+  SRG-named sibling; assert singular collision is null, selection is the full envelope, and movement
+  collision contains component boxes but no solid selection-envelope box.
+- Exercise the resolver with multiple alias coordinates mapping to one concrete core: owner-network
+  discovery, remote candidate discovery, concrete `slaveTypes`, core-identity deduplication,
+  `isReachable`, invalid alias rejection, and unchanged direct-device behavior must all pass.
+- Assert proxy link marks its cell dirty/for update only after coordinates are assigned; assert one
+  coalesced topology dirty signal per commit/removal/rollback and no proxy update-tile registration.
+- Assert direct core and proxy-player removal in survival/creative produce respectively one/zero core
+  items, always zero proxy items, no duplicate cleanup, and no drop from invalid/non-player cleanup.
 
 Run with JDK 8:
 
@@ -305,13 +404,16 @@ On the integrated ADR-accepted candidate and JDK 8, verify in a real client/serv
 - V5 and V6, all four player quadrants: model base rests on the clicked surface and visual facing agrees
   with metadata; selection covers the whole structure.
 - Walk/fly/entity collision samples at base, diagonal arms, upper tips, and remote cells for both variants;
-  no collision outside component boxes even inside the selection envelope.
+  no collision outside component boxes even inside the selection envelope. Specifically stand/move in
+  at least one empty region inside the selection envelope to prove it is not a solid cuboid.
 - Obstruct one low, high, and remote proxy cell and intersect one component with an entity; each placement
   is rejected without item loss or partial blocks.
 - Break the core and a near/far proxy in survival and creative; exactly one core item where vanilla
   survival permits, no proxy item, no orphan proxy, and no unrelated block destruction.
 - Save/quit/rejoin and server restart preserve a newly placed structure, proxy linkage, selection,
-  collision, activation, rendering, power, and one-device Cable connectivity.
+  collision, activation, rendering, power, and one-device Cable connectivity. Attach the SPY path through
+  both a near and a remote proxy surface and confirm the connection endpoint/UI state remains the core,
+  with no duplicate device or Packet 96 entry.
 - Load a pre-change core-only save: it must load without crash/data rewrite and remain untouched until
   deliberately broken/replaced. Confirm original 2D inventory/hand/drop icons and non-SPY behavior.
 - Review logs for missing mappings, missing Tile ids, recursion, invalid Tile casts, partial rollback,
