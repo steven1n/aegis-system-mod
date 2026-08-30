@@ -30,7 +30,7 @@ object BlockHitBox : BlockContainer(Material.iron), ICableConnectableBlock {
 
     private fun tile(world: World, x: Int, y: Int, z: Int) = world.getTileEntity(x, y, z) as? TileHitBox
 
-    fun func_149743_a(world: World, x: Int, y: Int, z: Int, search: AxisAlignedBB, boxes: MutableList<AxisAlignedBB>, entity: Entity?) {
+    override fun addCollisionBoxesToList(world: World, x: Int, y: Int, z: Int, search: AxisAlignedBB, boxes: MutableList<Any?>, entity: Entity?) {
         tile(world, x, y, z)?.linkedCore()?.let { core ->
             core.first.geometry.boxesAt(core.second, world.getBlockMetadata(core.second.x, core.second.y, core.second.z)).filter(search::intersectsWith).forEach(boxes::add)
         }
@@ -40,8 +40,16 @@ object BlockHitBox : BlockContainer(Material.iron), ICableConnectableBlock {
         tile(world, x, y, z)?.linkedCore()?.let { (block, pos) -> block.geometry.selectionAt(pos, world.getBlockMetadata(pos.x, pos.y, pos.z)) }
             ?: AxisAlignedBB.getBoundingBox(x.toDouble(), y.toDouble(), z.toDouble(), x + 1.0, y + 1.0, z + 1.0)
 
-    override fun getCollisionBoundingBoxFromPool(world: World, x: Int, y: Int, z: Int): AxisAlignedBB? =
-        tile(world, x, y, z)?.linkedCore()?.let { (block, pos) -> block.geometry.selectionAt(pos, world.getBlockMetadata(pos.x, pos.y, pos.z)) }
+    override fun getCollisionBoundingBoxFromPool(world: World, x: Int, y: Int, z: Int): AxisAlignedBB? = null
+
+    override fun removedByPlayer(world: World, player: EntityPlayer, x: Int, y: Int, z: Int, willHarvest: Boolean): Boolean {
+        val target = tile(world, x, y, z)?.linkedCore()
+        if (!world.isRemote && target != null) {
+            world.func_147480_a(target.second.x, target.second.y, target.second.z, !player.capabilities.isCreativeMode)
+            return true
+        }
+        return super.removedByPlayer(world, player, x, y, z, willHarvest)
+    }
 
     override fun onBlockActivated(world: World, x: Int, y: Int, z: Int, player: EntityPlayer?, side: Int, hitX: Float, hitY: Float, hitZ: Float): Boolean {
         val target = tile(world, x, y, z)?.linkedCore() ?: return false

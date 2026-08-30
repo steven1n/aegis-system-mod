@@ -40,6 +40,7 @@ interface CableConnectionResolver {
 class WorldCableConnectionResolver(
     private val cableAt: (Vec3I) -> TileCable?,
     private val deviceAt: (Vec3I) -> CableDevice?,
+    private val networksForSignal: (SignalKind) -> Sequence<CableNetwork> = { emptySequence() },
 ) : CableConnectionResolver {
     override fun <Master : CableDevice, Slave : CableDevice> reachableSlaves(
         port: MasterPort<Master, Slave>,
@@ -69,11 +70,14 @@ class WorldCableConnectionResolver(
         return networksTouching(to, signal).any { it in fromNetworks }
     }
 
-    private fun networksTouching(position: Vec3I, signal: SignalKind): Sequence<CableNetwork> =
-        position.neighbors().asSequence()
+    private fun networksTouching(position: Vec3I, signal: SignalKind): Sequence<CableNetwork> {
+        val device = deviceAt(position)
+        return (position.neighbors().asSequence()
             .mapNotNull(cableAt)
             .mapNotNull { it.networkFor(signal) }
-            .distinct()
+            + networksForSignal(signal).filter { network -> network.members.any { cable -> cable.pos.neighbors().any { deviceAt(it) === device } } }
+        ).distinct()
+    }
 }
 
 private fun Vec3I.neighbors(): List<Vec3I> = listOf(up(), down(), north(), south(), east(), west())

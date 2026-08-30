@@ -2,6 +2,8 @@ package mil.usn.asm.block.hitbox
 
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableTile
+import mil.usn.asm.cable.CableDeviceAlias
+import mil.usn.asm.cable.CableDevice
 import mil.usn.asm.tileentity.CustomTileEntity
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.nbt.NBTTagCompound
@@ -10,11 +12,11 @@ import net.minecraft.network.Packet
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity
 import net.minecraft.tileentity.TileEntity
 
-class TileHitBox : CustomTileEntity(), ICableConnectableTile {
+class TileHitBox : CustomTileEntity(), ICableConnectableTile, CableDeviceAlias {
     var corePos: BigBlockPos? = null
         private set
 
-    fun linkTo(pos: BigBlockPos) { corePos = pos; markDirty() }
+    fun linkTo(pos: BigBlockPos) { corePos = pos; if (worldObj?.isRemote == false) { markDirty(); worldObj?.markBlockForUpdate(xCoord, yCoord, zCoord) } }
 
     fun linkedCore(): Pair<BigBlockContainer, BigBlockPos>? {
         val core = corePos ?: return null
@@ -25,6 +27,7 @@ class TileHitBox : CustomTileEntity(), ICableConnectableTile {
     }
 
     private fun coreTile(): TileEntity? = linkedCore()?.second?.let { worldObj?.getTileEntity(it.x, it.y, it.z) }
+    override fun resolveCableDevice(): CableDevice? = coreTile() as? CableDevice
 
     override val info: CableConnectableInfo
         get() = (coreTile() as? ICableConnectableTile)?.info ?: CableConnectableInfo(emptySet())

@@ -23,6 +23,9 @@ interface ICableConnectableTile {
     val pos: Vec3I
 }
 
+/** Coordinate alias for one installed canonical device; aliases never become devices themselves. */
+interface CableDeviceAlias { fun resolveCableDevice(): CableDevice? }
+
 /**
  * Standard three-phase per-update-cycle lifecycle for any device that's part
  * of the cable network. Rewritten from `cable/ICableUpdateTile.kt`.

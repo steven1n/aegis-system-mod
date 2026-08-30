@@ -22,15 +22,14 @@ abstract class BigBlockContainer(val geometry: BigBlockGeometry.Structure) : Blo
         if (entity != null) world.setBlockMetadataWithNotify(x, y, z, placementMeta(entity), 2)
     }
 
-    fun func_149743_a(world: World, x: Int, y: Int, z: Int, search: AxisAlignedBB, boxes: MutableList<AxisAlignedBB>, entity: Entity?) {
+    override fun addCollisionBoxesToList(world: World, x: Int, y: Int, z: Int, search: AxisAlignedBB, boxes: MutableList<Any?>, entity: Entity?) {
         geometry.boxesAt(BigBlockPos(x, y, z), world.getBlockMetadata(x, y, z)).filter(search::intersectsWith).forEach(boxes::add)
     }
 
     override fun getSelectedBoundingBoxFromPool(world: World, x: Int, y: Int, z: Int): AxisAlignedBB =
         geometry.selectionAt(BigBlockPos(x, y, z), world.getBlockMetadata(x, y, z))
 
-    override fun getCollisionBoundingBoxFromPool(world: World, x: Int, y: Int, z: Int): AxisAlignedBB =
-        getSelectedBoundingBoxFromPool(world, x, y, z)
+    override fun getCollisionBoundingBoxFromPool(world: World, x: Int, y: Int, z: Int): AxisAlignedBB? = null
 
     override fun breakBlock(world: World, x: Int, y: Int, z: Int, old: Block, metadata: Int) {
         BigBlockPlacement.removeOwnedProxies(world, BigBlockPos(x, y, z), geometry, metadata)

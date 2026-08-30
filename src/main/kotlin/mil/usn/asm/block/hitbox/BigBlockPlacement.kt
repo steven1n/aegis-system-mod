@@ -7,6 +7,7 @@ import net.minecraft.item.ItemStack
 import net.minecraft.tileentity.TileEntity
 import net.minecraft.util.AxisAlignedBB
 import net.minecraft.world.World
+import mil.usn.asm.TickEventManager
 
 object BigBlockPlacement {
     private val removing = ThreadLocal.withInitial { mutableSetOf<Pair<World, BigBlockPos>>() }
@@ -34,11 +35,13 @@ object BigBlockPlacement {
             }
         } catch (_: Throwable) {
             rollback(world, cells, snapshots)
+            TickEventManager.setUpdateAuto(world.isRemote)
             return false
         }
         itemBlock.onBlockPlacedBy(world, core.x, core.y, core.z, player, stack)
         world.playSoundEffect(core.x + .5, core.y + .5, core.z + .5, itemBlock.stepSound.func_150496_b(), (itemBlock.stepSound.getVolume() + 1.0f) / 2.0f, itemBlock.stepSound.getPitch() * .8f)
         if (!player.capabilities.isCreativeMode) stack.stackSize--
+        TickEventManager.setUpdateAuto(world.isRemote)
         return true
     }
 
@@ -81,5 +84,6 @@ object BigBlockPlacement {
                 if (world.getBlock(pos.x, pos.y, pos.z) === BlockHitBox.INSTANCE && proxy?.corePos == core) world.setBlockToAir(pos.x, pos.y, pos.z)
             }
         } finally { removing.get().remove(world to core) }
+        TickEventManager.setUpdateAuto(world.isRemote)
     }
 }

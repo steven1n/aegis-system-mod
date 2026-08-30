@@ -6,6 +6,7 @@ import cpw.mods.fml.relauncher.Side
 import mil.usn.asm.cable.ICableUpdateTile
 import mil.usn.asm.cable.CableConnectionMaker
 import mil.usn.asm.cable.CableDevice
+import mil.usn.asm.cable.CableDeviceAlias
 import mil.usn.asm.cable.TileCable
 import mil.usn.asm.cable.WorldCableConnectionResolver
 import mil.usn.asm.cable.serializer.CableConnectionSyncServer
@@ -271,7 +272,16 @@ object TickEventManager {
                 val world = tile.worldObj ?: return@forEach
                 device.portContainer?.resolver = WorldCableConnectionResolver(
                     cableAt = { position -> world.getTileEntity(position.x, position.y, position.z) as? TileCable },
-                    deviceAt = { position -> world.getTileEntity(position.x, position.y, position.z) as? CableDevice },
+                    deviceAt = { position ->
+                        when (val tileAt = world.getTileEntity(position.x, position.y, position.z)) {
+                            is CableDevice -> tileAt
+                            is CableDeviceAlias -> tileAt.resolveCableDevice()?.takeIf { core ->
+                                (core as? TileEntity)?.worldObj === world && world.getTileEntity(core.pos.x, core.pos.y, core.pos.z) === core
+                            }
+                            else -> null
+                        }
+                    },
+                    networksForSignal = { signal -> activeCables.asSequence().mapNotNull { it.networkFor(signal) }.distinct() },
                 )
             }
         }
