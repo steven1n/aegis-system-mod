@@ -13,7 +13,7 @@ class SPS49Model : DirectionModelParallelLoad<TileSPS49>(
     override fun renderModel(tile: TileSPS49, model: MetasequoiaObject, partialTicks: Float) {
         GL11.glScalef(0.42f, 0.42f, 0.42f)
         model.renderOnly("obj1")
-        GL11.glRotatef(tile.angle, 0f, 1f, 0f)
+        GL11.glRotatef(tile.renderAngle(partialTicks), 0f, 1f, 0f)
         model.renderOnly("obj2", "obj3")
     }
 }

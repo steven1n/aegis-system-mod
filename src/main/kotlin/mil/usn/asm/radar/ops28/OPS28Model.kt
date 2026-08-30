@@ -12,7 +12,7 @@ class OPS28Model : DirectionModelParallelLoad<TileOPS28>(
 ) {
     override fun renderModel(tile: TileOPS28, model: MetasequoiaObject, partialTicks: Float) {
         model.renderOnly("obj2")
-        GL11.glRotatef(tile.angle, 0f, 1f, 0f)
+        GL11.glRotatef(tile.renderAngle(partialTicks), 0f, 1f, 0f)
         model.renderOnly("obj1")
     }
 }
