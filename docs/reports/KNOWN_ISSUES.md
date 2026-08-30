@@ -66,20 +66,24 @@ spawned, registered, fired, or persisted end to end.
 ### KI-007 — UYK43 GUI mode change crashes the integrated server
 
 - **Severity:** high; blocks ordinary UYK43 mode selection and M1 runtime acceptance
-- **State:** reproducible; `WP-M1-QA-003` BLOCKED; Architect ruling READY as `WP-M1-ARCH-004`
+- **State:** reproducible; `WP-M1-QA-003` BLOCKED; architecture ruling complete; bounded repair READY
+  as `WP-M1-ENG-005`
 - **Reproduction:** in the JDK 8 integration client, open an existing UYK43 in `None` mode and choose
   `SPY1`. The guarded C2S handler reaches `UYKModeSetMessage.onMessage`, then `TileUYK43.mode`.
 - **Failure:** `WorldServer.scheduleBlockUpdateWithPriority` throws `NullPointerException` after
-  `world.setTileEntity(...)` replaces/invalidates the old Tile and the setter subsequently supplies
-  that old instance's now-null `blockType` to `world.scheduleBlockUpdate(...)`.
+  `world.setTileEntity(...)` replaces/invalidates the old Tile and the compiled setter subsequently
+  reads that old instance's public `blockType` field directly. Runtime proves the field is null at
+  the call. Forge 1.7.10 invalidation itself does **not** clear the field; it only marks the Tile
+  invalid. The null is a pre-existing/lazy-cache state, so the earlier "now-null because invalidated"
+  wording is corrected.
 - **Affected scope:** ordinary GUI mode changes; the same setter also runs client-side convergence and
   is involved in mode/NBT replacement. Complete SPY-1D visual and Packet 71 rejoin acceptance cannot
   proceed until lifecycle ordering is ruled and repaired.
 - **Evidence:** `docs/reports/evidence/WP-M1-QA-003.md`; preserved crash report SHA-256
   `1a58b1ef429602b5f3b166ea17d52da773260414a07c1c999281bc67593b666d`.
-- **Owner / next action:** Chief Architect confirms lifecycle/authority contract in
-  `WP-M1-ARCH-004`; only then may Engineering receive a bounded repair package. QA must not repair it
-  opportunistically.
+- **Owner / next action:** Engineering executes only `WP-M1-ENG-005`: capture world/coordinates/Block
+  before replacement, never consult the old Tile afterward, and broadcast only after the server
+  confirms installation. QA then resumes `WP-M1-QA-003`; QA must not repair it opportunistically.
 
 ## Migration and reconstruction risks
 

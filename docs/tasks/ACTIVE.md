@@ -12,15 +12,20 @@ WP-M1-ARCH-001
 WP-M1-ENG-002
       ↓
 WP-M1-QA-003 (BLOCKED)
-      ↓
+      ↓ failure evidence
 WP-M1-ARCH-004
+      ↓
+WP-M1-ENG-005
+      ↓
+WP-M1-QA-003 (RESUME)
 
 WP-M2-AUDIT-001 may run in parallel as read-only research.
 ```
 
 `WP-M1-ENG-002` is complete at `fd7851b`. `WP-M1-QA-003` is blocked against that commit by
-`KI-007`, a reproducible UYK43 mode-replacement lifecycle crash. `WP-M1-ARCH-004` is READY for an
-Architect ruling before any production fix is assigned.
+`KI-007`, a reproducible UYK43 mode-replacement lifecycle crash. `WP-M1-ARCH-004` is complete and
+authorizes only the bounded `WP-M1-ENG-005` repair below; QA resumes the existing package after that
+repair passes its Engineering gate.
 `WP-M2-AUDIT-001` is complete and its accepted findings are in `docs/reports/KNOWN_ISSUES.md` and
 `docs/tasks/BACKLOG.md`. The accepted console visual-state contract is in
 `docs/specifications/rendering.md`; implementation and QA must not widen it.
@@ -257,7 +262,7 @@ do not modify production code while acting as QA.
 
 ## WP-M1-ARCH-004 — Rule UYK43 mode-replacement lifecycle repair
 
-- **Status:** READY
+- **Status:** COMPLETE
 - **Owner role:** Chief Architect
 - **Subsystem:** UYK43 Tile lifecycle and mode synchronization
 - **Dependencies:** failed acceptance evidence from `WP-M1-QA-003`
@@ -311,6 +316,126 @@ verification helper.
 
 Return only: conclusion; evidence; lifecycle/authority contract; exact Engineering scope; required
 tests/runtime checks; files changed and commit; unresolved questions requiring the user.
+
+### ARCHITECTURE CONCLUSION
+
+- `[CONFIRMED]` The crash argument is null, but Forge invalidation is not what clears it. Compiled
+  `TileUYK43.setMode` reads the old Tile's public `blockType` field directly after
+  `World.setTileEntity`; that field is a lazy cache and can still be null. Forge 1.7.10
+  `TileEntity.invalidate()` only sets the invalid flag, while `getBlockType()` performs the lazy
+  world lookup. The preserved server stack confirms that the null reaches
+  `WorldServer.scheduleBlockUpdateWithPriority`, which dereferences it.
+- `[CONFIRMED]` `World.setTileEntity` installs the replacement through the owning chunk, invalidates
+  the old Tile, validates the replacement and assigns its world/coordinates. Therefore all world,
+  coordinate and scheduled-Block inputs must be captured from the installed world before replacement;
+  no old-Tile field or method may be consulted after `setTileEntity` returns.
+- `[CONFIRMED]` The same unsafe post-replacement field read exists in legacy/base-Tile NBT
+  rehydration. That path must install the fully decoded concrete subtype once, return from the old
+  Tile's tick, and let the replacement enter `CustomTileEntity.tryInitEntity()` on its own next Tile
+  tick. Engineering must not manually initialize/register the replacement.
+- `[CONFIRMED]` Server and client mutations already run on their owning tick queues. The guarded
+  server handler remains authoritative: validate, resolve, apply/install, re-resolve the installed
+  Tile, then broadcast the unchanged authoritative message. The client handler only applies that S2C
+  mode on the client tick. `World.scheduleBlockUpdate` is effective on `WorldServer` and a no-op in
+  base/client `World`; the shared call may remain, but must receive the non-null Block captured before
+  replacement.
+- `[INFERENCE]` Broadcasting only after a confirmed server installation closes a transient
+  divergence window in which clients could accept a mode that the server failed to install. It does
+  not change packet audience, authority or payload.
+- `[UNCERTAIN]` Multi-client and real-world reload convergence have not yet been rerun after the
+  repair. They remain QA obligations, as does the already documented Packet 71 eight-block
+  initialization risk.
+- The repair requires no protocol, NBT, registry, save, public API, dependency, authority, thread,
+  Forge lifecycle or visual-contract change. No ADR was created.
+
+## WP-M1-ENG-005 — Repair UYK43 installed-Tile replacement ordering
+
+- **Status:** READY
+- **Owner role:** Engineering Lead / Implementation
+- **Subsystem:** UYK43 Tile lifecycle and mode synchronization
+- **Dependencies:** `WP-M1-ARCH-004`
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Remove `KI-007` by making ordinary mode changes and legacy NBT rehydration install the concrete UYK43
+Tile without reading the invalidated old Tile, and make the server broadcast only an installed
+authoritative mode. Preserve every compatibility and visual contract.
+
+### READ FIRST
+
+- `AGENTS.md`, `ARCHITECTURE.md`, `docs/specifications/forge-lifecycle.md`
+- `docs/specifications/rendering.md`, ADR-002 and ADR-003
+- `WP-M1-ARCH-004` above, `docs/reports/evidence/WP-M1-QA-003.md` and `KI-007`
+- current `TileUYK43.kt`, `UYKModeSetMessage.kt`, `UYK43Test.kt`, `NetworkSecurityTest.kt` and Forge
+  1.7.10 `World`/`WorldServer`/`Chunk`/`TileEntity` replacement bytecode
+
+### SCOPE
+
+- `src/main/kotlin/mil/usn/asm/machineI/uyk43/TileUYK43.kt`
+- `src/main/kotlin/mil/usn/asm/network/tileSync/UYKModeSetMessage.kt`
+- `src/test/kotlin/mil/usn/asm/machineI/uyk43/UYK43ModeLifecycleTest.kt` (new)
+
+### DO NOT CHANGE
+
+- UYK44, radar, cable topology algorithms, rendering, models, textures, item behavior or resources
+- packet registration, ID, direction, payload, audience, read/mutate guards or security policy
+- NBT keys/meaning, Tile/Block registration names, remaps or save compatibility
+- public API, module ownership, dependencies, server authority, tick queues or Forge lifecycle hooks
+- accepted UYK43 visual states or Packet 71 behavior/range policy
+
+### ACCEPTANCE CRITERIA
+
+1. For an installed Tile and a different mode, capture `worldObj`, coordinates and the actual Block
+   from that world before `setTileEntity`; create/install the concrete replacement; after installation
+   use only captured locals or the replacement. Mark the block, schedule with the captured non-null
+   Block and preserve the existing topology-dirty scope.
+2. Same-mode assignment remains a no-op. A no-world Tile keeps the existing property-only behavior;
+   constructors still do not assume world or coordinates.
+3. Legacy/base-Tile NBT rehydration obtains the installed world before consuming pending NBT, decodes
+   the full NBT copy into the concrete subtype before installation, follows the same capture/install/
+   mark/schedule ordering, marks only the owning topology side dirty, and returns without continuing
+   the invalidated Tile's initialization/update.
+4. Forge owns invalidation/validation. The repair does not call `invalidate`, `validate`,
+   `tryInitEntity`, cable registration or a replacement `updateEntity` manually; the new Tile enters
+   one-shot initialization on its next normal Tile tick.
+5. The server handler order is guard → resolve current Tile → apply mode → re-resolve the Tile at
+   the message world/position → broadcast only if the installed Tile is UYK43 in the requested mode.
+   It never broadcasts an uninstalled state. The client handler remains apply-only on the client tick.
+6. Tests exercise a cold/null old `blockType` on server and client logical worlds, assert old-Tile
+   invalidation and concrete replacement identity/world/coordinates/mode, assert capture precedes
+   replacement and schedule receives the real non-null Block, and cover same-mode/no-world behavior.
+7. Tests execute the installed legacy NBT path (not only `createPendingModeReplacement`) and prove the
+   concrete subtype retains its NBT state, is installed exactly once, and the old Tile does not
+   continue initialization after replacement.
+8. A handler-order regression proves observers are notified only after successful server installation
+   and no notification is emitted when re-resolution does not produce the requested UYK43 state. No
+   new test dependency or production test hook is added.
+9. Existing packet framing/security, UYK43 mode/NBT, visual-state and full project tests remain green.
+   No file outside SCOPE changes, and the user's pre-existing resource changes remain untouched.
+
+### VERIFY
+
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)
+./gradlew clean test --tests 'mil.usn.asm.machineI.uyk43.UYK43ModeLifecycleTest' --tests 'mil.usn.asm.machineI.uyk43.UYK43Test' --tests 'mil.usn.asm.network.NetworkSecurityTest' --no-daemon
+./gradlew test assemble --no-daemon
+git diff --check
+```
+
+### REPORT
+
+Return only: summary; files changed; commit; commands and exit status; acceptance criteria result;
+remaining runtime risks; architecture questions. Do not claim real-client acceptance.
+
+### WP-M1-QA-003 RESUME GATE
+
+After Engineering passes, QA reruns the existing package on JDK 8. In addition to its original
+criteria, reproduce `None -> SPY1 -> CD -> None` through the ordinary GUI, close/reopen the GUI after
+each change to confirm the server value, and verify the client model converges without a server NPE or
+stale Tile. Save/rejoin with a configured UYK43 and repeat the within-eight-block SPY-1D Packet 71
+check. Record client/server logs and screenshots, rerun resource reload, and complete the outstanding
+SPS-49 check before marking `WP-M1-QA-003` complete.
 
 ## WP-M2-AUDIT-001 — Audit selectable weapons against runtime implementations
 
