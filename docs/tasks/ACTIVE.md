@@ -11,7 +11,7 @@ WP-M1-ARCH-001
       ↓
 WP-M1-ENG-002
       ↓
-WP-M1-QA-003 (BLOCKED)
+WP-M1-QA-003 (FAILED ACCEPTANCE)
       ↓ failure evidence
 WP-M1-ARCH-004
       ↓
@@ -22,10 +22,10 @@ WP-M1-QA-003 (RESUME)
 WP-M2-AUDIT-001 may run in parallel as read-only research.
 ```
 
-`WP-M1-ENG-002` is complete at `fd7851b`. `WP-M1-QA-003` is blocked against that commit by
-`KI-007`, a reproducible UYK43 mode-replacement lifecycle crash. `WP-M1-ARCH-004` is complete and
-authorizes only the bounded `WP-M1-ENG-005` repair below; QA resumes the existing package after that
-repair passes its Engineering gate.
+`WP-M1-ENG-002` is complete at `fd7851b`. The first `WP-M1-QA-003` run found `KI-007`, a reproducible
+UYK43 mode-replacement lifecycle crash. `WP-M1-ARCH-004` is complete, and `WP-M1-ENG-005` passed its
+Engineering gate at branch commit `564afc5` and was integrated as `d8613e0`. `WP-M1-QA-003` is now
+resumed against that integrated commit.
 `WP-M2-AUDIT-001` is complete and its accepted findings are in `docs/reports/KNOWN_ISSUES.md` and
 `docs/tasks/BACKLOG.md`. The accepted console visual-state contract is in
 `docs/specifications/rendering.md`; implementation and QA must not widen it.
@@ -180,10 +180,10 @@ issues; architecture questions. Do not attach full logs or claim runtime GL veri
 
 ## WP-M1-QA-003 — Visual regression and resource reload acceptance
 
-- **Status:** BLOCKED
+- **Status:** QA
 - **Owner role:** QA
 - **Subsystem:** client rendering/runtime
-- **Dependencies:** `WP-M1-ENG-002`
+- **Dependencies:** `WP-M1-ENG-002`, `WP-M1-ENG-005`
 - **Parallel group:** none
 
 ### OBJECTIVE
@@ -350,7 +350,7 @@ tests/runtime checks; files changed and commit; unresolved questions requiring t
 
 ## WP-M1-ENG-005 — Repair UYK43 installed-Tile replacement ordering
 
-- **Status:** READY
+- **Status:** COMPLETE
 - **Owner role:** Engineering Lead / Implementation
 - **Subsystem:** UYK43 Tile lifecycle and mode synchronization
 - **Dependencies:** `WP-M1-ARCH-004`
@@ -427,6 +427,17 @@ git diff --check
 
 Return only: summary; files changed; commit; commands and exit status; acceptance criteria result;
 remaining runtime risks; architecture questions. Do not claim real-client acceptance.
+
+### IMPLEMENTATION RESULT
+
+- **Engineering branch commit:** `564afc5`
+- **Integrated main commit:** `d8613e0`
+- Exactly the two authorized production files and the new lifecycle test changed; the Engineering
+  worktree is clean and no resource, protocol, NBT, registration, rendering, radar or Packet 71 file
+  changed.
+- JDK 8 focused gate passed 30/30 tests. Full `test assemble` passed 173/173 tests; `git diff --check`
+  passed.
+- Runtime acceptance remains owned by the resumed `WP-M1-QA-003`; Engineering makes no runtime claim.
 
 ### WP-M1-QA-003 RESUME GATE
 

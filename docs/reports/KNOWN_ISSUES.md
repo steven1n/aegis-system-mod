@@ -60,14 +60,14 @@ spawned, registered, fired, or persisted end to end.
 - **Severity:** visual correctness
 - **State:** architecture risk resolved by `WP-M1-ARCH-001`; no longer blocks `WP-M1-ENG-002`
 - **Accepted contract:** `docs/specifications/rendering.md`
-- **Remaining risk:** `WP-M1-ENG-002` is implemented; full real-client acceptance remains blocked in
-  `WP-M1-QA-003` by the separate lifecycle defect `KI-007`.
+- **Remaining risk:** `WP-M1-ENG-002` and the bounded `KI-007` repair are implemented; full real-client
+  acceptance remains with the resumed `WP-M1-QA-003`.
 
 ### KI-007 — UYK43 GUI mode change crashes the integrated server
 
 - **Severity:** high; blocks ordinary UYK43 mode selection and M1 runtime acceptance
-- **State:** reproducible; `WP-M1-QA-003` BLOCKED; architecture ruling complete; bounded repair READY
-  as `WP-M1-ENG-005`
+- **State:** bounded repair implemented at Engineering commit `564afc5`, integrated as `d8613e0`;
+  pending resumed `WP-M1-QA-003` runtime acceptance
 - **Reproduction:** in the JDK 8 integration client, open an existing UYK43 in `None` mode and choose
   `SPY1`. The guarded C2S handler reaches `UYKModeSetMessage.onMessage`, then `TileUYK43.mode`.
 - **Failure:** `WorldServer.scheduleBlockUpdateWithPriority` throws `NullPointerException` after
@@ -81,9 +81,9 @@ spawned, registered, fired, or persisted end to end.
   proceed until lifecycle ordering is ruled and repaired.
 - **Evidence:** `docs/reports/evidence/WP-M1-QA-003.md`; preserved crash report SHA-256
   `1a58b1ef429602b5f3b166ea17d52da773260414a07c1c999281bc67593b666d`.
-- **Owner / next action:** Engineering executes only `WP-M1-ENG-005`: capture world/coordinates/Block
-  before replacement, never consult the old Tile afterward, and broadcast only after the server
-  confirms installation. QA then resumes `WP-M1-QA-003`; QA must not repair it opportunistically.
+- **Owner / next action:** QA reruns `WP-M1-QA-003`; Engineering implemented `WP-M1-ENG-005` by
+  capturing world/coordinates/Block before replacement, avoiding the old Tile afterward, and
+  broadcasting only after the server confirms installation. QA must not repair it opportunistically.
 
 ## Migration and reconstruction risks
 
