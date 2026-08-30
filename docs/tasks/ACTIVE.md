@@ -16,12 +16,12 @@ WP-M1-QA-003
 WP-M2-AUDIT-001 may run in parallel as read-only research.
 ```
 
-Only `WP-M1-ARCH-001` and `WP-M2-AUDIT-001` are ready for immediate assignment. Implementation of
-console visual states is blocked until the state/lighting contract is accepted.
+`WP-M1-ENG-002` and `WP-M2-AUDIT-001` are ready for assignment. The accepted console visual-state
+contract is in `docs/specifications/rendering.md`; implementation must not widen it.
 
 ## WP-M1-ARCH-001 — Define console visual-state contract
 
-- **Status:** READY
+- **Status:** COMPLETE
 - **Owner role:** Chief Architect / evidence researcher
 - **Subsystem:** UYK43/UYK44 rendering
 - **Dependencies:** none
@@ -65,9 +65,23 @@ groups change lighting or visibility, what state drives them, and how that state
 Cross-check documented group names against the shipped MQO asset and current model tests. No build is
 required unless a verification helper is added (which is outside this package).
 
+### ARCHITECTURE CONCLUSION
+
+- `[CONFIRMED]` UYK43 `obj1` is always normal-lit; `obj2` always remains visible and is emissive for
+  every configured mode except unpowered SPY-1D. `None`, unknown/uninitialized state, and SPY-1D power
+  false use the normal-lit/off pass.
+- `[CONFIRMED]` UYK44 `obj1`/`obj2` are always normal-lit; initialized UYK44 `obj3` is always emissive,
+  independent of mode and connection. Unknown/uninitialized state uses the normal-lit/off pass.
+- `[CONFIRMED]` Original emission is fixed packed light `200` plus material emission `0.5` (UYK43) or
+  `0.8` (UYK44); there is no texture swap or visibility toggle.
+- `[CONFIRMED]` Existing mode and power protocols/NBT are sufficient. The implementation restores the
+  missing initial SPY-1D power request using existing Packet 71; it adds no protocol or persistence.
+- No ADR was created because no public API, dependency direction, protocol, persistence, registry,
+  authority, thread, or lifecycle contract changes.
+
 ## WP-M1-ENG-002 — Implement accepted console visual states
 
-- **Status:** BLOCKED
+- **Status:** READY
 - **Owner role:** Engineering Lead / Implementation
 - **Subsystem:** UYK43/UYK44 client rendering
 - **Dependencies:** `WP-M1-ARCH-001`
@@ -75,28 +89,74 @@ required unless a verification helper is added (which is outside this package).
 
 ### OBJECTIVE
 
-Implement only the accepted powered/off/emissive behavior without changing item rendering or domain
-authority.
+Implement the accepted UYK43/UYK44 world-console normal/emissive group behavior, including the
+original one-shot SPY-1D client power request, with exact original light values and complete GL-state
+restoration.
+
+### READ FIRST
+
+- `AGENTS.md`, `ARCHITECTURE.md`, `docs/specifications/rendering.md`
+- `src/main/kotlin/mil/usn/asm/modelLoader/AGENTS.md`
+- ADR-002 and ADR-003
+- current UYK models/renderers, `TileUYK43_SPY1D`, `PowerMessage`, `RPowerMessage`, and
+  `DirectionModelParallelLoad`
 
 ### SCOPE
 
-Will be finalized by the General Contractor after `WP-M1-ARCH-001`; expected scope is UYK model/
-renderer files, focused client state access, and rendering tests.
+- `src/main/kotlin/mil/usn/asm/machineI/uyk43/UYK43Model.kt`
+- `src/main/kotlin/mil/usn/asm/machineI/uyk44/UYK44Model.kt`
+- `src/main/kotlin/mil/usn/asm/machineI/uyk43/TileUYK43_SPY1D.kt`, only to request existing Packet 71
+  once from the client `initEntity` path
+- `src/main/kotlin/mil/usn/asm/modelLoader/FixedLightPass.kt` (new), containing only an internal,
+  client-only helper used by the two UYK models
+- `src/test/kotlin/mil/usn/asm/machineI/uyk43/UYK43VisualStateTest.kt` (new)
+- `src/test/kotlin/mil/usn/asm/machineI/uyk44/UYK44VisualStateTest.kt` (new)
+- `src/test/kotlin/mil/usn/asm/modelLoader/FixedLightPassTest.kt` (new)
 
 ### DO NOT CHANGE
 
 - handheld/inventory/dropped item icons
 - unrelated device renderers
-- packet protocol, NBT, public APIs, or model assets unless an accepted ADR explicitly authorizes it
+- `DirectionModelParallelLoad`, `MetasequoiaObject`, display-list/cache/reload behavior, model and
+  texture assets
+- packet registration, IDs, sides, payloads, handlers, audiences, security policy, and NBT keys
+- public APIs, cable topology/connection behavior, mode replacement, registry names, or Forge thread/
+  lifecycle ownership
+- renderer selection, orientation, bounding boxes, and all non-UYK rendering
 
 ### ACCEPTANCE CRITERIA
 
-To be copied from the accepted architecture contract before assignment.
+1. UYK43 renders `obj1` normally and `obj2` exactly once. `obj2` is normal/off for `None`, missing
+   world, uninitialized/unknown state, SPY-1D subtype mismatch, and SPY-1D power false; it is emissive
+   for initialized non-`None`/non-SPY modes and initialized powered SPY-1D.
+2. UYK44 renders `obj1`/`obj2` normally and `obj3` exactly once. `obj3` is normal/off before world/
+   Tile initialization and emissive for every initialized UYK44 mode, including `None`.
+3. Emissive rendering uses the existing `uyk4443.png`, exact packed light `200 -> (200f, 0f)`, and
+   `GL_FRONT_AND_BACK` / `GL_EMISSION` RGBA `0.5,0.5,0.5,1` for UYK43 or `0.8,0.8,0.8,1` for UYK44.
+   It never hides a group, swaps texture, enables blending, or substitutes full-bright.
+4. The fixed-light helper is internal/client-only and restores lightmap X/Y plus GL material,
+   lighting, color, texture, blend/cull/enable, and matrix-observable state in `finally`, including
+   when the render callback throws.
+5. `TileUYK43_SPY1D` calls `super.initEntity()` and, only on the client, sends the existing
+   `RPowerMessage(this)` once through the one-shot Tile initialization lifecycle. Packet/NBT code and
+   identifiers are unchanged.
+6. Focused tests cover both state tables and the exact packed-light split; existing MQO group and PNG
+   audits remain green. No file outside SCOPE changes, and the pre-existing resource worktree changes
+   are preserved.
 
 ### VERIFY
 
-JDK 8 focused tests plus `./gradlew test --no-daemon`; full assemble and runtime verification belong
-to QA.
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)
+./gradlew test --tests 'mil.usn.asm.machineI.uyk43.*VisualState*' --tests 'mil.usn.asm.machineI.uyk44.*VisualState*' --tests 'mil.usn.asm.modelLoader.*' --no-daemon
+./gradlew test --no-daemon
+git diff --check
+```
+
+### REPORT
+
+Return only: summary; files changed; commands and exit status; acceptance criteria result; unresolved
+issues; architecture questions. Do not attach full logs or claim runtime GL verification.
 
 ## WP-M1-QA-003 — Visual regression and resource reload acceptance
 
@@ -108,8 +168,14 @@ to QA.
 
 ### OBJECTIVE
 
-Verify the accepted world model states, smooth radar motion, original item icons, and resource-reload
-lifecycle in a reproducible test world.
+Verify the accepted UYK console state matrix and GL isolation in a reproducible low-light scene, then
+reconfirm smooth radar motion, original item icons, and resource-reload lifecycle.
+
+### READ FIRST
+
+- `AGENTS.md`, `ARCHITECTURE.md`, `docs/specifications/rendering.md`
+- `src/main/kotlin/mil/usn/asm/modelLoader/AGENTS.md`
+- `WP-M1-ENG-002` implementation report and ADR-002/ADR-003
 
 ### SCOPE
 
@@ -120,21 +186,44 @@ lifecycle in a reproducible test world.
 
 - production implementation while acting as QA
 - world/protocol/persistence architecture
+- model/texture assets and item-render registration
 
 ### ACCEPTANCE CRITERIA
 
-1. JDK 8 clean test/assemble succeeds.
-2. Client enters the integration world and completes the Mod handshake.
-3. Required on/off states, icons, orientation and rotation are observed.
-4. Resource reload produces no new model/OpenGL error and stale display lists are not reused.
-5. `BUILD_STATUS.md` records commands, commit, result, and known environmental noise.
+1. JDK 8 clean test/assemble succeeds and all focused visual-state/model tests pass.
+2. Client enters the integration world and completes the Mod handshake. In a low-light area, capture
+   the same camera angle for UYK43 `None`, configured non-SPY (for example `CD`), SPY-1D off, and
+   SPY-1D on; geometry remains present in every state and only the accepted screen emission changes.
+3. While remaining within the existing 8-block Tile-read policy, leave SPY-1D powered, unload/reload
+   the chunk or rejoin, and confirm its screen returns to powered appearance without toggling power
+   again. This is the runtime acceptance for the existing Packet 71 initialization request. Record,
+   but do not repair, any farther-distance initialization result.
+4. Observe UYK44 `None` and one configured mode with and without cable connection; `obj3` remains
+   emissive after initialization and mode/connection does not change the appearance.
+5. Place both consoles in four cardinal directions. Handheld, inventory, and dropped UYK items retain
+   original 2D icons; neighboring blocks/TESRs do not inherit tint, emission, brightness, texture, or
+   blend state.
+6. Trigger resource reload while an emissive console is visible, then repeat the on/off observations.
+   No stale geometry, missing texture/model, GL error, light/color leak, or new exception appears.
+7. Reconfirm OPS-28/SPS-49 start/stop and smooth interpolation in the existing scene; this package does
+   not redesign those devices.
+8. `BUILD_STATUS.md` records commit, JDK/Gradle environment, commands and exit codes, test count,
+   runtime steps actually executed, screenshot/scene references, and any known environmental noise.
 
 ### VERIFY
 
 ```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)
 ./gradlew clean test assemble --no-daemon
 ./gradlew runClient --no-daemon
+git diff --check
 ```
+
+### REPORT
+
+Return only: summary; files/report artifacts changed; commands and exit status; each acceptance result;
+runtime scene/screenshot references; unresolved risks; architecture questions. Diagnose failures but
+do not modify production code while acting as QA.
 
 ## WP-M2-AUDIT-001 — Audit selectable weapons against runtime implementations
 

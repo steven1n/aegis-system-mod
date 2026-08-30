@@ -37,20 +37,118 @@ out of scope unless the user explicitly changes this product decision and the vi
 - OBJ models use Forge's native loader unless an accepted ADR establishes another path.
 - Do not add render-only shells before the owning runtime Block/Tile/entity exists.
 
-## Console visual-state contract (pending WP-M1-ARCH-001)
+## Console visual-state contract (WP-M1-ARCH-001)
 
-The shipped UYK models expose multiple object groups and original renderers appear to vary light level
-for screen-like groups. Before implementation, the architecture package must record:
+### Evidence basis and group ownership
 
-- exact group names and whether they are geometry-, texture-, visibility-, or light-state variants;
-- the server-authoritative state that determines powered/off behavior;
-- whether existing synchronized state is sufficient;
-- expected behavior while no world/Tile data is available;
-- GL lightmap restoration behavior;
-- focused tests and visual acceptance images/scenes.
+The group names below are exact and case-insensitively matched by the loader. `[CONFIRMED]` Direct
+asset parsing proves that `uyk_43.mqo` contains exactly `obj1`, `obj2`, and that `uyk_44.mqo` contains
+exactly `obj1`, `obj2`, `obj3`; `ModelLoaderTest` audits those required sets. The original `ASM.jar`
+bytecode proves which groups are rendered normally and which receive fixed light/material emission.
+Human-readable group labels are necessarily `[INFERENCE]` because the MQO objects have only generic
+names.
 
-Until that contract is accepted, Implementation Agents must not infer emissive behavior from group
-names or add a new packet/NBT flag.
+| Model/group | Geometry and visual role | Render rule |
+|---|---|---|
+| UYK43 `obj1` | `[CONFIRMED]` Full-height cabinet/body geometry; `[INFERENCE]` non-screen chassis and controls. | `[CONFIRMED]` Always render once with normal world/TESR lighting and `uyk4443.png`. |
+| UYK43 `obj2` | `[CONFIRMED]` Upper front geometry (approximately y=111..146 cm, z=35..40 cm) sampling the display/keypad atlas; `[INFERENCE]` illuminated display/control face. | `[CONFIRMED]` Always render the geometry. Select normal light or the conditional emissive pass below; never hide it. |
+| UYK44 `obj1` | `[CONFIRMED]` Main cabinet volume sampling one neutral atlas texel; `[INFERENCE]` structural core/back and sides. | `[CONFIRMED]` Always render normally. |
+| UYK44 `obj2` | `[CONFIRMED]` Full-height front housing/trim sampling the neutral left side of the atlas; `[INFERENCE]` non-screen front enclosure. | `[CONFIRMED]` Always render normally. |
+| UYK44 `obj3` | `[CONFIRMED]` Upper front geometry (approximately y=41..74 cm, z=32..35 cm) sampling nearly the full display/keypad atlas; `[INFERENCE]` illuminated display/control face. | `[CONFIRMED]` Always render the geometry. Use the emissive pass after client Tile initialization, independent of mode and connection. |
+
+No group is a hidden/visible variant and there is no alternate screen texture. `[CONFIRMED]` Both
+models bind the same `textures/models/uyk4443.png`; original behavior is a combination of fixed
+lightmap coordinates and OpenGL material emission on the screen group. It does not switch texture,
+toggle blending, multiply the model color, or omit geometry. An "off" screen therefore remains
+visible under ordinary world lighting rather than becoming black or disappearing.
+
+### Authoritative visual-state table
+
+"Client-ready" means the Tile has a world and `CustomTileEntity.isInited` is true. This deliberately
+keeps the first render before state requests conservative.
+
+| Tile state | UYK43 `obj1` | UYK43 `obj2` | Evidence/decision |
+|---|---|---|---|
+| Missing/wrong Tile instance | not rendered | not rendered | `[CONFIRMED]` Current TESR type guard. |
+| No world, not initialized, or otherwise unknown | normal | normal/off | `[INFERENCE]` Safe fallback: do not emit light before client state is usable. |
+| `mode == None` | normal | normal/off | `[CONFIRMED]` Original bytecode. Invalid mode ordinals also decode to `None`. |
+| `mode == SPY1`, Tile is not `TileUYK43_SPY1D` | normal | normal/off | `[CONFIRMED]` Original runtime type guard; mismatch is a transitional/invalid state. |
+| `mode == SPY1`, `power == false` | normal | normal/off | `[CONFIRMED]` Original bytecode. |
+| `mode == SPY1`, `power == true` and client-ready | normal | emissive: packed light `200`, emission RGBA `(0.5, 0.5, 0.5, 1.0)` | `[CONFIRMED]` Original bytecode. |
+| Any other configured UYK43 mode and client-ready | normal | same emissive pass | `[CONFIRMED]` Original bytecode; connection state is not consulted. |
+
+| Tile state | UYK44 `obj1`/`obj2` | UYK44 `obj3` | Evidence/decision |
+|---|---|---|---|
+| Missing/wrong Tile instance | not rendered | not rendered | `[CONFIRMED]` Current TESR type guard. |
+| No world or not initialized | normal | normal/off | `[INFERENCE]` Safe fallback before the Tile lifecycle is ready. |
+| Any initialized mode, including `None` and simple placeholder modes | normal | emissive: packed light `200`, emission RGBA `(0.8, 0.8, 0.8, 1.0)` | `[CONFIRMED]` Original bytecode has no mode, power, or connection branch. |
+
+`[CONFIRMED]` UYK44 has no power field in its visual contract. `[CONFIRMED]` Cable connection state is
+not a direct visual input for either console. In particular, UYK43 SPY-1D must read its authoritative
+`power` property, not infer power from `isOperational`, connected radar count, or Packet 96 topology.
+Other UYK43 modes remain emissive even when disconnected because that is the original behavior.
+
+### Authority and synchronization
+
+- `[CONFIRMED]` The server remains authoritative for mode and power under ADR-002.
+- `[CONFIRMED]` UYK43/UYK44 clients request mode with existing Packet 72 (`RUYKMode`); the server
+  replies with existing Packet 73 or 74, and client handlers replace/update the Tile on the client
+  Minecraft thread.
+- `[CONFIRMED]` SPY-1D power is already persisted under NBT key `power` and already synchronized by
+  Packet 69 (`PowerMessage`), with Packet 71 (`RPowerMessage`) as the existing read request.
+- `[CONFIRMED]` The active `TileUYK43_SPY1D` has a client-side `power` field and accepts Packet 69,
+  but currently does not send Packet 71 during initial client Tile initialization. Therefore a client
+  joining or loading a chunk after the last power change is not guaranteed to own the current value.
+- `[CONFIRMED]` Implementation must restore the original client initialization request by sending one
+  existing `RPowerMessage(this)` from `TileUYK43_SPY1D.initEntity()` on the remote world after calling
+  `super.initEntity()`. Until the reply, the default `false` value produces the safe off state.
+- `[CONFIRMED]` Existing `ServerPacketGuard` accepts Tile reads only within 64 squared blocks (8 blocks
+  from the center). A client that initializes the Tile outside that radius can have its one-shot
+  Packet 71 request rejected and remain safely off until a later authoritative Packet 69 broadcast.
+  `[UNCERTAIN]` The normal visual impact outside interaction range has not been runtime-measured. This
+  package does not authorize a wider read policy or a retry loop; either would require a separately
+  bounded security/performance decision from the CEO.
+- `[CONFIRMED]` No new packet, discriminator, payload field, NBT key, registry name, public API,
+  persistent render flag, or cable-derived state is required or permitted.
+
+### Fixed-light pass and GL restoration
+
+`[CONFIRMED]` Packed light `200` means lightmap coordinates `(200f, 0f)`, using the 1.7.10 packed-light
+split `(value & 0xffff, value ushr 16)`. Do not reinterpret it as `(200f, 200f)` or replace it with
+full-bright `0x00F000F0`; visual modernization is outside this fidelity package.
+
+The implementation must provide `modelLoader/FixedLightPass.kt` as one internal, client-only fixed-
+light helper used only by the two UYK models. `[INFERENCE]` This is the smallest way to preserve
+exception-safe GL ownership without changing the public model-loader API or other device renderers.
+The helper and its callers must:
+
+1. capture `OpenGlHelper.lastBrightnessX/Y` before the screen pass;
+2. push at least `GL_LIGHTING_BIT`, `GL_CURRENT_BIT`, `GL_TEXTURE_BIT`, `GL_ENABLE_BIT`, and
+   `GL_COLOR_BUFFER_BIT` before changing material/light state;
+3. set `GL_FRONT_AND_BACK` / `GL_EMISSION` to the model-specific value and set the lightmap texture
+   coordinates to the exact packed-light split;
+4. render only the named screen group while retaining the already-bound `uyk4443.png`, white color,
+   existing blend/cull/texture enable state, and current matrix;
+5. in `finally`, restore the captured lightmap coordinates and pop the attribute state. Material
+   emission must therefore be restored even when group rendering throws; explicit reset to black is
+   allowed but not a substitute for exception-safe restoration;
+6. leave matrix depth, active texture/binding, color, lighting/material, blend, cull, texture-enable,
+   and `OpenGlHelper.lastBrightnessX/Y` exactly as observed on entry.
+
+The existing outer `DirectionModelParallelLoad.render` matrix/attribute guard remains in force. This
+package does not authorize changes to that shared base, display-list cache lifecycle, model assets,
+textures, or renderers for any other device.
+
+### Required implementation and QA evidence
+
+- `[CONFIRMED]` Focused tests must cover the UYK43 decision table, UYK44 initialized/uninitialized
+  rule, exact packed-light split `200 -> (200f, 0f)`, and the exact asset group sets already audited by
+  `ModelLoaderTest`.
+- `[INFERENCE]` GL state restoration and actual emission require runtime observation because unit tests
+  do not create a trustworthy Forge/OpenGL context. QA must observe the accepted state matrix in a
+  low-light scene, including joining/loading while SPY-1D is already powered, then reload resources.
+- `[CONFIRMED]` Existing handheld, inventory, and dropped UYK item icons are not part of the TESR screen
+  pass and must remain unchanged.
 
 ## Acceptance matrix
 
