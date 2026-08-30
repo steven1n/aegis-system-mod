@@ -1,5 +1,27 @@
 # Build and Runtime Status
 
+## M1 QA resume after lifecycle repair — AUTOMATED PASS, RUNTIME BLOCKED
+
+- **Date:** 2026-08-30
+- **Integrated repair:** `d8613e0`; board/QA base `141c17a`
+- **QA branch:** `codex/wp-m1-qa-resume` (clean)
+- **Environment:** Azul OpenJDK 8 `1.8.0_502`, Gradle 7.6.6, ForgeGradle 1.2,
+  Minecraft/Forge 1.7.10-10.13.4.1614, Kotlin 1.7.0
+- **Automated result:** `clean test assemble` passed; 173 tests, 0 failures/errors/skips
+- **Artifacts:**
+  - dev JAR — `d0f9327a1c4d7a7ad9ad7fbf69979c589c34fc5aaa4c23e3fa0dc4d3fafe227d`
+  - sources JAR — `d29a0242753c653929a0e7962617818df68fa2539805f479579db2529c10dff3`
+  - reobfuscated Mod JAR — `36c3ba38cbe79d4d5ea6a141b5a8921911157f9c08add6e73782193a66b7753a`
+- **Runtime actually executed:** Forge loaded four Mods; protocol version 2 client/server handshake
+  completed; copied `New World` loaded; the short basic session showed no `TileUYK43` NPE and shut
+  down through the client shutdown path.
+- **Not executed/accepted:** ordinary GUI `None -> SPY1 -> CD -> None`; powered SPY-1D save/rejoin;
+  complete UYK43/UYK44 low-light/cardinal/connection matrix; resource reload repetition; independent
+  OPS-28 and SPS-49 ON/OFF/smooth-motion checks.
+- **Blocker:** the existing QA task ended without a visible report or evidence commit because its
+  available execution/response quota was insufficient. M1 remains BLOCKED; the automated pass alone
+  is not runtime acceptance.
+
 ## Latest M1 QA attempt — BLOCKED
 
 - **Date:** 2026-08-30

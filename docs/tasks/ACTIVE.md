@@ -24,8 +24,9 @@ WP-M2-AUDIT-001 may run in parallel as read-only research.
 
 `WP-M1-ENG-002` is complete at `fd7851b`. The first `WP-M1-QA-003` run found `KI-007`, a reproducible
 UYK43 mode-replacement lifecycle crash. `WP-M1-ARCH-004` is complete, and `WP-M1-ENG-005` passed its
-Engineering gate at branch commit `564afc5` and was integrated as `d8613e0`. `WP-M1-QA-003` is now
-resumed against that integrated commit.
+Engineering gate at branch commit `564afc5` and was integrated as `d8613e0`. The resumed
+`WP-M1-QA-003` automated gate passed against `141c17a`, but complete runtime acceptance is
+operationally BLOCKED because the existing QA task exhausted its available execution/response budget.
 `WP-M2-AUDIT-001` is complete and its accepted findings are in `docs/reports/KNOWN_ISSUES.md` and
 `docs/tasks/BACKLOG.md`. The accepted console visual-state contract is in
 `docs/specifications/rendering.md`; implementation and QA must not widen it.
@@ -180,7 +181,7 @@ issues; architecture questions. Do not attach full logs or claim runtime GL veri
 
 ## WP-M1-QA-003 — Visual regression and resource reload acceptance
 
-- **Status:** QA
+- **Status:** BLOCKED
 - **Owner role:** QA
 - **Subsystem:** client rendering/runtime
 - **Dependencies:** `WP-M1-ENG-002`, `WP-M1-ENG-005`
@@ -259,6 +260,22 @@ do not modify production code while acting as QA.
   `scheduleBlockUpdate`. This blocks the complete UYK43 state matrix and Packet 71 rejoin acceptance.
 - Production Kotlin was not changed. Reproduction, hashes, screenshots, stack trace and command
   results are recorded in `docs/reports/evidence/WP-M1-QA-003.md`; active defect is `KI-007`.
+
+### RESUME ATTEMPT AFTER `WP-M1-ENG-005`
+
+- Clean QA branch/worktree: `codex/wp-m1-qa-resume` at `141c17a`; no production or documentation
+  change was made by QA.
+- JDK 8 `clean test assemble` passed 173/173 tests. Forge loaded four Mods, the copied `New World`
+  loaded, and the integrated client/server protocol handshake completed with no `KI-007` NPE during
+  the observed basic session.
+- Artifact SHA-256 values and the actually executed runtime scope are recorded in
+  `docs/reports/BUILD_STATUS.md`.
+- The ordinary GUI mode sequence, SPY-1D powered rejoin/Packet 71 convergence, complete low-light
+  console matrix, post-reload repetition, and independent OPS-28/SPS-49 checks were not completed in
+  this resume attempt and are not accepted.
+- The existing QA task ended twice without a visible report or evidence commit after the user
+  identified insufficient quota. Keep this package BLOCKED until that same task has enough execution
+  budget to finish the listed runtime checks; do not dispatch further production changes.
 
 ## WP-M1-ARCH-004 — Rule UYK43 mode-replacement lifecycle repair
 
