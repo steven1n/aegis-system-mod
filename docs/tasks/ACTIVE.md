@@ -6,12 +6,211 @@
 
 ## Current state
 
-No implementation or QA work package is currently active, ready, or blocked.
+The user promoted SPY-1D V5/V6 placement and collision fidelity ahead of the remaining M2 weapon-entry
+work. Architecture/evidence work is active; Engineering and QA are dependency-blocked. Cable visual
+connection smoothing is an independent Back Office backlog-definition package and may run in
+parallel.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
-`WP-M2-AUDIT-001` is also complete. The next M2 package must be admitted from `BACKLOG.md` only after
-the required user product decision and Architect gate are explicit.
+`WP-M2-AUDIT-001` is also complete. M2 weapon-entry implementation remains unadmitted while the
+promoted SPY-1D correction is processed.
+
+## Active dependency flow
+
+```text
+WP-M2-ARCH-002 (ACTIVE) ─→ WP-M2-ENG-003 (BLOCKED) ─→ WP-M2-QA-004 (BLOCKED)
+
+WP-M2-BO-005 (ACTIVE, documentation-only; independent)
+```
+
+## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
+
+- **Status:** ACTIVE
+- **Owner role:** Chief Architect / reverse-engineering reviewer
+- **Subsystem:** SPY-1D V5/V6 Block placement, collision, registry/save compatibility
+- **Dependencies:** user priority decision; original archive/bytecode evidence
+- **Parallel group:** SPY-1D architecture
+
+### OBJECTIVE
+
+Confirm the original V5/V6 core anchor, facing/meta mapping, complete rotated AABB sets, occupied proxy
+cells, placement obstruction checks, break cleanup, and item-registration path; then rule the smallest
+safe current implementation that prevents half-buried placement and restores real collision.
+
+### READ FIRST
+
+- `AGENTS.md`, `ARCHITECTURE.md`, `docs/specifications/forge-lifecycle.md`,
+  `docs/specifications/radar.md`, `docs/specifications/rendering.md`
+- ADR-002 and ADR-003
+- nearest `src/main/kotlin/mil/usn/asm/radar/AGENTS.md`
+- current V5/V6 Blocks/models/renderers, `RegistryBlock`, relevant vector/orientation helpers
+- archive `radar/spy1d_V5`, `radar/spy1d_V6`, and `block/hitBox` sources plus original bytecode
+
+### SCOPE
+
+- architecture/evidence analysis and exact implementation ruling
+- `docs/tasks/ACTIVE.md`, a focused specification, or a proposed ADR when a registry/NBT/lifecycle
+  compatibility surface must change
+- read-only inspection of production code and both repositories
+
+### DO NOT CHANGE
+
+- production Kotlin, models, textures, item icons, Cable topology, packets, NBT, or registrations
+- sensor range/physics, power behavior, rendering transforms, or unrelated device placement
+- accept suspicious decompiler control flow without bytecode confirmation
+
+### ACCEPTANCE CRITERIA
+
+1. Record exact V5 and V6 local AABB inventories, facing rotations, selection envelope, and placement
+   core offsets, distinguishing bytecode-confirmed facts from inference.
+2. Explain why the current ordinary `ItemBlock` placement sinks both models and why a core-only
+   oversized AABB cannot provide collision in remote occupied cells.
+3. Rule whether proxy Block/Tile restoration is required; if so, identify original/current registry
+   names, NBT/core linkage, placement rollback, break cleanup, item drops, save compatibility, and
+   server/client ownership.
+4. Provide exact Engineering file scope and regression cases without changing packet, radar physics,
+   asset, item-icon, or Cable contracts.
+5. Create/propose an ADR before Engineering if registry, NBT, save migration, public API, or Forge
+   lifecycle ownership changes.
+
+### VERIFY
+
+Use `javap -p -c` or equivalent on placement/hitbox methods; cross-check all AABB/offset counts and
+facing mappings against archive source and current model bounds. Run only read-only/focused helpers.
+
+### REPORT
+
+Return: conclusion; confirmed evidence; implementation boundary; compatibility/lifecycle ruling;
+files changed/commit/worktree; required Engineering and QA checks; unresolved user decisions.
+
+## WP-M2-ENG-003 — Restore SPY-1D V5/V6 placement and collision
+
+- **Status:** BLOCKED on `WP-M2-ARCH-002`
+- **Owner role:** Engineering Lead / Implementation
+- **Subsystem:** SPY-1D V5/V6 multi-block placement and collision
+- **Dependencies:** accepted `WP-M2-ARCH-002` ruling and any required ADR
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Implement only the accepted original-behavior placement/collision contract so V5 and V6 place at the
+correct surface height, reject obstructed volumes, collide/select across their actual footprint, and
+clean up safely when broken.
+
+### READ FIRST
+
+All `WP-M2-ARCH-002` inputs and final ruling, relevant ADR/specification, current registry tests, and
+the exact local `AGENTS.md` files named by Architect.
+
+### SCOPE
+
+Exact production/test files authorized by `WP-M2-ARCH-002`; use an independent Git worktree.
+
+### DO NOT CHANGE
+
+Packet IDs/payloads, Cable topology, radar physics/ranges, model assets/transforms, item icons,
+unrelated Blocks/Tiles, or registry/NBT names beyond an accepted ADR.
+
+### ACCEPTANCE CRITERIA
+
+Implement every Architect criterion; prove four-facing placement for both variants, surface anchoring,
+obstruction/entity rejection, collision/selection, core/proxy break cleanup, drops, save/reload, and
+no orphan proxies. Preserve existing worlds and all non-SPY behavior.
+
+### VERIFY
+
+JDK 8 focused placement/collision/registry tests, full `./gradlew test assemble --no-daemon`,
+`git diff --check`, and an exact-scope diff review. Runtime claims remain with QA.
+
+### REPORT
+
+Return: summary; files changed; commit/branch/worktree; commands/results/test count; acceptance matrix;
+compatibility risks; QA handoff; architecture questions.
+
+## WP-M2-QA-004 — Accept SPY-1D V5/V6 placement and collision
+
+- **Status:** BLOCKED on `WP-M2-ENG-003`
+- **Owner role:** QA / Verification Engineer
+- **Subsystem:** SPY-1D V5/V6 world placement and collision
+- **Dependencies:** integrated Engineering candidate
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Independently verify both SPY-1D variants at runtime on JDK 8, including placement height, four
+facings, collision/selection footprint, obstruction rejection, break cleanup, save/rejoin, rendering,
+power, Cable connectivity, and original 2D item views.
+
+### READ FIRST
+
+Architect ruling, Engineering handoff, relevant specs/ADRs, `BUILD_STATUS.md`, and `KNOWN_ISSUES.md`.
+
+### SCOPE
+
+Verification, diagnostics, evidence, and authorized QA/status documentation only.
+
+### DO NOT CHANGE
+
+Production Kotlin/resources/assets, registry/NBT/protocol contracts, radar behavior, or Cable topology;
+do not opportunistically repair failures.
+
+### ACCEPTANCE CRITERIA
+
+Both models stand on the clicked surface rather than sink two blocks; all original occupied regions
+block entities and can select/break the owning structure; invalid placement leaves no partial state;
+save/rejoin and removal leave no orphan blocks; existing radar/power/model/icon behavior remains green.
+
+### VERIFY
+
+JDK 8 `clean test assemble`, Forge client placement matrix for both variants/four facings, obstruction
+and break/rejoin checks, log review, and `git diff --check`.
+
+### REPORT
+
+Return: verification summary; commit/environment; commands/test count; runtime matrix/evidence;
+failures and probable owner; documents changed; `ACCEPT`, `REJECT`, or `BLOCKED`.
+
+## WP-M2-BO-005 — Promote smooth Cable connection geometry
+
+- **Status:** ACTIVE
+- **Owner role:** Back Office / research auditor
+- **Subsystem:** Cable-to-Cable and Cable-to-device visual geometry
+- **Dependencies:** user priority decision
+- **Parallel group:** documentation/research
+
+### OBJECTIVE
+
+Create a high-priority backlog candidate for visually continuous Cable-to-Cable and Cable-to-device
+connections, grounded in current topology/rendering and archive evidence without implementing it.
+
+### READ FIRST
+
+`AGENTS.md`, `ARCHITECTURE.md`, Cable sources/tests, rendering and lifecycle specifications, ADR-002/
+ADR-003, current `BACKLOG.md`, and relevant archive Cable rendering/Block evidence.
+
+### SCOPE
+
+`docs/tasks/BACKLOG.md` and one focused evidence note only if needed; read-only elsewhere.
+
+### DO NOT CHANGE
+
+Production code/assets, Cable topology/protocol/NBT/registration, device models, or active SPY files.
+
+### ACCEPTANCE CRITERIA
+
+The priority candidate separately covers Cable-to-Cable and Cable-to-device joins, connected and
+disconnected geometry, collision/selection, topology-derived client state, resource reload, item-view
+preservation, and Architect gates. It must not authorize a detached cosmetic shell or topology change.
+
+### VERIFY
+
+Repository/archive search, exact file inventory, `git diff --check`, and documentation-only diff.
+
+### REPORT
+
+Return: finding; candidate ID/text; dependencies/Architect questions; files changed; commit/branch/
+worktree; verification; integration status.
 
 ## Closed dependency flow
 
