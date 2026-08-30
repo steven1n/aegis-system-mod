@@ -2,6 +2,9 @@ package mil.usn.asm.registry
 
 import mil.usn.asm.AegisSystemMod
 import mil.usn.asm.cable.TileCable
+import mil.usn.asm.block.hitbox.ItemBigBlock
+import mil.usn.asm.block.hitbox.ItemBlockHitBox
+import mil.usn.asm.block.hitbox.TileHitBox
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -20,7 +23,7 @@ class RegistryBlockTest {
                 "OPS28Block",
                 "SPS49Block",
                 "SPY1D_V5",
-                "SPY1D_V6",
+                "SPY1D_V6", "HitBoxBlock",
             ),
             RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
         )
@@ -30,6 +33,14 @@ class RegistryBlockTest {
     fun `physical cable has a no arg tile and three metadata kinds`() {
         assertNotNull(TileCable::class.java.getDeclaredConstructor().newInstance())
         assertEquals(3, mil.usn.asm.cable.CableKind.values().size)
+    }
+
+    @Test
+    fun `spy cores and proxy keep Forge reflection compatible item and tile constructors`() {
+        assertNotNull(ItemBigBlock::class.java.getDeclaredConstructor(net.minecraft.block.Block::class.java))
+        assertNotNull(ItemBlockHitBox::class.java.getDeclaredConstructor(net.minecraft.block.Block::class.java))
+        assertNotNull(TileHitBox::class.java.getDeclaredConstructor().newInstance())
+        assertEquals("TileHitBox", RegistryBlock.blockRegistrations.single { it.registryName == "HitBoxBlock" }.tileRegistryName)
     }
 
     @Test

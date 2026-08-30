@@ -1,0 +1,52 @@
+package mil.usn.asm.block.hitbox
+
+import mil.usn.asm.cable.CableConnectableInfo
+import mil.usn.asm.cable.ICableConnectableTile
+import mil.usn.asm.tileentity.CustomTileEntity
+import mil.usn.asm.vector.Vec3I
+import net.minecraft.nbt.NBTTagCompound
+import net.minecraft.network.NetworkManager
+import net.minecraft.network.Packet
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity
+import net.minecraft.tileentity.TileEntity
+
+class TileHitBox : CustomTileEntity(), ICableConnectableTile {
+    var corePos: BigBlockPos? = null
+        private set
+
+    fun linkTo(pos: BigBlockPos) { corePos = pos; markDirty() }
+
+    fun linkedCore(): Pair<BigBlockContainer, BigBlockPos>? {
+        val core = corePos ?: return null
+        val world = worldObj ?: return null
+        val block = world.getBlock(core.x, core.y, core.z) as? BigBlockContainer ?: return null
+        if (world.getTileEntity(xCoord, yCoord, zCoord) !== this || BigBlockPos(xCoord, yCoord, zCoord) !in block.geometry.proxyCellsAt(core, world.getBlockMetadata(core.x, core.y, core.z))) return null
+        return block to core
+    }
+
+    private fun coreTile(): TileEntity? = linkedCore()?.second?.let { worldObj?.getTileEntity(it.x, it.y, it.z) }
+
+    override val info: CableConnectableInfo
+        get() = (coreTile() as? ICableConnectableTile)?.info ?: CableConnectableInfo(emptySet())
+
+    /** This is intentionally only an access surface: it never implements CableDevice. */
+    override val pos: Vec3I
+        get() = (coreTile() as? ICableConnectableTile)?.pos ?: super.pos
+
+    override fun readFromNBT(tag: NBTTagCompound) {
+        super.readFromNBT(tag)
+        corePos = if (tag.hasKey("cx") && tag.hasKey("cy") && tag.hasKey("cz")) BigBlockPos(tag.getInteger("cx"), tag.getInteger("cy"), tag.getInteger("cz")) else null
+    }
+
+    override fun writeToNBT(tag: NBTTagCompound) {
+        super.writeToNBT(tag)
+        corePos?.let { tag.setInteger("cx", it.x); tag.setInteger("cy", it.y); tag.setInteger("cz", it.z) }
+    }
+
+    override fun getDescriptionPacket(): Packet {
+        val tag = NBTTagCompound(); writeToNBT(tag)
+        return S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 1, tag)
+    }
+
+    override fun onDataPacket(network: NetworkManager?, packet: S35PacketUpdateTileEntity) = readFromNBT(packet.func_148857_g())
+}

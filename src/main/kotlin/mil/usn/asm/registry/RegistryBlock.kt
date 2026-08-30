@@ -1,6 +1,10 @@
 package mil.usn.asm.registry
 
 import cpw.mods.fml.common.registry.GameRegistry
+import mil.usn.asm.block.hitbox.BlockHitBox
+import mil.usn.asm.block.hitbox.ItemBigBlock
+import mil.usn.asm.block.hitbox.ItemBlockHitBox
+import mil.usn.asm.block.hitbox.TileHitBox
 import mil.usn.asm.machineI.uyk43.BlockUYK43
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.TileUYK43_ACTS
@@ -67,6 +71,7 @@ object RegistryBlock {
         BlockRegistration("SPS49Block", "TileSPS49", { BlockSPS49.INSTANCE }, TileSPS49::class.java),
         BlockRegistration("SPY1D_V5", "Tile_SYP1D_V5", { BlockSPY1DV5.INSTANCE }, TileSPY1DV5::class.java),
         BlockRegistration("SPY1D_V6", "Tile_SYP1D_V6", { BlockSPY1DV6.INSTANCE }, TileSPY1DV6::class.java),
+        BlockRegistration("HitBoxBlock", "TileHitBox", { BlockHitBox.INSTANCE }, TileHitBox::class.java),
     )
 
     val additionalTileRegistrations: List<TileRegistration> = listOf(
@@ -90,7 +95,11 @@ object RegistryBlock {
 
     fun registerAll() {
         blockRegistrations.forEach { entry ->
-            GameRegistry.registerBlock(entry.block(), entry.registryName)
+            when (entry.registryName) {
+                "SPY1D_V5", "SPY1D_V6" -> GameRegistry.registerBlock(entry.block(), ItemBigBlock::class.java, entry.registryName)
+                "HitBoxBlock" -> GameRegistry.registerBlock(entry.block(), ItemBlockHitBox::class.java, entry.registryName)
+                else -> GameRegistry.registerBlock(entry.block(), entry.registryName)
+            }
             GameRegistry.registerTileEntity(entry.tileClass, entry.tileRegistryName)
         }
         additionalTileRegistrations.forEach { entry ->
