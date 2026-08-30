@@ -60,14 +60,13 @@ spawned, registered, fired, or persisted end to end.
 - **Severity:** visual correctness
 - **State:** architecture risk resolved by `WP-M1-ARCH-001`; no longer blocks `WP-M1-ENG-002`
 - **Accepted contract:** `docs/specifications/rendering.md`
-- **Remaining risk:** `WP-M1-ENG-002` and the bounded `KI-007` repair are implemented; full real-client
-  acceptance remains with the resumed `WP-M1-QA-003`.
+- **Closure:** implemented and accepted by `WP-M1-ENG-002` / `WP-M1-QA-003`; no M1 blocker remains.
 
 ### KI-007 — UYK43 GUI mode change crashes the integrated server
 
-- **Severity:** high; blocks ordinary UYK43 mode selection and M1 runtime acceptance
-- **State:** bounded repair implemented at Engineering commit `564afc5`, integrated as `d8613e0`;
-  pending resumed `WP-M1-QA-003` runtime acceptance
+- **Severity:** high (resolved)
+- **State:** RESOLVED; bounded repair implemented at Engineering commit `564afc5`, integrated as
+  `d8613e0`, and accepted by the resumed `WP-M1-QA-003` runtime matrix
 - **Reproduction:** in the JDK 8 integration client, open an existing UYK43 in `None` mode and choose
   `SPY1`. The guarded C2S handler reaches `UYKModeSetMessage.onMessage`, then `TileUYK43.mode`.
 - **Failure:** `WorldServer.scheduleBlockUpdateWithPriority` throws `NullPointerException` after
@@ -76,14 +75,13 @@ spawned, registered, fired, or persisted end to end.
   the call. Forge 1.7.10 invalidation itself does **not** clear the field; it only marks the Tile
   invalid. The null is a pre-existing/lazy-cache state, so the earlier "now-null because invalidated"
   wording is corrected.
-- **Affected scope:** ordinary GUI mode changes; the same setter also runs client-side convergence and
-  is involved in mode/NBT replacement. Complete SPY-1D visual and Packet 71 rejoin acceptance cannot
-  proceed until lifecycle ordering is ruled and repaired.
+- **Affected scope:** ordinary GUI mode changes, client convergence, and mode/NBT replacement. Final
+  runtime QA passed `None -> SPY1 -> C&D`, powered SPY-1D leave/rejoin, and the full M1 visual matrix.
 - **Evidence:** `docs/reports/evidence/WP-M1-QA-003.md`; preserved crash report SHA-256
   `1a58b1ef429602b5f3b166ea17d52da773260414a07c1c999281bc67593b666d`.
-- **Owner / next action:** QA reruns `WP-M1-QA-003`; Engineering implemented `WP-M1-ENG-005` by
-  capturing world/coordinates/Block before replacement, avoiding the old Tile afterward, and
-  broadcasting only after the server confirms installation. QA must not repair it opportunistically.
+- **Closure:** Engineering captured world/coordinates/Block before replacement, avoided the old Tile
+  afterward, and broadcast only after confirmed server installation. JDK 8 automated gate passed
+  173/173; user-performed runtime QA passed. No further M1 action is required.
 
 ## Migration and reconstruction risks
 

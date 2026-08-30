@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## M1 QA resume after lifecycle repair — AUTOMATED PASS, RUNTIME BLOCKED
+## M1 accepted after lifecycle repair — PASS
 
 - **Date:** 2026-08-30
 - **Integrated repair:** `d8613e0`; board/QA base `141c17a`
@@ -12,17 +12,16 @@
   - dev JAR — `d0f9327a1c4d7a7ad9ad7fbf69979c589c34fc5aaa4c23e3fa0dc4d3fafe227d`
   - sources JAR — `d29a0242753c653929a0e7962617818df68fa2539805f479579db2529c10dff3`
   - reobfuscated Mod JAR — `36c3ba38cbe79d4d5ea6a141b5a8921911157f9c08add6e73782193a66b7753a`
-- **Runtime actually executed:** Forge loaded four Mods; protocol version 2 client/server handshake
-  completed; copied `New World` loaded; the short basic session showed no `TileUYK43` NPE and shut
-  down through the client shutdown path.
-- **Not executed/accepted:** ordinary GUI `None -> SPY1 -> CD -> None`; powered SPY-1D save/rejoin;
-  complete UYK43/UYK44 low-light/cardinal/connection matrix; resource reload repetition; independent
-  OPS-28 and SPS-49 ON/OFF/smooth-motion checks.
-- **Blocker:** the existing QA task ended without a visible report or evidence commit because its
-  available execution/response quota was insufficient. M1 remains BLOCKED; the automated pass alone
-  is not runtime acceptance.
+- **Runtime accepted:** Forge loaded four Mods, completed the protocol version 2 handshake, and
+  entered the copied integration world. User-performed clean-worktree QA passed UYK43
+  `None -> SPY1 -> C&D`, SPY1 OFF/ON emission, powered leave/rejoin, UYK44 `None`/`SurfaceRadar`,
+  `F3+T`, original 2D item views, GL isolation, and independent OPS-28/SPS-49 smooth start/stop.
+- **Known UI limitation:** the normal UYK43 GUI has no `None` button. Current accepted rendering
+  specifications and ADRs do not require that operator transition, so it is not an M1 blocker.
+- **Release recommendation:** `ACCEPT`. Detailed automated and manual evidence is in
+  `docs/reports/evidence/WP-M1-QA-003.md`.
 
-## Latest M1 QA attempt — BLOCKED
+## Initial M1 QA attempt — FAILED, SUPERSEDED
 
 - **Date:** 2026-08-30
 - **Implementation commit:** `fd7851b`
@@ -56,7 +55,7 @@
 
 Detailed evidence is in `docs/reports/evidence/WP-M1-QA-003.md`. The blocking defect is `KI-007`.
 
-## Last accepted baseline
+## Earlier accepted baseline
 
 - **Date:** 2026-08-30
 - **Commit:** `aeb28bc`

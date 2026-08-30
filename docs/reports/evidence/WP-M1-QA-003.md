@@ -1,6 +1,6 @@
 # WP-M1-QA-003 Evidence — 2026-08-30
 
-## Result
+## Initial result
 
 `BLOCKED` by `KI-007`. Automated build/test/assemble and several runtime visual checks passed, but the
 ordinary UYK43 `None -> SPY1` mode change crashed the integrated server. No production code was changed
@@ -63,3 +63,38 @@ The full crash report is preserved outside the repository at
 
 This is not a rendering-only failure. It crosses Forge Tile lifecycle and client/server convergence,
 so QA stopped implementation and escalated it to the Architect as `WP-M1-ARCH-004`.
+
+## Closure acceptance — integrated KI-007 repair
+
+- **Candidate:** integrated repair `d8613e0`, QA worktree HEAD `141c17a`
+- **Automated gate:** JDK 8 `./gradlew clean test assemble --no-daemon` exited 0 with **173 tests,
+  0 failures, 0 errors, 0 skipped**. `reobf`, `shadowModJar`, and `assemble` succeeded.
+- **Runtime evidence source:** user-performed manual QA in the clean JDK 8 QA worktree. This section
+  records that report; no screenshot paths or hashes were supplied with the closure handoff.
+
+| Acceptance area | Result | Recorded observation |
+| --- | --- | --- |
+| Client startup, handshake, world entry | PASS | Forge client entered the integration world. |
+| UYK43 ordinary mode replacement | PASS | `None -> SPY1`, then `SPY1 -> C&D`, completed without the prior NPE; client/server state converged. |
+| UYK43 powered visual state | PASS | SPY1 off/on changed the accepted screen emission. |
+| SPY1 persistence/read request | PASS | Powered SPY1 remained powered after leave/rejoin, exercising the initial read path within the acceptance scene. |
+| UYK44 visual state | PASS | `None` and `SurfaceRadar` were observed per contract. |
+| Resource reload | PASS | `F3+T` completed while testing the scene. |
+| Item views and GL isolation | PASS | Original 2D item icons and render isolation were observed. |
+| OPS-28 rotation | PASS | Start/stop and smooth motion observed. |
+| SPS-49 rotation | PASS | Start/stop and smooth motion observed. |
+
+### UYK43 `None` GUI control
+
+The normal UYK43 GUI has no `None` button. This is a confirmed current UI behavior, not a new
+regression from `d8613e0`. The accepted rendering contract defines the appearance of an existing
+`None` state but does not require an operator-facing transition back to `None`; ADR-002 and ADR-003
+do not add such a GUI/API/protocol requirement. It is therefore a documented acceptance limitation,
+not an M1 blocker.
+
+### Closure conclusion
+
+`KI-007` is resolved by the integrated repair. With the user-reported manual runtime matrix and the
+JDK 8 automated gate, `WP-M1-QA-003` passes and no M1 runtime blocker remains. Task-board and build
+status closure must be integrated on the main worktree, which already owns later board commit
+`490e596`; this QA branch intentionally does not make competing edits to those shared files.

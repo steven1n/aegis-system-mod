@@ -15,7 +15,7 @@ security, world cleanup, and repeatable client/server smoke runs.
 
 Acceptance evidence: commits through `10a1d69`; details in `docs/tasks/COMPLETED.md`.
 
-## M1 — Rendering and visual-state fidelity (`CURRENT`)
+## M1 — Rendering and visual-state fidelity (`COMPLETE`)
 
 Already delivered:
 
@@ -24,7 +24,7 @@ Already delivered:
 - direction transforms, SPS-49 scale, OPS-28/SPS-49 rotating parts and smooth interpolation;
 - original texture icons retained for handheld, inventory, and dropped items.
 
-Remaining milestone outcome:
+Accepted milestone outcome:
 
 - define and implement evidence-backed powered/off/emissive console screen states;
 - create a reproducible visual regression scene covering world models, original item icons, rotation,
@@ -33,7 +33,12 @@ Remaining milestone outcome:
 
 M1 does not include detached render shells for devices whose Block/Tile/runtime is not migrated.
 
-## M2 — Player-triggered correctness defects (`NEXT`)
+Acceptance evidence: JDK 8 `clean test assemble` passed 173/173 tests at integrated repair
+`d8613e0`; the user completed the clean-worktree runtime matrix for UYK43/UYK44 visual states,
+Packet 71 rejoin convergence, resource reload, original 2D item icons, GL isolation, and independent
+OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-003.md`.
+
+## M2 — Player-triggered correctness defects (`CURRENT`)
 
 - Remove or implement selectable weapon types whose runtime entity does not exist, beginning with
   ESSM.

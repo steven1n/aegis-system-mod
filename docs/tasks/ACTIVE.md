@@ -2,34 +2,46 @@
 
 ## Current milestone
 
-`M1 — Rendering and visual-state fidelity`
+`M2 — Player-triggered correctness defects`
 
-## Dependency flow
+## Current state
+
+No implementation or QA work package is currently active, ready, or blocked.
+
+M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
+`docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
+`WP-M2-AUDIT-001` is also complete. The next M2 package must be admitted from `BACKLOG.md` only after
+the required user product decision and Architect gate are explicit.
+
+## Closed dependency flow
 
 ```text
 WP-M1-ARCH-001
       ↓
 WP-M1-ENG-002
       ↓
-WP-M1-QA-003 (FAILED ACCEPTANCE)
+WP-M1-QA-003 (initial failure: KI-007)
       ↓ failure evidence
 WP-M1-ARCH-004
       ↓
 WP-M1-ENG-005
       ↓
-WP-M1-QA-003 (RESUME)
+WP-M1-QA-003 (PASS)
 
 WP-M2-AUDIT-001 may run in parallel as read-only research.
 ```
 
-`WP-M1-ENG-002` is complete at `fd7851b`. The first `WP-M1-QA-003` run found `KI-007`, a reproducible
-UYK43 mode-replacement lifecycle crash. `WP-M1-ARCH-004` is complete, and `WP-M1-ENG-005` passed its
-Engineering gate at branch commit `564afc5` and was integrated as `d8613e0`. The resumed
-`WP-M1-QA-003` automated gate passed against `141c17a`, but complete runtime acceptance is
-operationally BLOCKED because the existing QA task exhausted its available execution/response budget.
-`WP-M2-AUDIT-001` is complete and its accepted findings are in `docs/reports/KNOWN_ISSUES.md` and
-`docs/tasks/BACKLOG.md`. The accepted console visual-state contract is in
-`docs/specifications/rendering.md`; implementation and QA must not widen it.
+The first `WP-M1-QA-003` run found `KI-007`. Architect ruled the lifecycle repair in
+`WP-M1-ARCH-004`; Engineering implemented it at branch commit `564afc5`, integrated as `d8613e0`.
+The resumed automated gate passed 173/173 tests on JDK 8. User-performed runtime QA then passed the
+complete console, reload, icon/isolation, Packet 71 rejoin, and independent radar matrix. The normal
+UYK43 GUI has no `None` button; the accepted specifications and ADRs do not require that transition,
+so this is a documented UI limitation rather than an M1 blocker.
+
+## Closed package records
+
+The detailed closed package definitions below are retained temporarily for audit history. They are
+not authorization to resume implementation.
 
 ## WP-M1-ARCH-001 — Define console visual-state contract
 
@@ -181,7 +193,7 @@ issues; architecture questions. Do not attach full logs or claim runtime GL veri
 
 ## WP-M1-QA-003 — Visual regression and resource reload acceptance
 
-- **Status:** BLOCKED
+- **Status:** COMPLETE
 - **Owner role:** QA
 - **Subsystem:** client rendering/runtime
 - **Dependencies:** `WP-M1-ENG-002`, `WP-M1-ENG-005`
@@ -274,8 +286,20 @@ do not modify production code while acting as QA.
   console matrix, post-reload repetition, and independent OPS-28/SPS-49 checks were not completed in
   this resume attempt and are not accepted.
 - The existing QA task ended twice without a visible report or evidence commit after the user
-  identified insufficient quota. Keep this package BLOCKED until that same task has enough execution
-  budget to finish the listed runtime checks; do not dispatch further production changes.
+  identified insufficient quota. At that point the package remained blocked and no further
+  production change was authorized; the later user-performed acceptance below supersedes that state.
+
+### FINAL RUNTIME ACCEPTANCE
+
+- The user completed the runtime matrix in the clean JDK 8 QA worktree against integrated repair
+  `d8613e0`: world entry, UYK43 `None -> SPY1 -> C&D`, SPY1 OFF/ON emission, powered leave/rejoin,
+  UYK44 `None`/`SurfaceRadar`, `F3+T`, original 2D item icons, GL isolation, and independent OPS-28
+  and SPS-49 smooth start/stop all passed.
+- The ordinary GUI has no `None` button. This is confirmed current behavior, but the accepted
+  rendering specification and ADRs do not require a GUI transition back to `None`; it is not an M1
+  blocker.
+- Combined result: JDK 8 automated gate 173/173 and runtime acceptance PASS. `KI-007` is resolved.
+  Full evidence is recorded in `docs/reports/evidence/WP-M1-QA-003.md`.
 
 ## WP-M1-ARCH-004 — Rule UYK43 mode-replacement lifecycle repair
 
