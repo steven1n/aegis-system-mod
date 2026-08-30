@@ -7,9 +7,8 @@
 ## Current state
 
 The user promoted SPY-1D V5/V6 placement and collision fidelity ahead of the remaining M2 weapon-entry
-work. Architecture/evidence work is active; Engineering and QA are dependency-blocked. Cable visual
-connection smoothing is an independent Back Office backlog-definition package and may run in
-parallel.
+work. Architecture/evidence and the Cable visual-continuity backlog definition are complete.
+Engineering is ready under accepted ADR-004; QA remains dependency-blocked until integration.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
@@ -19,14 +18,14 @@ promoted SPY-1D correction is processed.
 ## Active dependency flow
 
 ```text
-WP-M2-ARCH-002 (ACTIVE) ─→ WP-M2-ENG-003 (BLOCKED) ─→ WP-M2-QA-004 (BLOCKED)
+WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (READY) ─→ WP-M2-QA-004 (BLOCKED)
 
-WP-M2-BO-005 (ACTIVE, documentation-only; independent)
+WP-M2-BO-005 (COMPLETE, documentation-only; independent)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Chief Architect / reverse-engineering reviewer
 - **Subsystem:** SPY-1D V5/V6 Block placement, collision, registry/save compatibility
 - **Dependencies:** user priority decision; original archive/bytecode evidence
@@ -84,9 +83,22 @@ facing mappings against archive source and current model bounds. Run only read-o
 Return: conclusion; confirmed evidence; implementation boundary; compatibility/lifecycle ruling;
 files changed/commit/worktree; required Engineering and QA checks; unresolved user decisions.
 
+### ARCHITECTURE RESULT
+
+- **Commit:** `b11d1e2` integrated from Architect source commit `67da273`.
+- ADR-004 is accepted under the user's directive to restore both SPY-1D variants from original
+  evidence. V5 owns 43 component AABBs/102 proxy cells; V6 owns 48/139. Both use a `+2` Y core
+  anchor, original four-way metadata mapping, one shared validated proxy Block/Tile, transactional
+  server placement, and ownership-checked cleanup.
+- Core-only oversized collision and visual-only translation are rejected because remote air cells
+  cannot contribute collision or selection. Existing core names/NBT, packets, assets, radar physics,
+  renderer transforms and 2D item icons remain unchanged.
+- Exact implementation/test scope and runtime matrix are in
+  `docs/specifications/spy1d-multiblock.md` and ADR-004.
+
 ## WP-M2-ENG-003 — Restore SPY-1D V5/V6 placement and collision
 
-- **Status:** BLOCKED on `WP-M2-ARCH-002`
+- **Status:** READY
 - **Owner role:** Engineering Lead / Implementation
 - **Subsystem:** SPY-1D V5/V6 multi-block placement and collision
 - **Dependencies:** accepted `WP-M2-ARCH-002` ruling and any required ADR
@@ -173,7 +185,7 @@ failures and probable owner; documents changed; `ACCEPT`, `REJECT`, or `BLOCKED`
 
 ## WP-M2-BO-005 — Promote smooth Cable connection geometry
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Back Office / research auditor
 - **Subsystem:** Cable-to-Cable and Cable-to-device visual geometry
 - **Dependencies:** user priority decision

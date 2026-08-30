@@ -1,7 +1,7 @@
 # SPY-1D V5/V6 multi-block placement and collision contract
 
-This specification is the architecture output of `WP-M2-ARCH-002`. Engineering remains blocked until
-the Proposed ADR named below is accepted. Labels mean: `CONFIRMED` is directly established by current
+This specification is the accepted architecture output of `WP-M2-ARCH-002` and ADR-004. Labels mean:
+`CONFIRMED` is directly established by current
 code, original bytecode, or the checked-in MQO; `INFERENCE` is the bounded conclusion from those facts;
 `UNCERTAIN` is not authorized for implementation.
 
@@ -16,7 +16,7 @@ code, original bytecode, or the checked-in MQO; `INFERENCE` is the bounded concl
 - **CONFIRMED:** A core-only oversized AABB cannot restore remote collision, selection, or ray tracing.
   Minecraft asks only Blocks in the queried cells to contribute collision; an air cell cannot delegate
   to a distant core. Proxies are therefore required, not an optional optimization.
-- **DECISION (Proposed ADR-004):** Restore a single generic proxy Block/Tile and custom `ItemBigBlock`,
+- **DECISION (ADR-004):** Restore a single generic proxy Block/Tile and custom `ItemBigBlock`,
   with transactional server-owned placement, ownership-checked cleanup, the original local geometry,
   and unchanged V5/V6 registry names, metadata meanings, assets, radar behavior, and item icons.
 

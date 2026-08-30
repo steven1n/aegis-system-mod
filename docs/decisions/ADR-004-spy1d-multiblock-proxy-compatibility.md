@@ -1,6 +1,6 @@
 # ADR-004 — Restore SPY-1D multi-block proxies and compatibility surfaces
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-08-31
 - **Owners:** User / Chief Architect
 - **Affected work packages:** WP-M2-ARCH-002, WP-M2-ENG-003, WP-M2-QA-004
@@ -18,7 +18,7 @@ Cable capability to the one core device. The server-authority and owning-thread 
 
 ## Decision
 
-If accepted:
+The accepted implementation contract is:
 
 1. Add the canonical current Block registration `asm:HitBoxBlock` and Tile id `TileHitBox`. Its Tile
    stores only integer `cx`, `cy`, `cz` and synchronizes them with vanilla S35 Tile updates.
@@ -71,7 +71,8 @@ If accepted:
 - The original mod id was `AegisSystemMod`, not the rewrite's `asm`. Direct original-world namespace
   remapping is not authorized here and remains a separate migration decision; this ADR makes no claim
   that an untouched original 1.5.7a save imports cleanly.
-- Engineering is blocked until USER/CEO changes this ADR to `Accepted`.
+- The user's directive to restore both SPY-1D variants' original placement and collision behavior
+  accepts this bounded compatibility contract; Engineering may proceed through `WP-M2-ENG-003`.
 
 ## Evidence
 
