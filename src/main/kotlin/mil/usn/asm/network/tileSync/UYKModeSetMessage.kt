@@ -43,8 +43,9 @@ class UYKModeSetMessage : TileEntityMessage {
                         return@onServerTick
                     }
                     val tile = message.getTileEntity(ctx) as? TileUYK43 ?: return@onServerTick
-                    tile.sendToLoadingPlayers(message)
                     tile.mode = message.mode
+                    val installed = message.getTileEntity(ctx) as? TileUYK43 ?: return@onServerTick
+                    if (installed.mode == message.mode) installed.sendToLoadingPlayers(message)
                 }
             } else if (ctx.side == Side.CLIENT) {
                 TickEventManager.onClientTick {

@@ -25,9 +25,14 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
 
             currentMode = value
             val world = worldObj ?: return
-            world.setTileEntity(xCoord, yCoord, zCoord, createNewTileEntityWithMode(value, world))
-            world.markBlockForUpdate(xCoord, yCoord, zCoord)
-            world.scheduleBlockUpdate(xCoord, yCoord, zCoord, blockType, 20)
+            val x = xCoord
+            val y = yCoord
+            val z = zCoord
+            val block = world.getBlock(x, y, z)
+            val replacement = createNewTileEntityWithMode(value, world)
+            world.setTileEntity(x, y, z, replacement)
+            world.markBlockForUpdate(x, y, z)
+            world.scheduleBlockUpdate(x, y, z, block, 20)
             TickEventManager.setUpdate()
         }
     private var init: Boolean = true
@@ -80,12 +85,17 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
      * early rewrite worlds only persisted `mode` on `TileUYK43`.
      */
     private fun installPendingModeReplacement(): Boolean {
-        val replacement = createPendingModeReplacement() ?: return false
         val world = worldObj ?: return false
-        replacement.setWorldObj(world)
-        world.setTileEntity(xCoord, yCoord, zCoord, replacement)
-        world.markBlockForUpdate(xCoord, yCoord, zCoord)
-        world.scheduleBlockUpdate(xCoord, yCoord, zCoord, blockType, 20)
+        val pending = pendingModeNbt ?: return false
+        val x = xCoord
+        val y = yCoord
+        val z = zCoord
+        val block = world.getBlock(x, y, z)
+        val replacement = currentMode.createTE().also { it.readFromNBT(pending) }
+        pendingModeNbt = null
+        world.setTileEntity(x, y, z, replacement)
+        world.markBlockForUpdate(x, y, z)
+        world.scheduleBlockUpdate(x, y, z, block, 20)
         TickEventManager.setUpdateAuto(world.isRemote)
         return true
     }
@@ -99,9 +109,8 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
     private fun runtimeMatchesMode(mode: UYK43Type): Boolean = mode.createTE().javaClass == javaClass
 
     /** Create the concrete terminal represented by [mode] before installing it into the world. */
-    fun createNewTileEntityWithMode(mode: UYK43Type, world: World): TileUYK43 {
-        return mode.createTE().also { it.setWorldObj(world) }
-    }
+    @Suppress("UNUSED_PARAMETER")
+    fun createNewTileEntityWithMode(mode: UYK43Type, world: World): TileUYK43 = mode.createTE()
 
     fun getCableExtendedLong(side: EnumFacing): Double {
         return when (side) {
