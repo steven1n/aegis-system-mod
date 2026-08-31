@@ -41,6 +41,8 @@ class BigBlockPlacementTest {
             assertEquals(0, world.consumes)
             assertEquals(0, world.placements)
             assertEquals(1, world.topologyChanges)
+            assertEquals(1, world.rollbackEntries)
+            assertEquals(1, world.rollbackExits)
         }
     }
 

@@ -15,6 +15,8 @@ internal class BigBlockTestWorld : BigBlockPlacement.Access {
     var blocked: BigBlockPos? = null
     var entityCollision = false
     var topologyChanges = 0
+    var rollbackEntries = 0
+    var rollbackExits = 0
     var consumes = 0
     var placements = 0
     private var writes = 0
@@ -45,6 +47,14 @@ internal class BigBlockTestWorld : BigBlockPlacement.Access {
     override fun clear(pos: BigBlockPos) { cells.remove(pos) }
     override fun restore(pos: BigBlockPos, block: Block, metadata: Int, tile: TileEntity?) {
         if (block === air) cells.remove(pos) else cells[pos] = Cell(block, metadata, tile)
+    }
+    override fun rollback(cells: Set<BigBlockPos>, action: () -> Unit) {
+        rollbackEntries++
+        try {
+            action()
+        } finally {
+            rollbackExits++
+        }
     }
     override fun placed(core: BigBlockPos, block: BigBlockContainer) { placements++ }
     override fun consume() { consumes++ }

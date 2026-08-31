@@ -35,6 +35,7 @@ object BigBlockPlacement {
         fun linkProxy(pos: BigBlockPos, core: BigBlockPos): Boolean
         fun clear(pos: BigBlockPos)
         fun restore(pos: BigBlockPos, block: Block, metadata: Int, tile: TileEntity?)
+        fun rollback(cells: Set<BigBlockPos>, action: () -> Unit)
         fun placed(core: BigBlockPos, block: BigBlockContainer)
         fun consume()
         fun topologyChanged()
@@ -88,12 +89,12 @@ object BigBlockPlacement {
         } && boxes.all(access::noEntityCollision)
 
     private fun rollback(access: Access, cells: Set<BigBlockPos>, snapshots: List<Snapshot>) {
-        try {
+        access.rollback(cells) {
             cells.forEach(access::clear)
             snapshots.forEach { snap ->
                 access.restore(snap.pos, snap.block, snap.meta, snap.tile)
             }
-        } finally { }
+        }
     }
 
     private class WorldAccess(
@@ -119,6 +120,15 @@ object BigBlockPlacement {
         override fun restore(pos: BigBlockPos, block: Block, metadata: Int, tile: TileEntity?) {
             world.setBlock(pos.x, pos.y, pos.z, block, metadata, 3)
             tile?.let { setTile(pos, it) }
+        }
+        override fun rollback(cells: Set<BigBlockPos>, action: () -> Unit) {
+            val guarded = cells.map { world to it }.toSet()
+            removing.get().addAll(guarded)
+            try {
+                action()
+            } finally {
+                removing.get().removeAll(guarded)
+            }
         }
         override fun placed(core: BigBlockPos, block: BigBlockContainer) {
             block.onBlockPlacedBy(world, core.x, core.y, core.z, player, stack)

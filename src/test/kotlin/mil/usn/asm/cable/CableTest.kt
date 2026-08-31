@@ -9,10 +9,12 @@ import kotlin.test.assertTrue
 
 class CableTest {
 
-    private class FakeDevice(override val pos: Vec3I) : CableDevice {
+    private open class FakeDevice(override val pos: Vec3I) : CableDevice {
         override val info: CableConnectableInfo = CableConnectableInfo(setOf(SignalKind.White))
         val slave = SlavePort<FakeDevice, FakeDevice>(this)
     }
+
+    private class OtherDevice(pos: Vec3I) : FakeDevice(pos)
 
     @Test
     fun `端口初始状态为未连接`() {
@@ -257,8 +259,10 @@ class CableTest {
 
     @Test
     fun `resolver canonicalizes repeated proxy aliases to one core device and fails closed when dangling`() {
-        val owner = FakeDevice(Vec3I(0, 0, 0))
-        val candidate = FakeDevice(Vec3I(3, 0, 0))
+        // Neither canonical core touches a cable.  These are the two proxy
+        // coordinates which expose the cores to the physical component.
+        val owner = FakeDevice(Vec3I(0, 0, 2))
+        val candidate = FakeDevice(Vec3I(3, 0, 2))
         val firstCable = TileCable(Vec3I(1, 0, 0), CableKind.White)
         val secondCable = TileCable(Vec3I(2, 0, 0), CableKind.White)
         val cables = mapOf(firstCable.pos to firstCable, secondCable.pos to secondCable)
@@ -268,6 +272,7 @@ class CableTest {
             Vec3I(1, 1, 0) to owner,
             candidate.pos to candidate,
             Vec3I(2, 1, 0) to candidate,
+            Vec3I(2, -1, 0) to candidate,
         )
         val resolver = WorldCableConnectionResolver(cables::get, aliases::get, { sequenceOf(firstCable.networkFor(SignalKind.White)!!) })
         val master = MasterPort(owner, listOf(FakeDevice::class.java), SignalKind.White) { it.slave }
@@ -276,6 +281,9 @@ class CableTest {
         assertEquals(1, found.size)
         assertSame(candidate, found.single().first)
         assertTrue(resolver.isReachable(owner.pos, candidate.pos, SignalKind.White))
+
+        val wrongType = MasterPort<FakeDevice, FakeDevice>(owner, listOf(OtherDevice::class.java), SignalKind.White) { it.slave }
+        assertTrue(resolver.reachableSlaves(wrongType).none())
 
         val dangling = WorldCableConnectionResolver(cables::get, { null }, { emptySequence() })
         assertFalse(dangling.isReachable(owner.pos, candidate.pos, SignalKind.White))
