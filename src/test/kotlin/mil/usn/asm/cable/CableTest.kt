@@ -256,6 +256,33 @@ class CableTest {
     }
 
     @Test
+    fun `resolver canonicalizes repeated proxy aliases to one core device and fails closed when dangling`() {
+        val owner = FakeDevice(Vec3I(0, 0, 0))
+        val candidate = FakeDevice(Vec3I(3, 0, 0))
+        val firstCable = TileCable(Vec3I(1, 0, 0), CableKind.White)
+        val secondCable = TileCable(Vec3I(2, 0, 0), CableKind.White)
+        val cables = mapOf(firstCable.pos to firstCable, secondCable.pos to secondCable)
+        CableConnectionMaker.rebuildFrom(firstCable, cables::get)
+        val aliases = mapOf(
+            owner.pos to owner,
+            Vec3I(1, 1, 0) to owner,
+            candidate.pos to candidate,
+            Vec3I(2, 1, 0) to candidate,
+        )
+        val resolver = WorldCableConnectionResolver(cables::get, aliases::get, { sequenceOf(firstCable.networkFor(SignalKind.White)!!) })
+        val master = MasterPort(owner, listOf(FakeDevice::class.java), SignalKind.White) { it.slave }
+
+        val found = resolver.reachableSlaves(master).toList()
+        assertEquals(1, found.size)
+        assertSame(candidate, found.single().first)
+        assertTrue(resolver.isReachable(owner.pos, candidate.pos, SignalKind.White))
+
+        val dangling = WorldCableConnectionResolver(cables::get, { null }, { emptySequence() })
+        assertFalse(dangling.isReachable(owner.pos, candidate.pos, SignalKind.White))
+        assertTrue(dangling.reachableSlaves(master).none())
+    }
+
+    @Test
     fun `a cable that cannot carry the signal splits that signal network`() {
         val left = TileCable(Vec3I(0, 0, 0), CableKind.White)
         val barrier = TileCable(Vec3I(1, 0, 0), CableKind.Gray)

@@ -71,7 +71,9 @@ class WorldCableConnectionResolver(
     }
 
     private fun networksTouching(position: Vec3I, signal: SignalKind): Sequence<CableNetwork> {
-        val device = deviceAt(position)
+        // A physical cable adjacent to an unlinked proxy is not a device
+        // endpoint.  Do not let such a dangling alias borrow reachability.
+        val device = deviceAt(position) ?: return emptySequence()
         return (position.neighbors().asSequence()
             .mapNotNull(cableAt)
             .mapNotNull { it.networkFor(signal) }
