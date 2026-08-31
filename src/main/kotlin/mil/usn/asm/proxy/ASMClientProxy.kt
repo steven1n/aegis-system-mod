@@ -1,6 +1,9 @@
 package mil.usn.asm.proxy
 
 import cpw.mods.fml.client.registry.ClientRegistry
+import cpw.mods.fml.client.registry.RenderingRegistry
+import mil.usn.asm.cable.CableRenderType
+import mil.usn.asm.cable.client.CableWorldRenderer
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.UYK43Renderer
 import mil.usn.asm.machineI.uyk44.TileUYK44
@@ -30,6 +33,9 @@ class ASMClientProxy : ASMProxy() {
 
     override fun callRegisterRenderer() {
         CustomModelLoader.init()
+
+        CableRenderType.id = RenderingRegistry.getNextAvailableRenderId()
+        RenderingRegistry.registerBlockHandler(CableWorldRenderer())
 
         val uyk43 = UYK43Renderer()
         val uyk44 = UYK44Renderer()

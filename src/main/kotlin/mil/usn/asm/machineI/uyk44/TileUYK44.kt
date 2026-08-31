@@ -8,6 +8,7 @@ import mil.usn.asm.network.tileSync.RUYKMode
 import mil.usn.asm.network.tileSync.UYK44ModeSetMessage
 import mil.usn.asm.tileentity.CustomTileEntity
 import net.minecraft.nbt.NBTTagCompound
+import net.minecraft.util.EnumFacing
 
 abstract class TileUYK44(initialMode: UYK44Type) : CustomTileEntity(), CableDevice {
     private var _mode: UYK44Type = initialMode
@@ -73,6 +74,8 @@ abstract class TileUYK44(initialMode: UYK44Type) : CustomTileEntity(), CableDevi
     }
 
     private fun runtimeMatchesMode(mode: UYK44Type): Boolean = mode.createTE().javaClass == javaClass
+
+    override fun getCableExtendedLong(side: EnumFacing): Double = 0.2
 }
 
 class TileSimpleUYK44(mode: UYK44Type = UYK44Type.None) : TileUYK44(mode) {

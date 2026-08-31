@@ -112,7 +112,7 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
     @Suppress("UNUSED_PARAMETER")
     fun createNewTileEntityWithMode(mode: UYK43Type, world: World): TileUYK43 = mode.createTE()
 
-    fun getCableExtendedLong(side: EnumFacing): Double {
+    override fun getCableExtendedLong(side: EnumFacing): Double {
         return when (side) {
             EnumFacing.UP, EnumFacing.DOWN -> 0.0
             else -> 0.25

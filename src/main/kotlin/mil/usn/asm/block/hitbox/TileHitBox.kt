@@ -4,6 +4,7 @@ import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.ICableConnectableTile
 import mil.usn.asm.cable.CableDeviceAlias
 import mil.usn.asm.cable.CableDevice
+import mil.usn.asm.cable.BlockCable
 import mil.usn.asm.tileentity.CustomTileEntity
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.nbt.NBTTagCompound
@@ -11,6 +12,7 @@ import net.minecraft.network.NetworkManager
 import net.minecraft.network.Packet
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity
 import net.minecraft.tileentity.TileEntity
+import net.minecraft.util.EnumFacing
 
 class TileHitBox : CustomTileEntity(), ICableConnectableTile, CableDeviceAlias {
     var corePos: BigBlockPos? = null
@@ -36,6 +38,10 @@ class TileHitBox : CustomTileEntity(), ICableConnectableTile, CableDeviceAlias {
     override val pos: Vec3I
         get() = (coreTile() as? ICableConnectableTile)?.pos ?: super.pos
 
+    /** Validated aliases expose only their core's local Cable endpoint shape. */
+    override fun getCableExtendedLong(side: EnumFacing): Double =
+        (coreTile() as? ICableConnectableTile)?.getCableExtendedLong(side) ?: 0.0
+
     override fun readFromNBT(tag: NBTTagCompound) {
         super.readFromNBT(tag)
         corePos = if (tag.hasKey("cx") && tag.hasKey("cy") && tag.hasKey("cz")) BigBlockPos(tag.getInteger("cx"), tag.getInteger("cy"), tag.getInteger("cz")) else null
@@ -51,5 +57,16 @@ class TileHitBox : CustomTileEntity(), ICableConnectableTile, CableDeviceAlias {
         return S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 1, tag)
     }
 
-    override fun onDataPacket(network: NetworkManager?, packet: S35PacketUpdateTileEntity) = readFromNBT(packet.func_148857_g())
+    override fun onDataPacket(network: NetworkManager?, packet: S35PacketUpdateTileEntity) {
+        readFromNBT(packet.func_148857_g())
+        val world = worldObj ?: return
+        if (!world.isRemote) return
+        world.markBlockForUpdate(xCoord, yCoord, zCoord)
+        EnumFacing.values().forEach { facing ->
+            val x = xCoord + facing.frontOffsetX
+            val y = yCoord + facing.frontOffsetY
+            val z = zCoord + facing.frontOffsetZ
+            if (world.getBlock(x, y, z) === BlockCable) world.markBlockForUpdate(x, y, z)
+        }
+    }
 }

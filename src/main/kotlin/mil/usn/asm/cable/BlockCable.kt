@@ -10,11 +10,15 @@ import net.minecraft.block.material.Material
 import net.minecraft.client.renderer.texture.IIconRegister
 import net.minecraft.creativetab.CreativeTabs
 import net.minecraft.entity.EntityLivingBase
+import net.minecraft.entity.Entity
 import net.minecraft.item.Item
 import net.minecraft.item.ItemBlock
 import net.minecraft.item.ItemStack
 import net.minecraft.tileentity.TileEntity
 import net.minecraft.util.IIcon
+import net.minecraft.util.AxisAlignedBB
+import net.minecraft.util.MovingObjectPosition
+import net.minecraft.util.Vec3
 import net.minecraft.world.World
 
 /** The three metadata variants of the physical ASM data cable. */
@@ -25,7 +29,7 @@ object BlockCable : BlockContainer(Material.iron), ICableConnectableBlock {
         setBlockName("Cable")
         setBlockTextureName("asm:cable_0")
         setCreativeTab(AegisSystemMod.ASMTabs)
-        setBlockBounds(0.35f, 0.35f, 0.35f, 0.65f, 0.65f, 0.65f)
+        setBlockBounds(0.4f, 0.4f, 0.4f, 0.6f, 0.6f, 0.6f)
     }
 
     override fun getConnectableInfo(pos: Vec3I): CableConnectableInfo =
@@ -39,6 +43,50 @@ object BlockCable : BlockContainer(Material.iron), ICableConnectableBlock {
 
     override fun renderAsNormalBlock(): Boolean = false
 
+    /** The id is assigned only from ASMClientProxy; -1 keeps dedicated servers renderer-free. */
+    override fun getRenderType(): Int = CableRenderType.id
+
+    override fun getCollisionBoundingBoxFromPool(world: World, x: Int, y: Int, z: Int): AxisAlignedBB? = null
+
+    override fun addCollisionBoxesToList(
+        world: World,
+        x: Int,
+        y: Int,
+        z: Int,
+        search: AxisAlignedBB,
+        boxes: MutableList<Any?>,
+        entity: Entity?,
+    ) {
+        CableGeometry.worldComponentsAt(world, x, y, z)
+            .filter(search::intersectsWith)
+            .forEach(boxes::add)
+    }
+
+    override fun getSelectedBoundingBoxFromPool(world: World, x: Int, y: Int, z: Int): AxisAlignedBB =
+        CableGeometry.worldSelectionEnvelopeAt(world, x, y, z)
+
+    override fun collisionRayTrace(world: World, x: Int, y: Int, z: Int, from: Vec3, to: Vec3): MovingObjectPosition? {
+        var nearest: MovingObjectPosition? = null
+        var nearestDistance = Double.POSITIVE_INFINITY
+        try {
+            CableGeometry.shapeAt(world, x, y, z).localComponents().forEach { component ->
+                setBlockBounds(
+                    component.minX.toFloat(), component.minY.toFloat(), component.minZ.toFloat(),
+                    component.maxX.toFloat(), component.maxY.toFloat(), component.maxZ.toFloat(),
+                )
+                val hit = super.collisionRayTrace(world, x, y, z, from, to) ?: return@forEach
+                val distance = from.squareDistanceTo(hit.hitVec)
+                if (distance < nearestDistance) {
+                    nearest = hit
+                    nearestDistance = distance
+                }
+            }
+            return nearest
+        } finally {
+            setBlockBounds(0.4f, 0.4f, 0.4f, 0.6f, 0.6f, 0.6f)
+        }
+    }
+
     override fun damageDropped(metadata: Int): Int = metadata.coerceIn(0, CableKind.values().lastIndex)
 
     override fun onBlockPlacedBy(
@@ -50,11 +98,17 @@ object BlockCable : BlockContainer(Material.iron), ICableConnectableBlock {
         stack: ItemStack?,
     ) {
         TickEventManager.setUpdateAuto(world.isRemote)
+        world.markBlockForUpdate(x, y, z)
     }
 
     override fun breakBlock(world: World, x: Int, y: Int, z: Int, oldBlock: net.minecraft.block.Block, metadata: Int) {
         super.breakBlock(world, x, y, z, oldBlock, metadata)
         TickEventManager.setUpdateAuto(world.isRemote)
+    }
+
+    override fun onNeighborBlockChange(world: World, x: Int, y: Int, z: Int, neighbor: net.minecraft.block.Block) {
+        super.onNeighborBlockChange(world, x, y, z, neighbor)
+        world.markBlockForUpdate(x, y, z)
     }
 
     @SideOnly(Side.CLIENT)

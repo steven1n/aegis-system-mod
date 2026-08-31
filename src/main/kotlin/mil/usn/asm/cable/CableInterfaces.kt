@@ -1,6 +1,7 @@
 package mil.usn.asm.cable
 
 import mil.usn.asm.vector.Vec3I
+import net.minecraft.util.EnumFacing
 
 /**
  * Marker for a Block that can accept cable connections at all (regardless of
@@ -21,6 +22,9 @@ interface ICableConnectableBlock {
 interface ICableConnectableTile {
     val info: CableConnectableInfo
     val pos: Vec3I
+
+    /** Read-only local shape detail; it never participates in topology or ports. */
+    fun getCableExtendedLong(side: EnumFacing): Double = 0.0
 }
 
 /** Coordinate alias for one installed canonical device; aliases never become devices themselves. */
