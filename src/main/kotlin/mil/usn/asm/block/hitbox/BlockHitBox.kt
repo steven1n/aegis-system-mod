@@ -16,7 +16,13 @@ import net.minecraft.world.World
 
 object BlockHitBox : BlockContainer(Material.iron), ICableConnectableBlock {
     val INSTANCE: BlockHitBox get() = this
-    init { setBlockName("HitBoxBlock") }
+    init {
+        setBlockName("HitBoxBlock")
+        // Invisible proxies still enter Forge's block-icon registration pass.
+        // Use a shipped vanilla atlas entry instead of requesting a synthetic
+        // MISSING_ICON_BLOCK_* resource for this inert internal block.
+        setBlockTextureName("minecraft:iron_block")
+    }
 
     override fun createNewTileEntity(world: World, metadata: Int): TileEntity = TileHitBox()
     override fun hasTileEntity(metadata: Int) = true

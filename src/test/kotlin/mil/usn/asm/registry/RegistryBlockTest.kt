@@ -73,6 +73,11 @@ class RegistryBlockTest {
             assertSame(AegisSystemMod.ASMTabs, entry.block().creativeTabToDisplayOn)
         }
         assertNull(BlockHitBox.INSTANCE.creativeTabToDisplayOn)
+        val textureName = net.minecraft.block.Block::class.java.getDeclaredField("textureName")
+            .apply { isAccessible = true }
+            .get(BlockHitBox.INSTANCE) as String
+        assertEquals("minecraft:iron_block", textureName)
+        assertEquals(-1, BlockHitBox.INSTANCE.renderType)
     }
 
     @Test
