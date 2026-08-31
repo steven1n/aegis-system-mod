@@ -6,10 +6,12 @@
 
 ## Current state
 
-The user promoted SPY-1D V5/V6 placement and collision fidelity ahead of the remaining M2 weapon-entry
-work. Architecture, implementation, runtime acceptance, and the Cable visual-continuity backlog
-definition are complete. No further M2 implementation package is admitted until the user selects a
-bounded weapon/runtime slice or promotes another correctness defect.
+The user promoted Cable-to-Cable and Cable-to-device visual continuity plus end-to-end communication
+correctness ahead of the remaining M2 weapon-entry work. The evidence inventory and architecture
+investigation are complete. The user accepted ADR-005, authorizing the original
+`ICableConnectableTile.getCableExtendedLong` capability without changing Packet 96/99, NBT, registry
+names, save data, server authority, SignalKind or tick ordering. Engineering is active; QA remains
+blocked until an integrated candidate exists.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
@@ -22,6 +24,10 @@ remains unadmitted pending bounded product and architecture decisions.
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
 WP-M2-BO-005 (COMPLETE, documentation-only; independent)
+
+WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (ACTIVE) ─→ WP-M2-QA-013 (BLOCKED)
+                           │
+WP-M2-BO-011 (COMPLETE) ───┘
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -766,3 +772,246 @@ status without full logs.
 - Historical UYQ-21 selection entries are recorded separately and do not count as current player
   reachability.
 - No production code, packet, NBT, registry, selection list, test, or asset was changed.
+
+## WP-M2-ARCH-010 — Rule Cable continuity and communication contract
+
+- **Status:** COMPLETE
+- **Owner role:** Chief Architect / reverse-engineering reviewer
+- **Subsystem:** Cable topology, block rendering/bounds, device endpoints, connection synchronization
+- **Dependencies:** user priority decision; ADR-002, ADR-003 and ADR-004
+- **Parallel group:** Cable evidence and architecture
+
+### OBJECTIVE
+
+Establish one evidence-backed contract for visually continuous Cable-to-Cable and Cable-to-device
+joins while preserving server-authoritative communication. Rule the exact six-direction connection
+predicate, rendered and physical geometry, endpoint extension behavior, client derivation, topology
+rebuild lifecycle, and whether the existing Packet 96/device-port graph is sufficient.
+
+### READ FIRST
+
+- `AGENTS.md`, `ARCHITECTURE.md`, `docs/ROADMAP.md`, this file, `docs/tasks/BACKLOG.md`
+- `src/main/kotlin/mil/usn/asm/network/AGENTS.md`, `docs/specifications/networking.md`,
+  `docs/specifications/rendering.md`, ADR-002, ADR-003 and ADR-004
+- current `cable/BlockCable.kt`, `CableInterfaces.kt`, `CableNetwork.kt`,
+  `CableConnectionResolver.kt`, `WorldAccess.kt`, `serializer/CableConnectionSync.kt`,
+  `TickEventManager.kt`, `ASMClientProxy.kt`, `RegistryBlock.kt`, Packet 96/99 classes and focused tests
+- archive `decompile_clean/asm/block/cable/RenderCable.kt`, `BlockCable.kt`, `TileCable.kt`,
+  `decompile_clean/asm/cable/ICableConnectableBlock.kt`, `ICableConnectableTile.kt`, relevant
+  serializer/port sources, `docs/cable/cable.md`, and bytecode for suspicious decompiler output
+
+### SCOPE
+
+- read-only inspection of production code and both repositories
+- one architecture/evidence report under `docs/reports/architecture/`
+- a focused Cable specification and proposed ADR only if a gated contract must change
+- an exact file/test/runtime contract for the later Engineering and QA packages
+
+### DO NOT CHANGE
+
+- production Kotlin, tests, assets, packet registrations, NBT, registry names, save data or resources
+- client authority, Packet 96/99 payloads, signal compatibility, port ownership or proxy semantics
+- handheld/inventory/dropped Cable item presentation without explicit user approval
+- treat visual adjacency as proof of logical communication or accept suspicious decompiler flow without
+  bytecode/independent confirmation
+
+### ACCEPTANCE CRITERIA
+
+1. Label original behavior `CONFIRMED`, `INFERENCE` or `UNCERTAIN`, including the center, six arms,
+   cable-kind/signal compatibility, device endpoint extension and dummy-block texture behavior.
+2. Define one directional connection-state function used consistently by rendering, collision,
+   selection and device endpoint joining, including direct devices and ADR-004 aliases.
+3. Distinguish physical Cable topology, logical Master/Slave connections and Packet 96 client snapshots;
+   identify any real communication defect separately from missing visual continuity.
+4. Rule the client/server and lifecycle ownership of render-state invalidation and topology rebuilds.
+5. State whether `getCableExtendedLong`, a renderer registration, public interface change or protocol
+   change is needed. Any packet/NBT/registry/lifecycle departure is recorded as a proposed ADR and
+   remains blocked pending acceptance.
+6. Produce exact Engineering scope, automated tests and a real-client QA matrix for disconnected,
+   straight, corner, T, 4/5/6-way, mixed Cable kinds, device joins, proxy joins, break/reconnect,
+   save/rejoin and resource reload.
+
+### VERIFY
+
+Read-only searches, source comparison and targeted `javap -p -c`/independent-decompiler checks. If
+current tests are executed, use JDK 8. Run `git diff --check` on owned documentation only.
+
+### REPORT
+
+Return only: summary; evidence labels and exact source locations; ruled contract; architecture gates;
+Engineering scope; QA matrix; files changed; commands and exit status; unresolved questions.
+
+### ARCHITECTURE RESULT
+
+- Conditional accept; full ruling is `docs/reports/architecture/WP-M2-ARCH-010-cable-contract.md`.
+- Existing physical per-signal networks, logical port graph and Packet 96/99 remain unchanged. No
+  confirmed communication defect was found; Engineering must add real-device end-to-end proof.
+- Accepted `ADR-005` restores the original default endpoint-extension method. The user resolved the
+  public-interface gate and authorized the exact Engineering contract.
+
+## WP-M2-BO-011 — Inventory Cable continuity and communication gaps
+
+- **Status:** COMPLETE
+- **Owner role:** Back Office / evidence inventory
+- **Subsystem:** Cable current/archive source, registration, assets and tests
+- **Dependencies:** none; informs WP-M2-ARCH-010
+- **Parallel group:** Cable evidence and architecture
+
+### OBJECTIVE
+
+Produce a mechanical, source-linked inventory of current versus original Cable rendering, bounds,
+topology, device connection and synchronization behavior without making architecture decisions.
+
+### READ FIRST
+
+- `AGENTS.md`, `ARCHITECTURE.md`, `docs/tasks/ACTIVE.md`, `docs/tasks/BACKLOG.md`
+- the current and archive Cable inputs listed under `WP-M2-ARCH-010`
+- `docs/reports/BUILD_STATUS.md`, `docs/reports/KNOWN_ISSUES.md`
+
+### SCOPE
+
+- read-only repository search in both repositories
+- one report: `docs/reports/evidence/WP-M2-BO-011-cable-continuity-inventory.md`
+- exact tables for functions, Forge bindings, assets, packet IDs/sides, tests and documented gaps
+
+### DO NOT CHANGE
+
+- production Kotlin, tests, assets, specifications, ADRs, shared task files or archive evidence
+- infer architecture, alter work-package state, or claim runtime behavior without evidence
+
+### ACCEPTANCE CRITERIA
+
+1. Map original renderer/block/tile/interface methods to current equivalents or `MISSING`.
+2. Inventory Cable texture variants, render-ID/client registration, collision/selection methods and
+   all device implementations/overrides of endpoint extension behavior.
+3. Inventory topology rebuild triggers, signal-kind compatibility, alias handling, Packet 96/99
+   registration and existing automated coverage.
+4. List each observed gap with exact paths/lines and no proposed solution beyond source-backed options.
+5. Confirm that user-owned resource changes are not touched or staged.
+
+### VERIFY
+
+Repository searches, `git diff --check -- docs/reports/evidence/WP-M2-BO-011-cable-continuity-inventory.md`,
+and a final owned-file diff. Do not run a full build unless needed to establish an inventory fact.
+
+### REPORT
+
+Return only: summary; inventory counts/tables; gaps; evidence paths; files changed; commands and exit
+status; uncertainties.
+
+### INVENTORY RESULT
+
+- Accepted report: `docs/reports/evidence/WP-M2-BO-011-cable-continuity-inventory.md`.
+- Current topology, SignalKind, aliases and Packet 96/99 are present; the Cable world renderer,
+  directional geometry/bounds and endpoint-extension consumer are absent.
+- No production, test, asset, shared planning, archive or user-resource file was touched.
+
+## WP-M2-ENG-012 — Implement ruled Cable continuity and communication correction
+
+- **Status:** ACTIVE
+- **Owner role:** Engineering Lead / Implementation Agent
+- **Subsystem:** Cable implementation and focused tests
+- **Dependencies:** accepted WP-M2-ARCH-010 and WP-M2-BO-011
+- **Parallel group:** none; serialized after architecture
+
+### OBJECTIVE
+
+Implement only the evidence-backed contract accepted from `WP-M2-ARCH-010`, including world geometry,
+matching physical bounds and any confirmed communication correction.
+
+### READ FIRST
+
+The complete `WP-M2-ARCH-010` ruling and `WP-M2-BO-011` inventory, accepted ADR-005, plus every source,
+specification, ADR and local `AGENTS.md` they cite.
+
+### SCOPE
+
+- `src/main/kotlin/mil/usn/asm/cable/BlockCable.kt`
+- `src/main/kotlin/mil/usn/asm/cable/CableInterfaces.kt`
+- new `src/main/kotlin/mil/usn/asm/cable/CableGeometry.kt`
+- new `src/main/kotlin/mil/usn/asm/cable/CableRenderType.kt`
+- new `src/main/kotlin/mil/usn/asm/cable/client/CableWorldRenderer.kt`
+- renderer registration only in `src/main/kotlin/mil/usn/asm/proxy/ASMClientProxy.kt`
+- exact endpoint overrides/delegation only in `TileUYK43.kt`, `TileUYK44.kt`, and `TileHitBox.kt`
+- focused new `CableGeometryTest.kt` and `CableCommunicationIntegrationTest.kt`; existing Cable,
+  proxy and registry tests only where required by an explicit acceptance case
+
+Use an isolated Git worktree and one implementation commit.
+
+### DO NOT CHANGE
+
+- any architecture/protocol/NBT/registry/lifecycle contract not explicitly accepted
+- unrelated devices, models, textures, GUI, weapons or user-owned resource changes
+- original 2D item presentation unless the user explicitly changes that product rule
+
+### ACCEPTANCE CRITERIA
+
+1. Restore the original world center, every compatible six-direction arm and evidenced device
+   endpoint extension through one connection-state/geometry resolver shared by render and bounds.
+2. Collision uses exact components, ray selection returns the nearest matching component, and the
+   outline is only the enclosing envelope; empty junction corners never become solid.
+3. All 3×3 Cable-kind pairs, all 64 direction masks, direct endpoints, valid/dangling aliases,
+   UYK43/UYK44 extension values and invalid extension fail-closed behavior are tested.
+4. A real SPY↔UYK43 path and a real surface-radar↔UYK44 path prove communication through the existing
+   physical resolver; visual compatibility must not manufacture a logical connection.
+5. Packet 96/99, topology/port production code, registry/NBT/save contracts and server authority do
+   not change; dedicated-server class loading remains client-renderer free.
+6. Cable metadata 0/1/2 retain their accepted 2D hand/inventory/drop icons and user resources remain
+   untouched and unstaged.
+
+### VERIFY
+
+JDK 8 focused tests, then `./gradlew clean test assemble --no-daemon`, `git diff --check`, and an
+unrelated-change audit. Runtime claims remain QA-owned.
+
+### REPORT
+
+Return only: summary; files changed; commit; commands and exit status; acceptance result; unresolved
+risks; architecture questions.
+
+## WP-M2-QA-013 — Verify Cable continuity and communication
+
+- **Status:** BLOCKED
+- **Owner role:** QA
+- **Subsystem:** Cable automated and Forge runtime acceptance
+- **Dependencies:** integrated WP-M2-ENG-012 candidate
+- **Parallel group:** none; serialized after Engineering
+
+### OBJECTIVE
+
+Independently verify the accepted Cable geometry, collision/selection, connection transitions and
+server-authoritative communication without refactoring production code.
+
+### READ FIRST
+
+The accepted architecture ruling, Engineering report/commit, affected specifications/ADRs and QA
+matrix emitted by `WP-M2-ARCH-010`.
+
+### SCOPE
+
+- JDK 8 build/test diagnostics and real-client/integrated-server acceptance
+- one evidence report under `docs/reports/evidence/`
+- failure attribution and minimal reproduction only
+
+### DO NOT CHANGE
+
+- production Kotlin, assets, protocols, NBT, registry names or architecture
+- repair or refactor failures while acting as QA
+- stage or commit the user's existing resource changes
+
+### ACCEPTANCE CRITERIA
+
+Blocked until Engineering is integrated. At minimum cover all six directions and junction counts,
+Cable-to-Cable and Cable-to-device joins, collision/selection agreement, mixed Cable kinds,
+break/reconnect, actual device communication, save/rejoin, multiplayer/client authority, F3+T and
+original item presentation.
+
+### VERIFY
+
+JDK 8 `./gradlew clean test assemble --no-daemon` plus the accepted runtime matrix. Preserve logs and
+screenshots for any failure.
+
+### REPORT
+
+Return only: pass/fail table; commit tested; commands and exit status; runtime evidence; failure
+attribution; unresolved risks. Do not implement fixes.
