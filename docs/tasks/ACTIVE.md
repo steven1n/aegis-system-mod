@@ -18,7 +18,7 @@ promoted SPY-1D correction is processed.
 ## Active dependency flow
 
 ```text
-WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (READY) ─→ WP-M2-QA-004 (BLOCKED)
+WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (ACTIVE)
 
 WP-M2-BO-005 (COMPLETE, documentation-only; independent)
 ```
@@ -98,7 +98,7 @@ files changed/commit/worktree; required Engineering and QA checks; unresolved us
 
 ## WP-M2-ENG-003 — Restore SPY-1D V5/V6 placement and collision
 
-- **Status:** READY
+- **Status:** COMPLETE
 - **Owner role:** Engineering Lead / Implementation
 - **Subsystem:** SPY-1D V5/V6 multi-block placement and collision
 - **Dependencies:** accepted `WP-M2-ARCH-002` ruling and any required ADR
@@ -140,9 +140,20 @@ JDK 8 focused placement/collision/registry tests, full `./gradlew test assemble 
 Return: summary; files changed; commit/branch/worktree; commands/results/test count; acceptance matrix;
 compatibility risks; QA handoff; architecture questions.
 
+### IMPLEMENTATION RESULT
+
+- Integrated commits: `8ccfa38`, `1d6e734`, `6e8740d`, `841f48b`, `03ab313`, and `290d3d7`.
+- Both variants now use the accepted shared transactional placement/proxy implementation, original
+  component collision sets, validated Cable aliases, and hidden inert proxy registration. V5 retains
+  43 AABBs/102 proxies and V6 retains 48/139; all four facings use the original `+2` core anchor.
+- Independent CEO verification passed JDK 8 `clean test assemble` with 188 tests. Reflection and
+  bytecode inspection confirm the MCP `addCollisionBoxesToList` override and no collision SRG sibling.
+- Actual-world destruction/drop/no-orphan behavior and server proxy update notification remain QA
+  runtime acceptance items; no production claim is made from unit tests alone.
+
 ## WP-M2-QA-004 — Accept SPY-1D V5/V6 placement and collision
 
-- **Status:** BLOCKED on `WP-M2-ENG-003`
+- **Status:** ACTIVE
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** SPY-1D V5/V6 world placement and collision
 - **Dependencies:** integrated Engineering candidate
