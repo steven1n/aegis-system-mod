@@ -7,7 +7,10 @@ import java.nio.file.Paths
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import net.minecraft.util.ResourceLocation
+import org.lwjgl.opengl.GL11
 
 class ModelLoaderTest {
     private val modelRoot: Path = Paths.get("src/main/resources/assets/asm/models")
@@ -98,5 +101,59 @@ class ModelLoaderTest {
     @Test
     fun `metadata rotation matches original cardinal convention`() {
         assertEquals(listOf(0f, 270f, 180f, 90f), (0..3).map(::cardinalBaseAngle))
+    }
+
+    @Test
+    fun `direction renders always use modelview and restore ambient texture or projection mode`() {
+        listOf(GL11.GL_TEXTURE, GL11.GL_PROJECTION).forEach { ambientMode ->
+            val gl = RecordingDirectionGl(ambientMode)
+            listOf(0, 1, 3, 0).forEach { metadata ->
+                renderDirection(gl, metadata, 10.0, 64.0, -3.0, TEST_TEXTURE) {
+                    assertEquals(GL11.GL_MODELVIEW, gl.currentMatrixMode)
+                }
+                assertEquals(ambientMode, gl.currentMatrixMode)
+                assertEquals(0, gl.matrixDepth(GL11.GL_MODELVIEW))
+            }
+            assertEquals(listOf(0f, 270f, 90f, 0f), gl.rotations)
+            assertTrue(gl.attributeMasks.all { it and GL11.GL_TRANSFORM_BIT != 0 })
+        }
+    }
+
+    @Test
+    fun `direction render balances modelview matrix and restores mode when model throws`() {
+        val gl = RecordingDirectionGl(GL11.GL_PROJECTION)
+        assertFailsWith<IllegalStateException> {
+            renderDirection(gl, 1, 0.0, 0.0, 0.0, TEST_TEXTURE) { throw IllegalStateException("test") }
+        }
+        assertEquals(GL11.GL_PROJECTION, gl.currentMatrixMode)
+        assertEquals(0, gl.matrixDepth(GL11.GL_MODELVIEW))
+        assertEquals(1, gl.popMatrixCalls)
+        assertEquals(1, gl.popAttribCalls)
+    }
+
+    private class RecordingDirectionGl(initialMatrixMode: Int) : DirectionGl {
+        var currentMatrixMode = initialMatrixMode
+        val attributeMasks = mutableListOf<Int>()
+        val rotations = mutableListOf<Float>()
+        private val savedModes = mutableListOf<Int>()
+        private val matrixDepths = mutableMapOf<Int, Int>()
+        var popMatrixCalls = 0
+        var popAttribCalls = 0
+
+        override fun pushAttrib(mask: Int) { attributeMasks += mask; savedModes += currentMatrixMode }
+        override fun popAttrib() { popAttribCalls++; currentMatrixMode = savedModes.removeAt(savedModes.lastIndex) }
+        override fun matrixMode(mode: Int) { currentMatrixMode = mode }
+        override fun pushMatrix() { matrixDepths[currentMatrixMode] = matrixDepth(currentMatrixMode) + 1 }
+        override fun popMatrix() { popMatrixCalls++; matrixDepths[currentMatrixMode] = matrixDepth(currentMatrixMode) - 1 }
+        override fun translated(x: Double, y: Double, z: Double) = Unit
+        override fun rotate(angle: Float, x: Float, y: Float, z: Float) { rotations += angle }
+        override fun color(red: Float, green: Float, blue: Float, alpha: Float) = Unit
+        override fun enable(capability: Int) = Unit
+        override fun bindTexture(texture: ResourceLocation) = Unit
+        fun matrixDepth(mode: Int): Int = matrixDepths[mode] ?: 0
+    }
+
+    private companion object {
+        val TEST_TEXTURE = ResourceLocation("asm", "textures/models/wgb.png")
     }
 }
