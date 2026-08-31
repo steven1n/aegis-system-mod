@@ -9,7 +9,16 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import net.minecraft.block.Block
+import net.minecraft.entity.Entity
+import net.minecraft.profiler.Profiler
+import net.minecraft.tileentity.TileEntity
 import net.minecraft.util.ResourceLocation
+import net.minecraft.world.World
+import net.minecraft.world.WorldProviderSurface
+import net.minecraft.world.WorldSettings
+import net.minecraft.world.WorldType
+import net.minecraft.world.chunk.IChunkProvider
 import org.lwjgl.opengl.GL11
 
 class ModelLoaderTest {
@@ -104,6 +113,49 @@ class ModelLoaderTest {
     }
 
     @Test
+    fun `direction metadata prefers live world state over stale tile cache`() {
+        val world = MetadataWorld()
+        val tile = TileEntity().apply {
+            xCoord = 12
+            yCoord = 64
+            zCoord = -7
+            blockMetadata = 0
+            setWorldObj(world)
+        }
+        world.put(tile, 2)
+
+        assertEquals(2, authoritativeBlockMetadata(tile))
+        assertEquals(180f, cardinalBaseAngle(authoritativeBlockMetadata(tile)))
+        assertEquals(0, tile.blockMetadata, "render resolution must not rewrite TileEntity's cache")
+    }
+
+    @Test
+    fun `direction metadata falls back to tile cache without a world`() {
+        val tile = TileEntity().apply { blockMetadata = 3 }
+
+        assertEquals(3, authoritativeBlockMetadata(tile))
+    }
+
+    @Test
+    fun `interleaved tiles retain independent live metadata rotations`() {
+        val world = MetadataWorld()
+        val first = TileEntity().at(world, 3, 70, 5, cachedMetadata = 0)
+        val second = TileEntity().at(world, 9, 70, 5, cachedMetadata = 2)
+        world.put(first, 1)
+        world.put(second, 3)
+
+        val rotations = listOf(first, second, first, second).map { tile ->
+            val gl = RecordingDirectionGl(GL11.GL_MODELVIEW)
+            renderDirection(gl, authoritativeBlockMetadata(tile), 0.0, 0.0, 0.0, TEST_TEXTURE) { }
+            gl.rotations.single()
+        }
+
+        assertEquals(listOf(270f, 90f, 270f, 90f), rotations)
+        assertEquals(0, first.blockMetadata)
+        assertEquals(2, second.blockMetadata)
+    }
+
+    @Test
     fun `direction renders always use modelview and restore ambient texture or projection mode`() {
         listOf(GL11.GL_TEXTURE, GL11.GL_PROJECTION).forEach { ambientMode ->
             val gl = RecordingDirectionGl(ambientMode)
@@ -151,6 +203,39 @@ class ModelLoaderTest {
         override fun enable(capability: Int) = Unit
         override fun bindTexture(texture: ResourceLocation) = Unit
         fun matrixDepth(mode: Int): Int = matrixDepths[mode] ?: 0
+    }
+
+    private class MetadataWorld : World(
+        null,
+        "direction-metadata-test",
+        WorldProviderSurface(),
+        WorldSettings(0L, WorldSettings.GameType.SURVIVAL, false, false, WorldType.DEFAULT),
+        Profiler(),
+    ) {
+        private data class Position(val x: Int, val y: Int, val z: Int)
+
+        private val metadata = mutableMapOf<Position, Int>()
+
+        init { isRemote = true }
+
+        fun put(tile: TileEntity, value: Int) {
+            metadata[Position(tile.xCoord, tile.yCoord, tile.zCoord)] = value
+        }
+
+        override fun getBlock(x: Int, y: Int, z: Int): Block = net.minecraft.init.Blocks.air
+        override fun getBlockMetadata(x: Int, y: Int, z: Int): Int = metadata[Position(x, y, z)] ?: 0
+        override fun getTileEntity(x: Int, y: Int, z: Int): TileEntity? = null
+        override fun createChunkProvider(): IChunkProvider = throw UnsupportedOperationException()
+        override fun getEntityByID(id: Int): Entity? = null
+        override fun func_152379_p(): Int = 0
+    }
+
+    private fun TileEntity.at(world: World, x: Int, y: Int, z: Int, cachedMetadata: Int): TileEntity = apply {
+        setWorldObj(world)
+        xCoord = x
+        yCoord = y
+        zCoord = z
+        blockMetadata = cachedMetadata
     }
 
     private companion object {

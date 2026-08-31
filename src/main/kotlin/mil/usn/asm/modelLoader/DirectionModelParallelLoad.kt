@@ -21,7 +21,7 @@ abstract class DirectionModelParallelLoad<T : TileEntity>(
 
     fun render(tile: T, x: Double, y: Double, z: Double, partialTicks: Float) {
         val model = CustomModelLoader.load(modelResource)
-        renderDirection(LwjglDirectionGl, tile.blockMetadata, x, y, z, textureResource) {
+        renderDirection(LwjglDirectionGl, authoritativeBlockMetadata(tile), x, y, z, textureResource) {
             renderModel(tile, model, partialTicks)
         }
     }
@@ -29,6 +29,10 @@ abstract class DirectionModelParallelLoad<T : TileEntity>(
     protected abstract fun renderModel(tile: T, model: MetasequoiaObject, partialTicks: Float)
 
 }
+
+/** Resolve orientation from the live block state, without populating TileEntity's stale cache. */
+internal fun authoritativeBlockMetadata(tile: TileEntity): Int =
+    tile.worldObj?.getBlockMetadata(tile.xCoord, tile.yCoord, tile.zCoord) ?: tile.blockMetadata
 
 /** Internal GL boundary so transform ownership is testable without a render context. */
 internal interface DirectionGl {
