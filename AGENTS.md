@@ -104,6 +104,24 @@ The Chief Architect records an accepted change as an ADR before implementation p
 - Preserve user-owned dirty-worktree changes. Stage and commit only explicit work-package files.
 - Do not introduce speculative refactors or edit unrelated modules for stylistic consistency.
 
+## Evidence-first feature reconstruction
+
+- Restored or newly migrated features must start from the clean decompiled sources in
+  `ASM-Recovere/decompile_clean/` and the focused specifications, ADRs, and evidence reports produced
+  by a deliberate read-through. A work package must name those exact inputs before implementation.
+- The original behavior established by that evidence is the implementation baseline. Current rewrite
+  code may add compatible safety, correctness, performance, maintainability, and test improvements as
+  a supplement, but it must not silently replace or reinterpret the evidenced behavior.
+- Decompiled source is evidence, not infallible truth. Verify suspicious control flow, Kotlin
+  synthetic/default-argument behavior, failed methods, and compatibility-sensitive semantics with
+  original bytecode or an independent decompiler, and label conclusions `CONFIRMED`, `INFERENCE`, or
+  `UNCERTAIN`.
+- When current code, a proposed enhancement, and original evidence disagree, stop implementation and
+  escalate to the Chief Architect. Only an accepted ADR or explicit user product decision may choose
+  behavior that intentionally departs from the original Mod.
+- If no original evidence exists, do not invent a feature contract from the rewrite alone. Record the
+  gap and obtain an Architect or user ruling before production implementation.
+
 ## Engineering invariants
 
 - Build with JDK 8; do not diagnose the known Kotlin 1.7.0/JDK 25 compiler failure as a code defect.

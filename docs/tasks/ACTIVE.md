@@ -7,18 +7,19 @@
 ## Current state
 
 The user promoted SPY-1D V5/V6 placement and collision fidelity ahead of the remaining M2 weapon-entry
-work. Architecture/evidence and the Cable visual-continuity backlog definition are complete.
-Engineering is ready under accepted ADR-004; QA remains dependency-blocked until integration.
+work. Architecture, implementation, runtime acceptance, and the Cable visual-continuity backlog
+definition are complete. No further M2 implementation package is admitted until the user selects a
+bounded weapon/runtime slice or promotes another correctness defect.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
-`WP-M2-AUDIT-001` is also complete. M2 weapon-entry implementation remains unadmitted while the
-promoted SPY-1D correction is processed.
+`WP-M2-AUDIT-001` and the promoted SPY-1D correction are complete. M2 weapon-entry implementation
+remains unadmitted pending bounded product and architecture decisions.
 
 ## Active dependency flow
 
 ```text
-WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (ACTIVE)
+WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
 WP-M2-BO-005 (COMPLETE, documentation-only; independent)
 ```
@@ -142,18 +143,19 @@ compatibility risks; QA handoff; architecture questions.
 
 ### IMPLEMENTATION RESULT
 
-- Integrated commits: `8ccfa38`, `1d6e734`, `6e8740d`, `841f48b`, `03ab313`, and `290d3d7`.
+- Integrated commits: `8ccfa38`, `1d6e734`, `6e8740d`, `841f48b`, `03ab313`, `290d3d7`,
+  `b31012a`, `2d04fa1`, and `13e9ad2`.
 - Both variants now use the accepted shared transactional placement/proxy implementation, original
   component collision sets, validated Cable aliases, and hidden inert proxy registration. V5 retains
   43 AABBs/102 proxies and V6 retains 48/139; all four facings use the original `+2` core anchor.
-- Independent CEO verification passed JDK 8 `clean test assemble` with 188 tests. Reflection and
+- Final independent verification passed JDK 8 `clean test assemble` with 193 tests. Reflection and
   bytecode inspection confirm the MCP `addCollisionBoxesToList` override and no collision SRG sibling.
-- Actual-world destruction/drop/no-orphan behavior and server proxy update notification remain QA
-  runtime acceptance items; no production claim is made from unit tests alone.
+- Actual-world destruction/drop/no-orphan behavior and server proxy update notification were assigned
+  to runtime QA; no production claim is inferred from unit tests alone.
 
 ## WP-M2-QA-004 — Accept SPY-1D V5/V6 placement and collision
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** SPY-1D V5/V6 world placement and collision
 - **Dependencies:** integrated Engineering candidate
@@ -193,6 +195,18 @@ and break/rejoin checks, log review, and `git diff --check`.
 
 Return: verification summary; commit/environment; commands/test count; runtime matrix/evidence;
 failures and probable owner; documents changed; `ACCEPT`, `REJECT`, or `BLOCKED`.
+
+### QA RESULT
+
+- **Verified baseline:** `13e9ad2`.
+- JDK 8 `clean test assemble` passed 193/193 tests; reobf, shadow, and final assembly succeeded.
+- Forge loaded AegisSystemMod, entered the integration world, and completed repeated client/server
+  handshakes without a new proxy texture, Tile, registry, or OpenGL failure.
+- QA first found and rejected the hidden proxy missing-icon request, then the user found and rejected
+  intermittent visual-only direction drift when multiple SPY-1D devices coexisted. Collision metadata
+  remained correct. The accepted repair resolves TESR direction from live world metadata and isolates
+  the model-view transform; the user repeated the multi-device test and returned `PASS`.
+- **Verdict:** `ACCEPT`. Detailed evidence is in `docs/reports/evidence/WP-M2-QA-004.md`.
 
 ## WP-M2-BO-005 — Promote smooth Cable connection geometry
 

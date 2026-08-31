@@ -1,5 +1,27 @@
 # Build and Runtime Status
 
+## M2 promoted SPY-1D correction — PASS
+
+- **Date:** 2026-08-31
+- **Verified baseline:** `13e9ad2`
+- **Environment:** Azul OpenJDK 8 `1.8.0_502`, Gradle 7.6.6, ForgeGradle 1.2,
+  Minecraft/Forge 1.7.10-10.13.4.1614, Kotlin 1.7.0
+- **Automated result:** `clean test assemble` passed; 193 tests, 0 failures/errors/skips; reobf,
+  shadow, and final assembly succeeded.
+- **Artifacts:**
+  - dev JAR — `525a4f597ebb12aac60f71aa6e300c09fb1a8f8c9fa43e5378992c4d0ac90680`
+  - sources JAR — `edbf4a49b8082cacfdf3ab6e78eb18d5f24309cb98386206578f4d3567c819c1`
+  - reobfuscated Mod JAR — `73f27c4d20735ad1e6275f7dda061622162a928e2a873b88b115fd59eeec1bd6`
+- **Runtime accepted:** Forge loaded four Mods, entered the integration world, and completed repeated
+  client/server handshakes. The hidden proxy no longer reports a missing icon. After two rejected
+  visual candidates, direction rendering was aligned with live world metadata; the user repeated the
+  multi-SPY coexistence test and returned `PASS`.
+- **Preserved behavior:** V5/V6 real world models, component collision, original item icons,
+  OPS-28/SPS-49 smooth rotation, radar behavior, packet/NBT/registry contracts, and user-owned
+  resource changes.
+- **Release recommendation:** `ACCEPT`. Detailed evidence is in
+  `docs/reports/evidence/WP-M2-QA-004.md`.
+
 ## M1 accepted after lifecycle repair — PASS
 
 - **Date:** 2026-08-30

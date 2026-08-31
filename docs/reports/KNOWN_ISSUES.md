@@ -83,6 +83,23 @@ spawned, registered, fired, or persisted end to end.
   afterward, and broadcast only after confirmed server installation. JDK 8 automated gate passed
   173/173; user-performed runtime QA passed. No further M1 action is required.
 
+### KI-008 — Multiple SPY-1D models intermittently change visual direction
+
+- **Severity:** high visual/collision mismatch (resolved)
+- **State:** RESOLVED at `13e9ad2`; accepted by `WP-M2-QA-004`
+- **Reproduction:** place multiple SPY-1D devices with different facings. An existing model could
+  intermittently change visual direction after another placement and did not recover when the newer
+  device was removed. Its collision direction remained correct.
+- **Diagnosis:** collision derives direction from live `World.getBlockMetadata`, while the common
+  direction renderer previously consumed TileEntity's cached metadata. Forge 1.7.10 bytecode confirms
+  that `TileEntity.getBlockMetadata()` caches its field until lifecycle invalidation/refresh.
+- **Repair:** direction-aware TESRs now resolve metadata from the Tile's live world/core coordinates,
+  with a detached-Tile fallback that does not mutate the cache. MODELVIEW ownership is also isolated
+  and restored for every render call.
+- **Evidence:** JDK 8 final gate passed 193/193; client/integrated-server startup and handshakes passed;
+  the user repeated the multi-SPY matrix and returned `PASS`. See
+  `docs/reports/evidence/WP-M2-QA-004.md`.
+
 ## Migration and reconstruction risks
 
 ### KI-004 — Some original Kotlin decompilation is unreliable

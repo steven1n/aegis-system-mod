@@ -47,6 +47,11 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 Gate: M1 acceptance, unless a player-data or crash severity issue promotes an M2 item.
 
+Promoted correction accepted on 2026-08-31: SPY-1D V5/V6 surface placement, original component
+collision/proxy ownership, and multi-instance visual-direction isolation passed at `13e9ad2` with
+193/193 JDK 8 tests and user runtime acceptance. This does not admit any audited weapon entry;
+weapon work still requires a bounded product choice and architecture package.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
