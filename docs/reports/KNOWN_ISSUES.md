@@ -16,8 +16,8 @@
 - **Affected scope:** item presentation only. World continuity, signal compatibility, endpoint joins,
   collision, communication, reconnect, save/rejoin and F3+T passed the same user run.
 - **Owner/next action:** architecture/evidence are accepted in `WP-M2-ARCH-018`, `WP-M2-BO-019` and
-  ADR-006. `WP-M2-ENG-020` must now restore only the confirmed fixed segment; `WP-M2-QA-021` remains
-  blocked until integration. Do not modify texture assets or create a speculative item model.
+  ADR-006. The fixed segment is integrated at `fb30461`; `WP-M2-QA-021` is active for independent
+  JDK 8 and runtime acceptance. Do not modify texture assets or create a speculative item model.
 
 ### KI-001 — Historical ESSM entry has no current runtime path
 

@@ -39,7 +39,7 @@ WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-015 (COMPLETE) ───┘
 
-WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (ACTIVE) ─→ WP-M2-QA-021 (BLOCKED)
+WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-021 (ACTIVE)
                            │
 WP-M2-BO-019 (COMPLETE) ───┘
 ```
@@ -1363,7 +1363,7 @@ Return evidence, unresolved points and report commit/worktree without merging or
 
 ## WP-M2-ENG-020 — Restore original Cable item-segment renderer
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Engineering Lead / Implementation Agent
 - **Subsystem:** Cable client item rendering
 - **Dependencies:** completed `WP-M2-ARCH-018`, `WP-M2-BO-019` and accepted ADR-006
@@ -1405,9 +1405,21 @@ JDK 8 focused renderer/geometry/registry tests, JDK 8 `clean test assemble --no-
 Return files, branch/worktree/commit, commands and exit codes, test counts, acceptance mapping, risks
 and QA handoff; do not merge or push.
 
+### IMPLEMENTATION RESULT
+
+- Engineering worktree branch `codex/wp-m2-eng-020` completed at `d990158`; the reviewed four-file
+  delta is integrated on main at `fb30461`.
+- The rejected flat icon override/test are removed. The Cable handler now uses the original fixed
+  bounds, metadata-specific six-face draw and 3D block-item dispatch for the Cable render ID.
+- Matrix mode/push-pop, RenderBlocks state and every started Tessellator face batch have balanced
+  exceptional-exit cleanup. The existing world renderer method is unchanged.
+- Independent mainline Azul JDK 8 `clean test assemble --no-daemon` passed 205/205 tests, reobf,
+  shadow and assembly. No asset, model, Packet, NBT, registry, topology or user-resource file entered
+  the implementation commit.
+
 ## WP-M2-QA-021 — Accept original Cable item-segment renderer
 
-- **Status:** BLOCKED
+- **Status:** ACTIVE
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** Cable item renderer and world regression
 - **Dependencies:** integrated `WP-M2-ENG-020`

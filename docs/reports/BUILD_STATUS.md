@@ -1,5 +1,24 @@
 # Build and Runtime Status
 
+## M2 original Cable item-segment candidate — AUTOMATED PASS, RUNTIME PENDING
+
+- **Date:** 2026-09-01
+- **Verified candidate:** `fb30461`
+- **Environment:** Azul OpenJDK 8 `1.8.0_502`, Gradle 7.6.6, ForgeGradle 1.2,
+  Minecraft/Forge 1.7.10-10.13.4.1614, Kotlin 1.7.0
+- **Automated result:** independent mainline `clean test assemble --no-daemon` passed 205/205 tests,
+  with reobf, shadow and final assembly successful.
+- **Artifacts:**
+  - dev JAR — `be87d419465cdec5d26cfce2f9ea71777cfe5fc732ae78b8dcd9f44cd2304512`
+  - sources JAR — `68cfba418d68556d06d480138fd6556f2c34e47cce60146ea69e8b30047c474a`
+  - reobfuscated Mod JAR — `bcd83a70428d2da16fb2bf4930bed2359d9dab2cc42f2cd0717589a01ae406e9`
+- **Implementation scope:** the Cable custom block handler now restores the original fixed six-faced
+  item segment and metadata material; the rejected flat icon override/test are removed. World Cable
+  geometry, collision, topology and communication code are unchanged.
+- **Release recommendation:** `PENDING WP-M2-QA-021`. Runtime must still confirm White/Gray/Black in
+  inventory/hotbar, hand and dropped form, F3+T and unrelated-item GL isolation. Do not push as
+  accepted yet.
+
 ## M2 Cable flat-item repair — AUTOMATED PASS, RUNTIME REJECTED
 
 - **Date:** 2026-09-01
