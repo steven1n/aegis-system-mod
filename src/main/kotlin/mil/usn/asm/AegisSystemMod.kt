@@ -17,6 +17,7 @@ import mil.usn.asm.datalink.Link11
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.proxy.ASMProxy
 import mil.usn.asm.registry.RegistryBlock
+import mil.usn.asm.registry.RegistryItem
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import net.minecraft.creativetab.CreativeTabs
 import net.minecraft.item.Item
@@ -47,6 +48,7 @@ object AegisSystemMod {
         Logger.registry(event)
         ASMConfigCore.loadConfig(event)
         PacketHandlerASM.init()
+        RegistryItem.registerAll()
         RegistryBlock.registerAll()
     }
 
