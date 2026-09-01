@@ -33,7 +33,7 @@ WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-011 (COMPLETE) ───┘
 
-WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (ACTIVE) ─→ WP-M2-QA-017 (BLOCKED)
+WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (COMPLETE) ─→ WP-M2-QA-017 (ACTIVE)
                          │
 WP-M2-BO-015 (COMPLETE) ───┘
 ```
@@ -1155,7 +1155,7 @@ Return evidence table, root-cause candidates without ruling, report commit/workt
 
 ## WP-M2-ENG-016 — Repair Cable 2D item presentation
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Engineering Lead / Implementation Agent
 - **Subsystem:** Cable client item rendering
 - **Dependencies:** completed `WP-M2-ARCH-014` and `WP-M2-BO-015`
@@ -1194,9 +1194,18 @@ Ruled focused tests, JDK 8 `clean test assemble`, `git diff --check`, then runti
 
 Return files, commit/worktree, tests, acceptance evidence, risks and QA handoff.
 
+### IMPLEMENTATION RESULT
+
+- **Engineering source commit:** `4ef42f4`; integrated main commit: `5f2cd3f`.
+- `ItemBlockCable.getIconFromDamage` now delegates clamped metadata to `BlockCable.getIcon`; a new
+  identity test proves White/Gray/Black and invalid-damage behavior.
+- Only the two authorized files changed. World renderer, resources, registry, protocol, persistence
+  and user-owned resource files are unchanged.
+- Independent JDK 8 `clean test assemble` passed 205/205 tests with reobf, shadow and final assembly.
+
 ## WP-M2-QA-017 — Accept Cable item repair
 
-- **Status:** BLOCKED
+- **Status:** ACTIVE
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** Cable item and world-render regression
 - **Dependencies:** integrated `WP-M2-ENG-016`
