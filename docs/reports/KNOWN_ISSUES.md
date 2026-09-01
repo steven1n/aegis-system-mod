@@ -15,9 +15,9 @@
   asking to restore the evidence-backed original presentation, not to invent a new 3D item model.
 - **Affected scope:** item presentation only. World continuity, signal compatibility, endpoint joins,
   collision, communication, reconnect, save/rejoin and F3+T passed the same user run.
-- **Owner/next action:** `WP-M2-ARCH-018` and `WP-M2-BO-019` must reconcile the clarified target with
-  ADR-005 and independently confirm the original renderer before replacement Engineering begins.
-  Do not modify texture assets or create a speculative item model.
+- **Owner/next action:** architecture/evidence are accepted in `WP-M2-ARCH-018`, `WP-M2-BO-019` and
+  ADR-006. `WP-M2-ENG-020` must now restore only the confirmed fixed segment; `WP-M2-QA-021` remains
+  blocked until integration. Do not modify texture assets or create a speculative item model.
 
 ### KI-001 — Historical ESSM entry has no current runtime path
 

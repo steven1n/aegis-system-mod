@@ -75,7 +75,10 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 - Resource reload disposes display lists before reparsing/rebuilding.
 - Direction-aware TESRs own world rendering for the eight migrated devices.
 - OPS-28 and SPS-49 use partial-tick shortest-arc rotation interpolation.
-- Handheld, inventory, and dropped block items retain their original texture icons by user decision.
+- Handheld, inventory, and dropped block items retain their original presentation by user decision.
+  They use their original texture icons unless a specific accepted ADR records an evidence-backed
+  original custom item renderer. ADR-006 is the narrow Cable-only exception: it restores the original
+  small fixed Cable-segment render and does not authorize a new MQO/3D item model.
 - OBJ and remaining device/weapon renderers migrate with their owning runtime, not as detached shells.
 
 See `docs/specifications/rendering.md`.

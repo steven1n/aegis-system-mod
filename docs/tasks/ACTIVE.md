@@ -39,9 +39,9 @@ WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-015 (COMPLETE) ───┘
 
-WP-M2-ARCH-018 (ACTIVE) ─┬─→ replacement Engineering package (BLOCKED) ─→ replacement QA (BLOCKED)
-                         │
-WP-M2-BO-019 (ACTIVE) ───┘
+WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (ACTIVE) ─→ WP-M2-QA-021 (BLOCKED)
+                           │
+WP-M2-BO-019 (COMPLETE) ───┘
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1260,7 +1260,7 @@ Return PASS/FAIL matrix, commit/environment, commands, logs, unresolved risks an
 
 ## WP-M2-ARCH-018 — Rule original Cable item-segment rendering
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** Cable inventory/hand/drop item rendering
 - **Dependencies:** rejected `WP-M2-QA-017`; original archive and Forge bytecode evidence
@@ -1303,9 +1303,19 @@ Original source plus `javap -p -c` or equivalent independent evidence; documenta
 
 Return ruling, evidence, exact Engineering scope, context matrix, risks and report commit/worktree.
 
+### ARCHITECTURE RESULT
+
+- The user target is confirmed as the original fixed six-faced Cable segment rendered with bounds
+  `(0.0, 0.4, 0.375)` to `(1.0, 0.65, 0.625)` and metadata-specific material.
+- Inventory/hotbar, first- and third-person hands, and dropped items all use the same Forge custom
+  block-item path when the Cable handler returns `true` from `shouldRender3DInInventory`.
+- ADR-006 records the narrow Cable-only exception. It restores original evidence-backed behavior and
+  does not authorize an MQO item model or any non-Cable item-render change.
+- Accepted report: `docs/reports/architecture/WP-M2-ARCH-018-cable-item-render-contract.md`.
+
 ## WP-M2-BO-019 — Confirm original Cable item-render evidence
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Back Office / Research Auditor
 - **Subsystem:** Original Cable item renderer evidence
 - **Dependencies:** rejected `WP-M2-QA-017`
@@ -1341,3 +1351,97 @@ Source and independent bytecode inspection; report-only diff.
 ### REPORT
 
 Return evidence, unresolved points and report commit/worktree without merging or pushing.
+
+### EVIDENCE RESULT
+
+- Archive source and original bytecode confirm the exact inventory call, six face draws, metadata
+  icon lookup and `shouldRender3DInInventory = true`.
+- Forge bytecode confirms inventory/hotbar, hand and dropped-item block-as-item dispatch.
+- The original `ItemBlockCable` had no flat `getIconFromDamage` override and no separate
+  Cable-specific `IItemRenderer` or MQO item model was found.
+- Accepted report: `docs/reports/evidence/WP-M2-BO-019-original-cable-item-render.md`.
+
+## WP-M2-ENG-020 — Restore original Cable item-segment renderer
+
+- **Status:** ACTIVE
+- **Owner role:** Engineering Lead / Implementation Agent
+- **Subsystem:** Cable client item rendering
+- **Dependencies:** completed `WP-M2-ARCH-018`, `WP-M2-BO-019` and accepted ADR-006
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Replace the rejected flat Cable item presentation with the confirmed original fixed Cable-segment
+render for all three metadata materials without changing accepted world behavior.
+
+### READ FIRST
+
+ADR-006, the `WP-M2-ARCH-018` architecture report, the `WP-M2-BO-019` evidence report, this board,
+current Cable renderer/item code and the archive `RenderCable.renderInventoryBlock` evidence.
+
+### SCOPE
+
+Only `CableWorldRenderer.kt`, deletion of the flat override in `BlockCable.kt`, deletion of
+`CableItemIconTest.kt`, and one focused `CableItemSegmentRendererTest.kt`; use an isolated worktree.
+
+### DO NOT CHANGE
+
+World Cable geometry/collision/topology/communication, CableGeometry, render-ID registration, assets,
+models, textures, Packet/NBT/registry/lifecycle/authority, other items or user-owned resources.
+
+### ACCEPTANCE CRITERIA
+
+Use the exact original segment bounds and six-face metadata texture selection; advertise the Cable
+render ID as 3D in item contexts; remove the superseded flat override; restore all renderer and GL
+matrix state; do not create an MQO model, `IItemRenderer`, topology-shaped item or new asset.
+
+### VERIFY
+
+JDK 8 focused renderer/geometry/registry tests, JDK 8 `clean test assemble --no-daemon`,
+`git diff --check`, dedicated-server isolation and unrelated-change audit.
+
+### REPORT
+
+Return files, branch/worktree/commit, commands and exit codes, test counts, acceptance mapping, risks
+and QA handoff; do not merge or push.
+
+## WP-M2-QA-021 — Accept original Cable item-segment renderer
+
+- **Status:** BLOCKED
+- **Owner role:** QA / Verification Engineer
+- **Subsystem:** Cable item renderer and world regression
+- **Dependencies:** integrated `WP-M2-ENG-020`
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Independently verify the fixed Cable segment in all item contexts and ensure the accepted world Cable
+and communication behavior did not regress.
+
+### READ FIRST
+
+ADR-006, architecture/evidence reports, Engineering handoff, `WP-M2-QA-013`, KI-009 and BUILD_STATUS.
+
+### SCOPE
+
+JDK 8 automated gate, dedicated-server/client smoke, user runtime matrix and QA/status documentation.
+
+### DO NOT CHANGE
+
+Production code/tests/resources, architecture, protocol/persistence/registry/lifecycle or user-owned
+resources; diagnose failures without repairing them.
+
+### ACCEPTANCE CRITERIA
+
+White/Gray/Black each display one small textured Cable segment in inventory/hotbar, first- and
+third-person hands and dropped form; no full flat material tile; F3+T and unrelated-item GL isolation
+pass; accepted world continuity/collision/communication/save-rejoin behavior remains intact.
+
+### VERIFY
+
+JDK 8 `clean test assemble`, dedicated-server/client logs and the bounded user runtime matrix.
+
+### REPORT
+
+Return PASS/FAIL matrix, tested commit/environment, commands/log evidence, failure attribution,
+unresolved risks and release verdict.

@@ -14,8 +14,8 @@
   requested result is the earlier small rendered Cable segment inside the item square.
 - **Preserved evidence:** all previously accepted world continuity, junction, endpoint, collision,
   communication, reconnect, save/rejoin and F3+T results remain valid.
-- **Next gate:** `WP-M2-ARCH-018` plus `WP-M2-BO-019`, followed by a replacement bounded Engineering
-  package and JDK 8 QA. Do not push this candidate as accepted.
+- **Next gate:** ADR-006 and the architecture/evidence reports are accepted; `WP-M2-ENG-020` is active
+  and must be followed by independent JDK 8 `WP-M2-QA-021`. Do not push this candidate as accepted.
 
 ## M2 Cable continuity candidate — RUNTIME REJECTED ON ITEM PRESENTATION
 

@@ -16,8 +16,12 @@ World TESRs are registered for UYK43, UYK44, OPS-20, OPS-24B, OPS-28, SPS-49 and
 OPS-28 and SPS-49 render moving groups with partial-tick shortest-arc interpolation. SPS-49 retains
 its original scale. Render bounding boxes cover the actual multi-block visual extent.
 
-Handheld, inventory, and dropped block items use the original texture icons. A 3D MQO item renderer is
-out of scope unless the user explicitly changes this product decision and the visual acceptance plan.
+Handheld, inventory, and dropped block items use their original presentation. They use original
+texture icons unless a specific accepted ADR records an evidence-backed original custom item
+renderer. A new 3D MQO item renderer is out of scope unless the user explicitly changes this product
+decision and the visual acceptance plan. ADR-006 is the Cable-only exception: metadata 0/1/2 use the
+original small fixed `RenderBlocks` Cable segment in item contexts; this is not an MQO item model and
+does not authorize item-render changes for other blocks.
 
 ## Thread and GL rules
 

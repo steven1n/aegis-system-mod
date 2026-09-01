@@ -13,4 +13,5 @@ Index:
 - `ADR-003-wire-and-save-compatibility.md` — packet IDs, NBT, registry names are contracts.
 - `ADR-004-spy1d-multiblock-proxy-compatibility.md` — proposed SPY-1D proxy, registry, NBT, and rollout contract.
 - `ADR-005-cable-endpoint-extension-contract.md` — accepted restoration of the original Cable endpoint-extension capability.
+- `ADR-006-cable-item-segment-rendering.md` — accepted original small Cable-segment rendering for Cable items only.
 - `ADR-TEMPLATE.md` — required format for new decisions.
