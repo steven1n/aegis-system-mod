@@ -2,20 +2,22 @@
 
 ## Active product defects
 
-### KI-009 — Cable 2D item presentation is incorrect with the world renderer
+### KI-009 — Cable item presentation does not match the original small segment render
 
 - **Severity:** medium visual regression; blocks acceptance of the Cable continuity package
-- **State:** confirmed by user runtime QA at `83c1daa`; architecture/evidence investigation active
+- **State:** confirmed at `83c1daa`, and the flat-texture repair at `5f2cd3f` was also rejected by
+  user runtime QA; clarified architecture/evidence investigation active
 - **Reproduction:** inspect Cable metadata 0/1/2 in the accepted item contexts after the custom
   world-only Cable render ID is registered. The user reports the icon result is incorrect while the
   remainder of the Cable runtime matrix passes.
-- **Expected:** White, Gray and Black Cable retain their accepted flat `cable_0.png`, `cable_1.png`
-  and `cable_2.png` presentation in hand, inventory and dropped form. No 3D item model is permitted.
+- **Expected:** White, Gray and Black Cable use their matching material while presenting the earlier
+  small Cable-segment render inside the item square in inventory, hand and dropped form. The user is
+  asking to restore the evidence-backed original presentation, not to invent a new 3D item model.
 - **Affected scope:** item presentation only. World continuity, signal compatibility, endpoint joins,
   collision, communication, reconnect, save/rejoin and F3+T passed the same user run.
-- **Owner/next action:** `WP-M2-ARCH-014` and `WP-M2-BO-015` must confirm the Forge render path before
-  the bounded `WP-M2-ENG-016` repair. Do not modify texture assets or restore the original 3D
-  inventory renderer.
+- **Owner/next action:** `WP-M2-ARCH-018` and `WP-M2-BO-019` must reconcile the clarified target with
+  ADR-005 and independently confirm the original renderer before replacement Engineering begins.
+  Do not modify texture assets or create a speculative item model.
 
 ### KI-001 — Historical ESSM entry has no current runtime path
 

@@ -14,8 +14,10 @@ names, save data, server authority, SignalKind or tick ordering. Engineering is 
 `83c1daa`; the independent JDK 8 QA gate passed 204/204 tests. The user completed the in-world
 matrix: world geometry, mixed kinds, endpoint joins, collision, communication, reconnect,
 save/rejoin and F3+T passed, but the accepted 2D Cable item presentation failed. QA rejected the
-candidate on that single defect. Architect and Back Office investigation are active before a bounded
-Engineering repair.
+candidate on that single defect. The bounded flat-texture repair also passed its JDK 8 gate, but the
+user rejected its runtime result: the intended presentation is the original small rendered Cable
+segment inside the item square, not a full flat texture. `WP-M2-ARCH-018` and `WP-M2-BO-019` are now
+active to reconcile that clarification with ADR-005 before a replacement Engineering package.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
@@ -33,9 +35,13 @@ WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-011 (COMPLETE) ───┘
 
-WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (COMPLETE) ─→ WP-M2-QA-017 (ACTIVE)
-                         │
+WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (COMPLETE) ─→ WP-M2-QA-017 (COMPLETE — REJECT)
+                           │
 WP-M2-BO-015 (COMPLETE) ───┘
+
+WP-M2-ARCH-018 (ACTIVE) ─┬─→ replacement Engineering package (BLOCKED) ─→ replacement QA (BLOCKED)
+                         │
+WP-M2-BO-019 (ACTIVE) ───┘
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1205,7 +1211,7 @@ Return files, commit/worktree, tests, acceptance evidence, risks and QA handoff.
 
 ## WP-M2-QA-017 — Accept Cable item repair
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE — REJECT
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** Cable item and world-render regression
 - **Dependencies:** integrated `WP-M2-ENG-016`
@@ -1241,3 +1247,97 @@ JDK 8 `clean test assemble`, client item matrix and minimal accepted world regre
 ### REPORT
 
 Return PASS/FAIL matrix, commit/environment, commands, logs, unresolved risks and release verdict.
+
+### QA RESULT
+
+- Azul JDK 8 `clean test assemble` passed 205/205 tests with reobf, shadow and final assembly.
+- The client loaded four Mods, completed the protocol-version-2 handshake, entered the test world and
+  shut down cleanly.
+- The user rejected the item result: Cable items were displayed as their full material textures, but
+  the required presentation is the earlier small rendered Cable segment inside the item square.
+- The previously accepted world continuity, collision, communication, reconnect, save/rejoin and
+  F3+T results remain valid. No production repair is authorized until `WP-M2-ARCH-018` completes.
+
+## WP-M2-ARCH-018 — Rule original Cable item-segment rendering
+
+- **Status:** ACTIVE
+- **Owner role:** CTO / Chief Architect
+- **Subsystem:** Cable inventory/hand/drop item rendering
+- **Dependencies:** rejected `WP-M2-QA-017`; original archive and Forge bytecode evidence
+- **Parallel group:** clarified item-render investigation
+
+### OBJECTIVE
+
+Reconcile the user's clarified target—restore the earlier small Cable-segment render inside the item
+square—with ADR-005 and the original `RenderCable.renderInventoryBlock` evidence, then issue an exact
+implementation contract without inventing a new item model.
+
+### READ FIRST
+
+Current architecture, ADR-005, `WP-M2-ARCH-014`, `WP-M2-QA-017`, current Cable item/world renderer,
+archive `RenderCable.kt` and class bytecode, and Forge 1.7.10 RenderingRegistry/RenderBlocks/
+ItemRenderer/RenderItem paths.
+
+### SCOPE
+
+Read-only architecture and bytecode investigation plus one report under
+`docs/reports/architecture/`. Rule all inventory, hand and dropped-item contexts, exact original
+geometry parameters, metadata textures, state isolation and required documentation amendments.
+
+### DO NOT CHANGE
+
+Production Kotlin/tests/resources, world Cable geometry/topology/communication/collision, Packet,
+NBT, registrations, lifecycle or user-owned resource changes.
+
+### ACCEPTANCE CRITERIA
+
+Label evidence as CONFIRMED/INFERENCE/UNCERTAIN; determine whether the target is the original
+`renderCable(..., 0.4F, 1.0F, 0.25F, 0.25F, false)` path; authorize exact files/tests; rule removal of
+the flat-icon override; and state the necessary ADR/product-rule clarification.
+
+### VERIFY
+
+Original source plus `javap -p -c` or equivalent independent evidence; documentation-only diff.
+
+### REPORT
+
+Return ruling, evidence, exact Engineering scope, context matrix, risks and report commit/worktree.
+
+## WP-M2-BO-019 — Confirm original Cable item-render evidence
+
+- **Status:** ACTIVE
+- **Owner role:** Back Office / Research Auditor
+- **Subsystem:** Original Cable item renderer evidence
+- **Dependencies:** rejected `WP-M2-QA-017`
+- **Parallel group:** clarified item-render investigation
+
+### OBJECTIVE
+
+Independently confirm the original small Cable-segment item render, its exact parameters and the
+Forge paths used by inventory, hand and dropped-item contexts.
+
+### READ FIRST
+
+Archive and active repository instructions, current task board, archive `RenderCable.kt`, original
+class bytecode and Forge 1.7.10 item-render call paths.
+
+### SCOPE
+
+Read-only evidence inventory and one report under `docs/reports/evidence/`.
+
+### DO NOT CHANGE
+
+Production code/tests/resources, shared architecture/status documents or decompiled evidence.
+
+### ACCEPTANCE CRITERIA
+
+Record exact classes, methods, constants, metadata handling and contexts; compare the current flat
+override with original behavior; label all conclusions CONFIRMED/INFERENCE/UNCERTAIN.
+
+### VERIFY
+
+Source and independent bytecode inspection; report-only diff.
+
+### REPORT
+
+Return evidence, unresolved points and report commit/worktree without merging or pushing.

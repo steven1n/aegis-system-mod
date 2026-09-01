@@ -1,5 +1,22 @@
 # Build and Runtime Status
 
+## M2 Cable flat-item repair — AUTOMATED PASS, RUNTIME REJECTED
+
+- **Date:** 2026-09-01
+- **Verified candidate:** `5f2cd3f`
+- **Environment:** Azul OpenJDK 8 `1.8.0_502`, Gradle 7.6.6, ForgeGradle 1.2,
+  Minecraft/Forge 1.7.10-10.13.4.1614, Kotlin 1.7.0
+- **Automated result:** `clean test assemble` passed 205/205 tests; reobf, shadow and final assembly
+  succeeded.
+- **Client result:** Forge loaded four Mods, the protocol-version-2 handshake completed, the user
+  entered the test world, and the client shut down cleanly.
+- **Runtime result:** `REJECT`. Cable items displayed the matching full material texture, but the
+  requested result is the earlier small rendered Cable segment inside the item square.
+- **Preserved evidence:** all previously accepted world continuity, junction, endpoint, collision,
+  communication, reconnect, save/rejoin and F3+T results remain valid.
+- **Next gate:** `WP-M2-ARCH-018` plus `WP-M2-BO-019`, followed by a replacement bounded Engineering
+  package and JDK 8 QA. Do not push this candidate as accepted.
+
 ## M2 Cable continuity candidate — RUNTIME REJECTED ON ITEM PRESENTATION
 
 - **Date:** 2026-09-01
