@@ -33,9 +33,9 @@ WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-011 (COMPLETE) ───┘
 
-WP-M2-ARCH-014 (ACTIVE) ─┬─→ WP-M2-ENG-016 (BLOCKED) ─→ WP-M2-QA-017 (BLOCKED)
+WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (ACTIVE) ─→ WP-M2-QA-017 (BLOCKED)
                          │
-WP-M2-BO-015 (ACTIVE) ───┘
+WP-M2-BO-015 (COMPLETE) ───┘
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1059,7 +1059,7 @@ attribution; unresolved risks. Do not implement fixes.
 
 ## WP-M2-ARCH-014 — Rule Cable 2D item icon repair
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Chief Architect
 - **Subsystem:** Forge 1.7.10 Cable item rendering boundary
 - **Dependencies:** rejected `WP-M2-QA-013` evidence
@@ -1100,9 +1100,17 @@ Forge/Minecraft source plus `javap -p -c`; documentation-only `git diff --check`
 
 Return evidence, ruling, exact Engineering scope, automated/runtime matrix, report commit and risks.
 
+### ARCHITECTURE RESULT
+
+- `KI-009` is a confirmed local `ItemBlock` icon-dispatch defect; no ADR is required.
+- Forge's 2D path is correct, but inherited `ItemBlock.getIconFromDamage` ignores damage and returns
+  the cached `asm:cable_0` Block icon. The ruled repair is one metadata-aware override in
+  `ItemBlockCable`; world rendering, resources and registrations remain unchanged.
+- Accepted report: `docs/reports/architecture/WP-M2-ARCH-014-cable-item-icon-repair.md`.
+
 ## WP-M2-BO-015 — Inventory Cable item icon paths
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Back Office / research auditor
 - **Subsystem:** Cable item textures, metadata and Forge render consumers
 - **Dependencies:** rejected `WP-M2-QA-013` evidence
@@ -1138,9 +1146,16 @@ Read-only Git/source/bytecode inspection and report-only `git diff --check`.
 
 Return evidence table, root-cause candidates without ruling, report commit/worktree and uncertainties.
 
+### INVENTORY RESULT
+
+- All three PNGs and Git blobs are unchanged across the baseline and Cable continuity commits.
+- Current/Forge/archive item paths and the deliberate original-3D versus accepted-current-2D
+  distinction are recorded in `docs/reports/evidence/WP-M2-BO-015-cable-item-icon-inventory.md`.
+- No production, test, resource or archive file was changed.
+
 ## WP-M2-ENG-016 — Repair Cable 2D item presentation
 
-- **Status:** BLOCKED
+- **Status:** ACTIVE
 - **Owner role:** Engineering Lead / Implementation Agent
 - **Subsystem:** Cable client item rendering
 - **Dependencies:** completed `WP-M2-ARCH-014` and `WP-M2-BO-015`
@@ -1158,7 +1173,8 @@ they cite.
 
 ### SCOPE
 
-Blocked until Architect names exact production/test files; use an isolated worktree.
+Only `ItemBlockCable` in `BlockCable.kt` and a new `CableItemIconTest.kt` are authorized by the
+Architect; use an isolated worktree.
 
 ### DO NOT CHANGE
 
