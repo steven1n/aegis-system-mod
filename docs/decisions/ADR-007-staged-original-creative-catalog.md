@@ -1,6 +1,6 @@
 # ADR-007 — Stage the evidence-confirmed original creative catalog
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-09-01
 - **Owners:** User / Chief Architect
 - **Affected work packages:** WP-M2-ARCH-023, WP-M2-ARCH-024, future CAT-ENG-ITEMS and CAT-ENG-PROP packages
@@ -24,8 +24,7 @@ direct placeable-prop manifest.
 
 ## Decision
 
-If this ADR is accepted, the catalog is restored in bounded, serialized batches under the following
-contract.
+The catalog is restored in bounded, serialized batches under the following contract.
 
 ### Namespace and identity
 
@@ -167,8 +166,8 @@ Engineering proceeds only as the serialized Tier B1 and Tier B2 packages named b
 missing safe placement evidence removes that entry from the batch and returns it to architecture; an
 Implementation Agent must not fill the gap by inference.
 
-This ADR remains **Proposed**. No Engineering package is unblocked until the User explicitly accepts
-it.
+The User accepted this ADR on 2026-09-01. Only the explicitly listed Tier B1/B2 batches are unblocked;
+all exclusions and later compatibility gates remain in force.
 
 ## Evidence
 

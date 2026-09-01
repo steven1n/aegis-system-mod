@@ -18,8 +18,8 @@ M1 is accepted. Its architecture, implementation, repair, and runtime-QA package
 `WP-M2-AUDIT-001`, the promoted SPY-1D correction and the promoted Cable package are complete. The
 user has now prioritized restoring the evidence-confirmed original creative inventory before filling
 remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` completed the catalog and staged
-contract. `WP-M2-ARCH-024` produced Proposed ADR-007. Engineering/QA remain blocked until the user
-accepts that ADR and the policy for temporarily non-functional devices.
+contract. The user accepted ADR-007. `WP-M2-ENG-025` is active for the first serialized Tier B1 Item
+batch; its independent `WP-M2-QA-026` package remains blocked until integration.
 
 ## Active dependency flow
 
@@ -41,9 +41,9 @@ WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-
 WP-M2-BO-019 (COMPLETE) ───┘
 
 WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
-                                      └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 PROPOSED)
-                                           └─→ staged Creative-catalog Engineering packages (BLOCKED)
-                                                └─→ staged QA packages (BLOCKED)
+                                      └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 ACCEPTED)
+                                           └─→ WP-M2-ENG-025 (ACTIVE)
+                                                └─→ WP-M2-QA-026 (BLOCKED)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1585,7 +1585,7 @@ contracts and worktree/branch/commit; no merge or push.
 
 ## WP-M2-ARCH-024 — Propose staged creative-catalog ADR
 
-- **Status:** COMPLETE — ADR-007 PROPOSED
+- **Status:** COMPLETE — ADR-007 ACCEPTED
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** Additive registry/save compatibility and display-first migration policy
 - **Dependencies:** completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
@@ -1631,4 +1631,91 @@ Return ADR/index files, branch/commit and unresolved user decisions; no merge or
   defaults, downgrade cleanup requirement and the fact that untouched original saves are not
   automatically imported.
 - ESSM/SRBOC, Tier C entries and original-hidden controls remain explicitly unauthorized.
-- Engineering remains blocked until the product owner accepts ADR-007.
+- The product owner accepted ADR-007 on 2026-09-01; the Tier B1 Item package is unblocked.
+
+## WP-M2-ENG-025 — Restore Tier B1 original catalog Items
+
+- **Status:** ACTIVE
+- **Owner role:** Engineering Lead / Implementation Agent
+- **Subsystem:** Standalone creative-catalog Items and registration
+- **Dependencies:** accepted ADR-007; completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
+- **Parallel group:** none; serialized catalog shared files
+
+### OBJECTIVE
+
+Register exactly the eleven ADR-007 Tier B1 Items with their original identities, ASM creative-tab
+membership, maximum stack size one and original flat item icons, while leaving all business behavior
+inert for later vertical slices.
+
+### READ FIRST
+
+ADR-007, the completed catalog/evidence and architecture reports, current `AegisSystemMod` lifecycle,
+creative tab and registry tests, archive `MissileItem`/`MissileCanisterItem`/concrete Item classes,
+`MissileType` and original registration bytecode.
+
+### SCOPE
+
+New `RegistryItem.kt`, `MissileItem.kt`, `MissileCatalogItems.kt`; only the exact preInit registration
+call in `AegisSystemMod.kt`; new focused registry/catalog Item tests. Use an isolated worktree.
+
+### DO NOT CHANGE
+
+Blocks/Tiles, entities, enums, launchers/VLS, GUI, Packet/NBT, resources/languages, item models,
+existing registration names, ESSM/SRBOC, Tier C devices or user-owned resources. No use behavior,
+spawn, consumption or fake business state.
+
+### ACCEPTANCE CRITERIA
+
+Exact eleven-entry ADR manifest/order/name/type/icon; unique registry identities; all use ASMTabs and
+max stack one; original flat icon presentation; no right-click/use mutation; preInit/server-safe class
+loading; no existing registry/creative regression.
+
+### VERIFY
+
+JDK 8 focused registry/catalog tests, JDK 8 `clean test assemble --no-daemon`, dedicated/common-side
+class-loading check, `git diff --check` and exact-scope audit.
+
+### REPORT
+
+Return implementation summary, exact files, branch/worktree/commit, test counts/commands/exits,
+manifest mapping, architecture deviations, risks and QA handoff; no merge or push.
+
+## WP-M2-QA-026 — Accept Tier B1 original catalog Items
+
+- **Status:** BLOCKED
+- **Owner role:** QA / Verification Engineer
+- **Subsystem:** Creative Item registration, presentation and inert behavior
+- **Dependencies:** integrated `WP-M2-ENG-025`
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Independently verify all eleven Items are visible with exact identities/icons and remain behaviorally
+inert without regressing the existing creative catalog or server/client startup.
+
+### READ FIRST
+
+ADR-007, catalog/architecture evidence, Engineering handoff and current build/status reports.
+
+### SCOPE
+
+JDK 8 automated gate, dedicated/client smoke, creative inventory runtime matrix and QA report only.
+
+### DO NOT CHANGE
+
+Production/tests/resources/architecture/registrations; diagnose failures without repairing them.
+
+### ACCEPTANCE CRITERIA
+
+Exact eleven Items/order/icons/max stack/type; inventory/hotbar/hand/drop flat presentation; right-click
+and attempted use cause no entity/world/NBT/GUI/Packet change; ESSM/SRBOC and hidden controls remain
+absent; existing nine entries/Cable variants remain intact; F3+T and server/client isolation pass.
+
+### VERIFY
+
+JDK 8 focused plus full build, dedicated/client logs and bounded user runtime matrix.
+
+### REPORT
+
+Return PASS/FAIL matrix, tested commit/environment, commands/log evidence, unresolved manual checks
+and release verdict; no production change, merge or push.
