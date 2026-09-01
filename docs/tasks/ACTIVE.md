@@ -11,7 +11,8 @@ correctness ahead of the remaining M2 weapon-entry work. The evidence inventory 
 investigation are complete. The user accepted ADR-005, authorizing the original
 `ICableConnectableTile.getCableExtendedLong` capability without changing Packet 96/99, NBT, registry
 names, save data, server authority, SignalKind or tick ordering. Engineering is integrated at
-`83c1daa`; QA is active against that candidate.
+`83c1daa`; the independent JDK 8 QA gate passed 204/204 tests and client startup, while final QA is
+blocked only on the user-performed in-world matrix.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
@@ -25,7 +26,7 @@ WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (C
 
 WP-M2-BO-005 (COMPLETE, documentation-only; independent)
 
-WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-013 (ACTIVE)
+WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-013 (BLOCKED ON USER RUNTIME)
                            │
 WP-M2-BO-011 (COMPLETE) ───┘
 ```
@@ -988,7 +989,7 @@ risks; architecture questions.
 
 ## WP-M2-QA-013 — Verify Cable continuity and communication
 
-- **Status:** ACTIVE
+- **Status:** BLOCKED ON USER RUNTIME
 - **Owner role:** QA
 - **Subsystem:** Cable automated and Forge runtime acceptance
 - **Dependencies:** integrated WP-M2-ENG-012 candidate
@@ -1032,3 +1033,14 @@ screenshots for any failure.
 
 Return only: pass/fail table; commit tested; commands and exit status; runtime evidence; failure
 attribution; unresolved risks. Do not implement fixes.
+
+### QA STATUS
+
+- **Verified candidate:** `83c1daa`; evidence report integrated at `9e9e6d6`.
+- Azul JDK 8 `clean test assemble` passed 204/204 tests with reobf, shadow and final assembly.
+  Client smoke testing reached Aegis initialization and `Forge Mod Loader has successfully loaded 4
+  mods`; no new Cable, Tile, registry, GL-stack, display-list or missing-texture diagnostic appeared.
+- QA did not enter a world. Cable geometry, collision, endpoint joins, save/rejoin, F3+T and live
+  communication therefore remain unclaimed and require the short user runtime matrix recorded in
+  `docs/reports/evidence/WP-M2-QA-013.md`.
+- **Current verdict:** `BLOCKED ON USER RUNTIME`; no implementation failure is known.

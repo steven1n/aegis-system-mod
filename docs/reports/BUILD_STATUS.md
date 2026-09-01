@@ -1,5 +1,29 @@
 # Build and Runtime Status
 
+## M2 Cable continuity candidate — AUTOMATED PASS, RUNTIME PENDING
+
+- **Date:** 2026-09-01
+- **Verified baseline:** `83c1daa`
+- **Environment:** Azul OpenJDK 8 `1.8.0_502`, Gradle 7.6.6, ForgeGradle 1.2,
+  Minecraft/Forge 1.7.10-10.13.4.1614, Kotlin 1.7.0
+- **Automated result:** `clean test assemble` passed; 204 tests, 0 failures/errors/skips; reobf,
+  shadow and final assembly succeeded.
+- **Artifacts:**
+  - dev JAR — `c5971e6d6d2fffbf406236cd15b26dab79d8c089e7a6218a5dc2c6ad2c4b9a54`
+  - sources JAR — `f805253ac6a1aefece37c6d30d819b1c5cec57fb9671cee0f20fabd43a994f49`
+  - reobfuscated Mod JAR — `fce1adfc86ffdbd083c06be1d9da6521eb62bdffc0f5ba94741693beb2f0616d`
+- **Client smoke result:** Aegis initialization completed and Forge loaded four Mods. QA intentionally
+  terminated the long-running client after startup, so exit 143 is not a startup failure. No world
+  was entered and no runtime behavior is claimed.
+- **Automated Cable coverage:** all 64 directional masks, White/Gray/Black compatibility, exact
+  component collision/ray/selection geometry, UYK43/UYK44 endpoint lengths, V5/V6 SPY Gray proxy
+  joins, invalid aliases, reconnect and real-device physical/logical resolution.
+- **Preserved contracts:** Packet 96/99, NBT, registry names, topology/port ownership, server
+  authority, 2D item presentation and user-owned resource changes were not changed.
+- **Release recommendation:** `BLOCKED ON USER RUNTIME`. Complete the in-world matrix before
+  accepting or pushing the package. Detailed evidence is in
+  `docs/reports/evidence/WP-M2-QA-013.md`.
+
 ## M2 promoted SPY-1D correction — PASS
 
 - **Date:** 2026-08-31
