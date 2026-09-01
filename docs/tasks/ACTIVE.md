@@ -11,8 +11,11 @@ correctness ahead of the remaining M2 weapon-entry work. The evidence inventory 
 investigation are complete. The user accepted ADR-005, authorizing the original
 `ICableConnectableTile.getCableExtendedLong` capability without changing Packet 96/99, NBT, registry
 names, save data, server authority, SignalKind or tick ordering. Engineering is integrated at
-`83c1daa`; the independent JDK 8 QA gate passed 204/204 tests and client startup, while final QA is
-blocked only on the user-performed in-world matrix.
+`83c1daa`; the independent JDK 8 QA gate passed 204/204 tests. The user completed the in-world
+matrix: world geometry, mixed kinds, endpoint joins, collision, communication, reconnect,
+save/rejoin and F3+T passed, but the accepted 2D Cable item presentation failed. QA rejected the
+candidate on that single defect. Architect and Back Office investigation are active before a bounded
+Engineering repair.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
@@ -26,9 +29,13 @@ WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (C
 
 WP-M2-BO-005 (COMPLETE, documentation-only; independent)
 
-WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-013 (BLOCKED ON USER RUNTIME)
+WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-013 (COMPLETE — REJECT)
                            │
 WP-M2-BO-011 (COMPLETE) ───┘
+
+WP-M2-ARCH-014 (ACTIVE) ─┬─→ WP-M2-ENG-016 (BLOCKED) ─→ WP-M2-QA-017 (BLOCKED)
+                         │
+WP-M2-BO-015 (ACTIVE) ───┘
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -989,7 +996,7 @@ risks; architecture questions.
 
 ## WP-M2-QA-013 — Verify Cable continuity and communication
 
-- **Status:** BLOCKED ON USER RUNTIME
+- **Status:** COMPLETE — REJECT
 - **Owner role:** QA
 - **Subsystem:** Cable automated and Forge runtime acceptance
 - **Dependencies:** integrated WP-M2-ENG-012 candidate
@@ -1043,4 +1050,169 @@ attribution; unresolved risks. Do not implement fixes.
 - QA did not enter a world. Cable geometry, collision, endpoint joins, save/rejoin, F3+T and live
   communication therefore remain unclaimed and require the short user runtime matrix recorded in
   `docs/reports/evidence/WP-M2-QA-013.md`.
-- **Current verdict:** `BLOCKED ON USER RUNTIME`; no implementation failure is known.
+- The user then completed the full short runtime matrix. World geometry and junctions, mixed Cable
+  kinds, UYK43/UYK44/SPY endpoint joins, component collision, actual communication, break/reconnect,
+  save/rejoin and F3+T all passed. The accepted hand/inventory/drop 2D Cable item presentation did
+  not pass.
+- **Final verdict:** `REJECT` on the single item-presentation defect tracked as `KI-009`. All other
+  runtime results remain accepted evidence for the repair regression matrix.
+
+## WP-M2-ARCH-014 — Rule Cable 2D item icon repair
+
+- **Status:** ACTIVE
+- **Owner role:** Chief Architect
+- **Subsystem:** Forge 1.7.10 Cable item rendering boundary
+- **Dependencies:** rejected `WP-M2-QA-013` evidence
+- **Parallel group:** item-render investigation
+
+### OBJECTIVE
+
+Confirm from Forge/Minecraft bytecode why the accepted world-only custom Cable renderer changed the
+hand, inventory or dropped-item result, then rule the smallest repair that retains metadata 0/1/2 as
+2D icons without restoring a 3D item renderer.
+
+### READ FIRST
+
+The `WP-M2-QA-013` evidence and `KI-009`, `WP-M2-ARCH-010`, ADR-005, current Cable renderer/Block/item
+registration, archive Cable rendering evidence, and Forge 1.7.10 RenderItem/ItemRenderer/RenderBlocks/
+RenderingRegistry source or bytecode.
+
+### SCOPE
+
+Read-only investigation and one architecture report under `docs/reports/architecture/`.
+
+### DO NOT CHANGE
+
+Production Kotlin/tests/resources, world geometry, Packet/NBT/registry/lifecycle contracts, or user
+resource changes. Do not restore or add a 3D item model.
+
+### ACCEPTANCE CRITERIA
+
+Prove the three item render paths and root cause; authorize exact repair/test files; preserve all
+three Cable metadata textures, dedicated-server isolation and the accepted world renderer; state
+whether an ADR change is required.
+
+### VERIFY
+
+Forge/Minecraft source plus `javap -p -c`; documentation-only `git diff --check`.
+
+### REPORT
+
+Return evidence, ruling, exact Engineering scope, automated/runtime matrix, report commit and risks.
+
+## WP-M2-BO-015 — Inventory Cable item icon paths
+
+- **Status:** ACTIVE
+- **Owner role:** Back Office / research auditor
+- **Subsystem:** Cable item textures, metadata and Forge render consumers
+- **Dependencies:** rejected `WP-M2-QA-013` evidence
+- **Parallel group:** item-render investigation
+
+### OBJECTIVE
+
+Mechanically inventory the pre-change, current and original Cable item rendering paths and the three
+texture/metadata variants without making an architecture decision.
+
+### READ FIRST
+
+The same active/current/archive Cable and Forge inputs named by `WP-M2-ARCH-014`.
+
+### SCOPE
+
+Read-only searches and one evidence report under `docs/reports/evidence/`.
+
+### DO NOT CHANGE
+
+Production code/tests/resources, shared status files, archive evidence or user resource changes.
+
+### ACCEPTANCE CRITERIA
+
+Record texture paths/hashes, metadata mapping, inventory/hand/drop consumers, render-ID behavior and
+the exact before/after difference, labeling facts and uncertainties.
+
+### VERIFY
+
+Read-only Git/source/bytecode inspection and report-only `git diff --check`.
+
+### REPORT
+
+Return evidence table, root-cause candidates without ruling, report commit/worktree and uncertainties.
+
+## WP-M2-ENG-016 — Repair Cable 2D item presentation
+
+- **Status:** BLOCKED
+- **Owner role:** Engineering Lead / Implementation Agent
+- **Subsystem:** Cable client item rendering
+- **Dependencies:** completed `WP-M2-ARCH-014` and `WP-M2-BO-015`
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Implement only the ruled repair so Cable metadata 0/1/2 use the accepted 2D icons in hand, inventory
+and drops while the accepted dynamic world renderer remains unchanged.
+
+### READ FIRST
+
+Final Architect ruling, Back Office evidence, `WP-M2-QA-013`, ADR-005 and every local instruction
+they cite.
+
+### SCOPE
+
+Blocked until Architect names exact production/test files; use an isolated worktree.
+
+### DO NOT CHANGE
+
+Assets, item textures, 3D item models, world geometry/topology, communication, collision, Packet/NBT/
+registry/lifecycle contracts or user resource changes.
+
+### ACCEPTANCE CRITERIA
+
+All three metadata variants resolve the intended flat icon in all item contexts; world Cable behavior
+and dedicated-server class isolation remain green; JDK 8 full gate passes.
+
+### VERIFY
+
+Ruled focused tests, JDK 8 `clean test assemble`, `git diff --check`, then runtime QA.
+
+### REPORT
+
+Return files, commit/worktree, tests, acceptance evidence, risks and QA handoff.
+
+## WP-M2-QA-017 — Accept Cable item repair
+
+- **Status:** BLOCKED
+- **Owner role:** QA / Verification Engineer
+- **Subsystem:** Cable item and world-render regression
+- **Dependencies:** integrated `WP-M2-ENG-016`
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Verify all Cable metadata icons in inventory, first-person hand and dropped form, then rerun the
+minimal world Cable regression without modifying production code.
+
+### READ FIRST
+
+Architect ruling, Engineering handoff, `WP-M2-QA-013`, BUILD_STATUS and KI-009.
+
+### SCOPE
+
+JDK 8 automated verification, client runtime evidence and QA/status documentation only.
+
+### DO NOT CHANGE
+
+Production Kotlin/tests/resources, architecture, protocols, persistence, registrations or user
+resource changes; diagnose failures without repairing them.
+
+### ACCEPTANCE CRITERIA
+
+White/Gray/Black flat icons pass in all three item contexts; world continuity, collision,
+communication, save/rejoin and F3+T remain green; no new render/resource error appears.
+
+### VERIFY
+
+JDK 8 `clean test assemble`, client item matrix and minimal accepted world regression.
+
+### REPORT
+
+Return PASS/FAIL matrix, commit/environment, commands, logs, unresolved risks and release verdict.

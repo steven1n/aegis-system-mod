@@ -77,3 +77,18 @@ fce1adfc86ffdbd083c06be1d9da6521eb62bdffc0f5ba94741693beb2f0616d  Aegis-System-M
 7. Trigger F3+T with Cable and devices visible; expect unchanged geometry, icons, and GL state.
 
 No shared task-board documents were updated. This report is the only file changed by QA.
+
+## User runtime result
+
+The user subsequently completed the short matrix in the clean QA client. The log confirms two world
+entries, protocol version 2 client/server handshakes, save/rejoin and a clean client shutdown.
+
+- **PASS:** world Cable junction geometry and signal-kind combinations
+- **PASS:** UYK43, UYK44 and SPY-1D endpoint continuity
+- **PASS:** component collision/ray behavior
+- **PASS:** actual device communication and break/reconnect
+- **PASS:** save/rejoin and F3+T behavior
+- **FAIL:** accepted 2D Cable item presentation
+
+The final package verdict is **REJECT** on the single item-render defect `KI-009`; all other runtime
+results are retained as accepted regression evidence.

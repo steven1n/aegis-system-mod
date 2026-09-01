@@ -2,6 +2,21 @@
 
 ## Active product defects
 
+### KI-009 — Cable 2D item presentation is incorrect with the world renderer
+
+- **Severity:** medium visual regression; blocks acceptance of the Cable continuity package
+- **State:** confirmed by user runtime QA at `83c1daa`; architecture/evidence investigation active
+- **Reproduction:** inspect Cable metadata 0/1/2 in the accepted item contexts after the custom
+  world-only Cable render ID is registered. The user reports the icon result is incorrect while the
+  remainder of the Cable runtime matrix passes.
+- **Expected:** White, Gray and Black Cable retain their accepted flat `cable_0.png`, `cable_1.png`
+  and `cable_2.png` presentation in hand, inventory and dropped form. No 3D item model is permitted.
+- **Affected scope:** item presentation only. World continuity, signal compatibility, endpoint joins,
+  collision, communication, reconnect, save/rejoin and F3+T passed the same user run.
+- **Owner/next action:** `WP-M2-ARCH-014` and `WP-M2-BO-015` must confirm the Forge render path before
+  the bounded `WP-M2-ENG-016` repair. Do not modify texture assets or restore the original 3D
+  inventory renderer.
+
 ### KI-001 — Historical ESSM entry has no current runtime path
 
 - **Severity:** deferred; becomes player-facing only if the historical UYQ-21 GUI is restored
