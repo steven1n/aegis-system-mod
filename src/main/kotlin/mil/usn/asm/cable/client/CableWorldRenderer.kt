@@ -7,13 +7,43 @@ import mil.usn.asm.cable.CableRenderType
 import net.minecraft.block.Block
 import net.minecraft.block.material.Material
 import net.minecraft.client.renderer.RenderBlocks
+import net.minecraft.client.renderer.Tessellator
 import net.minecraft.util.AxisAlignedBB
 import net.minecraft.util.IIcon
 import net.minecraft.world.IBlockAccess
+import org.lwjgl.opengl.GL11
 
-/** World-only renderer for locally-derived Cable geometry. */
+/** World geometry renderer plus the original fixed Cable item segment. */
 class CableWorldRenderer : ISimpleBlockRenderingHandler {
-    override fun renderInventoryBlock(block: Block, metadata: Int, modelId: Int, renderer: RenderBlocks) = Unit
+    override fun renderInventoryBlock(block: Block, metadata: Int, modelId: Int, renderer: RenderBlocks) {
+        if (modelId != renderId || block !== BlockCable) return
+        val itemState = RenderState(renderer)
+        val oldMatrixMode = GL11.glGetInteger(GL11.GL_MATRIX_MODE)
+        var pushed = false
+        try {
+            GL11.glMatrixMode(GL11.GL_MODELVIEW)
+            GL11.glPushMatrix()
+            pushed = true
+            GL11.glTranslatef(-0.5f, -0.5f, -0.5f)
+            val normalized = metadata.coerceIn(0, 2)
+            val bounds = itemSegmentBounds()
+            renderer.setRenderBounds(bounds.minX, bounds.minY, bounds.minZ, bounds.maxX, bounds.maxY, bounds.maxZ)
+            renderItemFaces(renderer, block, normalized)
+        } finally {
+            try {
+                try {
+                    if (pushed) {
+                        GL11.glMatrixMode(GL11.GL_MODELVIEW)
+                        GL11.glPopMatrix()
+                    }
+                } finally {
+                    GL11.glMatrixMode(oldMatrixMode)
+                }
+            } finally {
+                itemState.restore(renderer)
+            }
+        }
+    }
 
     override fun renderWorldBlock(
         world: IBlockAccess,
@@ -52,9 +82,28 @@ class CableWorldRenderer : ISimpleBlockRenderingHandler {
         }
     }
 
-    override fun shouldRender3DInInventory(modelId: Int): Boolean = false
+    override fun shouldRender3DInInventory(modelId: Int): Boolean = modelId == renderId
 
     override fun getRenderId(): Int = CableRenderType.id
+
+    private fun renderItemFaces(renderer: RenderBlocks, block: Block, metadata: Int) {
+        val tessellator = Tessellator.instance
+        fun face(normalX: Float, normalY: Float, normalZ: Float, draw: (IIcon) -> Unit, side: Int) {
+            tessellator.startDrawingQuads()
+            try {
+                tessellator.setNormal(normalX, normalY, normalZ)
+                draw(renderer.getBlockIconFromSideAndMetadata(block, side, metadata))
+            } finally {
+                tessellator.draw()
+            }
+        }
+        face(0f, -1f, 0f, { renderer.renderFaceYNeg(block, 0.0, 0.0, 0.0, it) }, 0)
+        face(0f, 1f, 0f, { renderer.renderFaceYPos(block, 0.0, 0.0, 0.0, it) }, 1)
+        face(0f, 0f, -1f, { renderer.renderFaceZNeg(block, 0.0, 0.0, 0.0, it) }, 2)
+        face(0f, 0f, 1f, { renderer.renderFaceZPos(block, 0.0, 0.0, 0.0, it) }, 3)
+        face(-1f, 0f, 0f, { renderer.renderFaceXNeg(block, 0.0, 0.0, 0.0, it) }, 4)
+        face(1f, 0f, 0f, { renderer.renderFaceXPos(block, 0.0, 0.0, 0.0, it) }, 5)
+    }
 
     private fun render(renderer: RenderBlocks, block: Block, x: Int, y: Int, z: Int, bounds: AxisAlignedBB) {
         renderer.setRenderBounds(bounds.minX, bounds.minY, bounds.minZ, bounds.maxX, bounds.maxY, bounds.maxZ)
@@ -118,3 +167,5 @@ class CableWorldRenderer : ISimpleBlockRenderingHandler {
         }
     }
 }
+
+internal fun itemSegmentBounds(): AxisAlignedBB = AxisAlignedBB.getBoundingBox(0.0, 0.4, 0.375, 1.0, 0.65, 0.625)
