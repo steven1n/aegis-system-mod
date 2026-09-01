@@ -10,8 +10,8 @@ The user promoted Cable-to-Cable and Cable-to-device visual continuity plus end-
 correctness ahead of the remaining M2 weapon-entry work. The evidence inventory and architecture
 investigation are complete. The user accepted ADR-005, authorizing the original
 `ICableConnectableTile.getCableExtendedLong` capability without changing Packet 96/99, NBT, registry
-names, save data, server authority, SignalKind or tick ordering. Engineering is active; QA remains
-blocked until an integrated candidate exists.
+names, save data, server authority, SignalKind or tick ordering. Engineering is integrated at
+`83c1daa`; QA is active against that candidate.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
@@ -25,7 +25,7 @@ WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (C
 
 WP-M2-BO-005 (COMPLETE, documentation-only; independent)
 
-WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (ACTIVE) ─→ WP-M2-QA-013 (BLOCKED)
+WP-M2-ARCH-010 (COMPLETE) ─┬─→ WP-M2-ENG-012 (COMPLETE) ─→ WP-M2-QA-013 (ACTIVE)
                            │
 WP-M2-BO-011 (COMPLETE) ───┘
 ```
@@ -908,7 +908,7 @@ status; uncertainties.
 
 ## WP-M2-ENG-012 — Implement ruled Cable continuity and communication correction
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Engineering Lead / Implementation Agent
 - **Subsystem:** Cable implementation and focused tests
 - **Dependencies:** accepted WP-M2-ARCH-010 and WP-M2-BO-011
@@ -969,9 +969,26 @@ unrelated-change audit. Runtime claims remain QA-owned.
 Return only: summary; files changed; commit; commands and exit status; acceptance result; unresolved
 risks; architecture questions.
 
+### IMPLEMENTATION RESULT
+
+- **Integrated commits:** `cd0c1ee` and corrective follow-up `83c1daa`.
+- One locally derived geometry resolver now drives the world renderer, component collision, nearest
+  ray selection and selection envelope for all six directions. Original UYK43/UYK44 endpoint
+  extensions and validated proxy delegation are restored without changing physical topology,
+  logical ports, Packet 96/99, NBT, registry names or server authority.
+- Independent review found a pre-existing SPY-1D Block declaration mismatch: both V5 and V6 Blocks
+  advertised White while their Tiles, ports and original source advertise Gray. The follow-up aligns
+  both Block declarations with confirmed original/current topology evidence, adds real V5/V6 proxy
+  tests and keeps invalid cross-world aliases fail-closed.
+- JDK 8 `clean test assemble` passed 204/204 tests; reobf, shadow and final assembly succeeded.
+  `git diff --check` passed. The implementation worktree is clean and user-owned resources were not
+  changed or committed.
+- Forge runtime rendering, reload, save/rejoin, multiplayer convergence and player-observed collision
+  remain owned by `WP-M2-QA-013`.
+
 ## WP-M2-QA-013 — Verify Cable continuity and communication
 
-- **Status:** BLOCKED
+- **Status:** ACTIVE
 - **Owner role:** QA
 - **Subsystem:** Cable automated and Forge runtime acceptance
 - **Dependencies:** integrated WP-M2-ENG-012 candidate
@@ -1001,7 +1018,7 @@ matrix emitted by `WP-M2-ARCH-010`.
 
 ### ACCEPTANCE CRITERIA
 
-Blocked until Engineering is integrated. At minimum cover all six directions and junction counts,
+Engineering is integrated at `83c1daa`. Cover all six directions and junction counts,
 Cable-to-Cable and Cable-to-device joins, collision/selection agreement, mixed Cable kinds,
 break/reconnect, actual device communication, save/rejoin, multiplayer/client authority, F3+T and
 original item presentation.
