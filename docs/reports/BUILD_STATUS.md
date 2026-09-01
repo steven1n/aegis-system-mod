@@ -1,5 +1,25 @@
 # Build and Runtime Status
 
+## M2 Tier B1 original catalog Items — AUTOMATED PASS, QA ACTIVE
+
+- **Date:** 2026-09-01
+- **Verified candidate:** `771e437`
+- **Environment:** Azul OpenJDK 8 `1.8.0_502`, Gradle 7.6.6, ForgeGradle 1.2,
+  Minecraft/Forge 1.7.10-10.13.4.1614, Kotlin 1.7.0
+- **Automated result:** clean detached-worktree `clean test assemble --no-daemon` passed 208/208
+  tests with no failures, errors or skips; reobf, shadow and final assembly succeeded.
+- **Artifacts:**
+  - dev JAR — `3f2337bbc4bfa9e75e6ceb944eb2dee69715fd683ae4104497a3c133f65f64b9`
+  - sources JAR — `d03263c1300a8f7b9b6d24b164d80149d2a9704ef0aca540ed92b7927df1c1d9`
+  - reobfuscated Mod JAR — `f8425ff17eaad5c656a75b8ab31d9b5c0187ccae4bf4a48464093a8686d6c39d`
+- **Implementation scope:** exactly the eleven ADR-007 Tier B1 missile/canister Items, their ordered
+  registration manifest, pre-init registration call and focused tests. Items use the original flat
+  icons, ASM creative tab and stack size one; no use behavior was added.
+- **Preserved exclusions:** ESSM/SRBOC, Blocks/Tiles, entities, launchers/VLS, GUI, Packet/NBT,
+  resources, languages and user-owned resource changes were not changed.
+- **Next gate:** independent `WP-M2-QA-026` server/client and runtime acceptance. Do not treat the
+  package as release-accepted until this gate completes.
+
 ## M2 Cable continuity and original item segment — PASS
 
 - **Date:** 2026-09-01

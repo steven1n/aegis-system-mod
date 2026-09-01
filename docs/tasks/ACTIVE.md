@@ -18,8 +18,8 @@ M1 is accepted. Its architecture, implementation, repair, and runtime-QA package
 `WP-M2-AUDIT-001`, the promoted SPY-1D correction and the promoted Cable package are complete. The
 user has now prioritized restoring the evidence-confirmed original creative inventory before filling
 remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` completed the catalog and staged
-contract. The user accepted ADR-007. `WP-M2-ENG-025` is active for the first serialized Tier B1 Item
-batch; its independent `WP-M2-QA-026` package remains blocked until integration.
+contract. The user accepted ADR-007. `WP-M2-ENG-025` is integrated at `771e437`; its independent
+`WP-M2-QA-026` package is active for automated, server/client and runtime acceptance.
 
 ## Active dependency flow
 
@@ -42,8 +42,8 @@ WP-M2-BO-019 (COMPLETE) ───┘
 
 WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                       └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 ACCEPTED)
-                                           └─→ WP-M2-ENG-025 (ACTIVE)
-                                                └─→ WP-M2-QA-026 (BLOCKED)
+                                           └─→ WP-M2-ENG-025 (COMPLETE)
+                                                └─→ WP-M2-QA-026 (ACTIVE)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1635,7 +1635,7 @@ Return ADR/index files, branch/commit and unresolved user decisions; no merge or
 
 ## WP-M2-ENG-025 — Restore Tier B1 original catalog Items
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Engineering Lead / Implementation Agent
 - **Subsystem:** Standalone creative-catalog Items and registration
 - **Dependencies:** accepted ADR-007; completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
@@ -1680,9 +1680,18 @@ class-loading check, `git diff --check` and exact-scope audit.
 Return implementation summary, exact files, branch/worktree/commit, test counts/commands/exits,
 manifest mapping, architecture deviations, risks and QA handoff; no merge or push.
 
+### IMPLEMENTATION STATUS
+
+- Engineering completed isolated-worktree commit `ab422d9`; CEO scope-reviewed and integrated the
+  exact six authorized files as mainline commit `771e437`.
+- A clean detached-worktree Azul JDK 8 `clean test assemble --no-daemon` passed 208/208 tests with
+  reobf, shadow and assembly successful.
+- No Block/Tile, entity, enum, launcher/VLS, GUI, Packet/NBT, resource, language or user-owned file
+  changed. ESSM and SRBOC remain excluded.
+
 ## WP-M2-QA-026 — Accept Tier B1 original catalog Items
 
-- **Status:** BLOCKED
+- **Status:** ACTIVE
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** Creative Item registration, presentation and inert behavior
 - **Dependencies:** integrated `WP-M2-ENG-025`
