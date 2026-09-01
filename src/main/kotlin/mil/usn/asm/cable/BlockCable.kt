@@ -133,6 +133,9 @@ class ItemBlockCable(block: net.minecraft.block.Block) : ItemBlock(block) {
 
     override fun getMetadata(damage: Int): Int = damage.coerceIn(0, CableKind.values().lastIndex)
 
+    @SideOnly(Side.CLIENT)
+    override fun getIconFromDamage(damage: Int): IIcon = BlockCable.getIcon(0, getMetadata(damage))
+
     override fun getUnlocalizedName(stack: ItemStack): String =
         "${super.getUnlocalizedName(stack)}.${stack.itemDamage.coerceIn(0, CableKind.values().lastIndex)}"
 }
