@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## M2 Tier B1 original catalog Items — AUTOMATED PASS, QA ACTIVE
+## M2 Tier B1 original catalog Items — AUTOMATED PASS, PENDING MANUAL
 
 - **Date:** 2026-09-01
 - **Verified candidate:** `771e437`
@@ -17,8 +17,12 @@
   icons, ASM creative tab and stack size one; no use behavior was added.
 - **Preserved exclusions:** ESSM/SRBOC, Blocks/Tiles, entities, launchers/VLS, GUI, Packet/NBT,
   resources, languages and user-owned resource changes were not changed.
-- **Next gate:** independent `WP-M2-QA-026` server/client and runtime acceptance. Do not treat the
-  package as release-accepted until this gate completes.
+- **Independent QA:** focused 10/10 and full 208/208 tests passed; dedicated/common and client smoke
+  reached four-Mod loading, protocol-version-2 handshake and world entry without a new candidate
+  registry, texture, renderer, Tile/NBT, GL or client-linkage failure. Evidence is in
+  `docs/reports/evidence/WP-M2-QA-026.md`.
+- **Next gate:** product-owner runtime verification of creative visibility/order, original flat item
+  presentation, inert use and F3+T. Do not treat the package as release-accepted until it passes.
 
 ## M2 Cable continuity and original item segment — PASS
 
