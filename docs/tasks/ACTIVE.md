@@ -18,8 +18,8 @@ M1 is accepted. Its architecture, implementation, repair, and runtime-QA package
 `WP-M2-AUDIT-001`, the promoted SPY-1D correction and the promoted Cable package are complete. The
 user has now prioritized restoring the evidence-confirmed original creative inventory before filling
 remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` completed the catalog and staged
-contract. `WP-M2-ARCH-024` is drafting the required registry/save ADR. Engineering/QA remain blocked
-until that ADR and the policy for temporarily non-functional devices are accepted.
+contract. `WP-M2-ARCH-024` produced Proposed ADR-007. Engineering/QA remain blocked until the user
+accepts that ADR and the policy for temporarily non-functional devices.
 
 ## Active dependency flow
 
@@ -41,7 +41,7 @@ WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-
 WP-M2-BO-019 (COMPLETE) ───┘
 
 WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
-                                      └─→ WP-M2-ARCH-024 (ACTIVE — Proposed ADR)
+                                      └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 PROPOSED)
                                            └─→ staged Creative-catalog Engineering packages (BLOCKED)
                                                 └─→ staged QA packages (BLOCKED)
 ```
@@ -1585,7 +1585,7 @@ contracts and worktree/branch/commit; no merge or push.
 
 ## WP-M2-ARCH-024 — Propose staged creative-catalog ADR
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE — ADR-007 PROPOSED
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** Additive registry/save compatibility and display-first migration policy
 - **Dependencies:** completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
@@ -1622,3 +1622,13 @@ Manifest cross-check and documentation-only `git diff --check`.
 ### REPORT
 
 Return ADR/index files, branch/commit and unresolved user decisions; no merge or push.
+
+### ARCHITECTURE RESULT
+
+- Proposed ADR-007 lists the exact 11 Item and six Block/Tile identities, uses the current `asm`
+  namespace and preserves every existing registration.
+- It records the display-first exception, canonical future upgrade identities, safe missing-NBT
+  defaults, downgrade cleanup requirement and the fact that untouched original saves are not
+  automatically imported.
+- ESSM/SRBOC, Tier C entries and original-hidden controls remain explicitly unauthorized.
+- Engineering remains blocked until the product owner accepts ADR-007.
