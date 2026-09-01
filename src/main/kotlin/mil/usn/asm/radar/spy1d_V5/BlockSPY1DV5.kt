@@ -22,7 +22,7 @@ class BlockSPY1DV5 : BigBlockContainer(BigBlockGeometry.V5), ICableConnectableBl
         this.setBlockTextureName("asm:spy")
     }
 
-    override fun getConnectableInfo(pos: Vec3I): CableConnectableInfo = CableConnectableInfo(setOf(SignalKind.White))
+    override fun getConnectableInfo(pos: Vec3I): CableConnectableInfo = CableConnectableInfo(setOf(SignalKind.Gray))
 
     override fun onBlockActivated(world: World, x: Int, y: Int, z: Int, player: EntityPlayer?, side: Int, hitX: Float, hitY: Float, hitZ: Float): Boolean =
         RadarPowerInteraction.activate(world, x, y, z, player)

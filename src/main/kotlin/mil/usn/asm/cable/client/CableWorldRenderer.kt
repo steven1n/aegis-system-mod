@@ -27,6 +27,7 @@ class CableWorldRenderer : ISimpleBlockRenderingHandler {
         if (modelId != renderId || block !== BlockCable) return false
         val saved = RenderState(renderer)
         try {
+            clearUvs(renderer)
             val shape = CableGeometry.shapeAt(world, x, y, z)
             render(renderer, block, x, y, z, CableGeometry.center)
             shape.connectedFacings.forEach { facing ->

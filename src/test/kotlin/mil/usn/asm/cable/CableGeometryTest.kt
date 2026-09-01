@@ -6,6 +6,9 @@ import mil.usn.asm.block.hitbox.TileHitBox
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk44.TileSimpleUYK44
 import mil.usn.asm.radar.spy1d_V5.BlockSPY1DV5
+import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
+import mil.usn.asm.radar.spy1d_V6.BlockSPY1DV6
+import mil.usn.asm.radar.spy1d_V6.TileSPY1DV6
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.block.Block
 import net.minecraft.block.material.Material
@@ -20,6 +23,7 @@ import net.minecraft.world.WorldProviderSurface
 import net.minecraft.world.WorldSettings
 import net.minecraft.world.WorldType
 import net.minecraft.world.chunk.IChunkProvider
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -83,6 +87,35 @@ class CableGeometryTest {
         world.put(0, 64, 1, BlockHitBox.INSTANCE, 0, AliasTile(core))
         world.remove(8, 64, 0)
         assertFalse(EnumFacing.SOUTH in CableGeometry.shapeAt(world, 0, 64, 0).connectedFacings)
+
+        val otherWorld = TestWorld()
+        otherWorld.put(8, 64, 0, endpoint, 0, core)
+        assertFalse(EnumFacing.SOUTH in CableGeometry.shapeAt(world, 0, 64, 0).connectedFacings)
+    }
+
+    @Test fun `both SPY proxy variants visually join Gray cable and reject White cable`() {
+        listOf(
+            BlockSPY1DV5.INSTANCE to TileSPY1DV5(),
+            BlockSPY1DV6.INSTANCE to TileSPY1DV6(),
+        ).forEach { (spyBlock, spyTile) ->
+            val world = TestWorld()
+            val core = BigBlockPos(10, 64, 10)
+            val proxy = spyBlock.geometry.proxyCellsAt(core, 0).first()
+            val cable = BigBlockPos(proxy.x, proxy.y, proxy.z - 1)
+            world.put(core.x, core.y, core.z, spyBlock, 0, spyTile)
+            world.put(proxy.x, proxy.y, proxy.z, BlockHitBox.INSTANCE, 0, TileHitBox().apply { linkTo(core) })
+            world.put(cable.x, cable.y, cable.z, BlockCable, CableKind.Gray.ordinal)
+            assertTrue(EnumFacing.SOUTH in CableGeometry.shapeAt(world, cable.x, cable.y, cable.z).connectedFacings)
+            world.put(cable.x, cable.y, cable.z, BlockCable, CableKind.White.ordinal)
+            assertFalse(EnumFacing.SOUTH in CableGeometry.shapeAt(world, cable.x, cable.y, cable.z).connectedFacings)
+        }
+    }
+
+    @Test fun `world renderer clears its own UV rotations before rendering and restores caller state`() {
+        val source = File(System.getProperty("user.dir"), "src/main/kotlin/mil/usn/asm/cable/client/CableWorldRenderer.kt").readText()
+        val tryBody = source.substringAfter("val saved = RenderState(renderer)").substringBefore("} finally")
+        assertTrue(tryBody.indexOf("clearUvs(renderer)") < tryBody.indexOf("render(renderer, block, x, y, z, CableGeometry.center)"))
+        assertTrue(source.contains("finally {\n            saved.restore(renderer)"))
     }
 
     @Test fun `endpoint implementations preserve their evidenced values and proxy delegates only when linked`() {
