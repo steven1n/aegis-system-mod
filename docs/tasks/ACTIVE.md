@@ -17,9 +17,9 @@ M1 is accepted. Its architecture, implementation, repair, and runtime-QA package
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
 `WP-M2-AUDIT-001`, the promoted SPY-1D correction and the promoted Cable package are complete. The
 user has now prioritized restoring the evidence-confirmed original creative inventory before filling
-remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` are active as read-only catalog and
-architecture packages. Engineering/QA remain blocked until the catalog, registration/save boundary
-and policy for temporarily non-functional devices are accepted.
+remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` completed the catalog and staged
+contract. `WP-M2-ARCH-024` is drafting the required registry/save ADR. Engineering/QA remain blocked
+until that ADR and the policy for temporarily non-functional devices are accepted.
 
 ## Active dependency flow
 
@@ -40,9 +40,10 @@ WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-019 (COMPLETE) ───┘
 
-WP-M2-BO-022 (ACTIVE) ─→ WP-M2-ARCH-023 (ACTIVE investigation; final ruling depends on catalog)
-                                      └─→ staged Creative-catalog Engineering packages (BLOCKED)
-                                           └─→ staged QA packages (BLOCKED)
+WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
+                                      └─→ WP-M2-ARCH-024 (ACTIVE — Proposed ADR)
+                                           └─→ staged Creative-catalog Engineering packages (BLOCKED)
+                                                └─→ staged QA packages (BLOCKED)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1474,7 +1475,7 @@ unresolved risks and release verdict.
 
 ## WP-M2-BO-022 — Inventory original creative-tab catalog
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 - **Owner role:** Back Office / Research Auditor
 - **Subsystem:** Original Block/Item creative inventory and current migration coverage
 - **Dependencies:** user priority decision; archive registration/source/bytecode evidence
@@ -1516,9 +1517,18 @@ report-only `git diff --check`.
 Return catalog totals, classifications, safe batches, bundled-runtime requirements, uncertainties,
 worktree/branch/commit and Architect questions; no merge or push.
 
+### EVIDENCE RESULT
+
+- Original evidence confirms 46 creative entries: 33 concrete Blocks and 13 missile/canister Items.
+  Cable metadata produces 48 visible stacks when its three subtypes are counted.
+- Current rewrite exposes nine logical entries/11 stacks. The remaining catalog classifies as 19
+  current unregistered stubs, 14 archive-only complete entries and four archive-only partial entries.
+- Original-hidden ANUYH3, FCS2_31, HitBox and six launcher/bullet/debug controls are correctly excluded.
+- Accepted report: `docs/reports/evidence/WP-M2-BO-022-original-creative-catalog.md`.
+
 ## WP-M2-ARCH-023 — Rule staged creative-catalog restoration
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE — CONDITIONAL ACCEPT
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** Creative inventory, Forge registration/save compatibility and staged migration
 - **Dependencies:** user priority decision; final ruling depends on `WP-M2-BO-022`
@@ -1560,3 +1570,55 @@ Current/archive source and bytecode evidence, completed catalog cross-check and 
 
 Return staged recommendation, exact gates, unresolved product decisions, later Engineering/QA
 contracts and worktree/branch/commit; no merge or push.
+
+### ARCHITECTURE RESULT
+
+- Tier A has no implementation: every current user-facing registration is already visible.
+- Tier B1 admits 11 inert original Items with complete identity/icon evidence; ESSM and SRBOC remain
+  blocked because the original item texture is empty/missing.
+- Tier B2 admits six placeable original device stages: ClearBoard, NOLQ-2, NORQ-1, ORQ1, STR and
+  TACAN. They use final canonical Block/Tile identities and original presentation, but do not invent
+  logical ports, ticking, GUI, packets, custom NBT or business state.
+- All other entries remain Tier C and require complete vertical slices before exposure.
+- Engineering is blocked on a focused registry/save ADR. Accepted report:
+  `docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`.
+
+## WP-M2-ARCH-024 — Propose staged creative-catalog ADR
+
+- **Status:** ACTIVE
+- **Owner role:** CTO / Chief Architect
+- **Subsystem:** Additive registry/save compatibility and display-first migration policy
+- **Dependencies:** completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
+- **Parallel group:** none
+
+### OBJECTIVE
+
+Record the exact Tier B1/B2 manifests, current namespace, downgrade limitation and narrow
+display-first exception in a Proposed ADR for user acceptance.
+
+### READ FIRST
+
+Decision index/template, ADR-003/004, completed catalog and architecture reports.
+
+### SCOPE
+
+One new Proposed ADR plus its decision-index entry.
+
+### DO NOT CHANGE
+
+Production/tests/resources, other ADRs or shared architecture/spec/task state; do not authorize
+Packets, custom NBT, entities, GUI IDs, original-namespace remaps, Tier C or missing textures.
+
+### ACCEPTANCE CRITERIA
+
+List all exact Item/Block/Tile identities; preserve existing names; require final canonical classes;
+record safe future NBT defaults, downgrade/original-save limitations, presentation rules and excluded
+entries; remain Proposed pending user acceptance.
+
+### VERIFY
+
+Manifest cross-check and documentation-only `git diff --check`.
+
+### REPORT
+
+Return ADR/index files, branch/commit and unresolved user decisions; no merge or push.
