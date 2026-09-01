@@ -52,6 +52,11 @@ collision/proxy ownership, and multi-instance visual-direction isolation passed 
 193/193 JDK 8 tests and user runtime acceptance. This does not admit any audited weapon entry;
 weapon work still requires a bounded product choice and architecture package.
 
+Promoted correction accepted on 2026-09-01: topology-derived Cable-to-Cable/device geometry,
+component collision/selection, real endpoint communication, reconnect/save/rejoin behavior and the
+original fixed Cable item segment passed at `fb30461` with 205/205 JDK 8 tests and product-owner
+runtime acceptance. Packet 96/99, NBT, registry, server-authority and signal contracts remain intact.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

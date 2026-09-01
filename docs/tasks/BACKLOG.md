@@ -1,7 +1,8 @@
 # Prioritized Backlog
 
 Items here are not authorized implementation packages. The General Contractor must promote and fully
-scope an item in `ACTIVE.md` before delegation.
+scope an item in `ACTIVE.md` before delegation. Sections explicitly marked completed are retained
+only as historical scope records and are not open candidates.
 
 ## Priority 1 — Reachable correctness
 
@@ -15,14 +16,13 @@ scope an item in `ACTIVE.md` before delegation.
 | BL-P1-GUN-SELECTION | Resolve the four historical naval-gun entries before restoring a current selectable gun GUI, against concrete platform/projectile/fire paths | Requires Gun LI protocol and gun/CIWS ownership decision |
 | BL-P1-CIWS | Resolve the selectable CIWS mode and bullet stub into a complete bounded runtime outcome | Requires autonomous targeting, projectile/effect, registration, and persistence contract |
 | BL-P1-COEFF | Recover/verify failed `Coefficients` decompilation before dependent physics work | Bytecode evidence required |
-| BL-P1-CABLE-VISUAL-CONTINUITY | Restore topology-derived, visually continuous Cable-to-Cable and Cable-to-device joins, including connected/disconnected geometry, collision, and selection, without changing cable topology semantics | Requires Architect gates for client visual-state derivation, renderer/Block bounds ownership, and any protocol/resource lifecycle impact; preserve ADR-002/ADR-003 and original item views; focused Forge client QA required |
 
-### BL-P1-CABLE-VISUAL-CONTINUITY — bounded candidate definition
+### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
-This is a research-backed candidate, not an authorization to implement. It must keep the
-current Aegis-System-Mod topology and protocol semantics unchanged. The current conclusion is
-based on player/runtime-reachable current code; archive UYQ-21 behavior is evidence only and does
-not authorize a detached cosmetic shell.
+Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final
+`WP-M2-ARCH-018`/`ENG-020`/`QA-021` chain. The retained definition below records the delivered scope;
+it is not an open backlog item. Final code baseline is `fb30461`, with 205/205 JDK 8 tests and
+product-owner runtime acceptance.
 
 #### Required coverage
 
@@ -71,13 +71,10 @@ and `/Users/akiyama/IdeaProjects/ASM-Recovere/docs/cable/cable.md`.
 
 #### Architect gates and QA
 
-Before promotion, the Architect must decide whether client geometry is derived locally from
-current world topology or requires an extension of the existing snapshot, whether Block bounds
-and renderer ownership may change, and whether any packet/NBT/registration or resource-loader
-contract is affected. The promoted package must include focused topology/geometry assertions and
-a Forge client smoke pass for disconnected, connected, four-way, five-way, and six-way cases,
-Cable-to-device extension, ray selection, collision, resource reload, and inventory/hand/drop
-item views. QA must also verify that no cosmetic state creates or changes a cable connection.
+The Architect ruled local world derivation with no topology/protocol authority change, accepted the
+read-only endpoint-extension capability, and restored the original fixed Cable item renderer as a
+narrow evidence-backed exception. QA verified the automated, startup and user runtime matrix; no
+cosmetic state creates or changes a Cable connection.
 
 ## Priority 2 — Runtime vertical slices
 

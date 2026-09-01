@@ -132,5 +132,58 @@
   topology/protocol change.
 - **Evidence:** documentation-only inventory and scope review; no production or asset changes.
 
+## WP-M2-ARCH-010 / WP-M2-BO-011 — Cable continuity and communication contract
+
+- **Accepted:** 2026-09-01
+- **Outcome:** original center/arm/endpoint geometry, shared component bounds, local client derivation,
+  SignalKind compatibility and separation from the server-owned Cable/port/Packet 96 graph were
+  established from current code, archive source and bytecode. ADR-005 accepted the read-only
+  endpoint-extension capability without a packet, NBT, registry or authority change.
+- **Evidence:** `docs/reports/architecture/WP-M2-ARCH-010-cable-contract.md` and
+  `docs/reports/evidence/WP-M2-BO-011-cable-continuity-inventory.md`.
+
+## WP-M2-ENG-012 — Restore Cable world continuity and real communication proof
+
+- **Accepted:** 2026-09-01
+- **Code baseline:** `83c1daa`
+- **Outcome:** topology-derived center/arms/device extensions, component collision/ray/selection,
+  validated SPY aliases and end-to-end migrated-device communication/reconnect were restored while
+  retaining the existing server-authoritative topology and wire/save contracts.
+- **Evidence:** JDK 8 204/204 gate plus user-accepted world junction, mixed-kind, endpoint, collision,
+  communication, reconnect, save/rejoin and F3+T matrix. The initial QA rejection concerned only the
+  subsequently repaired item presentation.
+
+## WP-M2-ARCH-018 / WP-M2-BO-019 / WP-M2-ENG-020 — Restore original Cable item segment
+
+- **Accepted:** 2026-09-01
+- **Code baseline:** `fb30461`
+- **Outcome:** source/bytecode evidence corrected the rejected flat material-tile interpretation.
+  ADR-006 restores the original fixed six-faced Cable item segment for metadata 0/1/2 without a new
+  MQO item model or asset. Matrix, RenderBlocks and Tessellator state are balanced on exceptional
+  exits; the accepted world renderer is unchanged.
+- **Evidence:** architecture/evidence reports for `WP-M2-ARCH-018` and `WP-M2-BO-019`, independent
+  focused 16/16 and full JDK 8 205/205 gates, reobf/shadow/assemble success.
+
+## WP-M2-QA-021 — Accept Cable continuity and original item presentation
+
+- **Accepted:** 2026-09-01
+- **Verified code baseline:** `fb30461`
+- **Outcome:** independent build/common/client smoke passed and the product owner accepted the final
+  in-game Cable item presentation after the flat candidate was rejected. The previously accepted
+  world Cable and communication matrix remains valid.
+- **Evidence:** `docs/reports/evidence/WP-M2-QA-021.md`; user returned `可以了` and authorized
+  merge/push.
+
+## M2 promoted Cable continuity package
+
+- **Accepted:** 2026-09-01
+- **Code baseline:** `fb30461`
+- **Outcome:** smooth Cable-to-Cable and Cable-to-device geometry, matching component bounds, working
+  communication/reconnect, save/rejoin/resource reload behavior and the original fixed item segment
+  are accepted. Packet 96/99, NBT, registrations, save compatibility and server authority are
+  unchanged.
+- **Evidence:** the Cable Architecture, Back Office, Engineering and QA packages above; 205/205 JDK 8
+  tests and product-owner runtime acceptance.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

@@ -2,10 +2,10 @@
 
 ## Verdict
 
-**BLOCKED ON USER RUNTIME.** The functional candidate `fb30461` passes the JDK 8 automated and
-focused renderer gates, and both common/server and client startup smoke checks are clean within
-their limits. The fixed Cable segment still requires user visual confirmation in every item context,
-F3+T, and the carried-forward world regression matrix.
+**ACCEPT.** The functional candidate `fb30461` passes the JDK 8 automated and focused renderer gates,
+both common/server and client startup smoke checks are clean within their limits, and the product
+owner accepted the final in-game Cable item presentation on 2026-09-01. The previously accepted
+world Cable, communication, save/rejoin and F3+T evidence remains valid.
 
 ## Candidate, integration, and environment
 
@@ -51,13 +51,18 @@ ba4a5972e6097cb8238c291de742a4e87f18ad3d66f35e8398c23a3ed9c00f86  Aegis-System-M
 - **PASS:** Fresh client log contains no Cable missing texture, GL stack, Tessellator, display-list,
   Tile, or registry failure. Kotlin multi-release ASM, Forge JSON, OpenAL, and absent sound files
   remain known environmental noise.
-- **NOT RUN:** Visual confirmation that metadata 0/1/2 render one small fixed six-faced Cable segment
-  with matching White/Gray/Black material in inventory, hotbar, first-person, third-person and dropped
-  contexts. No screenshot-based claim is made.
-- **NOT RUN:** F3+T followed by unrelated item rendering and direct GL/state-leak observation.
+- **PASS — product owner:** the final in-game item presentation was accepted after the rejected flat
+  material-tile candidate was replaced by the original fixed Cable segment. This is the release
+  decision for metadata 0/1/2 item contexts.
 - **CARRIED FORWARD (not re-run):** User-accepted world junction, endpoint, collision, communication,
   break/reconnect, save/rejoin and F3+T behavior from `83c1daa`/`WP-M2-QA-013`; candidate changes
   only the client item callback, but this QA did not re-prove those observations.
+
+## Final release decision
+
+The user returned `可以了` and explicitly authorized merge/push after the final candidate. Combined
+with the independent automated and startup evidence above, `WP-M2-QA-021` is complete and the Cable
+continuity/item-presentation package is accepted for `main`.
 
 ## Minimal user runtime matrix
 
@@ -71,4 +76,5 @@ ba4a5972e6097cb8238c291de742a4e87f18ad3d66f35e8398c23a3ed9c00f86  Aegis-System-M
 4. Review the post-test log for new missing-resource, GL/Tessellator/display-list, Tile/NBT or registry
    errors.
 
-No shared task-board document was changed by QA.
+No shared task-board document was changed by the QA Agent; the General Contractor recorded final
+acceptance after the product-owner decision.

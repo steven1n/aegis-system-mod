@@ -2,23 +2,6 @@
 
 ## Active product defects
 
-### KI-009 — Cable item presentation does not match the original small segment render
-
-- **Severity:** medium visual regression; blocks acceptance of the Cable continuity package
-- **State:** confirmed at `83c1daa`, and the flat-texture repair at `5f2cd3f` was also rejected by
-  user runtime QA; clarified architecture/evidence investigation active
-- **Reproduction:** inspect Cable metadata 0/1/2 in the accepted item contexts after the custom
-  world-only Cable render ID is registered. The user reports the icon result is incorrect while the
-  remainder of the Cable runtime matrix passes.
-- **Expected:** White, Gray and Black Cable use their matching material while presenting the earlier
-  small Cable-segment render inside the item square in inventory, hand and dropped form. The user is
-  asking to restore the evidence-backed original presentation, not to invent a new 3D item model.
-- **Affected scope:** item presentation only. World continuity, signal compatibility, endpoint joins,
-  collision, communication, reconnect, save/rejoin and F3+T passed the same user run.
-- **Owner/next action:** architecture/evidence are accepted in `WP-M2-ARCH-018`, `WP-M2-BO-019` and
-  ADR-006. The fixed segment is integrated at `fb30461`; `WP-M2-QA-021` is active for independent
-  JDK 8 and runtime acceptance. Do not modify texture assets or create a speculative item model.
-
 ### KI-001 — Historical ESSM entry has no current runtime path
 
 - **Severity:** deferred; becomes player-facing only if the historical UYQ-21 GUI is restored
@@ -116,6 +99,20 @@ spawned, registered, fired, or persisted end to end.
 - **Evidence:** JDK 8 final gate passed 193/193; client/integrated-server startup and handshakes passed;
   the user repeated the multi-SPY matrix and returned `PASS`. See
   `docs/reports/evidence/WP-M2-QA-004.md`.
+
+### KI-009 — Cable item presentation did not match the original small segment render
+
+- **Severity:** medium visual regression (resolved)
+- **State:** RESOLVED at `fb30461`; accepted by `WP-M2-QA-021`
+- **History:** the world-only renderer first exposed an incorrect generic item icon; the bounded
+  metadata override then showed the full material tile and was rejected by the user. Archive source,
+  original bytecode and Forge call-path evidence confirmed that the intended presentation was the
+  original fixed six-faced Cable segment.
+- **Repair:** ADR-006 authorizes the Cable-only original custom block-item path. White/Gray/Black use
+  their matching metadata texture on the fixed segment; no MQO item model or new asset was added.
+- **Evidence:** independent focused 16/16 and full JDK 8 205/205 gates passed, client startup produced
+  no new Cable render/resource failure, and the product owner accepted the final in-game result and
+  authorized merge/push. See `docs/reports/evidence/WP-M2-QA-021.md`.
 
 ## Migration and reconstruction risks
 

@@ -6,23 +6,18 @@
 
 ## Current state
 
-The user promoted Cable-to-Cable and Cable-to-device visual continuity plus end-to-end communication
-correctness ahead of the remaining M2 weapon-entry work. The evidence inventory and architecture
-investigation are complete. The user accepted ADR-005, authorizing the original
-`ICableConnectableTile.getCableExtendedLong` capability without changing Packet 96/99, NBT, registry
-names, save data, server authority, SignalKind or tick ordering. Engineering is integrated at
-`83c1daa`; the independent JDK 8 QA gate passed 204/204 tests. The user completed the in-world
-matrix: world geometry, mixed kinds, endpoint joins, collision, communication, reconnect,
-save/rejoin and F3+T passed, but the accepted 2D Cable item presentation failed. QA rejected the
-candidate on that single defect. The bounded flat-texture repair also passed its JDK 8 gate, but the
-user rejected its runtime result: the intended presentation is the original small rendered Cable
-segment inside the item square, not a full flat texture. `WP-M2-ARCH-018` and `WP-M2-BO-019` are now
-active to reconcile that clarification with ADR-005 before a replacement Engineering package.
+The promoted Cable package is accepted. World geometry, mixed kinds, endpoint joins, component
+collision, communication, reconnect, save/rejoin and F3+T passed the user matrix. After rejecting a
+flat material-tile candidate, the user accepted the original fixed six-faced Cable item segment at
+`fb30461`; independent Azul JDK 8 QA passed 205/205 tests and clean assembly. ADR-005 and ADR-006
+record the endpoint and Cable-only item-render contracts without changing Packet 96/99, NBT,
+registrations, server authority, SignalKind or tick ordering.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
-`WP-M2-AUDIT-001` and the promoted SPY-1D correction are complete. M2 weapon-entry implementation
-remains unadmitted pending bounded product and architecture decisions.
+`WP-M2-AUDIT-001`, the promoted SPY-1D correction and the promoted Cable package are complete. No
+implementation package is currently admitted. M2 weapon-entry work remains pending a bounded product
+choice and Architect contract; the next candidate must be promoted from `docs/tasks/BACKLOG.md`.
 
 ## Active dependency flow
 
@@ -39,7 +34,7 @@ WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-015 (COMPLETE) ───┘
 
-WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-021 (USER RUNTIME PENDING)
+WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-021 (COMPLETE — ACCEPT)
                            │
 WP-M2-BO-019 (COMPLETE) ───┘
 ```
@@ -1419,7 +1414,7 @@ and QA handoff; do not merge or push.
 
 ## WP-M2-QA-021 — Accept original Cable item-segment renderer
 
-- **Status:** USER RUNTIME PENDING
+- **Status:** COMPLETE — ACCEPT
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** Cable item renderer and world regression
 - **Dependencies:** integrated `WP-M2-ENG-020`
@@ -1465,6 +1460,8 @@ unresolved risks and release verdict.
 - Dedicated/common-side smoke found no LWJGL/client-renderer linkage failure. Client smoke completed
   Aegis initialization and four-Mod loading with no new Cable missing-texture, GL-stack, Tessellator,
   display-list, Tile or registry error.
-- QA did not claim visual acceptance. The remaining gate is the short user matrix for metadata 0/1/2
-  in item contexts, F3+T/unrelated-item state isolation and a minimal accepted-world spot check.
+- The product owner accepted the final in-game Cable item presentation and authorized merge/push.
+  Earlier accepted world junction, endpoint, collision, communication, reconnect, save/rejoin and
+  F3+T evidence remains applicable because this candidate changed only the client item callback.
+- **Final verdict:** `ACCEPT` at `fb30461`.
 - Evidence: `docs/reports/evidence/WP-M2-QA-021.md`.

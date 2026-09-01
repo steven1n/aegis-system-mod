@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## M2 original Cable item-segment candidate — AUTOMATED PASS, RUNTIME PENDING
+## M2 Cable continuity and original item segment — PASS
 
 - **Date:** 2026-09-01
 - **Verified candidate:** `fb30461`
@@ -18,9 +18,10 @@
 - **Independent QA:** focused 16/16 and full 205/205 tests passed; dedicated/common and client startup
   smoke found no new Cable render/resource/registry failure. Detailed evidence is in
   `docs/reports/evidence/WP-M2-QA-021.md`.
-- **Release recommendation:** `USER RUNTIME PENDING`. Runtime must still confirm White/Gray/Black in
-  inventory/hotbar, hand and dropped form, F3+T and unrelated-item GL isolation. Do not push as
-  accepted yet.
+- **Runtime acceptance:** the product owner accepted the final in-game fixed Cable-segment item
+  presentation and authorized merge/push. Previously accepted world continuity, collision,
+  communication, reconnect, save/rejoin and F3+T evidence remains valid.
+- **Release recommendation:** `ACCEPT`.
 
 ## M2 Cable flat-item repair — AUTOMATED PASS, RUNTIME REJECTED
 
