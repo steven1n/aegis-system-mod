@@ -40,6 +40,10 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 ## M2 — Player-triggered correctness defects (`CURRENT`)
 
+- Restore the original creative-tab catalog before filling the remaining device/item business
+  runtimes. Admission is evidence-first: original clean decompilation, bytecode and researched
+  documentation define names, variants and behavior; current rewrite code may only preserve
+  compatibility or add bounded safety.
 - Remove or implement selectable weapon types whose runtime entity does not exist, beginning with
   ESSM.
 - Audit every selectable missile/weapon list against registered runtime implementations.
@@ -56,6 +60,12 @@ Promoted correction accepted on 2026-09-01: topology-derived Cable-to-Cable/devi
 component collision/selection, real endpoint communication, reconnect/save/rejoin behavior and the
 original fixed Cable item segment passed at `fb30461` with 205/205 JDK 8 tests and product-owner
 runtime acceptance. Packet 96/99, NBT, registry, server-authority and signal contracts remain intact.
+
+Priority decision on 2026-09-01: complete the original creative inventory catalog and staged
+registration plan before resuming weapon-runtime gap filling. This does not authorize invented
+registry names, detached render shells, fake business behavior or new item models. Whether an
+original device may be placeable before its business runtime is restored is gated by the active
+catalog/architecture packages and explicit product acceptance.
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 

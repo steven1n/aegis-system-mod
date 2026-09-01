@@ -8,6 +8,7 @@ only as historical scope records and are not open candidates.
 
 | Candidate ID | Outcome | Dependency / architecture gate |
 |---|---|---|
+| BL-P1-CREATIVE-CATALOG | Restore every evidence-confirmed original item/device to the ASM creative inventory in bounded batches before filling remaining business runtimes | Requires complete original/current catalog, exact registration/save compatibility, and user/Architect ruling for placeable-but-not-yet-functional devices; no invented shells |
 | BL-P1-ESSM | Resolve the historical ESSM entry before restoring any current player-selectable path, by implementing it or explicitly accepting unsupported behavior | Requires audit evidence and user product decision |
 | BL-P1-SELECT | Reconcile current player-reachable weapon modes separately from historical UYQ-21 selectable lists and registered runtime support | Requires audit table; protocol changes escalate |
 | BL-P1-TCTM | Resolve the historical TcTM entry before restoring a current player-selectable path, by providing a launch/entity path or explicitly accepting unsupported behavior | Requires audit evidence; launch semantics and persistence/network contract require Architect review |

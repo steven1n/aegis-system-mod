@@ -15,9 +15,11 @@ registrations, server authority, SignalKind or tick ordering.
 
 M1 is accepted. Its architecture, implementation, repair, and runtime-QA packages are recorded in
 `docs/tasks/COMPLETED.md`; detailed QA evidence is in `docs/reports/evidence/WP-M1-QA-003.md`.
-`WP-M2-AUDIT-001`, the promoted SPY-1D correction and the promoted Cable package are complete. No
-implementation package is currently admitted. M2 weapon-entry work remains pending a bounded product
-choice and Architect contract; the next candidate must be promoted from `docs/tasks/BACKLOG.md`.
+`WP-M2-AUDIT-001`, the promoted SPY-1D correction and the promoted Cable package are complete. The
+user has now prioritized restoring the evidence-confirmed original creative inventory before filling
+remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` are active as read-only catalog and
+architecture packages. Engineering/QA remain blocked until the catalog, registration/save boundary
+and policy for temporarily non-functional devices are accepted.
 
 ## Active dependency flow
 
@@ -37,6 +39,10 @@ WP-M2-BO-015 (COMPLETE) ───┘
 WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-021 (COMPLETE — ACCEPT)
                            │
 WP-M2-BO-019 (COMPLETE) ───┘
+
+WP-M2-BO-022 (ACTIVE) ─→ WP-M2-ARCH-023 (ACTIVE investigation; final ruling depends on catalog)
+                                      └─→ staged Creative-catalog Engineering packages (BLOCKED)
+                                           └─→ staged QA packages (BLOCKED)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1465,3 +1471,92 @@ unresolved risks and release verdict.
   F3+T evidence remains applicable because this candidate changed only the client item callback.
 - **Final verdict:** `ACCEPT` at `fb30461`.
 - Evidence: `docs/reports/evidence/WP-M2-QA-021.md`.
+
+## WP-M2-BO-022 — Inventory original creative-tab catalog
+
+- **Status:** ACTIVE
+- **Owner role:** Back Office / Research Auditor
+- **Subsystem:** Original Block/Item creative inventory and current migration coverage
+- **Dependencies:** user priority decision; archive registration/source/bytecode evidence
+- **Parallel group:** creative-catalog investigation
+
+### OBJECTIVE
+
+Build a complete, count-checked original item/device catalog and compare every entry with current
+registration, visibility, placement, Tile/entity/renderer/resources and business-runtime coverage.
+
+### READ FIRST
+
+Current repository instructions, architecture/roadmap/task/status documents, registry/creative-tab
+code and tests; archive instructions, original registration and every Block/Item constructor; original
+bytecode for uncertain registration or creative-tab control flow.
+
+### SCOPE
+
+Read-only two-repository inventory and one report under `docs/reports/evidence/`.
+
+### DO NOT CHANGE
+
+Production/tests/resources/registrations/shared decisions, archive decompiled evidence or user-owned
+resource changes. Do not infer implementation from an asset or class name.
+
+### ACCEPTANCE CRITERIA
+
+Every original entry has exact evidence, metadata/registration identity when confirmed, current
+coverage classification, resource/item/world presentation status, business dependencies and a
+safe-direct-versus-bundled restoration classification. Counts must match actual names/files.
+
+### VERIFY
+
+Source searches, independent bytecode checks for suspicious paths, count reconciliation and
+report-only `git diff --check`.
+
+### REPORT
+
+Return catalog totals, classifications, safe batches, bundled-runtime requirements, uncertainties,
+worktree/branch/commit and Architect questions; no merge or push.
+
+## WP-M2-ARCH-023 — Rule staged creative-catalog restoration
+
+- **Status:** ACTIVE
+- **Owner role:** CTO / Chief Architect
+- **Subsystem:** Creative inventory, Forge registration/save compatibility and staged migration
+- **Dependencies:** user priority decision; final ruling depends on `WP-M2-BO-022`
+- **Parallel group:** creative-catalog investigation
+
+### OBJECTIVE
+
+Define the evidence-backed staged contract for restoring the original creative catalog and resolve
+the boundary between the user's new “catalog first, business later” direction and the existing ban on
+detached runtime/render shells.
+
+### READ FIRST
+
+Architecture, lifecycle/rendering/GUI/network specifications, ADR-001..006, current registrations and
+tests, archive registration/runtime evidence, and the completed `WP-M2-BO-022` catalog.
+
+### SCOPE
+
+Read-only architecture investigation and one report under `docs/reports/architecture/`; define
+batches, compatibility gates, exact later Engineering ownership and QA matrices.
+
+### DO NOT CHANGE
+
+Production/tests/resources/registrations, accepted ADRs or shared task state; do not invent names,
+metadata, Tiles, functions, renderers or item models.
+
+### ACCEPTANCE CRITERIA
+
+Rule which current registered entries can become visible directly, which original devices may be
+restored as placeable before business completion, and which require a complete vertical slice;
+preserve registry/save compatibility; identify every public API/Packet/NBT/lifecycle/user decision;
+split later implementation into bounded, non-overlapping packages with JDK 8 acceptance matrices.
+
+### VERIFY
+
+Current/archive source and bytecode evidence, completed catalog cross-check and report-only diff.
+
+### REPORT
+
+Return staged recommendation, exact gates, unresolved product decisions, later Engineering/QA
+contracts and worktree/branch/commit; no merge or push.
