@@ -39,7 +39,7 @@ WP-M2-ARCH-014 (COMPLETE) ─┬─→ WP-M2-ENG-016 (COMPLETE) ─→ WP-M2-QA-
                            │
 WP-M2-BO-015 (COMPLETE) ───┘
 
-WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-021 (ACTIVE)
+WP-M2-ARCH-018 (COMPLETE) ─┬─→ WP-M2-ENG-020 (COMPLETE) ─→ WP-M2-QA-021 (USER RUNTIME PENDING)
                            │
 WP-M2-BO-019 (COMPLETE) ───┘
 ```
@@ -1419,7 +1419,7 @@ and QA handoff; do not merge or push.
 
 ## WP-M2-QA-021 — Accept original Cable item-segment renderer
 
-- **Status:** ACTIVE
+- **Status:** USER RUNTIME PENDING
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** Cable item renderer and world regression
 - **Dependencies:** integrated `WP-M2-ENG-020`
@@ -1457,3 +1457,14 @@ JDK 8 `clean test assemble`, dedicated-server/client logs and the bounded user r
 
 Return PASS/FAIL matrix, tested commit/environment, commands/log evidence, failure attribution,
 unresolved risks and release verdict.
+
+### QA STATUS
+
+- Independent focused tests passed 16/16; full Azul JDK 8 gate passed 205/205 with reobf, shadow and
+  assembly.
+- Dedicated/common-side smoke found no LWJGL/client-renderer linkage failure. Client smoke completed
+  Aegis initialization and four-Mod loading with no new Cable missing-texture, GL-stack, Tessellator,
+  display-list, Tile or registry error.
+- QA did not claim visual acceptance. The remaining gate is the short user matrix for metadata 0/1/2
+  in item contexts, F3+T/unrelated-item state isolation and a minimal accepted-world spot check.
+- Evidence: `docs/reports/evidence/WP-M2-QA-021.md`.

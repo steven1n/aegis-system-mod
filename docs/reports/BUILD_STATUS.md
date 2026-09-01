@@ -15,7 +15,10 @@
 - **Implementation scope:** the Cable custom block handler now restores the original fixed six-faced
   item segment and metadata material; the rejected flat icon override/test are removed. World Cable
   geometry, collision, topology and communication code are unchanged.
-- **Release recommendation:** `PENDING WP-M2-QA-021`. Runtime must still confirm White/Gray/Black in
+- **Independent QA:** focused 16/16 and full 205/205 tests passed; dedicated/common and client startup
+  smoke found no new Cable render/resource/registry failure. Detailed evidence is in
+  `docs/reports/evidence/WP-M2-QA-021.md`.
+- **Release recommendation:** `USER RUNTIME PENDING`. Runtime must still confirm White/Gray/Black in
   inventory/hotbar, hand and dropped form, F3+T and unrelated-item GL isolation. Do not push as
   accepted yet.
 
