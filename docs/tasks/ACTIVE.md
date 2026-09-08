@@ -19,7 +19,9 @@ M1 is accepted. Its architecture, implementation, repair, and runtime-QA package
 user has now prioritized restoring the evidence-confirmed original creative inventory before filling
 remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` completed the catalog and staged
 contract. The user accepted ADR-007. `WP-M2-ENG-025` is integrated at `771e437`; independent
-`WP-M2-QA-026` automated and startup gates passed and now await the product owner's in-game matrix.
+`WP-M2-QA-026` automated and startup gates passed; the product owner returned PASS on 2026-09-08.
+All roles now use `gpt-6-astra` / `low`; future production work follows the source-transplant rule
+in `AGENTS.md` and the work-package template.
 
 ## Active dependency flow
 
@@ -43,7 +45,7 @@ WP-M2-BO-019 (COMPLETE) ───┘
 WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                       └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 ACCEPTED)
                                            └─→ WP-M2-ENG-025 (COMPLETE)
-                                                └─→ WP-M2-QA-026 (ACTIVE — PENDING MANUAL)
+                                                └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1691,7 +1693,7 @@ manifest mapping, architecture deviations, risks and QA handoff; no merge or pus
 
 ## WP-M2-QA-026 — Accept Tier B1 original catalog Items
 
-- **Status:** ACTIVE — PENDING MANUAL
+- **Status:** COMPLETE — ACCEPT
 - **Owner role:** QA / Verification Engineer
 - **Subsystem:** Creative Item registration, presentation and inert behavior
 - **Dependencies:** integrated `WP-M2-ENG-025`
@@ -1736,6 +1738,6 @@ and release verdict; no production change, merge or push.
 - Dedicated/common-side discovery reached four Mods without client-only linkage failure. Client
   smoke completed Aegis initialization, protocol-version-2 handshake and world entry without a new
   candidate-specific registry, texture, renderer, Tile/NBT or GL failure.
-- Creative-tab visibility/order, flat icons in every item context, inert-use behavior and F3+T remain
-  product-owner runtime checks. **Current verdict:** `PENDING MANUAL`.
+- The product owner returned PASS on 2026-09-08 for the requested creative-tab, item presentation,
+  inert-use, exclusion/regression and F3+T matrix. **Current verdict:** `ACCEPT`.
 - Evidence: `docs/reports/evidence/WP-M2-QA-026.md`.

@@ -185,5 +185,14 @@
 - **Evidence:** the Cable Architecture, Back Office, Engineering and QA packages above; 205/205 JDK 8
   tests and product-owner runtime acceptance.
 
+## WP-M2-ENG-025 / WP-M2-QA-026 — Tier B1 original catalog Items
+
+- **Accepted:** 2026-09-08
+- **Code baseline:** `771e437`
+- **Outcome:** eleven original missile/canister Items restored with original flat icons, stack size
+  one and inert behavior under ADR-007. Product owner returned PASS for the requested runtime matrix.
+- **Evidence:** independent focused 10/10 and full JDK 8 208/208 gates, startup smoke and
+  `docs/reports/evidence/WP-M2-QA-026.md`. ESSM/SRBOC remain excluded.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

@@ -2,10 +2,15 @@
 
 ## Verdict
 
-**PENDING MANUAL.** The integrated Tier B1 implementation passes the focused registry/catalog
+**ACCEPT (2026-09-08).** The product owner returned PASS for the requested manual matrix.
+The following automated-run details retain their original execution scope; the later user result
+closes the manual checks, without claiming additional instrumentation or a full dedicated-server run.
+
+The integrated Tier B1 implementation passes the focused registry/catalog
 tests and the complete JDK 8 build gate. Dedicated/common and integrated-client startup reached the
 expected Forge/Mod states without candidate registry or client-linkage failures. Creative-tab
-visibility, item-context rendering, inert-use behavior, and F3+T remain manual checks.
+visibility, item-context rendering, inert-use behavior, exclusions/regressions and F3+T were
+subsequently accepted through the user-performed matrix.
 
 ## Candidate and environment
 

@@ -51,13 +51,10 @@ planning, implementation, and QA phases and report that no independent review oc
 
 ## Model and effort budget
 
-Use the lowest capable tier available; model names are preferences, not repository requirements.
-
-- Back office: Luna or equivalent, low/medium effort.
-- Ordinary bounded Kotlin/Forge implementation: Terra or equivalent, medium effort.
-- Complex cross-file debugging: Terra high.
-- Architecture, integration strategy, ambiguous original behavior: Sol high.
-- Max effort: only after repeated failure or for exceptional architecture disputes.
+- User decision (2026-09-08): every role uses GPT-6 Astra (`gpt-6-astra`) with the
+  lowest supported reasoning effort (`low`), including CEO, CTO, Engineering, QA and Back Office.
+- Dispatches must explicitly set this model and effort. Do not automatically increase effort or
+  substitute another model; report an unavailable configuration to the user.
 - Multi-agent execution: only for genuinely independent work packages.
 
 ## Delegation and worktrees
@@ -109,9 +106,12 @@ The Chief Architect records an accepted change as an ADR before implementation p
 - Restored or newly migrated features must start from the clean decompiled sources in
   `ASM-Recovere/decompile_clean/` and the focused specifications, ADRs, and evidence reports produced
   by a deliberate read-through. A work package must name those exact inputs before implementation.
-- The original behavior established by that evidence is the implementation baseline. Current rewrite
-  code may add compatible safety, correctness, performance, maintainability, and test improvements as
-  a supplement, but it must not silently replace or reinterpret the evidenced behavior.
+- User decision (2026-09-08): all future production code must be transplanted from clean decompiled
+  original source and its carefully studied documentation. Record an exact source class/method and
+  evidence-document mapping for every restored behavior in the work-package report.
+- Limit new glue to necessary Kotlin/Forge/current-architecture compatibility adaptations, documenting
+  each adaptation and preserving accepted ADRs and verified fixes. Do not add speculative features,
+  optional enhancements or independent rewrites. Existing code is not authority for missing evidence.
 - Decompiled source is evidence, not infallible truth. Verify suspicious control flow, Kotlin
   synthetic/default-argument behavior, failed methods, and compatibility-sensitive semantics with
   original bytecode or an independent decompiler, and label conclusions `CONFIRMED`, `INFERENCE`, or

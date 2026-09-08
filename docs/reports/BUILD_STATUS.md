@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## M2 Tier B1 original catalog Items — AUTOMATED PASS, PENDING MANUAL
+## M2 Tier B1 original catalog Items — PASS
 
 - **Date:** 2026-09-01
 - **Verified candidate:** `771e437`
@@ -21,8 +21,9 @@
   reached four-Mod loading, protocol-version-2 handshake and world entry without a new candidate
   registry, texture, renderer, Tile/NBT, GL or client-linkage failure. Evidence is in
   `docs/reports/evidence/WP-M2-QA-026.md`.
-- **Next gate:** product-owner runtime verification of creative visibility/order, original flat item
-  presentation, inert use and F3+T. Do not treat the package as release-accepted until it passes.
+- **Runtime acceptance:** product owner returned PASS on 2026-09-08 for the requested creative
+  visibility/order, original flat presentation, inert use, exclusions/regressions and F3+T matrix.
+- **Release recommendation:** `ACCEPT`.
 
 ## M2 Cable continuity and original item segment — PASS
 
