@@ -55,7 +55,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                       └─→ WP-M2-BO-027 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-ARCH-028 (COMPLETE — USER OPTION 1)
                                                          ├─→ WP-M2-ARCH-029 (COMPLETE — ACCEPT)
-                                                         ├─→ WP-M2-ARCH-030 (READY)
+                                                         ├─→ WP-M2-ARCH-030 (ACTIVE)
                                                          ├─→ WP-M2-BO-028 (ACTIVE; independent evidence)
                                                          └─→ ClearBoard Engineering after ARCH-030; BO-028 is a supporting cross-check
 ```
@@ -1967,12 +1967,14 @@ Engineering/QA criteria, commit/worktree, and explicit no-code/no-resource/no-pu
 
 ## WP-M2-ARCH-030 — Formalize ClearBoard one-shot update contract clarification
 
-- **Status:** READY
+- **Status:** ACTIVE — dispatched 2026-09-23 to the existing CTO task
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** ClearBoard scheduled Block update and Tier B2 lifecycle contract
 - **Dependencies:** accepted ADR-007; completed WP-M2-ARCH-023 and WP-M2-ARCH-028 (USER option 1)
 - **Parallel group:** independent contract clarification from WP-M2-ARCH-029; sequentially dispatched to the same CTO task
 - **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+- **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-arch-030`, branch
+  `codex/wp-m2-arch-030`
 
 ### OBJECTIVE
 
