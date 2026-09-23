@@ -47,6 +47,8 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                            └─→ WP-M2-ENG-025 (COMPLETE)
                                                 └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
                                                       └─→ WP-M2-BO-027 (ACTIVE)
+                                                         └─┬→ WP-M2-ARCH-028 (ACTIVE)
+                                                           └→ ClearBoard Engineering after both rulings
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1742,6 +1744,68 @@ and release verdict; no production change, merge or push.
 - The product owner returned PASS on 2026-09-08 for the requested creative-tab, item presentation,
   inert-use, exclusion/regression and F3+T matrix. **Current verdict:** `ACCEPT`.
 - Evidence: `docs/reports/evidence/WP-M2-QA-026.md`.
+
+## WP-M2-ARCH-028 — Rule ClearBoard's original one-shot block update
+
+- **Status:** ACTIVE
+- **Owner role:** CTO / Chief Architect
+- **Subsystem:** ClearBoard placement lifecycle, scheduled world update, and ADR-007 Tier B2 tick boundary
+- **Dependencies:** accepted ADR-007; `WP-M2-ARCH-023`; source/bytecode inputs listed below
+- **Parallel group:** ClearBoard evidence review; disjoint report ownership from `WP-M2-BO-027`
+- **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+
+### OBJECTIVE
+
+Determine whether original `BlockClearBoard.func_149689_a`'s metadata update followed by a scheduled
+Block update is behavior required for faithful placement, a harmless inherited no-op, or a conflict
+with ADR-007's Tier B2 ban on ticking. Rule the exact compatible porting behavior and whether user
+acceptance or an ADR amendment is required before implementation.
+
+### READ FIRST
+
+- Current `AGENTS.md`, `ARCHITECTURE.md`, `docs/specifications/forge-lifecycle.md`,
+  `docs/specifications/rendering.md`, `docs/tasks/ACTIVE.md` and ADR-003/ADR-007.
+- `docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`.
+- Archive `decompile_clean/asm/machineI/cicClearBoard/BlockClearBoard.kt`,
+  `reading_material/machineI__cicClearBoard/BlockClearBoard.md`, original `ASM.jar` bytecode for
+  `BlockClearBoard` and relevant vanilla/Forge `Block`/`World` methods.
+- Any `WP-M2-BO-027` findings already available; independently confirm all compatibility-sensitive
+  claims with bytecode.
+
+### SCOPE
+
+Read-only architecture and bytecode analysis. Write only
+`docs/reports/architecture/WP-M2-ARCH-028-clearboard-one-shot-update-ruling.md`. Identify the exact
+scheduled method, receiver, delay/priority, side behavior, inherited or overridden tick target, and
+observable effects. Compare this against the accepted “no ticking service” constraint; distinguish a
+one-shot vanilla Block update from Tile ticking, recurring work, and global tick registration.
+
+### DO NOT CHANGE
+
+Production/tests/resources, ADR-007, other accepted ADRs, shared task documents, or user-owned files.
+Do not authorize omitting or adding behavior beyond the evidence. If the correct port changes the
+accepted ADR boundary, stop at a concrete user decision; do not amend ADR-007.
+
+### ACCEPTANCE CRITERIA
+
+1. Original `BlockClearBoard` bytecode confirms the exact scheduling call and metadata ordering.
+2. Current Forge/vanilla target method semantics are verified, including whether a ClearBoard
+   `updateTick` override exists and whether the scheduled call has any side effect.
+3. The report rules faithful current-Kotlin behavior within ADR-007 or identifies the precise
+   conflict and required user/ADR decision.
+4. Engineering and QA receive exact bounded tests/runtime checks for the ruled behavior.
+
+### VERIFY
+
+Use `javap -p -c`/bootstrap inspection on the original JAR and current Forge/vanilla class evidence;
+cross-check against ADR-007 and `WP-M2-ARCH-023`; `git diff --check`; verify only the named ruling
+report changed.
+
+### REPORT
+
+Return conclusion, CONFIRMED/INFERENCE/UNCERTAIN evidence, bytecode/method references, accepted-ADR
+compatibility ruling, whether user decision is needed, precise Engineering/QA criteria, report
+commit/worktree, and explicit no-code/no-resource/no-push statement.
 
 ## WP-M2-BO-027 — Map Tier B2 ClearBoard to original source and reading notes
 
