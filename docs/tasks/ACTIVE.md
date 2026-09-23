@@ -27,7 +27,9 @@ reviewed and accepted for Engineering; its bounded contract is recorded in
 `docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`. The remaining
 contract wording clarification (`WP-M2-ARCH-030`) and independent inherited-API evidence audit
 (`WP-M2-BO-028`) are the current gates. ClearBoard production implementation and its build/QA have
-not started.
+not started. The bounded implementation package `WP-M2-ENG-031` is prepared as BLOCKED until the
+ARCH-030 contract is accepted and the CTO records a disposition for BO-028's Forge artifact provenance
+uncertainty.
 
 ## Active dependency flow
 
@@ -57,7 +59,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          ├─→ WP-M2-ARCH-029 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-ARCH-030 (ACTIVE)
                                                          ├─→ WP-M2-BO-028 (ACTIVE; independent evidence)
-                                                         └─→ ClearBoard Engineering after ARCH-030; BO-028 is a supporting cross-check
+                                                         └─→ WP-M2-ENG-031 (BLOCKED pending ARCH-030 acceptance and BO-028 provenance disposition)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2090,3 +2092,127 @@ mapping and relevant current base classes; run git diff --check and verify only 
 Return evidence table, class/method descriptors and mappings, confidence labels, commands/results,
 branch/worktree/commit, how the Architect can consume it, and explicit no-code/no-resource/no-ADR/no-push
 confirmation.
+
+## WP-M2-ENG-031 — Restore ClearBoard Tier B2 from original source
+
+- **Status:** BLOCKED — awaiting `WP-M2-ARCH-030` acceptance and CTO disposition of the Forge artifact
+  provenance uncertainty in `WP-M2-BO-028`.
+- **Owner role:** Engineering Lead / Implementation Agent
+- **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+- **Subsystem:** ClearBoard canonical Block/Tile registration, original world model, and fixed-light group rendering
+- **Dependencies:** accepted `WP-M2-ARCH-029`; accepted/integrated `WP-M2-ARCH-030`; CTO go/no-go on
+  the `WP-M2-BO-028` artifact discrepancy.
+- **Parallel group:** none; one isolated implementation worktree, followed by independent QA.
+
+### OBJECTIVE
+
+Restore ClearBoard as the evidence-backed Tier B2 passive placeable device, faithfully transplanting
+the original Block, Tile, model, and renderer behavior while applying only the compatibility glue
+explicitly authorized by the accepted architecture contract. Preserve original placement identity,
+visual variants, physical Gray Cable presentation, world model, and 2D Block-item icon without adding
+weapon behavior, logical Cable ports, custom Tile ticking, Packet/NBT state, or unsupported lifecycle.
+
+### READ FIRST
+
+- Active repository: `AGENTS.md`, `ARCHITECTURE.md`, `docs/ROADMAP.md`, this `ACTIVE.md`,
+  `docs/reports/BUILD_STATUS.md`, and `docs/reports/KNOWN_ISSUES.md`.
+- `docs/tasks/WORK_PACKAGE_TEMPLATE.md`, `docs/specifications/forge-lifecycle.md`,
+  `docs/specifications/rendering.md`, `docs/decisions/ADR-007-staged-original-creative-catalog.md`,
+  and the nearest applicable `src/main/kotlin/mil/usn/asm/modelLoader/AGENTS.md`.
+- `docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`;
+  `docs/reports/evidence/WP-M2-BO-027-tier-b2-clearboard-source-map.md`;
+  `docs/reports/architecture/WP-M2-ARCH-028-clearboard-one-shot-update-ruling.md`;
+  `docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`;
+  the accepted `WP-M2-ARCH-030` result and CTO disposition of `WP-M2-BO-028` before changing code.
+- Archive `ASM-Recovere/AGENTS.md`;
+  `ASM-Recovere/decompile_clean/asm/machineI/cicClearBoard/{BlockClearBoard,TileClearBoard,ClearBoardModel,ClearBoardRenderer}.kt`;
+  matching `ASM-Recovere/reading_material/machineI__cicClearBoard/{BlockClearBoard,TileClearBoard,ClearBoardModel,ClearBoardRenderer}.md`;
+  `ASM-Recovere/decompile_clean/asm/ModAegisSystem.kt` registration methods and the exact original
+  assets named in the BO-027 report.
+- Existing `RegistryBlock.kt`, `ASMClientProxy.kt`, `CustomTileEntity.kt`,
+  `modelLoader/FixedLightPass.kt`, model/render helpers, and only the tests listed below.
+
+### SCOPE
+
+Production files allowed to change:
+
+- New `src/main/kotlin/mil/usn/asm/machineI/cicClearBoard/BlockClearBoard.kt`,
+  `TileClearBoard.kt`, `ClearBoardModel.kt`, and `ClearBoardRenderer.kt`.
+- `src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt`: ClearBoard manifest entry only.
+- `src/main/kotlin/mil/usn/asm/proxy/ASMClientProxy.kt`: ClearBoard renderer/model binding only.
+- `src/main/kotlin/mil/usn/asm/modelLoader/FixedLightPass.kt`: add only an internal packed-light
+  argument defaulting to `200`; preserve all existing UYK callers and behavior.
+
+Test files allowed to change:
+
+- New `src/test/kotlin/mil/usn/asm/machineI/cicClearBoard/ClearBoardCatalogTest.kt`.
+- ClearBoard-only assertions in `RegistryBlockTest.kt` and `ModelLoaderTest.kt`.
+- Add packed-light `160` coverage to `FixedLightPassTest.kt`; retain the existing `200` assertion.
+
+Treat every production method as a source transplant from its exact original class/method and studied
+document. In the report, map each transplanted behavior to its source and note any current Kotlin/Forge
+compatibility glue with a concrete necessity. The only pre-authorized new glue is `canUpdate() == false`
+for the current ticking `CustomTileEntity` base and the optional `FixedLightPass` packed-light parameter.
+
+### DO NOT CHANGE
+
+- Any file not explicitly listed in SCOPE; do not add a subsystem/local `AGENTS.md` as part of this
+  implementation.
+- User-owned dirty resources, unrelated catalog entries, other device renderers, or any test outside
+  the named files.
+- Block registry name `asm:Clearboard`, Tile ID `TileClearBoard`, original item icon, original model or
+  texture assets, metadata encoding, Packet IDs/sides/payloads, NBT, public APIs, save identity,
+  lifecycle ownership, thread/side authority, or ADR-007.
+- Custom Tile ticking, `updateTick`, recurring/global tick services, logical Cable ports/topology,
+  activation side effects, GUI, weapon behavior, entities, or custom persistence.
+- A 3D MQO item renderer or any item-icon replacement. Do not implement a detached/placeholder
+  renderer shell; this package restores the actual placeable Block/Tile runtime and its world renderer.
+- Any substitute, speculative enhancement, or behavior not supported by the named original sources,
+  studied documents, and accepted contracts. Stop and escalate if those sources do not settle a detail.
+
+### ACCEPTANCE CRITERIA
+
+1. Exact source/document mapping is reported for placement, activation, Tile lifecycle/render bounds,
+   model variants/groups/lighting, renderer, registration, and physical Cable declaration. New glue is
+   separately identified and justified; uncertain semantics are not invented.
+2. Register only canonical `asm:Clearboard` / `TileClearBoard` in the existing lifecycle; use the
+   original `cic_clearboard` Block icon and three original `cic_clearboard_0{1,2,3}.mqo` world models
+   with `uyq_21_on.png`. No model or texture resource is altered.
+3. Preserve valid metadata `0..11` (four facing values and three variants), original facing formula
+   and model selection `metadata >> 2`; do not add a fallback for malformed metadata `12..15`.
+4. Preserve original activation results: empty hand `true`, Cable ItemBlock `false`, other held item
+   `true`; no launch, mutation, GUI, or entity creation.
+5. Block collision and selection remain the unit cube; the larger Tile render AABB is used only for
+   renderer culling. Break/drop remains one Block Item with damage `0`; creative/item view remains the
+   original 2D texture icon.
+6. Expose physical Cable `Gray` compatibility only. No `CableDevice`, logical port, Packet 96
+   topology membership, or synthetic communication is added.
+7. Tile does not tick (`canUpdate() == false`) and adds no custom NBT. Placement preserves exactly one
+   original scheduled Block update after metadata, inherited delay `10`, default server priority `0`,
+   no custom callback or recurrence; client scheduling remains the inherited no-op and vanilla queue/
+   `TileTicks` behavior remains accepted.
+8. World rendering uses original group order: `obj1` normally, `obj3` at packed light `160` with the
+   documented zero-emission compatibility inference, then `obj2` at light `200` with emission `0.8`;
+   restore GL/lightmap state on success and exceptions. No rendering changes leak into UYK behavior.
+9. Focused tests cover identity, placement/activation, three model groups/assets, unit bounds/drop,
+   no Tile ticking/custom NBT/logical Cable registration, and packed-light splits `160` and `200`.
+10. No unrelated file is changed; JDK 8 verification passes; provide the source-to-code map and QA
+    handoff. Do not claim manual runtime QA that was not performed.
+
+### VERIFY
+
+- Confirm `java -version` is JDK 8, then run focused ClearBoard/model tests and
+  `./gradlew clean test assemble --no-daemon` from the isolated worktree.
+- Run `git diff --check`; review every changed path against SCOPE and inspect the generated test
+  totals/artifact identity. Kotlin 1.7.0 failure under JDK 25 is not a code diagnosis; rerun only with
+  the documented JDK 8.
+- QA separately runs its independent JDK 8 gate and manual Forge runtime matrix, including multi-instance
+  orientation, all metadata variants, item views, activation, collision/drop, save/rejoin, Cable visual/
+  logical separation, low-light rendering, GL isolation, and F3+T.
+
+### REPORT
+
+Return implementation summary; exact files changed; source-class/method and studied-document mapping;
+each compatibility adaptation and reason; commands, exit codes, test totals and artifact identity;
+acceptance self-check; architecture deviations/questions; unresolved issues; commit/worktree; and QA
+handoff notes. Do not merge or push. Do not stage or commit any user-owned resource change.
