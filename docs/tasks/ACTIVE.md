@@ -2009,3 +2009,70 @@ named architecture contract changed.
 
 Return the exact clarification, source-to-contract trace, ADR compatibility, verification results,
 worktree/commit, and explicit no-code/no-resource/no-push confirmation.
+
+## WP-M2-BO-028 — Inventory ClearBoard inherited Block/Tile API evidence
+
+- **Status:** READY
+- **Owner role:** Back Office / Reverse-Engineering Evidence Auditor
+- **Subsystem:** Version-matched Forge/Minecraft 1.7.10 BlockContainer, Block, ItemBlock, and TileEntity inheritance
+- **Dependencies:** none; evidence-only support input for WP-M2-ARCH-029, not a contract/implementation authority
+- **Parallel group:** independent read-only method inventory; separate report ownership from WP-M2-ARCH-029
+- **Model / reasoning:** gpt-6-luna / max (user decision 2026-09-23)
+
+### OBJECTIVE
+
+Produce a version-matched method/evidence inventory for the inherited behaviors that ClearBoard's source
+does not override, so the Architect can distinguish original Block/Tile behavior from current Forge
+compatibility behavior without inferring semantics from class names or render bounds.
+
+### READ FIRST
+
+- Active repo AGENTS.md, ARCHITECTURE.md, docs/tasks/ACTIVE.md, ADR-003 and ADR-007.
+- docs/reports/evidence/WP-M2-BO-027-tier-b2-clearboard-source-map.md.
+- docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md and
+  docs/reports/architecture/WP-M2-ARCH-028-clearboard-one-shot-update-ruling.md.
+- Archive AGENTS.md, ClearBoard Block/Tile sources and matching reading notes, original ASM.jar.
+- Version-matched Forge/Minecraft 1.7.10 class evidence and SRG↔MCP mappings; current rewrite Block and
+  Tile base classes plus relevant tests.
+
+### SCOPE
+
+Read-only evidence inventory. Write only
+docs/reports/evidence/WP-M2-BO-028-clearboard-inherited-api-evidence.md. Inventory exact descriptors,
+mapped names, override/delegation behavior, and evidence for:
+
+1. Block/BlockContainer collision and selection bounds, opacity/render defaults, drop behavior, and
+   ItemBlock placement/metadata propagation relevant to ClearBoard.
+2. TileEntity save/load and update lifecycle, distinguishing original CustomTileEntity behavior from
+   the current rewrite base class.
+3. Which methods ClearBoard itself overrides versus inherits.
+
+Use bytecode or version-matched sources, not recollection. Separate CONFIRMED, INFERENCE, and UNCERTAIN;
+report gaps without making architecture decisions. The report is a supporting input for WP-M2-ARCH-029,
+whose owner retains all contract rulings.
+
+### DO NOT CHANGE
+
+Production/tests/resources, ADRs/specifications, shared task documents, original archive files, or
+user-owned files. Do not resolve the no-tick decision, choose substitute behavior, infer custom collision
+from render bounds, or modify the Architect's report.
+
+### ACCEPTANCE CRITERIA
+
+1. Every inherited behavior names the exact version-matched class/method and original/current evidence.
+2. Collision, selection, drops, ItemBlock metadata, and Tile lifecycle are separately evidenced; no
+   render AABB is treated as collision geometry.
+3. Original ClearBoard overrides and inherited methods are distinguished.
+4. Unavailable or contradictory evidence remains explicitly UNCERTAIN.
+5. Only the named report changes; no architecture choice or production implementation is made.
+
+### VERIFY
+
+Use javap -p -c or equivalent on the original and version-matched Forge/Minecraft jars; cross-check SRG
+mapping and relevant current base classes; run git diff --check and verify only the named report changed.
+
+### REPORT
+
+Return evidence table, class/method descriptors and mappings, confidence labels, commands/results,
+branch/worktree/commit, how the Architect can consume it, and explicit no-code/no-resource/no-ADR/no-push
+confirmation.
