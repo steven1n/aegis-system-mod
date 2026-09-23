@@ -46,7 +46,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                       └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 ACCEPTED)
                                            └─→ WP-M2-ENG-025 (COMPLETE)
                                                 └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
-                                                      └─→ WP-M2-BO-027 (READY)
+                                                      └─→ WP-M2-BO-027 (ACTIVE)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1745,7 +1745,7 @@ and release verdict; no production change, merge or push.
 
 ## WP-M2-BO-027 — Map Tier B2 ClearBoard to original source and reading notes
 
-- **Status:** READY
+- **Status:** ACTIVE
 - **Owner role:** Back Office / Reverse-Engineering Evidence Auditor
 - **Subsystem:** ClearBoard catalog Block/Tile placement, visual variants, model, renderer, and physical Cable presentation
 - **Dependencies:** accepted ADR-007; completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
