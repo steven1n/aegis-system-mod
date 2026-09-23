@@ -47,9 +47,9 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                            └─→ WP-M2-ENG-025 (COMPLETE)
                                                 └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
                                                       └─→ WP-M2-BO-027 (COMPLETE — ACCEPT)
-                                                         ├─→ WP-M2-ARCH-028 (ACTIVE)
-                                                         ├─→ WP-M2-ARCH-029 (READY)
-                                                         └─→ ClearBoard Engineering after both rulings
+                                                         ├─→ WP-M2-ARCH-028 (BLOCKED — USER DECISION)
+                                                         ├─→ WP-M2-ARCH-029 (ACTIVE)
+                                                         └─→ ClearBoard Engineering after user ruling and both architecture gates
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1748,12 +1748,15 @@ and release verdict; no production change, merge or push.
 
 ## WP-M2-ARCH-028 — Rule ClearBoard's original one-shot block update
 
-- **Status:** ACTIVE
+- **Status:** BLOCKED — USER DECISION
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** ClearBoard placement lifecycle, scheduled world update, and ADR-007 Tier B2 tick boundary
 - **Dependencies:** accepted ADR-007; `WP-M2-ARCH-023`; source/bytecode inputs listed below
 - **Parallel group:** ClearBoard evidence review; disjoint report ownership from `WP-M2-BO-027`
 - **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+- **Result:** report confirms the original server-side one-shot update but leaves its compatibility
+  unresolved against the accepted Tier B2 no-tick wording; awaiting the USER/CEO choice of strict
+  omission or explicit one-shot exception.
 
 ### OBJECTIVE
 
@@ -1879,7 +1882,7 @@ production/resource/archive modifications or merge/push.
 
 ## WP-M2-ARCH-029 — Rule remaining ClearBoard Tier B2 lifecycle, interaction, and rendering contract
 
-- **Status:** READY
+- **Status:** ACTIVE
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** ClearBoard Tile lifecycle, activation, inherited Block behavior, metadata range, and model lighting
 - **Dependencies:** accepted ADR-007; completed WP-M2-ARCH-023 and WP-M2-BO-027
