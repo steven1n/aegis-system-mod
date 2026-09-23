@@ -194,5 +194,15 @@
 - **Evidence:** independent focused 10/10 and full JDK 8 208/208 gates, startup smoke and
   `docs/reports/evidence/WP-M2-QA-026.md`. ESSM/SRBOC remain excluded.
 
+## WP-M2-ARCH-029 — ClearBoard Tier B2 contract
+
+- **Accepted:** 2026-09-23
+- **Ruling:** accepted for bounded Engineering within ADR-007; user Option 1 preserves the single
+  original server-side scheduled Block update after metadata, without Tile ticking or recurrence.
+- **Evidence:** source/bytecode-backed lifecycle, activation, inherited bounds/drop/save behavior,
+  metadata range, original model/light passes, and exact Engineering/QA allowlists are recorded in
+  `docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md` (source commit
+  `5edfe02`). No production code, tests, resources, or ADR changed; no build was run.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

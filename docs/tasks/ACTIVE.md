@@ -22,6 +22,12 @@ contract. The user accepted ADR-007. `WP-M2-ENG-025` is integrated at `771e437`;
 `WP-M2-QA-026` automated and startup gates passed; the product owner returned PASS on 2026-09-08.
 All roles now use `gpt-6-luna` / `max` per the user's 2026-09-23 decision; future production work
 follows the source-transplant rule in `AGENTS.md` and the work-package template.
+The ClearBoard source map and one-shot update ruling are accepted. `WP-M2-ARCH-029` has also been
+reviewed and accepted for Engineering; its bounded contract is recorded in
+`docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`. The remaining
+contract wording clarification (`WP-M2-ARCH-030`) and independent inherited-API evidence audit
+(`WP-M2-BO-028`) are the current gates. ClearBoard production implementation and its build/QA have
+not started.
 
 ## Active dependency flow
 
@@ -48,9 +54,10 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                 └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
                                                       └─→ WP-M2-BO-027 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-ARCH-028 (COMPLETE — USER OPTION 1)
-                                                         ├─→ WP-M2-ARCH-029 (ACTIVE)
+                                                         ├─→ WP-M2-ARCH-029 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-ARCH-030 (READY)
-                                                         └─→ ClearBoard Engineering after ARCH-029 and ARCH-030
+                                                         ├─→ WP-M2-BO-028 (ACTIVE; independent evidence)
+                                                         └─→ ClearBoard Engineering after ARCH-030; BO-028 is a supporting cross-check
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1884,12 +1891,17 @@ production/resource/archive modifications or merge/push.
 
 ## WP-M2-ARCH-029 — Rule remaining ClearBoard Tier B2 lifecycle, interaction, and rendering contract
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE — ACCEPT (2026-09-23)
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** ClearBoard Tile lifecycle, activation, inherited Block behavior, metadata range, and model lighting
 - **Dependencies:** accepted ADR-007; completed WP-M2-ARCH-023 and WP-M2-BO-027
 - **Parallel group:** independent from the scheduled-update ruling in WP-M2-ARCH-028; no shared output files
 - **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+- **Result:** accepted for Engineering within ADR-007. Report from `codex/wp-m2-arch-029 @
+  5edfe02` is integrated at
+  `docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`. The user's
+  Option 1 remains fixed. Engineering has an exact file allowlist; `obj3` zero-emission setup is
+  explicitly an implementation inference, and malformed metadata 12–15 remains out of scope.
 
 ### OBJECTIVE
 
