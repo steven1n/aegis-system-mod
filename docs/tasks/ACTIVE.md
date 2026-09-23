@@ -20,8 +20,8 @@ user has now prioritized restoring the evidence-confirmed original creative inve
 remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` completed the catalog and staged
 contract. The user accepted ADR-007. `WP-M2-ENG-025` is integrated at `771e437`; independent
 `WP-M2-QA-026` automated and startup gates passed; the product owner returned PASS on 2026-09-08.
-All roles now use `gpt-6-astra` / `low`; future production work follows the source-transplant rule
-in `AGENTS.md` and the work-package template.
+All roles now use `gpt-6-luna` / `max` per the user's 2026-09-23 decision; future production work
+follows the source-transplant rule in `AGENTS.md` and the work-package template.
 
 ## Active dependency flow
 

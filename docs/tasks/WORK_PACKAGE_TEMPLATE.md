@@ -6,7 +6,7 @@ Copy this template into `ACTIVE.md` or provide the same fields when delegating.
 
 - **Status:** READY | ACTIVE | BLOCKED | QA | COMPLETE
 - **Owner role:** Architect | Engineering Lead | Implementation | QA | Back Office
-- **Model / reasoning:** `gpt-6-astra` / `low` (all roles; user decision 2026-09-08)
+- **Model / reasoning:** `gpt-6-luna` / `max` (all roles; user decision 2026-09-23)
 - **Subsystem:** one bounded subsystem
 - **Dependencies:** work-package IDs or `none`
 - **Parallel group:** identifier or `none`

@@ -51,10 +51,12 @@ planning, implementation, and QA phases and report that no independent review oc
 
 ## Model and effort budget
 
-- User decision (2026-09-08): every role uses GPT-6 Astra (`gpt-6-astra`) with the
-  lowest supported reasoning effort (`low`), including CEO, CTO, Engineering, QA and Back Office.
-- Dispatches must explicitly set this model and effort. Do not automatically increase effort or
-  substitute another model; report an unavailable configuration to the user.
+- User decision (2026-09-23): every role uses GPT-6 Luna (`gpt-6-luna`) with the highest supported
+  reasoning effort (`max`), including CEO, CTO, Engineering, QA and Back Office. This supersedes the
+  2026-09-08 Astra/low decision.
+- Dispatches must explicitly set this model and effort. Do not substitute another model or reduce
+  effort; report an unavailable configuration to the user. OpenAI's official GPT-6 Luna model page
+  lists `max` as a supported reasoning effort.
 - Multi-agent execution: only for genuinely independent work packages.
 
 ## Delegation and worktrees
