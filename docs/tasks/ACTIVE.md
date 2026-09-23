@@ -46,9 +46,10 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                       └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 ACCEPTED)
                                            └─→ WP-M2-ENG-025 (COMPLETE)
                                                 └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
-                                                      └─→ WP-M2-BO-027 (ACTIVE)
-                                                         └─┬→ WP-M2-ARCH-028 (ACTIVE)
-                                                           └→ ClearBoard Engineering after both rulings
+                                                      └─→ WP-M2-BO-027 (COMPLETE — ACCEPT)
+                                                         ├─→ WP-M2-ARCH-028 (ACTIVE)
+                                                         ├─→ WP-M2-ARCH-029 (READY)
+                                                         └─→ ClearBoard Engineering after both rulings
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1809,12 +1810,14 @@ commit/worktree, and explicit no-code/no-resource/no-push statement.
 
 ## WP-M2-BO-027 — Map Tier B2 ClearBoard to original source and reading notes
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE — ACCEPT
 - **Owner role:** Back Office / Reverse-Engineering Evidence Auditor
 - **Subsystem:** ClearBoard catalog Block/Tile placement, visual variants, model, renderer, and physical Cable presentation
 - **Dependencies:** accepted ADR-007; completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
 - **Parallel group:** none; prerequisite to ClearBoard architecture refinement and implementation
 - **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+- **Result:** source map accepted and integrated from `codex/wp-m2-bo-027 @ c7f69f1`;
+  Architect follow-up gates are tracked separately in WP-M2-ARCH-028 and WP-M2-ARCH-029.
 
 ### OBJECTIVE
 
@@ -1873,3 +1876,74 @@ only the report path changed.
 Return summary, report path, branch/worktree/commit, evidence mapping, confirmed/inference/uncertain
 findings, Architect questions, verification commands/results, and explicit confirmation of no
 production/resource/archive modifications or merge/push.
+
+## WP-M2-ARCH-029 — Rule remaining ClearBoard Tier B2 lifecycle, interaction, and rendering contract
+
+- **Status:** READY
+- **Owner role:** CTO / Chief Architect
+- **Subsystem:** ClearBoard Tile lifecycle, activation, inherited Block behavior, metadata range, and model lighting
+- **Dependencies:** accepted ADR-007; completed WP-M2-ARCH-023 and WP-M2-BO-027
+- **Parallel group:** independent from the scheduled-update ruling in WP-M2-ARCH-028; no shared output files
+- **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+
+### OBJECTIVE
+
+Resolve the remaining implementation boundaries identified by the ClearBoard source map so Engineering
+can make a source-faithful port without inventing current behavior. Rule:
+
+1. Original versus current `CustomTileEntity` lifecycle and the accepted Tier B2 no-ticking boundary.
+2. Exact activation return behavior for empty hand, Cable ItemBlock, and other held items.
+3. Which Block collision, selection, drop, ItemBlock metadata, and save behavior is inherited versus
+   explicitly defined; do not infer custom geometry from the render AABB.
+4. Valid placement metadata (four facings × three model variants) and the scope/handling of malformed
+   metadata values that would index outside the three original models.
+5. Exact model-group order, texture, packed-light and emission behavior, and how it fits current GL
+   state isolation and real world-model rendering.
+
+### READ FIRST
+
+- Current `AGENTS.md`, `ARCHITECTURE.md`, `docs/specifications/forge-lifecycle.md`,
+  `docs/specifications/rendering.md`, `docs/tasks/ACTIVE.md`, ADR-003 and ADR-007.
+- `docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`.
+- `docs/reports/evidence/WP-M2-BO-027-tier-b2-clearboard-source-map.md` and the
+  `WP-M2-ARCH-028` ruling when available.
+- Archive `decompile_clean/asm/machineI/cicClearBoard/{BlockClearBoard,TileClearBoard,ClearBoardModel,ClearBoardRenderer}.kt`
+  and their matching reading notes; verify any compatibility-sensitive claim with original bytecode.
+- Current `CustomTileEntity`, model-loader/GL helpers, Block registration/rendering APIs and tests.
+
+### SCOPE
+
+Read-only architecture and source/bytecode analysis. Write only
+`docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`. For each objective,
+record CONFIRMED/INFERENCE/UNCERTAIN evidence, rule a faithful current-Forge adaptation when evidence
+permits, or identify the exact user decision/additional evidence needed. Give Engineering and QA concrete
+bounded criteria. Respect the product contract: real world model and texture; no added 3D item model;
+preserve the original 2D item icon; no placeholder renderer or unsupported behavior.
+
+### DO NOT CHANGE
+
+Production/tests/resources, ADRs, specifications, other packages, archive references, or user-owned files.
+Do not implement or authorize substitute behavior. If an accepted ADR boundary must change, stop and ask
+the user; do not amend the ADR.
+
+### ACCEPTANCE CRITERIA
+
+1. Every listed behavior is traced to original clean source/reading notes and bytecode or explicitly
+   marked uncertain; current Forge inheritance is verified from version-matched evidence.
+2. Tile lifecycle and activation semantics are ruled against accepted ADR-007 without adding a business
+   tick, network behavior, NBT, or registry identity.
+3. Collision/selection/drop and malformed metadata behavior are not guessed from names or render bounds.
+4. Original model group/light/emission behavior is mapped to current GL-safe helpers without proposing
+   an item 3D model or fake renderer shell.
+5. Engineering and QA receive exact source mapping and bounded acceptance checks; all unresolved user
+   decisions are clearly called out.
+
+### VERIFY
+
+Use bytecode/source inspection for original and version-matched Forge/vanilla behavior; reconcile with
+ADR-007 and WP-M2-BO-027; run `git diff --check`; verify only the named ruling report changed.
+
+### REPORT
+
+Return each ruling with confidence labels and references, ADR compatibility, required user decisions,
+Engineering/QA criteria, commit/worktree, and explicit no-code/no-resource/no-push confirmation.
