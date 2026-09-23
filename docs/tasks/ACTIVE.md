@@ -46,6 +46,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                       └─→ WP-M2-ARCH-024 (COMPLETE — ADR-007 ACCEPTED)
                                            └─→ WP-M2-ENG-025 (COMPLETE)
                                                 └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
+                                                      └─→ WP-M2-BO-027 (READY)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1741,3 +1742,70 @@ and release verdict; no production change, merge or push.
 - The product owner returned PASS on 2026-09-08 for the requested creative-tab, item presentation,
   inert-use, exclusion/regression and F3+T matrix. **Current verdict:** `ACCEPT`.
 - Evidence: `docs/reports/evidence/WP-M2-QA-026.md`.
+
+## WP-M2-BO-027 — Map Tier B2 ClearBoard to original source and reading notes
+
+- **Status:** READY
+- **Owner role:** Back Office / Reverse-Engineering Evidence Auditor
+- **Subsystem:** ClearBoard catalog Block/Tile placement, visual variants, model, renderer, and physical Cable presentation
+- **Dependencies:** accepted ADR-007; completed `WP-M2-BO-022` and `WP-M2-ARCH-023`
+- **Parallel group:** none; prerequisite to ClearBoard architecture refinement and implementation
+- **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+
+### OBJECTIVE
+
+Produce a source-to-contract map for the first Tier B2 batch (ClearBoard), identifying the exact
+original methods and studied notes that define Block/Tile construction, placement/facing plus visual
+variant metadata, physical Cable signal, activation behavior, bounds/drop/save identity, model groups,
+transforms, texture and renderer lifecycle. Resolve suspicious behavior with original bytecode; do not
+convert inference into implementation requirements.
+
+### READ FIRST
+
+- Current repo `AGENTS.md`, `ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/tasks/ACTIVE.md`,
+  `docs/tasks/BACKLOG.md`, `docs/reports/BUILD_STATUS.md`, `docs/reports/KNOWN_ISSUES.md`.
+- `docs/decisions/ADR-003-wire-and-save-compatibility.md` and
+  `docs/decisions/ADR-007-staged-original-creative-catalog.md`.
+- `docs/reports/evidence/WP-M2-BO-022-original-creative-catalog.md` and
+  `docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`.
+- Archive `AGENTS.md`, `decompile_clean/asm/machineI/cicClearBoard/{BlockClearBoard,TileClearBoard,ClearBoardModel,ClearBoardRenderer}.kt`.
+- Archive `reading_material/machineI__cicClearBoard/{BlockClearBoard,TileClearBoard,ClearBoardModel,ClearBoardRenderer}.md`.
+- Original registration/creative-tab bytecode and the matching original assets/resources named by BO-022.
+- Current `RegistryBlock.kt`, `ASMClientProxy.kt`, Cable physical signal contracts, model-loader/client renderer contracts and their tests.
+
+### SCOPE
+
+Read-only source/bytecode/resource audit in an isolated worktree. Write one report only:
+`docs/reports/evidence/WP-M2-BO-027-tier-b2-clearboard-source-map.md`.
+For each behavior, record exact archive file and class/method/field, exact reading-note section, and
+evidence confidence (`CONFIRMED`, `INFERENCE`, `UNCERTAIN`). Include actual original asset paths,
+model groups and texture names, resource bounds, bytecode cross-checks for metadata/activation,
+physical signal semantics, and any unresolved facts that block a direct source transplant.
+
+### DO NOT CHANGE
+
+Production/test code, assets/resources, ADRs, specs, shared task documents, archive reference files, or
+user-owned dirty files. Do not design substitute behavior or extrapolate ClearBoard findings to the
+other five devices.
+
+### ACCEPTANCE CRITERIA
+
+1. Every implementation-relevant ClearBoard behavior is mapped to clean decompiled source and its
+   studied note; source line ranges or method signatures are exact.
+2. Compatibility-sensitive metadata, creative/registration identity, lifecycle, and activation
+   claims are verified against original bytecode or explicitly marked uncertain.
+3. Original model/texture/resource paths and groups are verified against actual files and counts.
+4. The report separates evidence from proposed current-Forge adaptations and identifies Architect
+   questions; no production implementation is authorized by this research package.
+
+### VERIFY
+
+Use `javap -p -c` or the archive's independent bytecode workflow for suspicious methods; reconcile
+source, reading notes, original assets and registration evidence; run `git diff --check` and verify
+only the report path changed.
+
+### REPORT
+
+Return summary, report path, branch/worktree/commit, evidence mapping, confirmed/inference/uncertain
+findings, Architect questions, verification commands/results, and explicit confirmation of no
+production/resource/archive modifications or merge/push.
