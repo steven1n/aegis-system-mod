@@ -47,9 +47,10 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                            └─→ WP-M2-ENG-025 (COMPLETE)
                                                 └─→ WP-M2-QA-026 (COMPLETE — ACCEPT)
                                                       └─→ WP-M2-BO-027 (COMPLETE — ACCEPT)
-                                                         ├─→ WP-M2-ARCH-028 (BLOCKED — USER DECISION)
+                                                         ├─→ WP-M2-ARCH-028 (COMPLETE — USER OPTION 1)
                                                          ├─→ WP-M2-ARCH-029 (ACTIVE)
-                                                         └─→ ClearBoard Engineering after user ruling and both architecture gates
+                                                         ├─→ WP-M2-ARCH-030 (READY)
+                                                         └─→ ClearBoard Engineering after ARCH-029 and ARCH-030
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1748,15 +1749,16 @@ and release verdict; no production change, merge or push.
 
 ## WP-M2-ARCH-028 — Rule ClearBoard's original one-shot block update
 
-- **Status:** BLOCKED — USER DECISION
+- **Status:** COMPLETE — ACCEPT (USER OPTION 1)
 - **Owner role:** CTO / Chief Architect
 - **Subsystem:** ClearBoard placement lifecycle, scheduled world update, and ADR-007 Tier B2 tick boundary
 - **Dependencies:** accepted ADR-007; `WP-M2-ARCH-023`; source/bytecode inputs listed below
 - **Parallel group:** ClearBoard evidence review; disjoint report ownership from `WP-M2-BO-027`
 - **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
-- **Result:** report confirms the original server-side one-shot update but leaves its compatibility
-  unresolved against the accepted Tier B2 no-tick wording; awaiting the USER/CEO choice of strict
-  omission or explicit one-shot exception.
+- **Result:** USER selected option 1 on 2026-09-23: preserve exactly one original server-side Block
+  update after metadata; classify it outside Tile/recurring ticking and accept its vanilla queue and
+  possible `TileTicks` save record. Contract wording follow-up is WP-M2-ARCH-030; no implementation
+  until that follow-up and WP-M2-ARCH-029 are accepted.
 
 ### OBJECTIVE
 
@@ -1950,3 +1952,60 @@ ADR-007 and WP-M2-BO-027; run `git diff --check`; verify only the named ruling r
 
 Return each ruling with confidence labels and references, ADR compatibility, required user decisions,
 Engineering/QA criteria, commit/worktree, and explicit no-code/no-resource/no-push confirmation.
+
+## WP-M2-ARCH-030 — Formalize ClearBoard one-shot update contract clarification
+
+- **Status:** READY
+- **Owner role:** CTO / Chief Architect
+- **Subsystem:** ClearBoard scheduled Block update and Tier B2 lifecycle contract
+- **Dependencies:** accepted ADR-007; completed WP-M2-ARCH-023 and WP-M2-ARCH-028 (USER option 1)
+- **Parallel group:** independent contract clarification from WP-M2-ARCH-029; sequentially dispatched to the same CTO task
+- **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+
+### OBJECTIVE
+
+Formalize the user's explicit option-1 decision in the accepted Tier B2 contract without broadening it:
+ClearBoard preserves its original single server-side scheduled Block update after placement metadata;
+this is allowed as vanilla one-shot work, not Tile ticking, recurring work, or a ticking service. Accept
+the vanilla pending-update queue and possible `TileTicks` serialization.
+
+### READ FIRST
+
+- Current `AGENTS.md`, `ARCHITECTURE.md`, `docs/tasks/ACTIVE.md`, ADR-007.
+- `docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`.
+- `docs/reports/architecture/WP-M2-ARCH-028-clearboard-one-shot-update-ruling.md`.
+- `docs/reports/evidence/WP-M2-BO-027-tier-b2-clearboard-source-map.md`.
+
+### SCOPE
+
+Architecture documentation only. Update only
+`docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`, with a narrowly
+scoped ClearBoard clarification grounded in the source map, bytecode ruling, and this user decision.
+Record the exact method order, inherited delay (`tickRate(world)` = 10), WorldServer default priority 0,
+empty inherited callback, and accepted vanilla queue/save behavior. Clarify that the rest of Tier B2
+still forbids custom Tile ticking, recurring device work, global tick managers, and business simulation.
+
+### DO NOT CHANGE
+
+Production/tests/resources, ADR-007 or other ADRs, unrelated architecture clauses, ACTIVE.md, archive
+files, or user-owned files. If a direct accepted-ADR conflict is found, stop and report; do not amend it.
+Do not generalize this ClearBoard decision to other Tier B2 devices.
+
+### ACCEPTANCE CRITERIA
+
+1. The accepted contract explicitly matches the user's option 1 and the verified original call sequence.
+2. Only ClearBoard's vanilla one-shot scheduled Block update is permitted; no custom updateTick, Tile
+   tick, recurrence, global service, protocol, or custom persistence is introduced.
+3. The vanilla pending entry and possible `TileTicks` save representation are expressly accepted.
+4. No other Tier B2 item receives a tick exception; ADR-007 remains unchanged unless a conflict is found,
+   in which case the package stops for user direction.
+
+### VERIFY
+
+Cross-check ADR-007, WP-M2-ARCH-023, WP-M2-ARCH-028 and BO-027; run `git diff --check`; verify only the
+named architecture contract changed.
+
+### REPORT
+
+Return the exact clarification, source-to-contract trace, ADR compatibility, verification results,
+worktree/commit, and explicit no-code/no-resource/no-push confirmation.
