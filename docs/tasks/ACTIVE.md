@@ -24,12 +24,12 @@ All roles now use `gpt-6-luna` / `max` per the user's 2026-09-23 decision; futur
 follows the source-transplant rule in `AGENTS.md` and the work-package template.
 The ClearBoard source map and one-shot update ruling are accepted. `WP-M2-ARCH-029` has also been
 reviewed and accepted for Engineering; its bounded contract is recorded in
-`docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`. The remaining
-contract wording clarification (`WP-M2-ARCH-030`) and independent inherited-API evidence audit
-(`WP-M2-BO-028`) are the current gates. ClearBoard production implementation and its build/QA have
-not started. The bounded implementation package `WP-M2-ENG-031` is prepared as BLOCKED until the
-ARCH-030 contract is accepted and the CTO records a disposition for BO-028's Forge artifact provenance
-uncertainty.
+`docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`. `WP-M2-BO-028` is
+complete: the whole Forge JAR hashes differ, but the audited class files containing the inherited API
+methods match byte-for-byte; see its evidence report. CTO disposition and integration of the
+`WP-M2-ARCH-030` contract clarification remain the last gates. ClearBoard production implementation
+and its build/QA have not started. The bounded implementation package `WP-M2-ENG-031` is prepared as
+BLOCKED until those architecture closeout steps are accepted.
 
 ## Active dependency flow
 
@@ -58,8 +58,8 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          ├─→ WP-M2-ARCH-028 (COMPLETE — USER OPTION 1)
                                                          ├─→ WP-M2-ARCH-029 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-ARCH-030 (ACTIVE)
-                                                         ├─→ WP-M2-BO-028 (ACTIVE; independent evidence)
-                                                         └─→ WP-M2-ENG-031 (BLOCKED pending ARCH-030 acceptance and BO-028 provenance disposition)
+                                                         ├─→ WP-M2-BO-028 (COMPLETE — ACCEPT; inherited API evidence)
+                                                         └─→ WP-M2-ENG-031 (BLOCKED pending ARCH-030 integration and CTO go/no-go)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2028,12 +2028,17 @@ worktree/commit, and explicit no-code/no-resource/no-push confirmation.
 
 ## WP-M2-BO-028 — Inventory ClearBoard inherited Block/Tile API evidence
 
-- **Status:** ACTIVE
+- **Status:** COMPLETE — ACCEPT (2026-09-23)
 - **Owner role:** Back Office / Reverse-Engineering Evidence Auditor
 - **Subsystem:** Version-matched Forge/Minecraft 1.7.10 BlockContainer, Block, ItemBlock, and TileEntity inheritance
 - **Dependencies:** none; evidence-only support input for WP-M2-ARCH-029, not a contract/implementation authority
 - **Parallel group:** independent read-only method inventory; separate report ownership from WP-M2-ARCH-029
 - **Model / reasoning:** gpt-6-luna / max (user decision 2026-09-23)
+- **Result:** report committed on `codex/wp-m2-bo-028 @ 4b61827`, integrated at
+  `docs/reports/evidence/WP-M2-BO-028-clearboard-inherited-api-evidence.md`. The two Forge JARs have
+  different whole-file hashes; the 12 audited class files containing relevant inherited methods match
+  byte-for-byte. No architecture choice was made; CTO review of the bounded provenance conclusion is
+  tracked with ARCH-030.
 
 ### OBJECTIVE
 
@@ -2095,13 +2100,13 @@ confirmation.
 
 ## WP-M2-ENG-031 — Restore ClearBoard Tier B2 from original source
 
-- **Status:** BLOCKED — awaiting `WP-M2-ARCH-030` acceptance and CTO disposition of the Forge artifact
-  provenance uncertainty in `WP-M2-BO-028`.
+- **Status:** BLOCKED — awaiting `WP-M2-ARCH-030` acceptance/integration and CTO go/no-go after the
+  `WP-M2-BO-028` class-level provenance comparison.
 - **Owner role:** Engineering Lead / Implementation Agent
 - **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
 - **Subsystem:** ClearBoard canonical Block/Tile registration, original world model, and fixed-light group rendering
 - **Dependencies:** accepted `WP-M2-ARCH-029`; accepted/integrated `WP-M2-ARCH-030`; CTO go/no-go on
-  the `WP-M2-BO-028` artifact discrepancy.
+  the bounded result that relevant Forge class files match although whole-JAR hashes differ.
 - **Parallel group:** none; one isolated implementation worktree, followed by independent QA.
 
 ### OBJECTIVE

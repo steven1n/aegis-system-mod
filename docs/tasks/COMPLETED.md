@@ -204,5 +204,16 @@
   `docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md` (source commit
   `5edfe02`). No production code, tests, resources, or ADR changed; no build was run.
 
+## WP-M2-BO-028 — ClearBoard inherited Block/Tile API evidence
+
+- **Accepted:** 2026-09-23
+- **Outcome:** original ClearBoard override boundaries and inherited Block bounds/collision/selection,
+  ItemBlock metadata/drop, Tile NBT/update lifecycle, and scheduler behavior were inventoried from
+  original and version-coordinate evidence. Two Forge JAR whole-file hashes differ, but the 12 audited
+  classes containing relevant methods match byte-for-byte; no whole-JAR identity is claimed.
+- **Evidence:** `docs/reports/evidence/WP-M2-BO-028-clearboard-inherited-api-evidence.md` (source commit
+  `4b61827`); read-only bytecode and mapping checks, `git diff --check`; no builds/tests or production
+  changes. CTO architecture disposition remains tracked in `WP-M2-ARCH-030`.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.
