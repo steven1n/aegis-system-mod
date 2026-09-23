@@ -2012,7 +2012,7 @@ worktree/commit, and explicit no-code/no-resource/no-push confirmation.
 
 ## WP-M2-BO-028 — Inventory ClearBoard inherited Block/Tile API evidence
 
-- **Status:** READY
+- **Status:** ACTIVE
 - **Owner role:** Back Office / Reverse-Engineering Evidence Auditor
 - **Subsystem:** Version-matched Forge/Minecraft 1.7.10 BlockContainer, Block, ItemBlock, and TileEntity inheritance
 - **Dependencies:** none; evidence-only support input for WP-M2-ARCH-029, not a contract/implementation authority
