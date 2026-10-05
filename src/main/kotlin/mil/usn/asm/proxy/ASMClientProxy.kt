@@ -10,6 +10,12 @@ import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.UYK43Renderer
 import mil.usn.asm.machineI.uyk44.TileUYK44
 import mil.usn.asm.machineI.uyk44.UYK44Renderer
+import mil.usn.asm.machineO.nolQ2.NOLQ2Renderer
+import mil.usn.asm.machineO.nolQ2.TileNOLQ2
+import mil.usn.asm.machineO.norq1.NORQ1Renderer
+import mil.usn.asm.machineO.norq1.TileNORQ1
+import mil.usn.asm.machineO.orq1.ORQ1Renderer
+import mil.usn.asm.machineO.orq1.TileORQ1
 import mil.usn.asm.modelLoader.CustomModelLoader
 import mil.usn.asm.radar.ops20.OPS20Renderer
 import mil.usn.asm.radar.ops20.TileOPS20
@@ -48,6 +54,9 @@ class ASMClientProxy : ASMProxy() {
         val sps49 = SPS49Renderer()
         val spy1dV5 = SPY1DV5Renderer()
         val spy1dV6 = SPY1DV6Renderer()
+        val nolq2 = NOLQ2Renderer()
+        val norq1 = NORQ1Renderer()
+        val orq1 = ORQ1Renderer()
 
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYK43::class.java, uyk43)
         ClientRegistry.bindTileEntitySpecialRenderer(TileClearBoard::class.java, clearBoard)
@@ -58,10 +67,14 @@ class ASMClientProxy : ASMProxy() {
         ClientRegistry.bindTileEntitySpecialRenderer(TileSPS49::class.java, sps49)
         ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV5::class.java, spy1dV5)
         ClientRegistry.bindTileEntitySpecialRenderer(TileSPY1DV6::class.java, spy1dV6)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileNOLQ2::class.java, nolq2)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileNORQ1::class.java, norq1)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileORQ1::class.java, orq1)
 
         // Parse all currently registered models during initialization so missing/corrupt resources
         // fail once with a useful startup error. Display lists are still created on the render thread.
-        listOf<IParallelModelLoad>(clearBoard, uyk43, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6)
+        listOf<IParallelModelLoad>(clearBoard, uyk43, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6,
+            nolq2, norq1, orq1)
             .forEach(IParallelModelLoad::loadModel)
     }
 

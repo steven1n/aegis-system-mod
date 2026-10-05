@@ -26,9 +26,23 @@ class RegistryBlockTest {
                 "SPY1D_V5",
                 "SPY1D_V6", "HitBoxBlock",
                 "Clearboard",
+                "NOLQ2",
+                "NORQ",
+                "ORQ1",
             ),
             RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
         )
+    }
+
+    @Test
+    fun `passive EW trio follows existing entries in exact original order`() {
+        val registrations = RegistryBlock.blockRegistrations
+        assertEquals(listOf("NOLQ2", "NORQ", "ORQ1"),
+            registrations.map { it.registryName }.filter { it in setOf("NOLQ2", "NORQ", "ORQ1") })
+        assertEquals(listOf("TileNOLQ2", "TileNORQ1", "TileORQ1"),
+            registrations.filter { it.registryName in setOf("NOLQ2", "NORQ", "ORQ1") }
+                .map { it.tileRegistryName })
+        assertEquals("HitBoxBlock", registrations.last().registryName)
     }
 
     @Test

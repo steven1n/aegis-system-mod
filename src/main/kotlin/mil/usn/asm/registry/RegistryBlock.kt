@@ -27,6 +27,12 @@ import mil.usn.asm.machineI.uyk44.TileUYK44MissileFCS
 import mil.usn.asm.machineI.uyk44.TileUYK44MissileVLS
 import mil.usn.asm.machineI.uyk44.TileUYK44SatelliteTR
 import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+import mil.usn.asm.machineO.nolQ2.BlockNOLQ2
+import mil.usn.asm.machineO.nolQ2.TileNOLQ2
+import mil.usn.asm.machineO.norq1.BlockNORQ1
+import mil.usn.asm.machineO.norq1.TileNORQ1
+import mil.usn.asm.machineO.orq1.BlockORQ1
+import mil.usn.asm.machineO.orq1.TileORQ1
 import mil.usn.asm.cable.BlockCable
 import mil.usn.asm.cable.ItemBlockCable
 import mil.usn.asm.cable.TileCable
@@ -74,6 +80,9 @@ object RegistryBlock {
         BlockRegistration("SPS49Block", "TileSPS49", { BlockSPS49.INSTANCE }, TileSPS49::class.java),
         BlockRegistration("SPY1D_V5", "Tile_SYP1D_V5", { BlockSPY1DV5.INSTANCE }, TileSPY1DV5::class.java),
         BlockRegistration("SPY1D_V6", "Tile_SYP1D_V6", { BlockSPY1DV6.INSTANCE }, TileSPY1DV6::class.java),
+        BlockRegistration("NOLQ2", "TileNOLQ2", { BlockNOLQ2 }, TileNOLQ2::class.java),
+        BlockRegistration("NORQ", "TileNORQ1", { BlockNORQ1 }, TileNORQ1::class.java),
+        BlockRegistration("ORQ1", "TileORQ1", { BlockORQ1 }, TileORQ1::class.java),
         BlockRegistration("HitBoxBlock", "TileHitBox", { BlockHitBox.INSTANCE }, TileHitBox::class.java),
     )
 

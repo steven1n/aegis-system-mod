@@ -89,6 +89,9 @@ class ModelLoaderTest {
             "cic_clearboard_01.mqo" to setOf("obj1", "obj2", "obj3"),
             "cic_clearboard_02.mqo" to setOf("obj1", "obj2", "obj3"),
             "cic_clearboard_03.mqo" to setOf("obj1", "obj2", "obj3"),
+            "nolq_2_ecm.mqo" to setOf("obj1"),
+            "norq_1.mqo" to setOf("\$body"),
+            "orq_1.mqo" to setOf("obj1"),
         )
 
         expectedGroups.forEach { (fileName, expected) ->
