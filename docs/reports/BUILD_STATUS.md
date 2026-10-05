@@ -64,7 +64,8 @@
   `docs/reports/evidence/WP-M2-QA-032.md` (source `d86293d`).
 - **Recommendation:** ACCEPT for the catalog product slice, with the explicit instrumentation and
   dedicated-world limits above. No remote push. ARCH-033's named EW lifecycle gate was approved by
-  the user on 2026-10-05; ENG-034 is admitted. No EW implementation/build/runtime result yet.
+  the user on 2026-10-05; ENG-034 is now integrated with independent automation PASS as recorded
+  above. EW user runtime acceptance remains pending.
 
 ## M2 Tier B1 original catalog Items — PASS
 
