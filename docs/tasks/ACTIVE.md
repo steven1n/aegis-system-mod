@@ -49,8 +49,8 @@ placement scheduling in all three; the user approved its named lifecycle extensi
 ENG-034 is integrated at `3192bbd` after independent QA-035 focused 21/21 and full 218/218 PASS.
 The user returned `通过 继续` on 2026-10-05: overall product acceptance, not separately supplied
 per-check QA measurements. Accepted catalog coverage is 24/46 logical entries (26 stacks).
-Real scheduler/TileTicks and post-EULA dedicated world remain NOT RUN. Next is STR/TACAN audit
-ARCH-036; do not broaden the named scheduling exception silently.
+Real scheduler/TileTicks and post-EULA dedicated world remain NOT RUN. The user approved ARCH-036
+with `保留` on 2026-10-05; bounded STR/TACAN ENG-037 → QA-038 → user acceptance is now admitted.
 
 ## Active dependency flow
 
@@ -83,7 +83,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          └─→ WP-M2-ENG-031 (COMPLETE; integrated ad3b835)
                                                               └─→ WP-M2-QA-032 (COMPLETE — USER ACCEPT)
                                                                    └─→ WP-M2-ARCH-033 (COMPLETE) → ENG-034 / QA-035 (COMPLETE — USER ACCEPT)
-                                                                                                      └─→ ARCH-036 (BLOCKED — named lifecycle decision)
+                                                                                                      └─→ ARCH-036 (COMPLETE) → ENG-037 → QA-038 → user acceptance
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2553,7 +2553,7 @@ startup boundary, PASS/FAIL/NOT RUN matrix, manual checklist, instrumentation li
 
 ## WP-M2-ARCH-036 — STR / TACAN source and named lifecycle gate
 
-- **Status:** BLOCKED — source audit complete; awaits named user lifecycle approval, 2026-10-05
+- **Status:** COMPLETE — source audit and user `保留` named lifecycle approval, 2026-10-05
 - **Owner role:** Primary project owner / Architecture and Evidence
 - **Model / reasoning:** inherited primary-task runtime, not switchable by dispatch; no delegation
 - **Subsystem:** STR antenna / TACAN Tier B2 presentation and placement
@@ -2615,4 +2615,124 @@ Both originals schedule one delay-10 inherited update after flag2 metadata then 
 dirty owner. ARCH-023 expressly excludes these devices from ARCH-033. Request retaining that exact
 sequence including possible vanilla TileTicks for STR/TACAN only, with canUpdate=false and no
 recurrence/ports/custom NBT/business. STR restores structural S35; TACAN does not. Source audit is
-complete; implementation remains BLOCKED pending user approval.
+complete; the user replied `保留` on 2026-10-05. ARCH-023 now records the named exception and
+ENG-037 is admitted. This is architecture acceptance, not a STR/TACAN build or runtime PASS.
+
+## WP-M2-ENG-037 — Restore STR and TACAN presentation / placement
+
+- **Status:** ACTIVE — isolated implementation, 2026-10-05
+- **Owner role:** Scoped Implementation subagent; primary owner alone owns docs/integration
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** STR / TACAN Tier B2 catalog and original placement lifecycle
+- **Dependencies:** accepted ARCH-036 / ARCH-023 / ADR-007; completed ENG-034 / QA-035
+- **Parallel group:** none; independent QA starts after source freeze
+- **File ownership:** Implementation owns exactly thirteen source/test paths below in its clean worktree
+
+### OBJECTIVE
+
+Restore the exact original two creative entries, world presentation and approved placement sequence,
+without business runtime, invented state or resource changes.
+
+### READ FIRST
+
+Root startup docs, nearest modelLoader AGENTS, ADR-002/003/007, rendering/Forge specifications,
+WORK_PACKAGE_TEMPLATE, ARCH-023/036. Archive AGENTS/MIGRATION_TO_AGENT_ORG; all four Block/Tile/Model/
+Renderer clean `.kt` files in `decompile_clean/asm/machineO/strAntena` and `tacan`, and all four
+same-name studied `.md` notes in `reading_material/machineO__strAntena` and `machineO__tacan`.
+Original registry, CustomTileEntity, TickEventManager/proxy seams; current accepted EW and common
+registration/client model/Tile/Cable seams. Consult original ASM.jar bytecode if semantics uncertain.
+
+### SCOPE
+
+Eight new files under `src/main/kotlin/mil/usn/asm/machineO/`:
+`strAntena/{BlockSTR,TileSTR,STRModel,STRRenderer}.kt` and
+`tacan/{BlockTACAN,TileTACAN,TACANModel,TACANRenderer}.kt`;
+exact two additions only in `src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt` and
+`src/main/kotlin/mil/usn/asm/proxy/ASMClientProxy.kt`;
+new `src/test/kotlin/mil/usn/asm/machineO/NavigationAntennaCatalogTest.kt`;
+bounded additions only to `src/test/kotlin/mil/usn/asm/registry/RegistryBlockTest.kt` and
+`src/test/kotlin/mil/usn/asm/modelLoader/ModelLoaderTest.kt`.
+
+### DO NOT CHANGE
+
+Other source/tests, shared APIs/base classes/GL guards, Cable graph/ports/tick/protocol, custom
+Packet/NBT, GUI/entities/business, resources/icons/languages, ADRs, archive, user dirty files or docs.
+No enlarged hitboxes/proxies, item models, recurring work, merge/push, peers or further agents.
+Do not copy STR's S35 into TACAN; escalate evidence or architecture uncertainty to primary owner.
+
+### ACCEPTANCE CRITERIA
+
+1. Exact asm:STRBlock/TileSTR and asm:TACAN/TileTACAN, unlocalized names/icons/creative tab/factories,
+   original whole MQOs/wgb, original render AABBs versus inherited unit collision/drop.
+2. Original float-facing formula, flag2 metadata → one inherited delay10 schedule → dirty once;
+   no logical membership/Tile ticks/recurrence. Both immutable enabled=true, channel1 original ±40 loops,
+   dormant/unpersisted/unsynchronized. STR S35 structural action1, TACAN inherited null.
+3. Existing live-metadata, exception-safe, reload-aware model seam; no new renderer API or item model.
+   Existing registration relative order unchanged, new STR then TACAN before hidden HitBox.
+4. Exact source/note map and compatibility glue recorded; JDK8 focused/full pass with XML/hashes,
+   exact-path/diff audit and common-side checks. No resources or unrelated user changes included.
+5. Game visuals/save/rejoin/F3+T stay PENDING MANUAL; real queue/TileTicks remain NOT RUN unless observed.
+
+### VERIFY
+
+JDK8 via `/usr/libexec/java_home -v 1.8` plus PATH. Run
+`./gradlew test --tests '*NavigationAntennaCatalogTest' --tests '*RegistryBlockTest' --tests '*ModelLoaderTest' --no-daemon`
+then `./gradlew clean test assemble --no-daemon`. Read XML counts/failures/errors/skips, hash jars,
+`git diff --check` and exact thirteen-path review. Test four facings/negative/wrapped/boundary yaw,
+factory/identity/unit/render bounds, White/Black physical versus Gray/no logical members, channel wrap,
+STR structural S35 versus TACAN null, and non-ticking. Actual game checks remain separate.
+
+### REPORT
+
+Frozen SHA/base/worktree/files, source/note mapping per class/method, compatibility glue, verification
+commands/exits/XML/tasks/hashes, criteria PASS/FAIL/NOT RUN and risks. Commit only thirteen owned paths
+locally and freeze for independent QA. No docs, merge or push.
+
+## WP-M2-QA-038 — Independent navigation antenna verification
+
+- **Status:** BLOCKED — awaits frozen ENG-037 source
+- **Owner role:** Scoped QA subagent; primary owner integrates and maintains shared ledgers
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** STR / TACAN bounded catalog / placement
+- **Dependencies:** frozen ENG-037, accepted ARCH-036/023 and ADR-007
+- **Parallel group:** none
+- **File ownership:** only `docs/reports/evidence/WP-M2-QA-038.md` in clean QA worktree
+
+### OBJECTIVE
+
+Independently verify source fidelity/scope/JDK8 automation and diagnose only. Distinguish startup
+discovery, user product acceptance and real scheduler instrumentation.
+
+### READ FIRST
+
+Root startup docs, applicable AGENTS/specs/ADR-002/003/007, ARCH-023/036 and ENG-037; all eight original
+sources/eight studied notes listed above, exact candidate diff and primary-owner ENG-037 source report.
+
+### SCOPE
+
+Read-only candidate/archive/bytecode/assets; generated build/test output; named report only.
+
+### DO NOT CHANGE
+
+Production/tests/resources, archive, shared ledgers/architecture/Packet/NBT, user files or EULA consent.
+No fixes, merge/push, peer dispatch or new agents. Do not infer visuals/queue persistence from stub tests.
+
+### ACCEPTANCE CRITERIA
+
+Exact thirteen-path source map and original semantics; independent focused/full JDK8 PASS with XML/
+tasks/artifact identity; common-side class references and packaged SRG correct. Explicit per-criterion
+PASS/FAIL/NOT RUN. Manual runtime remains pending; discovery is not completed dedicated-world PASS.
+
+### VERIFY
+
+Confirm JDK8; ENG-037 focused command then `clean test assemble --no-daemon`; XML totals/hash jars/
+diff check/exact-base path audit/SRG/common-side isolation. If feasible fresh `runServer --no-daemon`
+without EULA acceptance; reassemble after launch tasks overwrite final jar, label packaging separately.
+Manual: both creative entries/original 2D item views/world models/four facings/multiple instances;
+White/Black physical joins, Gray-only no join; unit collision/drop; save/rejoin/chunk reload/F3+T and
+neighbor UYK/SPY/rotating-radar regression. Real queue/TileTicks/post-EULA world NOT RUN unless observed.
+
+### REPORT
+
+Exact SHA/base/worktree/environment; source/glue/path review, commands/exits/XML/tasks/hashes,
+actual startup boundary, criteria/manual matrix, remaining risks. Report-only local commit; freeze.

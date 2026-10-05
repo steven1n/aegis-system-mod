@@ -2,11 +2,16 @@
 
 ## Disposition
 
-**BLOCKED — named user lifecycle decision required; source audit complete.** Primary owner performed
+**ACCEPTED — named user lifecycle approval recorded; ENG-037 admitted.** Primary owner performed
 this read-only phase on 2026-10-05 after EW acceptance (`通过 继续`). ARCH-023 explicitly excludes
 STR/TACAN from ARCH-033's scheduler exception. Generic continuation is not permission to override
 that boundary; original placement calls cannot be silently omitted either. ADR-007 already admits
 the exact catalog identities, not this newly reviewed exception. No code/test/registration changed.
+
+The preceding conflict describes the original audit gate. On 2026-10-05 the user replied `保留`
+to the explicit STR/TACAN proposal: preserve their original single placement schedule and existing
+dirty notification, with no recurrence, communication business or custom persistence. ARCH-023 now
+records this named exception. This decision admits ENG-037, not Tier C or another lifecycle owner.
 
 No peer or subagent was dispatched; this is not independent QA. Primary runtime is inherited and
 cannot be changed through subagent dispatch. Future optional agents remain Sol/Luna under AGENTS.
@@ -92,9 +97,9 @@ Tile ticking, custom updateTick, device tick registration, new manager/ports/cus
 business runtime. This does not admit Tier C or future devices. After approval, amend only the named
 ARCH-023 boundary and promote ENG-037 → QA-038; ADR-007's prohibitions remain unchanged.
 
-## Conditional implementation / QA scope
+## Admitted implementation / QA scope (ENG-037 / QA-038)
 
-Exactly thirteen paths, not admitted until user approval:
+Exactly thirteen paths, admitted by the named user approval above:
 
 - Eight new files under active `src/main/kotlin/mil/usn/asm/machineO/`:
   `strAntena/{BlockSTR,TileSTR,STRModel,STRRenderer}.kt` and

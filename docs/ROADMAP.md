@@ -72,8 +72,8 @@ Tier B2 at `ad3b835`, and NOLQ-2/NORQ-1/ORQ1 at `3192bbd` (ENG-034 / QA-035 inde
 218/218, overall user product acceptance `通过 继续`). The current manifests expose 24 of the 46
 evidenced original logical creative entries, or 26 stacks including Cable variants; this is catalog
 coverage, not 24 complete business runtimes. Next serialized batch is STR/TACAN source/lifecycle
-review (ARCH-036), whose source audit is complete but named lifecycle approval is still required
-before a bounded implementation package. The user previously approved
+restoration (ENG-037 → QA-038 → user acceptance): ARCH-036 source audit and user `保留` named
+lifecycle approval are complete. The user previously approved
 ARCH-033's named one-shot placement schedule and existing Cable dirty notification on 2026-10-05;
 ARCH-023 now records the bounded exception. No recurring ticking or business runtime is admitted.
 No silent omission or automatic generalization is authorized. STR/TACAN follow their own evidence

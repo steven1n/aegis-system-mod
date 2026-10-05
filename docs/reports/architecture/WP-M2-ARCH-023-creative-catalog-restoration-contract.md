@@ -112,7 +112,7 @@ logical connection.
 Tier B2 expressly forbids generic `TileDisplayOnly`, temporary registry names, empty Tile subclasses,
 invented activation messages, fake power/connection flags, custom Tile ticking, recurring device work,
 global managers, GUI routes, containers, entities, custom packets, custom NBT, and business simulation.
-The named one-shot scheduled Block updates under CAT-ENG-PROP-1 and CAT-ENG-PROP-2 are not Tile ticking
+The named one-shot scheduled Block updates under CAT-ENG-PROP-1/2/3 are not Tile ticking
 or a ticking service and do not grant any other Tier B2 device a tick exception. All other Tier B2
 devices remain subject to the prohibition on custom Tile ticking, recurring device work, global tick
 managers, and business simulation. The device-specific Tile must at minimum own its evidenced installed
@@ -240,7 +240,8 @@ This is one-shot vanilla Block scheduling, not a Tile tick, recurring device wor
 manager, or a ticking service. Do not add a ClearBoard `updateTick` override, another schedule call,
 Tile ticking, recurrence, global service, protocol behavior, or custom persistence. This narrow
 ClearBoard clarification itself does not grant another device an exception. The separate user-approved
-ARCH-033 ruling below admits only NOLQ-2/NORQ-1/ORQ1; STR, TACAN and other props remain gated.
+ARCH-033 ruling admits only NOLQ-2/NORQ-1/ORQ1; the later, separately user-approved ARCH-036
+ruling admits STR/TACAN under CAT-ENG-PROP-3. Other devices remain gated.
 ADR-007 remains Accepted and unchanged (see its presentation/lifecycle
 boundary): it prohibits a ticking service and does not assign a tick owner; the accepted ClearBoard
 one-shot Block update introduces neither.
@@ -272,6 +273,15 @@ business state; original icons/models; save/rejoin and JDK 8 full gate pass.
 ### CAT-ENG-PROP-3 — STR and TACAN
 
 **Objective:** restore placeable STR antenna and TACAN presentation/lifecycle only.
+
+**Named lifecycle ruling (user `保留`, 2026-10-05; ARCH-036):** preserve each original sequence:
+float-facing metadata flag 2 → one inherited delay-10 Block schedule (server priority 0, empty
+callback, possible vanilla pending TileTicks) → one existing TickEventManager dirty notification.
+Keep canUpdate=false, no recurrence/updateTick override, new manager, ports, custom Packet/NBT or
+business runtime. STR restores original structural vanilla S35 action 1; TACAN keeps inherited
+null descriptionPacket. Both original channel fields stay dormant/unpersisted/unsynchronized.
+This is an exception for these two named devices only, not Tier C or a future owner. ADR-007 remains
+unchanged. Original render AABBs do not authorize enlarged physical collision or a new item model.
 
 **Authorized production files:** new device-owned `Block`, `Tile`, `Model`, and `Renderer` files under
 `machineO/strAntena` and `machineO/tacan`; exact additions only in `RegistryBlock.kt` and

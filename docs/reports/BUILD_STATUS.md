@@ -28,7 +28,8 @@
 - **Still NOT RUN:** real WorldServer queue/vanilla TileTicks instrumentation and completed post-EULA
   dedicated world. General product PASS does not prove these internal behaviors.
 - **Coverage:** accepted 24/46 logical original entries (26 stacks), not complete business runtimes.
-  Next is STR/TACAN source/lifecycle review ARCH-036; its named exception and Tier C remain gated.
+  STR/TACAN ARCH-036 was approved with user `保留` on 2026-10-05; ENG-037 is admitted with no
+  new STR/TACAN build/runtime result yet. Tier C remains separately gated.
 - **Evidence:** ENG-034 source report and independent `docs/reports/evidence/WP-M2-QA-035.md`.
   User resources preserved; no archive writes and no remote push.
 

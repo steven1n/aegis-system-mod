@@ -269,5 +269,15 @@
   original catalog coverage is 24/46 logical entries, 26 stacks, not complete business runtimes.
   STR/TACAN require their own source/lifecycle review. User resource changes excluded; no push.
 
+## WP-M2-ARCH-036 — STR / TACAN source and named lifecycle ruling
+
+- **Accepted:** 2026-10-05; user replied `保留` to the explicit two-device lifecycle proposal.
+- **Outcome:** eight original sources/notes and five original assets verified; separate Block
+  bytecode/Bootstrap proves facing → metadata → one inherited schedule → existing dirty notification.
+  ARCH-023 now permits only these two additional named devices, with canUpdate=false/no recurrence/
+  business/ports/custom persistence. STR structural S35 and TACAN inherited null remain distinct.
+- **Evidence:** ARCH-036 report, original JDK8 javap/API/asset comparison, user ruling and doc diff check.
+  No new production build/runtime acceptance is claimed. Tier C is not admitted by this ruling.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.
