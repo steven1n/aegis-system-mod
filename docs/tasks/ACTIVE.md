@@ -67,6 +67,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          ├─→ WP-M2-ARCH-030 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-BO-028 (COMPLETE — ACCEPT; inherited API evidence)
                                                          └─→ WP-M2-ENG-031 (ACTIVE; isolated implementation)
+                                                              └─→ WP-M2-QA-032 (BLOCKED until candidate review)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2244,3 +2245,71 @@ Return implementation summary; exact files changed; source-class/method and stud
 each compatibility adaptation and reason; commands, exit codes, test totals and artifact identity;
 acceptance self-check; architecture deviations/questions; unresolved issues; commit/worktree; and QA
 handoff notes. Do not merge or push. Do not stage or commit any user-owned resource change.
+
+## WP-M2-QA-032 — Verify ClearBoard restoration candidate
+
+- **Status:** BLOCKED — awaits reviewed ENG-031 candidate
+- **Owner role:** Primary project owner / acceptance; scoped read-only QA subagent / verification
+- **Model / reasoning:** `gpt-6-sol` / `high`
+- **Subsystem:** ClearBoard Tier B2, client/common isolation and regression gate
+- **Dependencies:** reviewed `WP-M2-ENG-031` exact commit
+- **Parallel group:** none; starts after implementation stops writing
+- **File ownership:** QA writes only its named report; primary owner updates shared ledgers
+
+### OBJECTIVE
+
+Independently verify the exact ClearBoard candidate against its original-source contract, preserving
+the distinction between automated tests, startup discovery, source review and observed game behavior.
+
+### READ FIRST
+
+Root and relevant modelLoader AGENTS, required startup documents, ENG-031 package and report,
+ADR-007, ARCH-023/028/029 accepted contracts and BO-027/028 evidence. Read original ClearBoard
+Block/Tile/model/renderer sources and matching studied notes in the archive; inspect candidate tests,
+registry/proxy integration, FixedLightPass and unchanged UYK callers.
+
+### SCOPE
+
+Read-only production/test/resource review in a clean candidate worktree; build artifacts/logs only.
+Write only `docs/reports/evidence/WP-M2-QA-032.md`. Audit exact registry/icon, all valid metadata,
+activation truth table, physical Gray versus logical Cable separation, unit physical bounds/drop,
+render-only AABB, no custom NBT/tick work, one metadata-then-schedule request, all three models,
+group order/light/emission, reload-safe lookup and unchanged UYK behavior.
+
+### DO NOT CHANGE
+
+No production/test/resource/ADR/shared-board/archive changes, no fixes or refactors, no merge/push.
+Do not accept the Minecraft EULA on the user's behalf. Do not claim unit tests or startup prove
+visuals, GL isolation, actual world placement/save, or a running dedicated world. Stop and report
+failures with evidence; fixes return to implementation.
+
+### ACCEPTANCE CRITERIA
+
+1. Candidate diff matches the ENG-031 allowlist; original source/document mapping is complete and
+   required compatibility glue is separately documented.
+2. Focused tests and independent JDK 8 full build pass, with XML totals, failures/errors/skips,
+   task results and artifact SHA-256 recorded.
+3. Client-only model/renderer references do not leak into common registration. Dedicated/common
+   startup discovery is checked if feasible; a fresh-worktree EULA stop is labeled discovery only.
+4. Report explicit PASS/FAIL/NOT RUN per criterion. Unobserved visuals/gameplay remain PENDING MANUAL;
+   no final product ACCEPT until required user runtime checks are observed.
+5. User resource changes remain outside the candidate; QA modifies only its report.
+
+### VERIFY
+
+Confirm Java 8, run focused ClearBoard/registry/model/FixedLight tests and
+`./gradlew clean test assemble --no-daemon`. Read generated test XML and hash `build/libs/*.jar`.
+Run `git diff --check` and exact-base changed-path review. If feasible run `runServer --no-daemon`
+without accepting EULA or modifying protected files; report the actual startup boundary and exit.
+
+Required manual matrix: creative visibility; original 2D item in inventory/hand/drop; all 3 visual
+variants and 4 facings including multiple instances; empty-hand/Cable/other-item activation; unit
+collision/selection and ordinary survival drop; save/rejoin; physical Cable joins without logical
+membership; low-light rendering and neighboring UYK isolation; F3+T. Instrumented scheduler/vanilla
+TileTicks checks are separately identified, not inferred from a general user PASS.
+
+### REPORT
+
+Exact commit/worktree/environment; changed-path audit; commands/exits/XML totals/artifact hashes;
+source review results and confidence labels; actual startup scope; failures/risks; complete manual
+checklist and instrumentation gaps. No production repair, merge, push or shared-board edit.
