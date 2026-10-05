@@ -71,8 +71,9 @@ Catalog progress accepted through 2026-10-05: eleven Tier B1 Items at `771e437`,
 Tier B2 at `ad3b835` (214/214 independent JDK 8 tests and overall product-owner game acceptance).
 The current manifests expose 21 of the 46 evidenced original logical creative entries, or 23 stacks
 including Cable's three variants; this is catalog coverage, not 21 complete business runtimes.
-Next serialized batch is NOLQ-2/NORQ-1/ORQ1. ARCH-033 records a user gate because original placement
-has one-shot Block scheduling but the accepted ARCH-023 exception is expressly ClearBoard-only.
+Next serialized batch is NOLQ-2/NORQ-1/ORQ1 (ENG-034 → QA-035 → user acceptance). The user approved
+ARCH-033's named one-shot placement schedule and existing Cable dirty notification on 2026-10-05;
+ARCH-023 now records the bounded exception. No recurring ticking or business runtime is admitted.
 No silent omission or automatic generalization is authorized. STR/TACAN follow their own evidence
 review; Tier C and missing ESSM/SRBOC icons remain separately gated.
 

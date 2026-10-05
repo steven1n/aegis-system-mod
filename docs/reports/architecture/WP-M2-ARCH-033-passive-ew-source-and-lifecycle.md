@@ -2,12 +2,17 @@
 
 ## Disposition
 
-**BLOCKED — USER DECISION REQUIRED; no production implementation.** Primary owner performed the
+**ACCEPTED — USER APPROVAL RECORDED; implementation admitted under ENG-034.** Primary owner performed the
 read-only architecture/evidence phase on 2026-10-05 after the ClearBoard product acceptance.
 NOLQ-2/NORQ-1/ORQ1 are the next serialized CAT-ENG-PROP-2 batch in accepted ADR-007 / ARCH-023.
 Original placement bytecode confirms that all three schedule one inherited Block update and notify
 the existing Cable dirty owner. ARCH-023 explicitly limits the scheduling exception to ClearBoard.
 Neither copying that exception nor deleting the original call is authorized silently.
+
+On 2026-10-05 the user replied `可以` to the explicit narrow proposal below. This approves only
+NOLQ-2/NORQ-1/ORQ1's original one-shot placement scheduling and existing Cable dirty notification,
+including possible vanilla pending TileTicks. ARCH-023 is amended accordingly. No recurring work,
+custom persistence, logical ports or business runtime is approved; STR/TACAN remain outside scope.
 
 This audit was performed directly by the primary owner; no peer task or subagent was dispatched.
 It is not an independent QA review and admits no new registration, model renderer or business path.
@@ -105,7 +110,7 @@ NOLQ-2, NORQ-1 or ORQ1. Generic `继续` is not interpreted as acceptance of thi
 extension. Original scheduling cannot be omitted as a supposedly harmless no-op: its pending queue
 and possible vanilla save entry are different observable states even with an empty callback.
 
-## User decision proposal (NOT ACCEPTED)
+## User decision proposal (accepted 2026-10-05)
 
 Recommended: authorize the three named devices' original single placement Block request, including
 delay 10/priority 0/empty callback and possible vanilla pending TileTicks, followed by the evidenced
@@ -117,7 +122,7 @@ After user acceptance, record the narrow ARCH-023 clarification and promote a bo
 package. ADR-007's ban on a ticking service/public capability/custom persistence remains intact.
 If the user declines, defer these three devices; do not replace the original sequence silently.
 
-## Conditional Engineering and QA boundary (not an active implementation package)
+## Engineering and QA boundary (ENG-034 / QA-035)
 
 - Twelve device-owned Block/Tile/Model/Renderer files under active `machineO/nolQ2`, `norq1`, `orq1`.
 - Exact three registry entries and client bindings/preloads in RegistryBlock and ASMClientProxy only.

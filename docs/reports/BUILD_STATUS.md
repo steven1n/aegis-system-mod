@@ -33,7 +33,8 @@
 - **Evidence:** `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md` and
   `docs/reports/evidence/WP-M2-QA-032.md` (source `d86293d`).
 - **Recommendation:** ACCEPT for the catalog product slice, with the explicit instrumentation and
-  dedicated-world limits above. No remote push. Next EW trio remains at the ARCH-033 user gate.
+  dedicated-world limits above. No remote push. ARCH-033's named EW lifecycle gate was approved by
+  the user on 2026-10-05; ENG-034 is admitted. No EW implementation/build/runtime result yet.
 
 ## M2 Tier B1 original catalog Items — PASS
 

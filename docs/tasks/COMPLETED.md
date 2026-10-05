@@ -242,5 +242,16 @@
 - **Limits:** real WorldServer scheduler/vanilla TileTicks instrumentation and a post-EULA dedicated
   world remain NOT RUN, not inferred from user PASS. No remote push; user resource changes excluded.
 
+## WP-M2-ARCH-033 — Passive EW source and named lifecycle ruling
+
+- **Accepted:** 2026-10-05; user replied `可以` to the explicit narrow scheduling proposal.
+- **Outcome:** twelve original classes/notes and seven assets mapped; placement bytecode/bootstrap
+  confirms metadata → one inherited schedule → existing Cable dirty notification. ARCH-023 now
+  permits this only for NOLQ-2/NORQ-1/ORQ1, with canUpdate=false, no recurring work/logical ports,
+  business runtime/custom persistence. Original vanilla S35 structural path remains bounded.
+- **Evidence:** `docs/reports/architecture/WP-M2-ARCH-033-passive-ew-source-and-lifecycle.md`;
+  source/bytecode/asset comparison, user decision and documentation diff check. No new EW runtime
+  acceptance or build result is claimed. STR/TACAN remain separate.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

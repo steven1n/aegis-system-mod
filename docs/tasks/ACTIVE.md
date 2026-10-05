@@ -45,8 +45,8 @@ inferred from product PASS. Source mapping and refreshed final package identity 
 `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md`; independent automation and the
 separately attributed acceptance addendum are in `docs/reports/evidence/WP-M2-QA-032.md`. No remote push.
 Next is the admitted passive EW trio, NOLQ-2/NORQ-1/ORQ1. `WP-M2-ARCH-033` confirms original
-placement scheduling in all three but is BLOCKED on the explicit ClearBoard-only contract boundary;
-no EW production code or registrations have been added. Do not broaden that exception silently.
+placement scheduling in all three; the user approved its named lifecycle extension on 2026-10-05.
+No EW production code or registrations have been added. Do not broaden that exception silently.
 
 ## Active dependency flow
 
@@ -78,7 +78,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          ├─→ WP-M2-BO-028 (COMPLETE — ACCEPT; inherited API evidence)
                                                          └─→ WP-M2-ENG-031 (COMPLETE; integrated ad3b835)
                                                               └─→ WP-M2-QA-032 (COMPLETE — USER ACCEPT)
-                                                                   └─→ WP-M2-ARCH-033 (BLOCKED — EW lifecycle decision)
+                                                                   └─→ WP-M2-ARCH-033 (COMPLETE) → ENG-034 → QA-035 → user acceptance
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2345,7 +2345,7 @@ checklist and instrumentation gaps. No production repair, merge, push or shared-
 
 ## WP-M2-ARCH-033 — Audit passive EW trio source and placement lifecycle gate
 
-- **Status:** BLOCKED — original-source audit performed, awaiting user lifecycle decision (2026-10-05)
+- **Status:** COMPLETE — original-source audit and narrow user lifecycle approval (2026-10-05)
 - **Owner role:** Primary project owner / Architecture and Evidence
 - **Model / reasoning:** primary-task runtime inherited, not agent-switchable; no subagent/model
   override was dispatched for this documentation audit
@@ -2421,4 +2421,127 @@ ARCH-023 expressly limits the accepted scheduler exception to ClearBoard. Recomm
 preserve the evidenced single request for these three named devices (including possible vanilla
 TileTicks persistence), permit only a notification through the already existing Cable dirty owner,
 and retain `canUpdate=false`, no device tick registration/logical ports/custom NBT/custom Packet.
-This is a proposal, not acceptance. Engineering remains BLOCKED; STR/TACAN are not included.
+User replied `可以` to this explicit proposal on 2026-10-05. ARCH-023 now records the named exception;
+ENG-034 is admitted. STR/TACAN are not included; this is architecture acceptance, not runtime PASS.
+
+## WP-M2-ENG-034 — Restore passive EW trio
+
+- **Status:** ACTIVE — isolated implementation worktree, 2026-10-05
+- **Owner role:** Scoped Implementation subagent; primary owner reviews/integrates and owns all docs
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** NOLQ-2 / NORQ-1 / ORQ1 catalog presentation and original placement lifecycle
+- **Dependencies:** accepted ARCH-033 / ARCH-023 / ADR-007; completed ENG-031 / QA-032
+- **Parallel group:** none; independent QA begins only after implementation freeze
+- **File ownership:** Implementation owns only the seventeen source/test paths below in its worktree.
+
+### OBJECTIVE
+
+Restore the three exact original creative entries, placeable world presentation and approved original
+placement sequence, without business simulation or resource edits.
+
+### READ FIRST
+
+Required root startup docs and nearest AGENTS; ADR-002/003/007, forge-lifecycle/rendering specs,
+ARCH-023/033, WORK_PACKAGE_TEMPLATE. Archive AGENTS/MIGRATION_TO_AGENT_ORG. Read all four clean
+Block/Tile/Model/Renderer `.kt` files and all matching four studied `.md` notes per device in
+`decompile_clean/asm/machineO/{nolQ2,norq1,orq1}` and
+`reading_material/{machineO__nolQ2,machineO__norq1,machineO__orq1}`. Read shared original registration,
+CustomTileEntity/TickEventManager/proxies and current ClearBoard/registry/proxy/model/Cable seams.
+Use original `ASM.jar` bytecode/BootstrapMethods if semantics remain uncertain.
+
+### SCOPE
+
+Exactly twelve new production files under `src/main/kotlin/mil/usn/asm/machineO/`:
+`nolQ2/{BlockNOLQ2,TileNOLQ2,NOLQ2Model,NOLQ2Renderer}.kt`,
+`norq1/{BlockNORQ1,TileNORQ1,NORQ1Model,NORQ1Renderer}.kt`,
+`orq1/{BlockORQ1,TileORQ1,ORQ1Model,ORQ1Renderer}.kt`;
+bounded additions only to `src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt` and
+`src/main/kotlin/mil/usn/asm/proxy/ASMClientProxy.kt`;
+new `src/test/kotlin/mil/usn/asm/machineO/PassiveEwCatalogTest.kt`;
+bounded additions only to `src/test/kotlin/mil/usn/asm/registry/RegistryBlockTest.kt` and
+`src/test/kotlin/mil/usn/asm/modelLoader/ModelLoaderTest.kt`.
+
+### DO NOT CHANGE
+
+Any other file, shared APIs/base classes, Cable graphs/tick owners/ports, custom Packet/NBT, GUI,
+entities, resources/icons/languages, accepted ADRs, original archive, user dirty files. No recurrence,
+custom updateTick, real communication claim, detached generic Tile, speculative collision/proxies,
+item 3D models, merge/push, peer-task dispatch or shared-ledger edits. Escalate uncertain evidence.
+
+### ACCEPTANCE CRITERIA
+
+1. Exact original canonical names/Tile IDs/icons/tab/models/texture, four facings, unit physical
+   bounds versus original render AABBs; preserved existing entry order.
+2. Metadata flag 2 → one inherited delay-10 Block schedule → existing dirty notification once.
+   No Tile ticking/logical membership. Structural vanilla S35 only, no custom persisted fields.
+3. Immutable enabled=true; NORQ1 dormant channel starts 1 and wraps exactly as original loops.
+   Model renders original whole MQO through reload-safe live-metadata existing transform.
+4. Source-to-note mapping and necessary API compatibility glue are reported distinctly. JDK 8
+   focused and full builds pass; XML counts/hashes/diff check and exact path audit recorded.
+5. User resources unchanged. Manual visuals/save/rejoin/F3+T remain PENDING MANUAL, not automated PASS.
+
+### VERIFY
+
+JDK 8 (`JAVA_HOME=$(/usr/libexec/java_home -v 1.8)` and its bin prepended to PATH):
+`./gradlew test --tests '*PassiveEwCatalogTest' --tests '*RegistryBlockTest' --tests '*ModelLoaderTest' --no-daemon`
+then `./gradlew clean test assemble --no-daemon`. Read XML totals; hash final jars; `git diff --check`;
+inspect exact changed paths and client/common separation. Test wrapped/negative yaw and call order,
+dirty flags without ports, S35 structural roundtrip, physical Cable compatibility and non-ticking.
+Manual game checks are separate; real scheduler/TileTicks instrumentation is NOT RUN unless observed.
+
+### REPORT
+
+Summary, frozen commit/worktree/base, changed files, per-class original source/note map, compatibility
+glue, verification commands/exits/counts/hashes, criteria PASS/FAIL/NOT RUN, unresolved issues and
+architecture questions. Commit only owned seventeen paths locally; no merge/push or doc edits.
+
+## WP-M2-QA-035 — Independent passive EW verification
+
+- **Status:** BLOCKED — awaits frozen ENG-034 candidate
+- **Owner role:** Scoped QA subagent; primary owner integrates and maintains shared docs
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** passive EW trio bounded catalog/lifecycle
+- **Dependencies:** frozen ENG-034; accepted ARCH-033/ARCH-023/ADR-007
+- **Parallel group:** none
+- **File ownership:** QA report only, `docs/reports/evidence/WP-M2-QA-035.md`, in clean QA worktree
+
+### OBJECTIVE
+
+Independently verify exact candidate scope, source fidelity and JDK 8 automation. Diagnose only;
+separate observed startup from user visual acceptance and scheduler instrumentation.
+
+### READ FIRST
+
+Root startup docs, applicable AGENTS, ENG-034, ARCH-023/033, ADR-002/003/007, rendering/Forge specs,
+all twelve original device sources and matching studied notes, candidate diff and source report.
+
+### SCOPE
+
+Read-only candidate/source/bytecode/tests/assets; build/test generated files and a single owned report.
+No production fixes, shared-board changes, merge or push.
+
+### DO NOT CHANGE
+
+Production/tests/resources, original archive, EULA consent, user dirty files, architecture/protocol/NBT.
+Do not infer visuals, communication or vanilla queue persistence from unit tests or discovery logs.
+
+### ACCEPTANCE CRITERIA
+
+Exact seventeen-path implementation scope and original mapping; focused/full JDK 8 pass with XML
+totals and artifact identity; common-side class-reference isolation; explicit per-criterion results.
+Manual product checks stay PENDING MANUAL until user observes them; genuine queue/TileTicks and
+post-EULA dedicated-world checks stay NOT RUN if not executed. Diagnose blockers without repair.
+
+### VERIFY
+
+Confirm Java 8. Run the ENG-034 focused command then `./gradlew clean test assemble --no-daemon`;
+read XML, hash jars, `git diff --check`, exact-base path review, common/client and packaged SRG audit.
+If feasible run fresh `runServer --no-daemon` without accepting EULA; label discovery scope precisely.
+Manual: three creative entries and original 2D icons; all models/four facings/multiple instances;
+White/Black physical joins but not Gray-only; unit collision/drop; save/rejoin/chunk reload/F3+T;
+neighbor UYK/SPY/rotating-radar regression. No logical EW communication promised.
+
+### REPORT
+
+Exact candidate SHA/base/worktree/environment, source/path audit, commands/exits/XML/hashes,
+startup boundary, PASS/FAIL/NOT RUN matrix, manual checklist, instrumentation limits and risks.

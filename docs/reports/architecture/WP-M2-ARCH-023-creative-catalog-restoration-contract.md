@@ -112,8 +112,8 @@ logical connection.
 Tier B2 expressly forbids generic `TileDisplayOnly`, temporary registry names, empty Tile subclasses,
 invented activation messages, fake power/connection flags, custom Tile ticking, recurring device work,
 global managers, GUI routes, containers, entities, custom packets, custom NBT, and business simulation.
-The ClearBoard-only one-shot scheduled Block update defined under CAT-ENG-PROP-1 is not Tile ticking or
-a ticking service and does not grant any other Tier B2 device a tick exception. All other Tier B2
+The named one-shot scheduled Block updates under CAT-ENG-PROP-1 and CAT-ENG-PROP-2 are not Tile ticking
+or a ticking service and do not grant any other Tier B2 device a tick exception. All other Tier B2
 devices remain subject to the prohibition on custom Tile ticking, recurring device work, global tick
 managers, and business simulation. The device-specific Tile must at minimum own its evidenced installed
 identity, render bounds, direction/visual metadata access, and any directly proven non-business
@@ -239,14 +239,24 @@ This save effect is vanilla scheduler persistence, not a ClearBoard NBT key or m
 This is one-shot vanilla Block scheduling, not a Tile tick, recurring device work, a global tick
 manager, or a ticking service. Do not add a ClearBoard `updateTick` override, another schedule call,
 Tile ticking, recurrence, global service, protocol behavior, or custom persistence. This narrow
-ClearBoard clarification does not relax the Tier B2 prohibitions for NOLQ-2, NORQ-1, ORQ1, STR, TACAN,
-or any other prop device. ADR-007 remains Accepted and unchanged (see its presentation/lifecycle
+ClearBoard clarification itself does not grant another device an exception. The separate user-approved
+ARCH-033 ruling below admits only NOLQ-2/NORQ-1/ORQ1; STR, TACAN and other props remain gated.
+ADR-007 remains Accepted and unchanged (see its presentation/lifecycle
 boundary): it prohibits a ticking service and does not assign a tick owner; the accepted ClearBoard
 one-shot Block update introduces neither.
 
 ### CAT-ENG-PROP-2 — passive EW trio
 
 **Objective:** restore placeable NOLQ-2, NORQ-1, and ORQ1 presentation/lifecycle only.
+
+**Named lifecycle ruling (user `可以`, 2026-10-05; ARCH-033):** preserve each original placement
+sequence: float-based four-facing metadata with notify flag 2, exactly one inherited delay-10 Block
+schedule (server priority 0, empty callback, possible vanilla pending TileTicks), then exactly one
+call through existing `TickEventManager.setUpdate()`. The dirty notification is not device membership
+or logical communication. Keep Tile `canUpdate=false`; no updateTick override, recurrence, new
+manager/event bus, Cable algorithm change, custom NBT or custom ASM packet. Original vanilla S35
+inherited structural NBT may be restored; NORQ1 channel stays dormant. This is not permission for
+STR/TACAN, Tier C or another lifecycle owner. ADR-007 remains unchanged.
 
 **Authorized production files:** new device-owned `Block`, `Tile`, `Model`, and `Renderer` files under
 `machineO/nolQ2`, `machineO/norq1`, and `machineO/orq1`; exact additions only in `RegistryBlock.kt` and
