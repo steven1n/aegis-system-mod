@@ -33,6 +33,10 @@ import mil.usn.asm.machineO.norq1.BlockNORQ1
 import mil.usn.asm.machineO.norq1.TileNORQ1
 import mil.usn.asm.machineO.orq1.BlockORQ1
 import mil.usn.asm.machineO.orq1.TileORQ1
+import mil.usn.asm.machineO.strAntena.BlockSTR
+import mil.usn.asm.machineO.strAntena.TileSTR
+import mil.usn.asm.machineO.tacan.BlockTACAN
+import mil.usn.asm.machineO.tacan.TileTACAN
 import mil.usn.asm.cable.BlockCable
 import mil.usn.asm.cable.ItemBlockCable
 import mil.usn.asm.cable.TileCable
@@ -83,6 +87,8 @@ object RegistryBlock {
         BlockRegistration("NOLQ2", "TileNOLQ2", { BlockNOLQ2 }, TileNOLQ2::class.java),
         BlockRegistration("NORQ", "TileNORQ1", { BlockNORQ1 }, TileNORQ1::class.java),
         BlockRegistration("ORQ1", "TileORQ1", { BlockORQ1 }, TileORQ1::class.java),
+        BlockRegistration("STRBlock", "TileSTR", { BlockSTR }, TileSTR::class.java),
+        BlockRegistration("TACAN", "TileTACAN", { BlockTACAN }, TileTACAN::class.java),
         BlockRegistration("HitBoxBlock", "TileHitBox", { BlockHitBox.INSTANCE }, TileHitBox::class.java),
     )
 
