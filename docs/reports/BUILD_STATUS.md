@@ -1,5 +1,33 @@
 # Build and Runtime Status
 
+## M2 ClearBoard Tier B2 — AUTOMATED PASS, PENDING MANUAL
+
+- **Date:** 2026-10-05
+- **Verified functional candidate:** main `ad3b835` (identical scoped implementation source `be81242`)
+- **Environment:** Azul/Zulu JDK 8 `1.8.0_502`, Gradle 7.6.6, Kotlin 1.7.0,
+  Forge/Minecraft 1.7.10-10.13.4.1614
+- **Independent automated result:** focused 24/24 and `clean test assemble --no-daemon` PASS;
+  38 suites, 214 tests, zero failures/errors/skips; 20 actionable tasks, 15 executed/5 up-to-date;
+  reobf/shadow/final assembly succeeded. Source/diff/class-reference audits passed.
+- **Startup scope:** `runServer --no-daemon` exited 0 at fresh-worktree `eula=false` after Forge
+  identified four Mods. EULA was not accepted. No completed Mod initialization/registration, ticking
+  server world, client startup, or gameplay was observed. Pre-EULA discovery is not full-server PASS.
+- **Implementation:** canonical `asm:Clearboard` / `TileClearBoard`, original three world models,
+  2D item icon, four facings/three variants, unit physical bounds, original one-shot Block scheduling
+  and physical Gray declaration only. No assets, custom NBT, logical ports, Tile ticking or business
+  simulation were added. Existing UYK packed light 200 is unchanged; ClearBoard adds packed 160.
+- **Pending manual:** creative/item contexts, actual multi-instance/world rendering and placement,
+  activation/collision/drop, save/rejoin, Cable visual/logical separation, low-light GL isolation,
+  F3+T, and separately instrumented WorldServer scheduler/vanilla `TileTicks` behavior.
+- **Current final test package:** QA-worktree `build/libs/Aegis-System-Mod-0.0.jar`, SHA-256
+  `09836e5c6bc821143e484c765d1112a38e3c0fe8ee97d2729fd868219cc503d9`. After the server probe
+  regenerated the development JAR, the primary owner reran Java 8 `assemble` (exit 0; reobf/shadow/
+  copy complete) and checked SRG overrides and relocated Kotlin. This is a packaging handoff, not
+  another test run; original QA artifact measurements remain in the independent report.
+- **Evidence:** `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md` and
+  `docs/reports/evidence/WP-M2-QA-032.md` (source `d86293d`).
+- **Recommendation:** continue manual acceptance; do not mark product ACCEPT yet. No remote push.
+
 ## M2 Tier B1 original catalog Items — PASS
 
 - **Date:** 2026-09-01

@@ -2,8 +2,8 @@
 
 ## Status
 
-IMPLEMENTED — AUTOMATED SELF-VERIFICATION PASS (2026-10-05); independent QA and product runtime
-acceptance remain pending. Implementation is frozen at `be81242fdb69de7239841c6b1a9a47f453778ac2`
+IMPLEMENTED — SELF-VERIFICATION AND INDEPENDENT AUTOMATED QA PASS (2026-10-05); product runtime
+acceptance remains pending. Implementation is frozen at `be81242fdb69de7239841c6b1a9a47f453778ac2`
 in `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-031`, branch `codex/wp-m2-eng-031`, base
 `e211108`. The primary owner integrated the identical 11 scoped files on main at
 `ad3b8355f93c0f5f8b1373c7f978cc08624db925`; scoped `git diff --exit-code be81242 -- <allowlist>`
@@ -103,10 +103,32 @@ FixedLightPass packed-light parameter; new ClearBoardCatalogTest; scoped Registr
 ModelLoaderTest and FixedLightPassTest additions. Exactly the ENG-031 eleven-file allowlist changed.
 No assets, other devices, shared direction base, topology, Packet/NBT or accepted ADR changed.
 
-Independent QA is `WP-M2-QA-032` against integrated candidate `ad3b835`. Runtime visuals, actual
+Independent `WP-M2-QA-032` passed against integrated candidate `ad3b835`: focused 24/24 and full
+214/214, 38 suites, zero failures/errors/skips. Report source commit `d86293d` is integrated in
+`docs/reports/evidence/WP-M2-QA-032.md`. Server discovery exited 0 at `eula=false` after identifying
+four Mods; it did not reach completed Mod initialization/registration or a ticking world. Compiled
+common-class reference scans found no client-only references; this is not a full server runtime pass.
+Runtime visuals, actual
 world activation/collision/drop, save/rejoin, low-light GL isolation and F3+T remain PENDING MANUAL.
 The recorded scheduler test proves call order/count/delay in a test World, not a real WorldServer
 queue dispatch or observed vanilla `TileTicks` save; that instrumentation remains separately pending.
+
+### Final test-package handoff (primary-owner packaging verification)
+
+The server probe's `:jar` task replaced the QA assembly output with a development JAR, as disclosed
+in the independent report. The primary owner reran Java 8 `./gradlew assemble --no-daemon` in the
+unchanged QA worktree: exit 0, 17 actionable tasks (3 executed, 14 up-to-date); `reobf`, `shadowModJar`
+and `copyShadowedJar` completed. No production/test/resource file changed and no test pass was
+inferred from this packaging-only command.
+
+Current deliverable:
+`/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-032/build/libs/Aegis-System-Mod-0.0.jar`,
+SHA-256 `09836e5c6bc821143e484c765d1112a38e3c0fe8ee97d2729fd868219cc503d9`.
+ZIP entries contain all four ClearBoard classes and relocated
+`mil/usn/asm/libs/kotlin/jvm/internal/Intrinsics.class`. JDK 8 `javap` confirms the Block placement,
+activation and Tile-factory overrides are reobfuscated SRG methods (`func_149689_a`, `func_149727_a`,
+`func_149915_a`), not development-only MCP overrides. This final handoff hash is distinct from the
+independent report's historical pre-probe assembly hash; no whole-JAR equality is asserted.
 
 ## User runtime handoff (PENDING MANUAL)
 

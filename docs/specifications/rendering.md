@@ -15,6 +15,8 @@
 World TESRs are registered for UYK43, UYK44, OPS-20, OPS-24B, OPS-28, SPS-49 and SPY-1D V5/V6.
 OPS-28 and SPS-49 render moving groups with partial-tick shortest-arc interpolation. SPS-49 retains
 its original scale. Render bounding boxes cover the actual multi-block visual extent.
+ClearBoard Tier B2 is registered as the ENG-031 candidate; its bounded contract is below. Automated
+verification does not close its pending manual visual/runtime acceptance.
 
 Handheld, inventory, and dropped block items use their original presentation. They use original
 texture icons unless a specific accepted ADR records an evidence-backed original custom item
@@ -122,7 +124,9 @@ split `(value & 0xffff, value ushr 16)`. Do not reinterpret it as `(200f, 200f)`
 full-bright `0x00F000F0`; visual modernization is outside this fidelity package.
 
 The implementation must provide `modelLoader/FixedLightPass.kt` as one internal, client-only fixed-
-light helper used only by the two UYK models. `[INFERENCE]` This is the smallest way to preserve
+light helper for the two UYK models, defaulting to packed light 200. The separately accepted ClearBoard
+contract below adds its only other device caller and permits explicit packed light 160.
+`[INFERENCE]` This is the smallest way to preserve
 exception-safe GL ownership without changing the public model-loader API or other device renderers.
 The helper and its callers must:
 
@@ -153,6 +157,29 @@ textures, or renderers for any other device.
   low-light scene, including joining/loading while SPY-1D is already powered, then reload resources.
 - `[CONFIRMED]` Existing handheld, inventory, and dropped UYK item icons are not part of the TESR screen
   pass and must remain unchanged.
+
+## ClearBoard Tier B2 candidate contract (ENG-031 / ARCH-029 / ARCH-030)
+
+- `[CONFIRMED]` Canonical `asm:Clearboard` / `TileClearBoard` uses existing preInit registration and
+  client init binding. The real placeable Tile owns original culling bounds; no business runtime,
+  logical Cable ports, custom NBT, Tile ticking, GUI or invented behavior is added.
+- `[CONFIRMED]` Original models are `cic_clearboard_01.mqo`, `_02.mqo`, `_03.mqo`, with shared
+  `uyq_21_on.png`. Their exact groups are obj1/obj2/obj3. Valid metadata 0..11 selects index
+  `metadata >> 2`; malformed 12..15 has no new fallback. Read live metadata for both facing and index,
+  preserving the accepted KI-008 correction.
+- `[CONFIRMED]` Pass order is obj1 ordinary, obj3 packed light 160, obj2 packed light 200 with material
+  emission RGBA (.8,.8,.8,1). `[INFERENCE]` Explicit zero emission for obj3 is the accepted safe
+  normalization; original first-call ambient emission remains UNCERTAIN. Fixed-light passes restore
+  incoming attributes/lightmap on success or exceptions. UYK callers remain at default 200.
+- `[CONFIRMED]` Device-local rendering reuses the unchanged internal direction guard; all three models
+  preload via `CustomModelLoader`, then each render retrieves the selected model from that cache.
+  No retained model array survives F3+T, no shared loader API/cache owner changes, and no item model
+  is created. Block items retain the original `asm:cic_clearboard` texture icon.
+- `[CONFIRMED]` Physical Gray/Black Cable arms may join based on original Gray signal declaration;
+  White is not compatible. This is not logical connectivity or simulated power/communication.
+- Unit/scope/asset tests and source audit are automated evidence. Actual world models/item contexts,
+  multi-instance directions, low-light GL isolation, save/rejoin and F3+T remain PENDING MANUAL until
+  observed under QA-032. See ENG-031 and QA-032 reports for exact candidate and test evidence.
 
 ## Acceptance matrix
 

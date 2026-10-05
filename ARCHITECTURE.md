@@ -33,6 +33,7 @@ Client view
 | Domain primitives | `vector`, `matrix`, `observer`, `enums`, `toolStruct` | Dependency-light math, identities, capabilities, containers |
 | Detection/C2 | `radarEntity`, `radar`, `datalink` | Server-authoritative tracks, formations, sensors, Link11 state |
 | Consoles | `machineI.uyk43`, `machineI.uyk44` | Mode-specific TileEntity state and routing between sensors and weapons |
+| Passive catalog | `machineI.cicClearBoard` | Canonical ClearBoard Block/Tile; original presentation, physical Gray declaration only; no business runtime/logical ports/custom NBT/Tile ticking |
 | Weapons | `weapon`, `missile` | Partially migrated; runtime expansion must follow current domain contracts |
 | Presentation | `gui`, `modelLoader`, per-device models/renderers | Client-only GUI/OpenGL/resources; no authority over domain state |
 
@@ -73,13 +74,18 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 
 - MQO parsing is CPU-only; OpenGL display lists are created lazily on the render thread.
 - Resource reload disposes display lists before reparsing/rebuilding.
-- Direction-aware TESRs own world rendering for the eight migrated devices.
+- Direction-aware TESRs own world rendering for the eight accepted devices plus the ClearBoard
+  Tier B2 candidate (ENG-031, product runtime acceptance pending).
 - OPS-28 and SPS-49 use partial-tick shortest-arc rotation interpolation.
 - Handheld, inventory, and dropped block items retain their original presentation by user decision.
   They use their original texture icons unless a specific accepted ADR records an evidence-backed
   original custom item renderer. ADR-006 is the narrow Cable-only exception: it restores the original
   small fixed Cable-segment render and does not authorize a new MQO/3D item model.
 - OBJ and remaining device/weapon renderers migrate with their owning runtime, not as detached shells.
+- ClearBoard reuses the existing transform guard and reload-aware model cache for its three original
+  variants. Metadata comes from live world state for both facing and variant. Its original one-shot
+  Block update follows placement metadata; delay 10/priority 0 and vanilla pending `TileTicks` are
+  accepted under the narrow ARCH-030 clarification, with no Tile tick or recurring owner.
 
 See `docs/specifications/rendering.md`.
 

@@ -35,9 +35,12 @@ and ENG-031 has been retrieved: the bounded class-level provenance gate is clear
 whole-JAR equivalence. The primary owner accepted and integrated the `WP-M2-ARCH-030` clarification
 from source commit `30d0c32` on 2026-10-05; ADR-007 remains unchanged. ClearBoard implementation
 `WP-M2-ENG-031` is implemented at source `be81242`, integrated identically at main `ad3b835`, and
-enters QA: focused 24/24 and full JDK 8 214/214 self-verification pass. A separate GPT-6 Sol/high
-read-only QA subagent verifies the frozen candidate in `WP-M2-QA-032`; no runtime pass is claimed
-before observation. Source mapping is in `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md`.
+enters runtime acceptance: self-verification and independent `WP-M2-QA-032` both passed focused
+24/24 and full JDK 8 214/214. The server probe stopped at the EULA boundary after four-Mod discovery;
+full Mod initialization/registration and a ticking world were not observed. All game/client visuals
+and instrumented scheduler/TileTicks checks remain PENDING MANUAL. Source mapping and current final
+test-package identity are in `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md`; independent
+QA is in `docs/reports/evidence/WP-M2-QA-032.md`. No final product ACCEPT or remote push is claimed.
 
 ## Active dependency flow
 
@@ -68,7 +71,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          ├─→ WP-M2-ARCH-030 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-BO-028 (COMPLETE — ACCEPT; inherited API evidence)
                                                          └─→ WP-M2-ENG-031 (QA; integrated candidate ad3b835)
-                                                              └─→ WP-M2-QA-032 (ACTIVE; independent verification)
+                                                              └─→ WP-M2-QA-032 (QA; automated PASS, PENDING MANUAL)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2121,7 +2124,7 @@ confirmation.
 
 ## WP-M2-ENG-031 — Restore ClearBoard Tier B2 from original source
 
-- **Status:** QA (2026-10-05) — source `be81242` integrated at `ad3b835`; self-verification 214/214 PASS
+- **Status:** QA (2026-10-05) — source `be81242` integrated at `ad3b835`; self/independent automation 214/214 PASS, runtime pending
 - **Owner role:** Primary project owner / Implementation; optional bounded implementation subagent
 - **Model / reasoning:** implementation subagent `gpt-6-sol` / `high` (user decision 2026-10-05)
 - **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-031`, branch `codex/wp-m2-eng-031`
@@ -2261,7 +2264,7 @@ handoff notes. Do not merge or push. Do not stage or commit any user-owned resou
 
 ## WP-M2-QA-032 — Verify ClearBoard restoration candidate
 
-- **Status:** ACTIVE (2026-10-05) — frozen main candidate `ad3b835`; source/allowlist reviewed
+- **Status:** QA (2026-10-05) — frozen main candidate `ad3b835`; independent automated PASS, PENDING MANUAL
 - **Owner role:** Primary project owner / acceptance; scoped read-only QA subagent / verification
 - **Model / reasoning:** `gpt-6-sol` / `high`
 - **Subsystem:** ClearBoard Tier B2, client/common isolation and regression gate
@@ -2269,6 +2272,9 @@ handoff notes. Do not merge or push. Do not stage or commit any user-owned resou
 - **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-032`, branch `codex/wp-m2-qa-032`, candidate `ad3b835`
 - **Parallel group:** none; starts after implementation stops writing
 - **File ownership:** QA writes only its named report; primary owner updates shared ledgers
+- **Automated result:** report source `d86293d` accepted as independent automated evidence: 24/24
+  focused and 214/214 full, no failures/errors/skips. Server discovery only (EULA stop), not full
+  server initialization or gameplay. No client GUI launched; no product/runtime ACCEPT yet.
 
 ### OBJECTIVE
 
