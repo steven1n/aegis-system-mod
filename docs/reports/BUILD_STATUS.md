@@ -1,5 +1,35 @@
 # Build and Runtime Status
 
+## M2 passive EW trio — AUTOMATED PASS, PENDING MANUAL
+
+- **Date:** 2026-10-05
+- **Integrated source:** `3192bbd9f2467dabacbb90c39ad251f5f1497e93`; exact frozen seventeen-path
+  candidate from `992061e`, reviewed and fast-forward integrated without resource changes.
+- **Environment:** Azul/Zulu JDK 8 `1.8.0_502`, Gradle 7.6.6 / Kotlin 1.7.0,
+  Forge/Minecraft 1.7.10-10.13.4.1614. Implementation and independent QA are separate Sol/high agents.
+- **Independent QA:** focused 21/21, full `clean test assemble --no-daemon` exit 0; 39 suites /
+  218 tests / zero failures, errors or skipped; 20 tasks, 15 executed / five up-to-date. Exact
+  source/path audit, original-source mapping, packaged SRG overrides and common-side isolation PASS.
+- **Implementation:** canonical NOLQ2/TileNOLQ2, NORQ/TileNORQ1, ORQ1/TileORQ1; original 2D icons,
+  whole world MQOs/wgb texture, four facings, render-only AABBs versus unit physical bounds; White
+  physical Cable declaration only. Approved metadata → one inherited schedule → existing dirty
+  notification; non-ticking Tiles and original structural vanilla S35. NORQ channel stays dormant.
+  No custom NBT/ASM packets, business, ports, asset changes or new lifecycle owner.
+- **Dedicated probe:** fresh `runServer --no-daemon` exit 0 after identifying four Mods, stopping at
+  generated `eula=false`. No EULA accepted; this is discovery only, not completed dedicated startup.
+- **Final QA test package:** `Aegis-System-Mod-wp-m2-qa-035/build/libs/Aegis-System-Mod-0.0.jar`,
+  SHA-256 `6e01c165c9507350e6fe914991ad59aa964aef577d377b03c9df90e0780a6e78`.
+  Server probe regenerated the development JAR; QA reran assemble afterward. This is packaging
+  verification (exit 0; 17 tasks, three executed / fourteen up-to-date), not another test result;
+  pre-probe hash `f5736d13...` is historical only.
+- **Still pending:** actual creative/item/world-model/facing/multi-instance appearance, save/rejoin,
+  chunk reload, F3+T and neighboring-device regression. Real WorldServer queue/vanilla TileTicks
+  instrumentation and post-EULA dedicated world remain NOT RUN. No EW product ACCEPT yet.
+- **Coverage:** accepted 21/46 logical original entries (23 stacks); candidate 24/46 (26 stacks),
+  not complete business runtimes. STR/TACAN and Tier C remain separately gated.
+- **Evidence:** ENG-034 source report and independent `docs/reports/evidence/WP-M2-QA-035.md`.
+  User resources preserved; no archive writes and no remote push.
+
 ## M2 ClearBoard Tier B2 — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-05

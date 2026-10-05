@@ -46,7 +46,9 @@ inferred from product PASS. Source mapping and refreshed final package identity 
 separately attributed acceptance addendum are in `docs/reports/evidence/WP-M2-QA-032.md`. No remote push.
 Next is the admitted passive EW trio, NOLQ-2/NORQ-1/ORQ1. `WP-M2-ARCH-033` confirms original
 placement scheduling in all three; the user approved its named lifecycle extension on 2026-10-05.
-No EW production code or registrations have been added. Do not broaden that exception silently.
+ENG-034 is integrated at `3192bbd` after independent QA-035 focused 21/21 and full 218/218 PASS.
+Manual EW acceptance remains pending; accepted catalog coverage is still 21/46 logical entries
+(23 stacks), candidate coverage 24/46 (26 stacks). Do not broaden that exception silently.
 
 ## Active dependency flow
 
@@ -2426,7 +2428,7 @@ ENG-034 is admitted. STR/TACAN are not included; this is architecture acceptance
 
 ## WP-M2-ENG-034 — Restore passive EW trio
 
-- **Status:** ACTIVE — isolated implementation worktree, 2026-10-05
+- **Status:** QA — integrated `3192bbd`; independent 218/218 PASS, PENDING MANUAL
 - **Owner role:** Scoped Implementation subagent; primary owner reviews/integrates and owns all docs
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** NOLQ-2 / NORQ-1 / ORQ1 catalog presentation and original placement lifecycle
@@ -2497,7 +2499,7 @@ architecture questions. Commit only owned seventeen paths locally; no merge/push
 
 ## WP-M2-QA-035 — Independent passive EW verification
 
-- **Status:** BLOCKED — awaits frozen ENG-034 candidate
+- **Status:** QA — independent automation PASS at `3192bbd`, PENDING MANUAL, 2026-10-05
 - **Owner role:** Scoped QA subagent; primary owner integrates and maintains shared docs
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** passive EW trio bounded catalog/lifecycle

@@ -42,7 +42,7 @@ Original `ModAegisSystem` registration methods and `ASMClientProxy` were also ch
 current manifest preserves the exact local identities and relative trio order:
 `asm:NOLQ2`/`TileNOLQ2`, `asm:NORQ`/`TileNORQ1`, and
 `asm:ORQ1`/`TileORQ1`. Original unlocalized names are `NOLQ-2,ECM`, `NORQ-1`,
-`ORQ1`; icons normalize to `asm:nolq_2`, `asm:norq_1`, `asm:orq1`. The three Tiles
+`ORQ1`; icons normalize to `asm:nolq_2`, `asm:norq_1`, `asm:orq1`. The three Blocks
 expose White physically (compatible with White/Black Cable, not Gray-only), without
 `CableDevice`, `ICableUpdateTile`, logical ports, or a registered business owner.
 
@@ -122,3 +122,11 @@ the pending visual/gameplay matrix before final product acceptance.
 No production, test, resource, archive, EULA setting, or shared-board file was changed by
 this QA pass. No architecture conflict or production defect was found in the scoped source
 and automated checks. No merge or push was performed.
+
+## Primary-owner integration note
+
+The primary owner reviewed this report and fast-forward integrated source `3192bbd` and report
+commit `8ac51a2` into main. A wording correction identifies the White declaration's Block owner,
+not the Tile. All independent measurements and manual/instrumentation limits above remain unchanged.
+Documentation synchronization does not create another test result or product acceptance. Protected
+user resources remain unchanged; no remote push.

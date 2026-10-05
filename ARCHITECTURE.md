@@ -33,7 +33,7 @@ Client view
 | Domain primitives | `vector`, `matrix`, `observer`, `enums`, `toolStruct` | Dependency-light math, identities, capabilities, containers |
 | Detection/C2 | `radarEntity`, `radar`, `datalink` | Server-authoritative tracks, formations, sensors, Link11 state |
 | Consoles | `machineI.uyk43`, `machineI.uyk44` | Mode-specific TileEntity state and routing between sensors and weapons |
-| Passive catalog | `machineI.cicClearBoard` | Canonical ClearBoard Block/Tile; original presentation, physical Gray declaration only; no business runtime/logical ports/custom NBT/Tile ticking |
+| Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1` | Canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White (EW) declaration only; no business runtime/logical ports/custom NBT/Tile ticking; EW user runtime acceptance pending |
 | Weapons | `weapon`, `missile` | Partially migrated; runtime expansion must follow current domain contracts |
 | Presentation | `gui`, `modelLoader`, per-device models/renderers | Client-only GUI/OpenGL/resources; no authority over domain state |
 
@@ -75,7 +75,8 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 - MQO parsing is CPU-only; OpenGL display lists are created lazily on the render thread.
 - Resource reload disposes display lists before reparsing/rebuilding.
 - Direction-aware TESRs own world rendering for nine accepted devices, including the ClearBoard
-  Tier B2 restoration (ENG-031 / QA-032, user product acceptance 2026-10-05).
+  Tier B2 restoration (ENG-031 / QA-032, user product acceptance 2026-10-05), plus three integrated
+  EW candidates at `3192bbd` (ENG-034 / QA-035; independent automation PASS, PENDING MANUAL).
 - OPS-28 and SPS-49 use partial-tick shortest-arc rotation interpolation.
 - Handheld, inventory, and dropped block items retain their original presentation by user decision.
   They use their original texture icons unless a specific accepted ADR records an evidence-backed
@@ -86,6 +87,10 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
   variants. Metadata comes from live world state for both facing and variant. Its original one-shot
   Block update follows placement metadata; delay 10/priority 0 and vanilla pending `TileTicks` are
   accepted under the narrow ARCH-030 clarification, with no Tile tick or recurring owner.
+- NOLQ-2/NORQ-1/ORQ1 reuse the unchanged live-metadata/reload-aware model path, rendering their
+  whole original MQO with wgb texture and original 2D Block icons. User-approved ARCH-033 preserves
+  their metadata → single inherited Block schedule → existing Cable dirty notification. This creates
+  no new logical member, custom persistence, continuous ticking or communication business.
 
 See `docs/specifications/rendering.md`.
 
