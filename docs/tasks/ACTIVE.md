@@ -20,16 +20,23 @@ user has now prioritized restoring the evidence-confirmed original creative inve
 remaining business runtimes. `WP-M2-BO-022` and `WP-M2-ARCH-023` completed the catalog and staged
 contract. The user accepted ADR-007. `WP-M2-ENG-025` is integrated at `771e437`; independent
 `WP-M2-QA-026` automated and startup gates passed; the product owner returned PASS on 2026-09-08.
-All roles now use `gpt-6-luna` / `max` per the user's 2026-09-23 decision; future production work
-follows the source-transplant rule in `AGENTS.md` and the work-package template.
+User decision 2026-10-05: one primary agent now owns planning, architecture, implementation, QA,
+documentation and integration. Historical peer tasks are no longer dispatched or run in parallel.
+Optional bounded subagents use `gpt-6-sol` or `gpt-6-luna`, with supported reasoning effort selected
+by the primary agent. This supersedes the former mandatory Luna/max and peer-role workflow; completed
+records retain their historical roles and model declarations. Future production work still follows
+the source-transplant rule in `AGENTS.md` and the work-package template.
 The ClearBoard source map and one-shot update ruling are accepted. `WP-M2-ARCH-029` has also been
 reviewed and accepted for Engineering; its bounded contract is recorded in
 `docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md`. `WP-M2-BO-028` is
 complete: the whole Forge JAR hashes differ, but the audited class files containing the inherited API
-methods match byte-for-byte; see its evidence report. CTO disposition and integration of the
-`WP-M2-ARCH-030` contract clarification remain the last gates. ClearBoard production implementation
-and its build/QA have not started. The bounded implementation package `WP-M2-ENG-031` is prepared as
-BLOCKED until those architecture closeout steps are accepted.
+methods match byte-for-byte; see its evidence report. The historical CTO's written GO for ARCH-030
+and ENG-031 has been retrieved: the bounded class-level provenance gate is cleared, without claiming
+whole-JAR equivalence. The primary owner accepted and integrated the `WP-M2-ARCH-030` clarification
+from source commit `30d0c32` on 2026-10-05; ADR-007 remains unchanged. ClearBoard implementation
+`WP-M2-ENG-031` is now ACTIVE in an isolated worktree, using a bounded GPT-6 Sol/high subagent.
+The primary owner reviews and integrates the candidate, followed by separate QA; no runtime pass
+is claimed before observation.
 
 ## Active dependency flow
 
@@ -57,9 +64,9 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                       └─→ WP-M2-BO-027 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-ARCH-028 (COMPLETE — USER OPTION 1)
                                                          ├─→ WP-M2-ARCH-029 (COMPLETE — ACCEPT)
-                                                         ├─→ WP-M2-ARCH-030 (ACTIVE)
+                                                         ├─→ WP-M2-ARCH-030 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-BO-028 (COMPLETE — ACCEPT; inherited API evidence)
-                                                         └─→ WP-M2-ENG-031 (BLOCKED pending ARCH-030 integration and CTO go/no-go)
+                                                         └─→ WP-M2-ENG-031 (ACTIVE; isolated implementation)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -1969,12 +1976,14 @@ Engineering/QA criteria, commit/worktree, and explicit no-code/no-resource/no-pu
 
 ## WP-M2-ARCH-030 — Formalize ClearBoard one-shot update contract clarification
 
-- **Status:** ACTIVE — dispatched 2026-09-23 to the existing CTO task
-- **Owner role:** CTO / Chief Architect
+- **Status:** COMPLETE — ACCEPT (2026-10-05); source `30d0c32` reviewed and integrated by primary owner
+- **Owner role:** Primary project owner / architecture integration (historical candidate: CTO)
 - **Subsystem:** ClearBoard scheduled Block update and Tier B2 lifecycle contract
 - **Dependencies:** accepted ADR-007; completed WP-M2-ARCH-023 and WP-M2-ARCH-028 (USER option 1)
-- **Parallel group:** independent contract clarification from WP-M2-ARCH-029; sequentially dispatched to the same CTO task
-- **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+- **Parallel group:** none; historical CTO dispatch is finished, primary owner handles closeout
+- **Historical dispatch model / reasoning:** requested `gpt-6-luna` / `max` on 2026-09-23;
+  the CTO reported that its runtime could not select that configuration. Current execution follows
+  the 2026-10-05 Sol/Luna policy in `AGENTS.md`; no model substitution is concealed.
 - **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-arch-030`, branch
   `codex/wp-m2-arch-030`
 
@@ -1984,6 +1993,16 @@ Formalize the user's explicit option-1 decision in the accepted Tier B2 contract
 ClearBoard preserves its original single server-side scheduled Block update after placement metadata;
 this is allowed as vanilla one-shot work, not Tile ticking, recurring work, or a ticking service. Accept
 the vanilla pending-update queue and possible `TileTicks` serialization.
+
+### ACCEPTANCE RESULT
+
+The integrated contract matches source commit `30d0c32` exactly (`git diff --exit-code 30d0c32 --
+docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`, exit 0).
+The historical CTO's written GO clears BO-028's bounded provenance gate: all 12 relevant class files
+match; unlisted JAR content remains unqualified. Metadata flag 2 precedes the single scheduler call,
+delay 10/priority 0 and empty inherited callback are preserved; pending vanilla `TileTicks` is allowed.
+No Tile ticking, recurrence, business simulation, ADR change or other-device exception is authorized.
+`git diff --check` passed. This acceptance is documentation-only, not production/runtime acceptance.
 
 ### READ FIRST
 
@@ -2100,14 +2119,17 @@ confirmation.
 
 ## WP-M2-ENG-031 — Restore ClearBoard Tier B2 from original source
 
-- **Status:** BLOCKED — awaiting `WP-M2-ARCH-030` acceptance/integration and CTO go/no-go after the
-  `WP-M2-BO-028` class-level provenance comparison.
-- **Owner role:** Engineering Lead / Implementation Agent
-- **Model / reasoning:** `gpt-6-luna` / `max` (user decision 2026-09-23)
+- **Status:** ACTIVE (2026-10-05) — architecture gates accepted; isolated implementation
+- **Owner role:** Primary project owner / Implementation; optional bounded implementation subagent
+- **Model / reasoning:** implementation subagent `gpt-6-sol` / `high` (user decision 2026-10-05)
+- **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-031`, branch `codex/wp-m2-eng-031`
 - **Subsystem:** ClearBoard canonical Block/Tile registration, original world model, and fixed-light group rendering
-- **Dependencies:** accepted `WP-M2-ARCH-029`; accepted/integrated `WP-M2-ARCH-030`; CTO go/no-go on
+- **Dependencies:** accepted `WP-M2-ARCH-029`; accepted/integrated `WP-M2-ARCH-030`; delivered CTO GO on
   the bounded result that relevant Forge class files match although whole-JAR hashes differ.
-- **Parallel group:** none; one isolated implementation worktree, followed by independent QA.
+- **Parallel group:** none; one isolated implementation worktree, followed by a separate QA phase;
+  independent review only if performed by a different agent.
+- **File ownership:** implementation subagent owns only the production/tests below; primary owner
+  owns shared ledgers and the implementation evidence report, review, and integration.
 
 ### OBJECTIVE
 
@@ -2211,9 +2233,10 @@ for the current ticking `CustomTileEntity` base and the optional `FixedLightPass
 - Run `git diff --check`; review every changed path against SCOPE and inspect the generated test
   totals/artifact identity. Kotlin 1.7.0 failure under JDK 25 is not a code diagnosis; rerun only with
   the documented JDK 8.
-- QA separately runs its independent JDK 8 gate and manual Forge runtime matrix, including multi-instance
+- The QA phase separately runs its JDK 8 gate and manual Forge runtime matrix, including multi-instance
   orientation, all metadata variants, item views, activation, collision/drop, save/rejoin, Cable visual/
-  logical separation, low-light rendering, GL isolation, and F3+T.
+  logical separation, low-light rendering, GL isolation, and F3+T. Label self-verification versus
+  independent review accurately; unobserved game checks remain PENDING MANUAL.
 
 ### REPORT
 

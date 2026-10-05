@@ -215,5 +215,17 @@
   `4b61827`); read-only bytecode and mapping checks, `git diff --check`; no builds/tests or production
   changes. CTO architecture disposition remains tracked in `WP-M2-ARCH-030`.
 
+## WP-M2-ARCH-030 — ClearBoard one-shot contract clarification
+
+- **Accepted:** 2026-10-05, primary-owner integration review of historical CTO source `30d0c32`.
+- **Outcome:** the accepted Tier B2 contract expressly preserves ClearBoard's single original
+  metadata-then-schedule call (delay 10, server priority 0, empty inherited callback), including
+  possible vanilla pending `TileTicks` persistence. No Tile ticking, recurring service, other-device
+  exception, custom persistence or ADR change is introduced.
+- **Evidence:** integrated ARCH-023 contract matches source `30d0c32` exactly; BO-028 compares all
+  12 relevant class files without claiming whole-JAR equivalence. Historical CTO written GO and
+  primary-owner contract review clear the ENG-031 architecture gate. `git diff --check` passed;
+  no production build/runtime acceptance is claimed by this documentation package.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

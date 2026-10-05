@@ -110,10 +110,14 @@ logical ports are restored in a later complete slice. Physical adjacency must no
 logical connection.
 
 Tier B2 expressly forbids generic `TileDisplayOnly`, temporary registry names, empty Tile subclasses,
-invented activation messages, fake power/connection flags, ticking, global managers, GUI routes,
-containers, entities, custom packets, or custom NBT. The device-specific Tile must at minimum own its
-evidenced installed identity, render bounds, direction/visual metadata access, and any directly proven
-non-business lifecycle hook.
+invented activation messages, fake power/connection flags, custom Tile ticking, recurring device work,
+global managers, GUI routes, containers, entities, custom packets, custom NBT, and business simulation.
+The ClearBoard-only one-shot scheduled Block update defined under CAT-ENG-PROP-1 is not Tile ticking or
+a ticking service and does not grant any other Tier B2 device a tick exception. All other Tier B2
+devices remain subject to the prohibition on custom Tile ticking, recurring device work, global tick
+managers, and business simulation. The device-specific Tile must at minimum own its evidenced installed
+identity, render bounds, direction/visual metadata access, and any directly proven non-business
+lifecycle hook.
 
 ### Tier C — complete vertical slice before exposure
 
@@ -208,8 +212,37 @@ classloading and JDK 8 full gate pass.
 
 **Acceptance:** exact Block/Tile IDs; four-facing placement and ClearBoard visual variants match
 bytecode; physical Cable kind matches archive evidence without logical ports; exact bounds/drop/reload;
-original world/item presentation; no activation side effect, custom NBT, packet, GUI, tick, or global
-owner; JDK 8 full gate passes.
+original world/item presentation; no activation side effect, custom NBT, packet, GUI, custom Tile tick,
+recurring work, business simulation, or global owner; preserve the single original scheduled Block
+update only as specified below; JDK 8 full gate passes.
+
+#### ClearBoard-only scheduled Block update — accepted USER Option 1
+
+On 2026-09-23 the user selected Option 1: preserve exactly one original server-side scheduled Block
+update after ClearBoard placement metadata is written. This clarification is limited to ClearBoard and
+is grounded in `BlockClearBoard.func_149689_a` in
+`ASM-Recovere/decompile_clean/asm/machineI/cicClearBoard/BlockClearBoard.kt:35-50`, its studied note
+`ASM-Recovere/reading_material/machineI__cicClearBoard/BlockClearBoard.md`, the bytecode/mapping audit
+in `docs/reports/evidence/WP-M2-BO-027-tier-b2-clearboard-source-map.md:21-22`, and the resolved
+`docs/reports/architecture/WP-M2-ARCH-028-clearboard-one-shot-update-ruling.md:13-26`. The accepted
+implementation boundary is also recorded in
+`docs/reports/architecture/WP-M2-ARCH-029-clearboard-tier-b2-contract-ruling.md:3,9-12`.
+
+The confirmed original order is: write placement metadata with notification flag 2, then call
+`World.scheduleBlockUpdate(x, y, z, this, this.tickRate(world))`. ClearBoard inherits
+`Block.tickRate(World) = 10`; `WorldServer` queues the update with default priority 0. The base
+`World`/client scheduling path is a no-op. ClearBoard declares no `updateTick`; the inherited
+`Block.updateTick` callback is empty. Preserve the one server-side queue entry and accept both its
+vanilla pending-update queue state and possible serialization in the vanilla chunk `TileTicks` list.
+This save effect is vanilla scheduler persistence, not a ClearBoard NBT key or migration.
+
+This is one-shot vanilla Block scheduling, not a Tile tick, recurring device work, a global tick
+manager, or a ticking service. Do not add a ClearBoard `updateTick` override, another schedule call,
+Tile ticking, recurrence, global service, protocol behavior, or custom persistence. This narrow
+ClearBoard clarification does not relax the Tier B2 prohibitions for NOLQ-2, NORQ-1, ORQ1, STR, TACAN,
+or any other prop device. ADR-007 remains Accepted and unchanged (see its presentation/lifecycle
+boundary): it prohibits a ticking service and does not assign a tick owner; the accepted ClearBoard
+one-shot Block update introduces neither.
 
 ### CAT-ENG-PROP-2 — passive EW trio
 
