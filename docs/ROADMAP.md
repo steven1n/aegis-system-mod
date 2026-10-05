@@ -72,9 +72,11 @@ Tier B2 at `ad3b835`, and NOLQ-2/NORQ-1/ORQ1 at `3192bbd` (ENG-034 / QA-035 inde
 218/218, overall user product acceptance `通过 继续`). Accepted coverage is 24 of the 46
 evidenced logical creative entries, or 26 stacks including Cable variants, not complete business
 runtimes. STR/TACAN source `575faf6` and independent QA-038 report `bf78b70` are now integrated:
-JDK8 focused 22/22 and full 222/222 PASS. Current candidate manifests expose 26/46 logical entries
-(28 stacks), but these two remain PENDING MANUAL. Next action is STR/TACAN game acceptance,
-not a Tier C implementation batch. ARCH-036 and user `保留` named lifecycle approval are complete;
+JDK8 focused 22/22 and full 222/222 PASS, followed by overall user `验证通过` acceptance on
+2026-10-06. Accepted manifests expose 26/46 logical entries (28 stacks); all eleven Tier B1 Items
+and six Tier B2 devices are accepted. Next work needs a bounded Tier C source/runtime/dependency
+audit before choosing the first complete slice; no Tier C implementation is admitted yet.
+ARCH-036 and user `保留` named lifecycle approval are complete;
 real scheduler/TileTicks and post-EULA dedicated world remain NOT RUN. The user previously approved
 ARCH-033's named one-shot placement schedule and existing Cable dirty notification on 2026-10-05;
 ARCH-023 now records the bounded exception. No recurring ticking or business runtime is admitted.

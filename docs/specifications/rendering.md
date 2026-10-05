@@ -199,7 +199,7 @@ textures, or renderers for any other device.
   visual measurements. Actual WorldServer queue/vanilla TileTicks and post-EULA dedicated world
   remain NOT RUN; no new client launch or log is claimed by the acceptance record.
 
-## Navigation antennas Tier B2 candidate (ENG-037 / QA-038)
+## Navigation antennas Tier B2 accepted contract (ENG-037 / QA-038)
 
 - Integrated source `575faf6` adds canonical `STRBlock` / `TileSTR` and `TACAN` / `TileTACAN`,
   using original `asm:str_antenna` / `asm:tacan` Block icons. No item renderer or asset changes.
@@ -213,9 +213,10 @@ textures, or renderers for any other device.
   only; Gray-only does not join. Both channels remain dormant and unpersisted.
 - STR preserves original structural S35 action 1; TACAN preserves inherited null. Do not invent
   a common synchronization override. Neither adds custom NBT or an ASM packet.
-- Implementation and separate independent QA-038 JDK8 focused/full pass 22/22 and 222/222;
-  both device visuals, multiple instances, save/rejoin/chunk reload/F3+T and neighbor regression are
-  PENDING MANUAL. Real WorldServer queue/TileTicks and post-EULA dedicated world remain NOT RUN.
+- Implementation and separate independent QA-038 JDK8 focused/full pass 22/22 and 222/222.
+  User `验证通过` on 2026-10-06 records overall product acceptance after runtime handoff, not
+  independently observed or individually measured visuals. Real WorldServer queue/TileTicks and
+  post-EULA dedicated world remain NOT RUN. No extra client launch or test run is claimed.
 
 ## Acceptance matrix
 

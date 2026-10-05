@@ -154,16 +154,18 @@ detached display shells merely to increase asset coverage.
 - **Owner/next action:** primary owner preserves these distinctions in QA-035; any internal
   qualification uses a separately scoped diagnostic package, not an opportunistic production fix.
 
-### QA-RISK-003 — STR / TACAN runtime acceptance and scheduler instrumentation pending
+### QA-RISK-003 — STR / TACAN scheduler and dedicated-world instrumentation remain unobserved
 
-- **State:** evidence limits, not a reproduced defect; ENG-037 / QA-038 automated PASS on 2026-10-06.
+- **State:** retained evidence limits after ENG-037 / QA-038 overall user acceptance on 2026-10-06;
+  not a reproduced defect or a rejection of product acceptance.
 - **Observed:** separate JDK8 focused 22/22 and full 222/222, source/packaging/common-side audits;
   dedicated discovery only at four Mods / eula=false. Candidate integrated unchanged at `575faf6`.
-- **PENDING MANUAL:** two-device visuals/icons/facing/multi-instance/physical joins/collision/drop,
-  save/rejoin/chunk reload/F3+T and neighboring-device regression. No game PASS inferred.
+- **User evidence:** `验证通过 给我报告目前情况` is overall product acceptance, not separate
+  per-check measurements. QA did not observe client visuals; no new client run/log is claimed.
 - **NOT RUN:** real WorldServer queue/vanilla TileTicks and post-EULA world. Recording-World
   call order/flags and bytecode one-call audits do not demonstrate queue persistence/consumption.
-- **Owner/next action:** primary owner hands off the bounded checklist; no QA production fixes.
+- **Owner/next action:** primary owner preserves these limits in QA-038; any internal qualification
+  needs a separately scoped diagnostic package, not an opportunistic production fix.
 
 ## Build-environment constraints
 

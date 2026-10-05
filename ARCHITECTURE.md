@@ -33,7 +33,7 @@ Client view
 | Domain primitives | `vector`, `matrix`, `observer`, `enums`, `toolStruct` | Dependency-light math, identities, capabilities, containers |
 | Detection/C2 | `radarEntity`, `radar`, `datalink` | Server-authoritative tracks, formations, sensors, Link11 state |
 | Consoles | `machineI.uyk43`, `machineI.uyk44` | Mode-specific TileEntity state and routing between sensors and weapons |
-| Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1/strAntena/tacan` | Canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White declaration only; no business runtime/logical ports/custom NBT/Tile ticking; EW accepted, STR/TACAN automated PASS and pending manual |
+| Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1/strAntena/tacan` | Six accepted canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White declaration only; no business runtime/logical ports/custom NBT/Tile ticking; STR/TACAN product accepted 2026-10-06 |
 | Weapons | `weapon`, `missile` | Partially migrated; runtime expansion must follow current domain contracts |
 | Presentation | `gui`, `modelLoader`, per-device models/renderers | Client-only GUI/OpenGL/resources; no authority over domain state |
 
@@ -78,8 +78,8 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
   (ENG-031 / QA-032) and the EW trio at `3192bbd` (ENG-034 / QA-035). Independent automation and
   overall user product acceptance on 2026-10-05 are separately attributed; this is not twelve
   complete business runtimes or instrumented scheduler proof. Two additional STR/TACAN TESRs at
-  `575faf6` have independent automated PASS (22/22, 222/222) but PENDING MANUAL acceptance;
-  fourteen installed TESRs does not mean fourteen accepted or complete business runtimes.
+  `575faf6` have independent automated PASS (22/22, 222/222) and overall user product acceptance
+  on 2026-10-06. Fourteen accepted TESRs do not mean fourteen complete business runtimes.
 - OPS-28 and SPS-49 use partial-tick shortest-arc rotation interpolation.
 - Handheld, inventory, and dropped block items retain their original presentation by user decision.
   They use their original texture icons unless a specific accepted ADR records an evidence-backed

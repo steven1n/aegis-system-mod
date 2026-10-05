@@ -128,3 +128,13 @@ UYK/SPY orientation/light and OPS-28/SPS-49 rotating-radar regression. QA launch
 client GUI. Actual WorldServer queue/TileTicks instrumentation and a post-EULA world
 remain **NOT RUN**. No architecture conflict or scoped automated defect was found. No
 production/test/resource/archive/shared-ledger change, EULA consent, merge or push.
+
+## Primary-owner acceptance addendum — 2026-10-06
+
+The original independent findings above are retained unchanged. After the runtime handoff, the
+user returned `验证通过 给我报告目前情况`, giving overall product-owner acceptance. ENG-037
+and QA-038 are now COMPLETE. This is not individually supplied measurements for every checklist
+item, an independent QA visual observation, or an additional client launch/log/test run.
+Actual queue/TileTicks instrumentation and a completed post-EULA dedicated world remain NOT RUN.
+The integrated source is identical to frozen `575faf6`; accepted catalog is 26/46 logical entries
+(28 stacks), not complete business runtimes. User resource changes remain excluded; no remote push.

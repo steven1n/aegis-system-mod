@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## M2 navigation antennas — AUTOMATED PASS, PENDING MANUAL
+## M2 navigation antennas — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-06
 - **Integrated source:** `575faf6e4c7efc6b29f2bdb3082612c448ebf767`, exact thirteen paths from
@@ -23,13 +23,15 @@
   the final post-probe artifact hash. This was package verification, not an additional test run.
 - **Final QA package:** `Aegis-System-Mod-wp-m2-qa-038/build/libs/Aegis-System-Mod-0.0.jar`,
   SHA-256 `a8a20fba8d6411c263dfa2c929ebc84b137975e5855be9448f626ecdb78b01b6`.
-- **PENDING MANUAL:** both creative entries/original 2D views; models/four facings/multiple
-  instances; White/Black joins versus Gray; unit collision/drop; save/rejoin/chunk reload/F3+T
-  and adjacent UYK/SPY/rotating-radar regression. No user runtime PASS or client launch claimed.
+- **User acceptance:** `验证通过 给我报告目前情况` on 2026-10-06, following the bounded runtime
+  handoff. Overall product acceptance, not individually supplied measurements of icons/models/
+  facings/multiple instances/physical joins/collision/drop/save/rejoin/F3+T/neighbor regression.
+  No new client launch, log or automated test run is inferred; independent QA did not observe visuals.
 - **NOT RUN:** real WorldServer queue/TileTicks persistence/consumption and post-EULA dedicated
   world; stub call order and source one-call audits are not real queue instrumentation.
-- **Coverage:** accepted 24/46 logical entries / 26 stacks; candidate with these two is 26/46 /
-  28 stacks, not 26 complete business runtimes. Tier C and missing ESSM/SRBOC icons stay gated.
+- **Coverage:** accepted 26/46 logical entries / 28 stacks, not 26 complete business runtimes.
+  All eleven Tier B1 Items and six Tier B2 devices are accepted; remaining 18 Tier C devices and
+  missing ESSM/SRBOC icons stay gated.
 - **Evidence:** ENG-037 source map and independent QA-038 report. User resources preserved;
   no archive write or remote push.
 
@@ -62,7 +64,7 @@
   dedicated world. General product PASS does not prove these internal behaviors.
 - **Coverage:** accepted 24/46 logical original entries (26 stacks), not complete business runtimes.
   STR/TACAN ARCH-036 was approved with user `保留` on 2026-10-05; the later ENG-037 / QA-038
-  automated result is recorded above, with runtime acceptance pending. Tier C stays separately gated.
+  automated result and 2026-10-06 overall product acceptance are recorded above. Tier C stays gated.
 - **Evidence:** ENG-034 source report and independent `docs/reports/evidence/WP-M2-QA-035.md`.
   User resources preserved; no archive writes and no remote push.
 

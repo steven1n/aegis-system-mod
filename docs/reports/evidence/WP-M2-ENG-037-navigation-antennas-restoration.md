@@ -7,7 +7,8 @@ Implementation frozen at `575faf6e4c7efc6b29f2bdb3082612c448ebf767` on 2026-10-0
 Scoped implementation uses `gpt-6-sol` / high; primary owner alone maintains this report,
 shared ledgers and integration. Separate Sol/high QA-038 accepted the scoped automated gate;
 primary owner fast-forward integrated unchanged source plus report-only `bf78b70` to main.
-No game acceptance is claimed; both packages remain awaiting the user's runtime acceptance.
+The user returned `验证通过 给我报告目前情况` on 2026-10-06, giving overall product acceptance.
+This is separate from independent automation and not individually measured visual evidence.
 
 ## Authority and source map
 
@@ -88,7 +89,11 @@ After runServer regenerated development bytes, QA reassembled successfully (17 t
 executed / fourteen up-to-date). This is packaging verification, not another test run. Integrated
 source/test paths are identical to `575faf6`; documentation commits do not alter the candidate.
 
-## Manual product handoff — PENDING MANUAL
+## Manual product handoff — overall USER ACCEPT, 2026-10-06
+
+The checklist below accompanied the handoff. The user returned `验证通过 给我报告目前情况`;
+this records overall acceptance, not separate measurements for every item. QA did not observe the
+client visuals and no new client launch/log/test run is asserted by this closeout.
 
 1. Both creative entries and original 2D inventory/hotbar/hand/drop icons.
 2. Both original world MQOs / wgb texture, four facings and multiple coexisting instances.
@@ -104,5 +109,5 @@ remain NOT RUN unless directly observed. Stub call-order tests do not prove thes
 
 Main-worktree user resource deletion / sounds.json / mcmod.info remain out of scope; five original
 assets already match the original JAR, so no resource change is needed. Accepted catalog remains
-24/46 logical entries (26 stacks) until separate product acceptance; installing these two yields
-a candidate 26/46 (28 stacks), not 26 complete business runtimes. No archive write or remote push.
+26/46 logical entries (28 stacks) after overall user acceptance, not 26 complete business runtimes.
+All eleven Tier B1 Items and six Tier B2 devices are accepted. No archive write or remote push.

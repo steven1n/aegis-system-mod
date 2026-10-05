@@ -279,5 +279,22 @@
 - **Evidence:** ARCH-036 report, original JDK8 javap/API/asset comparison, user ruling and doc diff check.
   No new production build/runtime acceptance is claimed. Tier C is not admitted by this ruling.
 
+## WP-M2-ENG-037 / WP-M2-QA-038 — STR / TACAN Tier B2 restoration
+
+- **Accepted:** 2026-10-06; user returned `验证通过 给我报告目前情况` after the runtime handoff.
+- **Code baseline:** main `575faf6`, identical frozen thirteen-path implementation/QA candidate;
+  report-only independent QA commit `bf78b70` is integrated.
+- **Outcome:** canonical STRBlock/TileSTR and TACAN/TileTACAN; original 2D icons/world MQOs/wgb,
+  facing/render bounds/unit collision/drop, physical White/Black Cable declaration without logical
+  ports. Approved single placement schedule and dirty notification; non-ticking Tiles/dormant channel,
+  original STR structural S35 versus TACAN inherited null. No assets/custom persistence/business.
+- **Evidence:** independent JDK8 focused 22/22 and full 40 suites / 222/222, zero failures/errors/skips;
+  source/path/package/common-side audits; overall user product acceptance, not per-item measurements.
+  ENG-037 source map and QA-038 preserved independent findings / acceptance addendum distinguish these.
+- **Limits:** real WorldServer queue/TileTicks and post-EULA dedicated world remain NOT RUN. No new
+  client run/log/test inferred. Accepted catalog 26/46 logical entries / 28 stacks; all eleven Tier B1
+  Items and six Tier B2 devices accepted, not complete business runtimes. User resources excluded;
+  no archive write or remote push. Tier C and ESSM/SRBOC missing-icon decisions remain gated.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

@@ -53,9 +53,12 @@ Real scheduler/TileTicks and post-EULA dedicated world remain NOT RUN. The user 
 with `保留` on 2026-10-05. STR/TACAN ENG-037 source `575faf6` and report-only QA-038 `bf78b70`
 are fast-forward integrated on 2026-10-06. Implementation and independent JDK8 verification both
 passed focused 22/22 and full 222/222; source/packaging/common-side checks PASS. Discovery stops at
-EULA, not a completed dedicated world. Current manifests expose candidate 26/46 logical entries
-(28 stacks); accepted coverage remains 24/46 (26 stacks) until user game acceptance. Next action:
-STR/TACAN manual checklist, not Tier C implementation. No client launch or runtime PASS claimed.
+EULA, not a completed dedicated world. The user returned `验证通过 给我报告目前情况` on
+2026-10-06: overall product acceptance, not separately supplied per-item measurements or
+agent-observed visuals. Accepted catalog is now 26/46 logical entries (28 stacks). All eleven
+Tier B1 Items and six Tier B2 devices admitted by ADR-007 are accepted. No implementation package
+is currently running or READY; the remaining 18 Tier C devices and two unresolved-icon Items
+require new bounded evidence/architecture packages. No client launch or extra test run is inferred.
 
 ## Active dependency flow
 
@@ -88,7 +91,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          └─→ WP-M2-ENG-031 (COMPLETE; integrated ad3b835)
                                                               └─→ WP-M2-QA-032 (COMPLETE — USER ACCEPT)
                                                                    └─→ WP-M2-ARCH-033 (COMPLETE) → ENG-034 / QA-035 (COMPLETE — USER ACCEPT)
-                                                                                                      └─→ ARCH-036 (COMPLETE) → ENG-037 / QA-038 (AUTOMATED PASS, PENDING MANUAL)
+                                                                                                      └─→ ARCH-036 (COMPLETE) → ENG-037 / QA-038 (COMPLETE — USER ACCEPT)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2625,7 +2628,7 @@ ENG-037 is admitted. This is architecture acceptance, not a STR/TACAN build or r
 
 ## WP-M2-ENG-037 — Restore STR and TACAN presentation / placement
 
-- **Status:** QA — integrated `575faf6`, independent automation PASS, PENDING MANUAL, 2026-10-06
+- **Status:** COMPLETE — integrated `575faf6`, independent 222/222 and overall user ACCEPT, 2026-10-06
 - **Owner role:** Scoped Implementation subagent; primary owner alone owns docs/integration
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** STR / TACAN Tier B2 catalog and original placement lifecycle
@@ -2695,7 +2698,7 @@ locally and freeze for independent QA. No docs, merge or push.
 
 ## WP-M2-QA-038 — Independent navigation antenna verification
 
-- **Status:** QA — report `bf78b70` integrated, AUTOMATED PASS, PENDING MANUAL, 2026-10-06
+- **Status:** COMPLETE — independent automation PASS at `575faf6`; overall user ACCEPT, 2026-10-06
 - **Owner role:** Scoped QA subagent; primary owner integrates and maintains shared ledgers
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** STR / TACAN bounded catalog / placement
@@ -2750,5 +2753,8 @@ SRG/common-side checks PASS. Fresh discovery reached four Mods then eula=false; 
 post-EULA world and real queue/TileTicks NOT RUN. Primary owner reviewed and fast-forward integrated
 source `575faf6` plus report-only `bf78b70`. Final QA JAR SHA-256 is
 `a8a20fba8d6411c263dfa2c929ebc84b137975e5855be9448f626ecdb78b01b6` after post-probe reassembly.
-No source fix/resource/archive write or remote push. Both packages await separate manual product
-acceptance and are not promoted to COMPLETED yet. Checklist is in the ENG-037 / QA-038 reports.
+No source fix/resource/archive write or remote push. The user returned `验证通过 给我报告目前情况`
+on 2026-10-06, giving overall product acceptance; both packages are now recorded in COMPLETED.
+The user supplied no separate per-check measurements. No new client run/log/test is inferred;
+real queue/TileTicks and post-EULA dedicated world remain NOT RUN. Historical independent findings
+are retained with a separately attributed acceptance addendum in QA-038.
