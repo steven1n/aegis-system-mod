@@ -108,5 +108,29 @@ world activation/collision/drop, save/rejoin, low-light GL isolation and F3+T re
 The recorded scheduler test proves call order/count/delay in a test World, not a real WorldServer
 queue dispatch or observed vanilla `TileTicks` save; that instrumentation remains separately pending.
 
+## User runtime handoff (PENDING MANUAL)
+
+Use the independently verified candidate in a disposable test world. Do not downgrade an existing
+world containing the new canonical Block/Item to a build without ClearBoard registration.
+
+1. ASM creative tab: Clearboard appears once; existing devices and eleven Tier B1 Items remain.
+2. Inventory, hotbar, first/third-person hand and dropped item retain the original flat icon.
+3. Place different-facing instances together; previous devices do not change facing when another is
+   placed, removed, or revisited. Observe all three original visual variants and four facings.
+4. Empty hand and a non-Cable item open no GUI and perform no business action. Cable use is allowed
+   to proceed because activation returns false for the Cable ItemBlock; this is not a launch action.
+5. Block selection/collision covers the single core cube, not its expanded render bounds. Ordinary
+   survival break drops one metadata-0 Block item when normal drop rules allow it; creative break
+   remains vanilla. No custom multi-block collision was authorized for ClearBoard.
+6. Gray/Black Cable may join physically; White Cable is not Gray-compatible. Physical adjacency does
+   not add a logical device, port, power consumer, weapon or Packet 96 member.
+7. Save/rejoin and chunk reload retain the placed variant/facing and the real world model.
+8. In low light, inspect the original fixed-light groups; neighboring UYK devices must not inherit
+   ClearBoard emission/color. F3+T rebuilds models safely, with item icons and multi-instance facing
+   unchanged and no new texture/model/GL errors.
+
+Record PASS/FAIL per item. A general gameplay PASS does not by itself claim instrumented scheduler,
+WorldServer dispatch or pre-dispatch `TileTicks` observation.
+
 User-owned staged access-transformer deletion and unstaged `sounds.json`/`mcmod.info` changes are
 excluded from task commits and isolated builds. No archive edits or remote push are authorized here.
