@@ -1,5 +1,20 @@
 # Build and Runtime Status
 
+## One-shot Tier C audit — DOCUMENTATION ONLY, 2026-10-06
+
+BO-039/040/041 (Sol/high report-only subagents) and primary ARCH-042 reviewed all 18 remaining
+Tier C Blocks. No source/test/resource/archive change or fresh build/test/game/server launch.
+JDK8 original-JAR bytecode inspections, exact source/note/registry counts, Git/worktree/integration
+checks and document whitespace verification are this run's evidence, not product/runtime QA.
+Accepted catalog remains 26/46 logical entries / 28 stacks; previous independent 222/222 tests
+and overall user STR/TACAN acceptance remain inherited baseline evidence only.
+
+ARCH-043 is BLOCKED USER: proposed BMD_L/BMD_R original-complete contract requires exact
+registry/NBT/S35/tick and no-invented-spin/ports admission; no Tier C implementation READY.
+Other original incomplete weapon/GUI paths and unverified decompiler methods remain explicit
+gates in ARCH-042. Real queue/TileTicks, post-EULA dedicated world and all new-device manual
+checks are NOT RUN. User resource changes and historical dirty worktrees preserved; no push.
+
 ## M2 navigation antennas — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-06

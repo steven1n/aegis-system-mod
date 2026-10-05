@@ -83,6 +83,17 @@ ARCH-023 now records the bounded exception. No recurring ticking or business run
 No silent omission or automatic generalization is authorized. STR/TACAN follow their own evidence
 review; Tier C and missing ESSM/SRBOC icons remain separately gated.
 
+### 2026-10-06 Tier C audit handoff (current M2 catalog priority)
+
+BO-039/040/041 and ARCH-042 completed source/runtime/dependency evidence review for all 18
+remaining Tier C Blocks. No new creative entry or production change is accepted. Proposed first
+contract: BMD_L/BMD_R, ARCH-043 BLOCKED USER for named registry/save/sync/tick admission, with
+original static models and no invented communication or visible rotation. ENG-044/QA-045 remain
+unadmitted candidates. Electric has unmatched GUI/link provenance, naval guns/FCS/UYQ21 require
+a coupled complete route, and original Mk137/Mk141/VLS gaps require explicit decisions rather
+than automatic fixes. The exact 18-entry grouping/order/gates and proposed package chain are in
+`docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md`. ADR-007 stays unchanged.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

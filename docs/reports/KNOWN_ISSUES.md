@@ -129,6 +129,21 @@ Thirteen OBJ assets and many MQO weapon/device assets exist, but several owning 
 entities, or business flows do not. Renderers migrate with those vertical slices. Do not create
 detached display shells merely to increase asset coverage.
 
+### KI-010 — Remaining Tier C original-runtime and compatibility gates
+
+- **State:** AUDITED, NOT IMPLEMENTED; 2026-10-06 BO-039/040/041 and ARCH-042.
+- **Scope:** all 18 still-unexposed Tier C Blocks, not a new regression in accepted Tier B/M1.
+- **Evidence:** BMD child constructor speed=18 is missing from source text but confirmed in JAR;
+  models do not consume angle. Electric GUI dispatch expects UYQ21 and link producer not found.
+  FCS bytecode/Bootstrap confirms live-server-target clearing; SPG averaging loop is mis-resugared
+  and corrected by bytecode evidence, not by production edits. Mk141 launch is original disabled/
+  null; Mk137 normal gate is false with an unvalidated direct-click bypass; Mk158 64-cell geometry
+  conflicts with shared32 initialization. Further failed methods/variant study gaps stay open.
+- **Disposition:** no silent defect repair, new capability or ADR-007 relaxation. ARCH-043 BMD
+  admission awaits USER; other per-device complete routes need separate architecture decisions.
+- **Verification:** original source/study/JDK8 bytecode only; new-device build/game/manual NOT RUN.
+  Prior KI-006 historical selectable-path counts are not retroactively relabeled by this audit.
+
 ## Remaining verification limits
 
 ### QA-RISK-001 — ClearBoard scheduler instrumentation is not gameplay acceptance

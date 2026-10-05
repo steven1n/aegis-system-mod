@@ -1,5 +1,25 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-BO-039 / BO-040 / BO-041 / ARCH-042 — Remaining Tier C evidence audit
+
+- **Completed:** 2026-10-06 one-shot 04:00 Asia/Singapore continuation; evidence review only.
+- **Audit baseline:** active main `e408e2d`, archive clean main `5b34b25`.
+- **Owners/models:** three scoped Sol/high evidence subagents, each a distinct report file;
+  primary reviewed source/bytecode and synthesized architecture/dependencies/shared ledgers.
+- **Outcome:** exact 3 operator + 7 sensor/control + 8 weapon = 18 remaining Tier C Blocks covered;
+  original registry/Tile/TESR/source/study/runtime paths separated from current stubs and absent
+  routes. Bytecode resolves BMD constructor omission, SPG loop and launcher/NBT resugaring;
+  original incomplete GUI/fire-control/weapon/VLS paths stay explicit decision gates.
+- **Next:** BMD_L/BMD_R proposed original-complete slice; ARCH-043 BLOCKED USER for named
+  registry/NBT/S35/tick/state-versus-visual admission. ENG-044/QA-045 remain candidates, not READY.
+- **Verification:** JDK8 original JAR inspection, count/line/method provenance, live remotes, worktree
+  integration and report-only diff/whitespace checks. Fresh build/tests/game/dedicated world NOT RUN.
+  Accepted catalog remains 26/46 logical entries (28 stacks); prior 222/222 QA is inherited only.
+- **Evidence:** BO-039/040/041 reports and
+  `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md`.
+- **Safety:** no production/test/resource/archive write, new accepted ADR, remote push or historical
+  peer dispatch. Protected user resources and two historical dirty worktrees preserved.
+
 ## P0 — Minimum playable runtime
 
 - **Accepted:** 2026-08-30

@@ -18,6 +18,22 @@ explicitly marked completed are retained only as historical scope records and ar
 | BL-P1-CIWS | Resolve the selectable CIWS mode and bullet stub into a complete bounded runtime outcome | Requires autonomous targeting, projectile/effect, registration, and persistence contract |
 | BL-P1-COEFF | Recover/verify failed `Coefficients` decompilation before dependent physics work | Bytecode evidence required |
 
+### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
+
+BO-039/040/041 reviewed by ARCH-042 account for all remaining 18 Tier C Blocks. Coverage remains
+26/46 accepted logical entries (28 stacks), not complete business runtimes. The proposed next
+slice is paired BMD_L/BMD_R; ARCH-043 is BLOCKED USER for exact registry, inherited angle NBT/S35,
+Tile updates and original state-without-visible-spin admission. Candidate ENG-044/QA-045 are
+reserved in ARCH-042 only, not READY. No ADR-007 change or production implementation occurred.
+
+Other bounded gates: Electric seat/link/GUI provenance; UYQ21 + gun/FCS coupled supported route;
+LSD multiblock/five-seat/live radar/recording/playback; NORA real peer/consumer; USC Link11/power/
+rotation sync; SPG target/missile route; CIWS ammo/projectile; naval guns GunLI/ammo/entity;
+VLS init/capacity/SM2-TcTM chain; Mk137 original bypass and Mk141 disabled/null original path.
+Missing weapon-variant studied notes require active evidence study, not archive edits or guessed
+behavior. ESSM/SRBOC icons remain unresolved and no replacement is authorized. See ARCH-042 for
+the count table, original-source/bytecode findings, dependencies, future file ownership and gates.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

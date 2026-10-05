@@ -60,9 +60,21 @@ Tier B1 Items and six Tier B2 devices admitted by ADR-007 are accepted. No imple
 is currently running or READY; the remaining 18 Tier C devices and two unresolved-icon Items
 require new bounded evidence/architecture packages. No client launch or extra test run is inferred.
 
+The one-shot continuation started at 2026-10-06 04:00 Asia/Singapore. BO-039/040/041 account for
+all 18 remaining Tier C devices in three independent report-only scopes (Sol/high), reviewed in
+ARCH-042. BMD_L/BMD_R is the proposed next original-complete slice; ARCH-043 is BLOCKED USER
+pending separate registry/NBT/S35/tick and state-versus-visual admission. No implementation is
+READY or running. Candidate ENG-044/QA-045 are not admitted or dispatched. See
+`docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md` for all dependencies
+and exact proposed contracts. ADR-007 is unchanged; no historical peers are dispatched.
+
 ## Active dependency flow
 
 ```text
+BO-039 (COMPLETE, operator) ─┐
+BO-040 (COMPLETE, sensor) ───┼→ ARCH-042 (COMPLETE) → ARCH-043 (BLOCKED USER)
+BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-045 (candidates, not admitted)
+
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
 WP-M2-BO-005 (COMPLETE, documentation-only; independent)
@@ -2758,3 +2770,278 @@ on 2026-10-06, giving overall product acceptance; both packages are now recorded
 The user supplied no separate per-check measurements. No new client run/log/test is inferred;
 real queue/TileTicks and post-EULA dedicated world remain NOT RUN. Historical independent findings
 are retained with a separately attributed acceptance addendum in QA-038.
+
+## One-shot Tier C evidence audit — 2026-10-06 04:00 SGT
+
+The user scheduled this single continuation. Baseline main is `e408e2d`; 26/46 logical catalog
+entries (28 stacks) are accepted. The three independent audits below authorize documentation only,
+not Tier C admission. ADR-007 remains unchanged. Shared checkout is safe only because each scoped
+subagent owns exactly one distinct report. The primary owner alone updates shared ledgers.
+
+## WP-M2-BO-039 — Operator/UI Tier C runtime and dependency audit
+
+- **Status:** COMPLETE — 3/3 evidence audit reviewed, not runtime acceptance
+- **Owner role:** Scoped Back Office / evidence subagent `tier_c_operator_audit`; primary owner reviews
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** Electric, UYQ21, RadarGui/LSD
+- **Dependencies:** accepted ARCH-023 and ADR-007; BO-022; accepted Tier B baseline
+- **Parallel group:** TIER-C-AUDIT-20261006 (reports only)
+- **File ownership:** only `docs/reports/evidence/WP-M2-BO-039-tier-c-operator-runtime-audit.md`; no shared ledger writes
+
+### OBJECTIVE
+
+Audit every named device's original reachable runtime chain and current migration gaps; propose
+minimal complete vertical slices with explicit dependencies and architecture gates, not shells.
+
+### READ FIRST
+
+Root AGENTS, ARCHITECTURE, ROADMAP, ACTIVE/BACKLOG/COMPLETED, BUILD_STATUS/KNOWN_ISSUES;
+applicable local AGENTS and lifecycle/rendering/networking/gui/radar specifications; ADR-002/003/007,
+ARCH-023 and BO-022. Archive AGENTS and MIGRATION_TO_AGENT_ORG. Exact archive inputs:
+`ASM-Recovere/decompile_clean/asm/{machineI/electric, machineI/uyq21, radar/lsd, gui, network/tileSync}`, original `ModAegisSystem.kt`,
+`ASMClientProxy.kt`, and directly called dependencies; corresponding studied notes under
+`ASM-Recovere/reading_material/{machineI__electric, machineI__uyq21, radar__lsd, gui, network__tileSync}`. Inventory missing/exact paths before conclusions.
+
+### SCOPE
+
+Read active source/tests and archive/reference bytecode; write only the owned report. Name class,
+method and line evidence for registry/placement/collision/Tile/ports/business/GUI/Packet/NBT/entities/
+rendering/lifecycle/cleanup. Verify suspicious decompiler semantics using JDK8 javap and original JAR.
+
+### DO NOT CHANGE
+
+No production/tests/resources/archive edits, shared docs, new protocol/NBT/registry/lifecycle,
+ADR changes, build launch/EULA consent, commits, merges, push, peers or further agents. Preserve user
+cfg deletion, sounds.json and mcmod.info. No ESSM/SRBOC replacement icon or Tier C exposure.
+
+### ACCEPTANCE CRITERIA
+
+All Operator/UI entries accounted for; exact source/note mapping and current reachable versus stub paths;
+CONFIRMED/INFERENCE/UNCERTAIN labels; method-level suspicious semantics resolved or explicitly open;
+minimal complete candidate boundaries, dependencies and user/architecture decisions; no implementation
+claim from assets/enums. Automated inspection, inherited QA and unexecuted runtime clearly separate.
+
+### VERIFY
+
+Targeted rg/sed source-note reads, original JAR registrations and focused JDK8 javap -p -c/-v where
+needed; exact count reconciliation and `git diff --check -- docs/reports/evidence/WP-M2-BO-039-tier-c-operator-runtime-audit.md`. No full build required for
+read-only audit; game/manual checks NOT RUN. Include commands, exits and precise evidence references.
+
+### REPORT
+
+Only the named report plus concise return: coverage, source mappings, current gaps, proposed packages,
+blockers/decisions, changed files and verification. No commit. Primary owner reviews independently.
+
+## WP-M2-BO-040 — Sensor/control Tier C runtime and dependency audit
+
+- **Status:** COMPLETE — 7/7 evidence audit reviewed, not runtime acceptance
+- **Owner role:** Scoped Back Office / evidence subagent `tier_c_sensor_audit`; primary owner reviews
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** BMD_L, BMD_R, FCS-2, NORA-1, SPG-62, SPQ-9, USC-42
+- **Dependencies:** accepted ARCH-023 and ADR-007; BO-022; accepted Tier B baseline
+- **Parallel group:** TIER-C-AUDIT-20261006 (reports only)
+- **File ownership:** only `docs/reports/evidence/WP-M2-BO-040-tier-c-sensor-runtime-audit.md`; no shared ledger writes
+
+### OBJECTIVE
+
+Audit every named device's original reachable runtime chain and current migration gaps; propose
+minimal complete vertical slices with explicit dependencies and architecture gates, not shells.
+
+### READ FIRST
+
+Root AGENTS, ARCHITECTURE, ROADMAP, ACTIVE/BACKLOG/COMPLETED, BUILD_STATUS/KNOWN_ISSUES;
+applicable local AGENTS and lifecycle/rendering/networking/gui/radar specifications; ADR-002/003/007,
+ARCH-023 and BO-022. Archive AGENTS and MIGRATION_TO_AGENT_ORG. Exact archive inputs:
+`ASM-Recovere/decompile_clean/asm/{machineO/bmd, machineO/bmdL, machineO/bmdRUHF, machineO/fcS2, machineO/nora1, machineO/spg62, machineO/spq_9, machineO/usc42}`, original `ModAegisSystem.kt`,
+`ASMClientProxy.kt`, and directly called dependencies; corresponding studied notes under
+`ASM-Recovere/reading_material/{machineO__bmd, machineO__bmdL, machineO__bmdRUHF, machineO__fcS2, machineO__nora1, machineO__spg62, machineO__spq_9, machineO__usc42}`. Inventory missing/exact paths before conclusions.
+
+### SCOPE
+
+Read active source/tests and archive/reference bytecode; write only the owned report. Name class,
+method and line evidence for registry/placement/collision/Tile/ports/business/GUI/Packet/NBT/entities/
+rendering/lifecycle/cleanup. Verify suspicious decompiler semantics using JDK8 javap and original JAR.
+
+### DO NOT CHANGE
+
+No production/tests/resources/archive edits, shared docs, new protocol/NBT/registry/lifecycle,
+ADR changes, build launch/EULA consent, commits, merges, push, peers or further agents. Preserve user
+cfg deletion, sounds.json and mcmod.info. No ESSM/SRBOC replacement icon or Tier C exposure.
+
+### ACCEPTANCE CRITERIA
+
+All Sensor/control entries accounted for; exact source/note mapping and current reachable versus stub paths;
+CONFIRMED/INFERENCE/UNCERTAIN labels; method-level suspicious semantics resolved or explicitly open;
+minimal complete candidate boundaries, dependencies and user/architecture decisions; no implementation
+claim from assets/enums. Automated inspection, inherited QA and unexecuted runtime clearly separate.
+
+### VERIFY
+
+Targeted rg/sed source-note reads, original JAR registrations and focused JDK8 javap -p -c/-v where
+needed; exact count reconciliation and `git diff --check -- docs/reports/evidence/WP-M2-BO-040-tier-c-sensor-runtime-audit.md`. No full build required for
+read-only audit; game/manual checks NOT RUN. Include commands, exits and precise evidence references.
+
+### REPORT
+
+Only the named report plus concise return: coverage, source mappings, current gaps, proposed packages,
+blockers/decisions, changed files and verification. No commit. Primary owner reviews independently.
+
+## WP-M2-BO-041 — Weapons Tier C runtime and dependency audit
+
+- **Status:** COMPLETE — 8/8 evidence audit reviewed, not runtime acceptance
+- **Owner role:** Scoped Back Office / evidence subagent `tier_c_weapon_audit`; primary owner reviews
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** CIWS Block1B, Mk.137, Mk.141, Oto127mm, Mk45 mod2/mod4, Mk.158/Mk.159 VLS
+- **Dependencies:** accepted ARCH-023 and ADR-007; BO-022; accepted Tier B baseline
+- **Parallel group:** TIER-C-AUDIT-20261006 (reports only)
+- **File ownership:** only `docs/reports/evidence/WP-M2-BO-041-tier-c-weapon-runtime-audit.md`; no shared ledger writes
+
+### OBJECTIVE
+
+Audit every named device's original reachable runtime chain and current migration gaps; propose
+minimal complete vertical slices with explicit dependencies and architecture gates, not shells.
+
+### READ FIRST
+
+Root AGENTS, ARCHITECTURE, ROADMAP, ACTIVE/BACKLOG/COMPLETED, BUILD_STATUS/KNOWN_ISSUES;
+applicable local AGENTS and lifecycle/rendering/networking/gui/radar specifications; ADR-002/003/007,
+ARCH-023 and BO-022. Archive AGENTS and MIGRATION_TO_AGENT_ORG. Exact archive inputs:
+`ASM-Recovere/decompile_clean/asm/{weapon/ciwsBlock1B, weapon/mk137CHLauncher, weapon/mk141HMLauncher, weapon/otoM127mm, weapon/mk455inchGun, weapon/vls, weapon/base, missile}`, original `ModAegisSystem.kt`,
+`ASMClientProxy.kt`, and directly called dependencies; corresponding studied notes under
+`ASM-Recovere/reading_material/{corresponding weapon__ and missile studied directories (inventory exact paths first)}`. Inventory missing/exact paths before conclusions.
+
+### SCOPE
+
+Read active source/tests and archive/reference bytecode; write only the owned report. Name class,
+method and line evidence for registry/placement/collision/Tile/ports/business/GUI/Packet/NBT/entities/
+rendering/lifecycle/cleanup. Verify suspicious decompiler semantics using JDK8 javap and original JAR.
+
+### DO NOT CHANGE
+
+No production/tests/resources/archive edits, shared docs, new protocol/NBT/registry/lifecycle,
+ADR changes, build launch/EULA consent, commits, merges, push, peers or further agents. Preserve user
+cfg deletion, sounds.json and mcmod.info. No ESSM/SRBOC replacement icon or Tier C exposure.
+
+### ACCEPTANCE CRITERIA
+
+All Weapons entries accounted for; exact source/note mapping and current reachable versus stub paths;
+CONFIRMED/INFERENCE/UNCERTAIN labels; method-level suspicious semantics resolved or explicitly open;
+minimal complete candidate boundaries, dependencies and user/architecture decisions; no implementation
+claim from assets/enums. Automated inspection, inherited QA and unexecuted runtime clearly separate.
+
+### VERIFY
+
+Targeted rg/sed source-note reads, original JAR registrations and focused JDK8 javap -p -c/-v where
+needed; exact count reconciliation and `git diff --check -- docs/reports/evidence/WP-M2-BO-041-tier-c-weapon-runtime-audit.md`. No full build required for
+read-only audit; game/manual checks NOT RUN. Include commands, exits and precise evidence references.
+
+### REPORT
+
+Only the named report plus concise return: coverage, source mappings, current gaps, proposed packages,
+blockers/decisions, changed files and verification. No commit. Primary owner reviews independently.
+
+## WP-M2-ARCH-042 — Tier C audit synthesis and next-slice gate
+
+- **Status:** COMPLETE — 18/18 evidence synthesis; implementation remains blocked
+- **Owner role:** Primary project owner (Architecture / integration)
+- **Model / reasoning:** inherited primary runtime; scoped audits use gpt-6-sol / high
+- **Subsystem:** remaining 18 Tier C devices, dependency graph and admission boundaries
+- **Dependencies:** BO-039, BO-040, BO-041 (review before final synthesis)
+- **Parallel group:** TIER-C-AUDIT-20261006 (no implementation)
+- **File ownership:** primary only: shared ledgers and
+  `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md`
+
+### OBJECTIVE
+
+Review all 18 runtime paths; select the smallest source-faithful complete slice and prepare bounded
+Architecture/Engineering/independent QA contracts. No Tier C business truncation or implicit admission.
+
+### READ FIRST
+
+All startup docs, local rules, relevant specs/ADR-002/003/007, ARCH-023, BO-022, original inputs and
+BO-039/040/041; verify key claims against actual source/bytecode, not audit summaries alone.
+
+### SCOPE
+
+Read-only source/bytecode/Git checks; owned synthesis and shared task/status documentation only.
+Confirm both repositories and worktree integration, protect dirty user resources, review reports and
+package dependencies; preserve accepted lifecycle exceptions as device-specific.
+
+### DO NOT CHANGE
+
+No production/tests/resources/archive edits, new registrations/Packet/NBT/lifecycle, relaxed ADR-007,
+ESSM/SRBOC replacement, game launch, remote push or historical peer dispatch. No build PASS claim from
+inherited QA. Major decisions require user approval before implementation.
+
+### ACCEPTANCE CRITERIA
+
+18/18 device coverage with resolved evidence provenance; exact minimal complete candidate boundaries;
+explicit dependency/parallel safety/file ownership; new admission/compatibility/security decisions
+escalated; build/manual evidence and prior acceptance distinguished; current board reflects outcome.
+
+### VERIFY
+
+Source spot checks and suspicious-bytecode verification; both Git/worktree status, report-only scope,
+count reconciliation and git diff --check. Fresh runtime/build NOT RUN for documentation-only audit.
+
+### REPORT
+
+Synthesis report, updated board and concise user handoff: what completed, what remains, proposed next
+slice, exact decisions needed. No production implementation until Tier C gate accepted.
+
+## WP-M2-ARCH-043 — BMD pair original-complete behavior admission
+
+- **Status:** BLOCKED — USER admission/major decision required; not implementation
+- **Owner role:** Primary project owner (Architecture); USER owns acceptance
+- **Model / reasoning:** inherited primary runtime; any scoped evidence subagent Sol/Luna as authorized
+- **Subsystem:** BMD_L / BMD_R only
+- **Dependencies:** completed BO-040 and ARCH-042; ADR-002/003/007; separate accepted contract needed
+- **Parallel group:** none
+- **File ownership:** primary only: ACTIVE, a future
+  `docs/reports/architecture/WP-M2-ARCH-043-bmd-original-runtime-contract.md`, and if necessary
+  `docs/decisions/ADR-008-bmd-original-runtime.md` as Proposed until user acceptance
+
+### OBJECTIVE
+
+Obtain a bounded complete-original BMD contract, not a Tier B reclassification: exact canonical
+identities, original mutable state/tick/NBT/S35 and static original world rendering, no invented
+ports/visible spin/sensor output. Define common-base/device-local ownership without changing accepted
+OPS-28/SPS-49 interpolation. Primary proposal and candidate ENG-044/QA-045 are in ARCH-042.
+
+### READ FIRST
+
+Startup docs, relevant local AGENTS/specifications, ADR-002/003/007, ARCH-023/042 and BO-040;
+original BMD Blocks/Tiles/shared rotation/model/renderer sources, corresponding studied notes and
+JDK8 constructor/init/tick/NBT/S35 bytecode. Fill missing rotation-base study in active report only.
+
+### SCOPE
+
+Named architecture/Proposed ADR/task docs only. Resolve exact asm:BMDLBlock / asm:BMDRBlock,
+TileBMDL / TileBMDR, angle/angleSPD/rotateONOFF defaults/representation, vanilla S35 action1,
+18-degree update and original one-shot placement schedule/dirty notification. Define safe install/
+init/break/reload/server-client authority and canonical file ownership before Engineering.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive, existing ADR-007, shared accepted rotation/Packet/NBT owners, other
+Tier C devices, ESSM/SRBOC presentation, user cfg deletion/sounds/mcmod, lifecycle phases, remote refs.
+Packet70 stays inactive unless a separately proven caller/security contract is explicitly admitted.
+No source branch or live game launched while awaiting the decision.
+
+### ACCEPTANCE CRITERIA
+
+Original behavior fully mapped; device-local versus shared normalized-angle behavior explicitly
+resolved; defaults and NBT/S35/tick/registry admission accepted by USER in a separate additive
+contract; no fake communication/new spin/range; bounded exact Engineering/independent QA contracts.
+A Proposed document alone does not clear this gate. No later device inherits its exceptions.
+
+### VERIFY
+
+Original class/method source/study/JDK8 javap checks, exact packet-caller inventory, base ownership,
+compatibility/name/default audit, diffcheck. Runtime/build NOT RUN for the admission phase.
+
+### REPORT
+
+Accepted/rejected decision, exact contract/paths/defaults, source/glue/compatibility boundaries and
+remaining uncertainty. Promote candidate ENG-044 only after acceptance; subsequent frozen-source
+independent QA is separate. No remote push without explicit authorization.
