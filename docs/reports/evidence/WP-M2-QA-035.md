@@ -2,7 +2,8 @@
 
 ## Disposition and identity
 
-**Automated/source gate: PASS. Product runtime acceptance: PENDING MANUAL.** This is an
+**Original QA handoff: automated/source gate PASS; product runtime PENDING MANUAL.** The later
+overall user acceptance is separately recorded in the addendum below. This is an
 independent scoped QA review, with no production repair. Frozen implementation candidate:
 `3192bbd9f2467dabacbb90c39ad251f5f1497e93`; exact base:
 `992061ee8fb2f60c96af7f5a3b6b88eaae7109ed`; worktree
@@ -109,7 +110,7 @@ are the existing development-environment noise, not a new EW class-load diagnosi
 | JDK 8 automation, package signatures, common-side discovery | **PASS** at the specific scopes above. |
 | Full dedicated world after EULA | **NOT RUN**; no EULA consent given. |
 
-Manual product checklist remains **PENDING MANUAL**: confirm all three creative entries;
+At the original independent QA handoff, the product checklist was **PENDING MANUAL**: all three creative entries;
 original 2D inventory/hotbar/first- and third-person hand/dropped icons; each world model
 at four facings with differently oriented instances together; White/Black Cable physical
 joins and rejection of Gray-only joins without logical EW communication; unit collision,
@@ -130,3 +131,11 @@ commit `8ac51a2` into main. A wording correction identifies the White declaratio
 not the Tile. All independent measurements and manual/instrumentation limits above remain unchanged.
 Documentation synchronization does not create another test result or product acceptance. Protected
 user resources remain unchanged; no remote push.
+
+## User acceptance addendum — 2026-10-05
+
+After the candidate handoff, the product owner replied `通过 继续`. Current product disposition is
+**USER ACCEPT** for the bounded NOLQ-2/NORQ-1/ORQ1 slice at `3192bbd`. This is overall user acceptance,
+not independent QA observation, a per-item measurement set, an additional build, or a new client log.
+The independent measurements above remain unchanged. Real WorldServer scheduler/vanilla TileTicks
+instrumentation and a completed post-EULA dedicated world remain **NOT RUN**, not inferred passes.

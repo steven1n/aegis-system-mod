@@ -33,7 +33,7 @@ Client view
 | Domain primitives | `vector`, `matrix`, `observer`, `enums`, `toolStruct` | Dependency-light math, identities, capabilities, containers |
 | Detection/C2 | `radarEntity`, `radar`, `datalink` | Server-authoritative tracks, formations, sensors, Link11 state |
 | Consoles | `machineI.uyk43`, `machineI.uyk44` | Mode-specific TileEntity state and routing between sensors and weapons |
-| Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1` | Canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White (EW) declaration only; no business runtime/logical ports/custom NBT/Tile ticking; EW user runtime acceptance pending |
+| Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1` | Canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White (EW) declaration only; no business runtime/logical ports/custom NBT/Tile ticking; EW user product acceptance 2026-10-05 |
 | Weapons | `weapon`, `missile` | Partially migrated; runtime expansion must follow current domain contracts |
 | Presentation | `gui`, `modelLoader`, per-device models/renderers | Client-only GUI/OpenGL/resources; no authority over domain state |
 
@@ -74,9 +74,10 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 
 - MQO parsing is CPU-only; OpenGL display lists are created lazily on the render thread.
 - Resource reload disposes display lists before reparsing/rebuilding.
-- Direction-aware TESRs own world rendering for nine accepted devices, including the ClearBoard
-  Tier B2 restoration (ENG-031 / QA-032, user product acceptance 2026-10-05), plus three integrated
-  EW candidates at `3192bbd` (ENG-034 / QA-035; independent automation PASS, PENDING MANUAL).
+- Direction-aware TESRs own world rendering for twelve accepted devices, including ClearBoard
+  (ENG-031 / QA-032) and the EW trio at `3192bbd` (ENG-034 / QA-035). Independent automation and
+  overall user product acceptance on 2026-10-05 are separately attributed; this is not twelve
+  complete business runtimes or instrumented scheduler proof.
 - OPS-28 and SPS-49 use partial-tick shortest-arc rotation interpolation.
 - Handheld, inventory, and dropped block items retain their original presentation by user decision.
   They use their original texture icons unless a specific accepted ADR records an evidence-backed

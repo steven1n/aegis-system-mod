@@ -7,7 +7,8 @@ Implementation frozen at `3192bbd9f2467dabacbb90c39ad251f5f1497e93` in isolated 
 `codex/wp-m2-eng-034`, base `992061e`. Scoped subagent uses `gpt-6-sol` / high; primary owner alone
 owns this report, shared ledgers and integration. Independent QA-035 focused 21/21 and full 218/218
 pass. Primary owner fast-forward integrated the exact source commit to main without resource changes;
-manual product acceptance remains pending. Final independent package identity is in QA-035.
+the user returned `通过 继续` on 2026-10-05, giving overall product acceptance. Final independent
+package identity is in QA-035; this user statement is not independent per-item visual evidence.
 
 ## Authority and provenance
 
@@ -73,11 +74,15 @@ API, Cable algorithm, persistence or rendering-base change.
 | `Aegis-System-Mod-0.0-sources.jar` | `c3a40eec4b799833ea42e483e7014e91e8183a06b4c15aabcaa1b77c3e84928a` |
 | `Aegis-System-Mod-0.0.jar` | `efe0d77373472b737f733ce7f20144bf58bb56c70c52f196e5680f16968057e3` |
 
-Automated self-check and separate independent QA criteria PASS. User visual/save/rejoin/F3+T criteria
-PENDING MANUAL; instrumented real scheduler/TileTicks NOT RUN. No product ACCEPT yet. Source SHA on
+Automated self-check and separate independent QA criteria PASS. Overall user product ACCEPT on
+2026-10-05; instrumented real scheduler/TileTicks NOT RUN. Source SHA on
 main is unchanged from the frozen candidate; later documentation commits do not modify these paths.
 
-## Manual product handoff — PENDING MANUAL
+## Manual product handoff — overall USER ACCEPT, 2026-10-05
+
+The checklist below was supplied for the candidate handoff. The user replied `通过 继续`; this
+records overall acceptance rather than separately measured results for each item. QA did not observe
+these visuals and no new client launch/runtime log is asserted here.
 
 1. Three creative entries; original 2D inventory/hotbar/hand/drop icons.
 2. Three original world models/texture; all four facings and multiple coexisting instances.
@@ -93,5 +98,5 @@ startup are separately NOT RUN unless directly observed. General user PASS does 
 
 Protected main-worktree changes remain staged deletion of `AegisSystemMod_at.cfg` and unstaged
 `sounds.json` / `mcmod.info`; no resource or archive write is authorized. Accepted catalog remains
-21/46 logical entries (23 stacks). This candidate would expose 24/46 (26 stacks), not 24 complete
-business runtimes; coverage becomes accepted only after product acceptance. No remote push.
+24/46 logical entries (26 stacks), not 24 complete business runtimes, after overall user product
+acceptance. No remote push.

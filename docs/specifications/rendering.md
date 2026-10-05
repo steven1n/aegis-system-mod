@@ -182,7 +182,7 @@ textures, or renderers for any other device.
   not eight individually recorded observations by QA. Instrumented WorldServer queue/TileTicks
   behavior and post-EULA dedicated-world startup remain NOT RUN. See ENG-031 and QA-032 reports.
 
-## Passive EW Tier B2 candidate (ENG-034 / QA-035)
+## Passive EW Tier B2 accepted contract (ENG-034 / QA-035)
 
 - Integrated source `3192bbd` restores canonical NOLQ2/TileNOLQ2, NORQ/TileNORQ1 and ORQ1/TileORQ1;
   original Block icons are `asm:nolq_2`, `asm:norq_1`, `asm:orq1`. No item renderer or asset changes.
@@ -194,9 +194,10 @@ textures, or renderers for any other device.
   physical Cable compatibility is presentation only; Gray-only arms do not join. No logical ports.
 - User approved the named single placement update and existing dirty notification in ARCH-033;
   canUpdate=false prevents Tile ticking. Structural vanilla S35 does not persist enabled/channel.
-- Independent JDK 8 focused/full automation passes. Creative visibility, actual icon/world/facing
-  appearance, multi-instance coexistence, save/rejoin/chunk reload and F3+T are PENDING MANUAL.
-  Actual WorldServer queue/vanilla TileTicks and post-EULA dedicated world remain NOT RUN.
+- Independent JDK 8 focused/full automation passes (21/21, 218/218). The user returned `通过 继续`
+  on 2026-10-05 after the runtime handoff; this is overall product acceptance, not per-item independent
+  visual measurements. Actual WorldServer queue/vanilla TileTicks and post-EULA dedicated world
+  remain NOT RUN; no new client launch or log is claimed by the acceptance record.
 
 ## Acceptance matrix
 

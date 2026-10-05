@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## M2 passive EW trio — AUTOMATED PASS, PENDING MANUAL
+## M2 passive EW trio — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-05
 - **Integrated source:** `3192bbd9f2467dabacbb90c39ad251f5f1497e93`; exact frozen seventeen-path
@@ -22,11 +22,13 @@
   Server probe regenerated the development JAR; QA reran assemble afterward. This is packaging
   verification (exit 0; 17 tasks, three executed / fourteen up-to-date), not another test result;
   pre-probe hash `f5736d13...` is historical only.
-- **Still pending:** actual creative/item/world-model/facing/multi-instance appearance, save/rejoin,
-  chunk reload, F3+T and neighboring-device regression. Real WorldServer queue/vanilla TileTicks
-  instrumentation and post-EULA dedicated world remain NOT RUN. No EW product ACCEPT yet.
-- **Coverage:** accepted 21/46 logical original entries (23 stacks); candidate 24/46 (26 stacks),
-  not complete business runtimes. STR/TACAN and Tier C remain separately gated.
+- **User acceptance:** `通过 继续` on 2026-10-05 following the EW runtime handoff. This is overall
+  product-owner acceptance, not separate per-check measurements or independent QA visual observation.
+  No new client run, runtime log or automatic test result is inferred from this statement.
+- **Still NOT RUN:** real WorldServer queue/vanilla TileTicks instrumentation and completed post-EULA
+  dedicated world. General product PASS does not prove these internal behaviors.
+- **Coverage:** accepted 24/46 logical original entries (26 stacks), not complete business runtimes.
+  Next is STR/TACAN source/lifecycle review ARCH-036; its named exception and Tier C remain gated.
 - **Evidence:** ENG-034 source report and independent `docs/reports/evidence/WP-M2-QA-035.md`.
   User resources preserved; no archive writes and no remote push.
 
@@ -65,7 +67,7 @@
 - **Recommendation:** ACCEPT for the catalog product slice, with the explicit instrumentation and
   dedicated-world limits above. No remote push. ARCH-033's named EW lifecycle gate was approved by
   the user on 2026-10-05; ENG-034 is now integrated with independent automation PASS as recorded
-  above. EW user runtime acceptance remains pending.
+  above, followed by overall user product acceptance. Scheduler instrumentation remains NOT RUN.
 
 ## M2 Tier B1 original catalog Items — PASS
 

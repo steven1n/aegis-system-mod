@@ -253,5 +253,21 @@
   source/bytecode/asset comparison, user decision and documentation diff check. No new EW runtime
   acceptance or build result is claimed. STR/TACAN remain separate.
 
+## WP-M2-ENG-034 / WP-M2-QA-035 — Passive EW trio restoration
+
+- **Accepted:** 2026-10-05; user returned `通过 继续` following the EW runtime handoff.
+- **Code baseline:** main `3192bbd`, identical frozen seventeen-path implementation/QA candidate.
+- **Outcome:** canonical NOLQ2/NORQ/ORQ1 Blocks and original Tile IDs, world models/wgb texture,
+  original 2D item icons, four facings, original render-only AABBs/unit physical bounds, White
+  physical Cable declaration without logical ports. Original single placement schedule and existing
+  dirty notification retained; no Tile ticks/business/custom persistence or ASM protocol additions.
+- **Evidence:** separate independent QA focused 21/21 and full JDK 8 218/218 (39 suites, zero failures,
+  errors or skipped); exact source/path and packaged common-side audit; overall user product ACCEPT.
+  See ENG-034 and QA-035 reports. User did not supply separate per-item results; no new client
+  launch/runtime log is claimed by this closeout.
+- **Limits:** real WorldServer queue/TileTicks and post-EULA dedicated world remain NOT RUN. Accepted
+  original catalog coverage is 24/46 logical entries, 26 stacks, not complete business runtimes.
+  STR/TACAN require their own source/lifecycle review. User resource changes excluded; no push.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

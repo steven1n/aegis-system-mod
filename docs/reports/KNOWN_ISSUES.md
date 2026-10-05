@@ -145,6 +145,17 @@ detached display shells merely to increase asset coverage.
 
 ## Build-environment constraints
 
+### QA-RISK-002 — Passive EW scheduler and dedicated-world instrumentation remain unobserved
+
+- **State:** retained evidence limits after ENG-034 / QA-035 overall user acceptance on 2026-10-05;
+  not a reproduced defect and not a rejection of product acceptance.
+- **Observed:** independent 218/218 automated pass, source/packaging audits, and user `通过 继续`.
+  Recorded World tests prove call order/count/delay, not a real WorldServer pending queue.
+- **NOT RUN:** actual queue dispatch/vanilla TileTicks persistence/consumption and completed
+  post-EULA dedicated world. No agent-observed EW client visuals or new runtime log is claimed.
+- **Owner/next action:** primary owner preserves these distinctions in QA-035; any internal
+  qualification uses a separately scoped diagnostic package, not an opportunistic production fix.
+
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler
 
 Kotlin 1.7.0 may fail while parsing Java version `25.0.3`. Build with JDK 8. This is an environment

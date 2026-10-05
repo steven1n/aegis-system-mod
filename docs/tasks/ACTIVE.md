@@ -44,11 +44,13 @@ after EULA and instrumented WorldServer queue/TileTicks observation remain NOT R
 inferred from product PASS. Source mapping and refreshed final package identity are in
 `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md`; independent automation and the
 separately attributed acceptance addendum are in `docs/reports/evidence/WP-M2-QA-032.md`. No remote push.
-Next is the admitted passive EW trio, NOLQ-2/NORQ-1/ORQ1. `WP-M2-ARCH-033` confirms original
+The passive EW trio, NOLQ-2/NORQ-1/ORQ1, is accepted. `WP-M2-ARCH-033` confirms original
 placement scheduling in all three; the user approved its named lifecycle extension on 2026-10-05.
 ENG-034 is integrated at `3192bbd` after independent QA-035 focused 21/21 and full 218/218 PASS.
-Manual EW acceptance remains pending; accepted catalog coverage is still 21/46 logical entries
-(23 stacks), candidate coverage 24/46 (26 stacks). Do not broaden that exception silently.
+The user returned `通过 继续` on 2026-10-05: overall product acceptance, not separately supplied
+per-check QA measurements. Accepted catalog coverage is 24/46 logical entries (26 stacks).
+Real scheduler/TileTicks and post-EULA dedicated world remain NOT RUN. Next is STR/TACAN audit
+ARCH-036; do not broaden the named scheduling exception silently.
 
 ## Active dependency flow
 
@@ -80,7 +82,8 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          ├─→ WP-M2-BO-028 (COMPLETE — ACCEPT; inherited API evidence)
                                                          └─→ WP-M2-ENG-031 (COMPLETE; integrated ad3b835)
                                                               └─→ WP-M2-QA-032 (COMPLETE — USER ACCEPT)
-                                                                   └─→ WP-M2-ARCH-033 (COMPLETE) → ENG-034 → QA-035 → user acceptance
+                                                                   └─→ WP-M2-ARCH-033 (COMPLETE) → ENG-034 / QA-035 (COMPLETE — USER ACCEPT)
+                                                                                                      └─→ ARCH-036 (STR/TACAN review)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2428,7 +2431,7 @@ ENG-034 is admitted. STR/TACAN are not included; this is architecture acceptance
 
 ## WP-M2-ENG-034 — Restore passive EW trio
 
-- **Status:** QA — integrated `3192bbd`; independent 218/218 PASS, PENDING MANUAL
+- **Status:** COMPLETE — integrated `3192bbd`; independent 218/218 and overall user ACCEPT, 2026-10-05
 - **Owner role:** Scoped Implementation subagent; primary owner reviews/integrates and owns all docs
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** NOLQ-2 / NORQ-1 / ORQ1 catalog presentation and original placement lifecycle
@@ -2499,7 +2502,7 @@ architecture questions. Commit only owned seventeen paths locally; no merge/push
 
 ## WP-M2-QA-035 — Independent passive EW verification
 
-- **Status:** QA — independent automation PASS at `3192bbd`, PENDING MANUAL, 2026-10-05
+- **Status:** COMPLETE — independent automation PASS at `3192bbd`; overall user ACCEPT, 2026-10-05
 - **Owner role:** Scoped QA subagent; primary owner integrates and maintains shared docs
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** passive EW trio bounded catalog/lifecycle
