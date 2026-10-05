@@ -2179,8 +2179,20 @@ Test files allowed to change:
 
 Treat every production method as a source transplant from its exact original class/method and studied
 document. In the report, map each transplanted behavior to its source and note any current Kotlin/Forge
-compatibility glue with a concrete necessity. The only pre-authorized new glue is `canUpdate() == false`
-for the current ticking `CustomTileEntity` base and the optional `FixedLightPass` packed-light parameter.
+compatibility glue with a concrete necessity. Authorized glue includes `canUpdate() == false` for the
+current ticking base and the optional `FixedLightPass` packed-light parameter. Primary-owner review
+(2026-10-05) additionally authorizes the following necessary per-device API adaptations, without a
+shared-base/API/asset change:
+
+- Current `DirectionModelParallelLoad.loadModel` is final and preloads one resource, whereas original
+  ClearBoard loads three. Its device model may reuse the existing internal `renderDirection` guard
+  directly; renderer/model preloads all three through `CustomModelLoader`. Retrieve models from that
+  cache each render so resource reload cannot leave a stale retained model array. No new cache owner.
+- Use the existing `authoritativeBlockMetadata` helper for both model index and direction, preserving
+  accepted KI-008 multi-instance correctness rather than restoring the original stale Tile cache.
+- Current `CMath` lacks the original `RANDOM` field. Use one local unseeded `java.util.Random` for the
+  original `nextInt(3)` formula. This preserves the algorithm/distribution, not an identical global
+  cross-device RNG sequence; do not expand the shared math API or introduce seed persistence.
 
 ### DO NOT CHANGE
 
