@@ -154,6 +154,17 @@ detached display shells merely to increase asset coverage.
 - **Owner/next action:** primary owner preserves these distinctions in QA-035; any internal
   qualification uses a separately scoped diagnostic package, not an opportunistic production fix.
 
+### QA-RISK-003 — STR / TACAN runtime acceptance and scheduler instrumentation pending
+
+- **State:** evidence limits, not a reproduced defect; ENG-037 / QA-038 automated PASS on 2026-10-06.
+- **Observed:** separate JDK8 focused 22/22 and full 222/222, source/packaging/common-side audits;
+  dedicated discovery only at four Mods / eula=false. Candidate integrated unchanged at `575faf6`.
+- **PENDING MANUAL:** two-device visuals/icons/facing/multi-instance/physical joins/collision/drop,
+  save/rejoin/chunk reload/F3+T and neighboring-device regression. No game PASS inferred.
+- **NOT RUN:** real WorldServer queue/vanilla TileTicks and post-EULA world. Recording-World
+  call order/flags and bytecode one-call audits do not demonstrate queue persistence/consumption.
+- **Owner/next action:** primary owner hands off the bounded checklist; no QA production fixes.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler

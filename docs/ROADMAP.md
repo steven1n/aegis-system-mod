@@ -69,11 +69,13 @@ catalog/architecture packages and explicit product acceptance.
 
 Catalog progress accepted through 2026-10-05: eleven Tier B1 Items at `771e437`, ClearBoard
 Tier B2 at `ad3b835`, and NOLQ-2/NORQ-1/ORQ1 at `3192bbd` (ENG-034 / QA-035 independent JDK 8
-218/218, overall user product acceptance `通过 继续`). The current manifests expose 24 of the 46
-evidenced original logical creative entries, or 26 stacks including Cable variants; this is catalog
-coverage, not 24 complete business runtimes. Next serialized batch is STR/TACAN source/lifecycle
-restoration (ENG-037 → QA-038 → user acceptance): ARCH-036 source audit and user `保留` named
-lifecycle approval are complete. The user previously approved
+218/218, overall user product acceptance `通过 继续`). Accepted coverage is 24 of the 46
+evidenced logical creative entries, or 26 stacks including Cable variants, not complete business
+runtimes. STR/TACAN source `575faf6` and independent QA-038 report `bf78b70` are now integrated:
+JDK8 focused 22/22 and full 222/222 PASS. Current candidate manifests expose 26/46 logical entries
+(28 stacks), but these two remain PENDING MANUAL. Next action is STR/TACAN game acceptance,
+not a Tier C implementation batch. ARCH-036 and user `保留` named lifecycle approval are complete;
+real scheduler/TileTicks and post-EULA dedicated world remain NOT RUN. The user previously approved
 ARCH-033's named one-shot placement schedule and existing Cable dirty notification on 2026-10-05;
 ARCH-023 now records the bounded exception. No recurring ticking or business runtime is admitted.
 No silent omission or automatic generalization is authorized. STR/TACAN follow their own evidence

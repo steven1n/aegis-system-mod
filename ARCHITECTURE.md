@@ -33,7 +33,7 @@ Client view
 | Domain primitives | `vector`, `matrix`, `observer`, `enums`, `toolStruct` | Dependency-light math, identities, capabilities, containers |
 | Detection/C2 | `radarEntity`, `radar`, `datalink` | Server-authoritative tracks, formations, sensors, Link11 state |
 | Consoles | `machineI.uyk43`, `machineI.uyk44` | Mode-specific TileEntity state and routing between sensors and weapons |
-| Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1` | Canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White (EW) declaration only; no business runtime/logical ports/custom NBT/Tile ticking; EW user product acceptance 2026-10-05 |
+| Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1/strAntena/tacan` | Canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White declaration only; no business runtime/logical ports/custom NBT/Tile ticking; EW accepted, STR/TACAN automated PASS and pending manual |
 | Weapons | `weapon`, `missile` | Partially migrated; runtime expansion must follow current domain contracts |
 | Presentation | `gui`, `modelLoader`, per-device models/renderers | Client-only GUI/OpenGL/resources; no authority over domain state |
 
@@ -77,7 +77,9 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 - Direction-aware TESRs own world rendering for twelve accepted devices, including ClearBoard
   (ENG-031 / QA-032) and the EW trio at `3192bbd` (ENG-034 / QA-035). Independent automation and
   overall user product acceptance on 2026-10-05 are separately attributed; this is not twelve
-  complete business runtimes or instrumented scheduler proof.
+  complete business runtimes or instrumented scheduler proof. Two additional STR/TACAN TESRs at
+  `575faf6` have independent automated PASS (22/22, 222/222) but PENDING MANUAL acceptance;
+  fourteen installed TESRs does not mean fourteen accepted or complete business runtimes.
 - OPS-28 and SPS-49 use partial-tick shortest-arc rotation interpolation.
 - Handheld, inventory, and dropped block items retain their original presentation by user decision.
   They use their original texture icons unless a specific accepted ADR records an evidence-backed
@@ -92,6 +94,11 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
   whole original MQO with wgb texture and original 2D Block icons. User-approved ARCH-033 preserves
   their metadata → single inherited Block schedule → existing Cable dirty notification. This creates
   no new logical member, custom persistence, continuous ticking or communication business.
+- STR/TACAN reuse the same unchanged model path with original whole MQOs/wgb and 2D icons.
+  ARCH-036's user-approved named placement exception retains metadata → one inherited schedule
+  → existing dirty notification. Non-ticking Tiles, physical White/Black only; original STR structural
+  S35 and TACAN inherited null stay distinct. Original render AABBs do not enlarge unit collision.
+  No new logical member/custom persistence/business; real queue/TileTicks remain unobserved.
 
 See `docs/specifications/rendering.md`.
 

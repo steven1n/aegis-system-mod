@@ -199,6 +199,24 @@ textures, or renderers for any other device.
   visual measurements. Actual WorldServer queue/vanilla TileTicks and post-EULA dedicated world
   remain NOT RUN; no new client launch or log is claimed by the acceptance record.
 
+## Navigation antennas Tier B2 candidate (ENG-037 / QA-038)
+
+- Integrated source `575faf6` adds canonical `STRBlock` / `TileSTR` and `TACAN` / `TileTACAN`,
+  using original `asm:str_antenna` / `asm:tacan` Block icons. No item renderer or asset changes.
+- Original world models are `str_antenna.mqo` (obj1 + obj2) and `tacan.mqo` (obj1), both rendering
+  whole models normally with `textures/models/wgb.png`. No emission, rotation or channel branch.
+- Unchanged DirectionModelParallelLoad provides live metadata, transform isolation and reload-aware
+  lookup. Exact STR render AABB is `(-.655,0,-.655) → (.655,3,.655)`; TACAN is
+  `(-.3,0,-.3) → (1.3,4,1.3)`. These are not physical collision/selection bounds; unit bounds remain.
+- User `保留` on 2026-10-05 approves ARCH-036's named single placement schedule then existing
+  dirty notification, not Tile ticking or new logical Cable membership. White/Black joins are physical
+  only; Gray-only does not join. Both channels remain dormant and unpersisted.
+- STR preserves original structural S35 action 1; TACAN preserves inherited null. Do not invent
+  a common synchronization override. Neither adds custom NBT or an ASM packet.
+- Implementation and separate independent QA-038 JDK8 focused/full pass 22/22 and 222/222;
+  both device visuals, multiple instances, save/rejoin/chunk reload/F3+T and neighbor regression are
+  PENDING MANUAL. Real WorldServer queue/TileTicks and post-EULA dedicated world remain NOT RUN.
+
 ## Acceptance matrix
 
 | Area | Automated | Runtime |

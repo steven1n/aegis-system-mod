@@ -137,3 +137,12 @@ Original javap and bounded inherited TileEntity/Block checks exited 0; eight sou
 five assets inventoried. Current-device negative lookup is expected, not a compiler defect. No
 new tests ran: EW 218/218 is prior independent evidence, not this audit's result. Protected resource
 hashes/staged cfg deletion unchanged; archive clean, no archive commit or remote push.
+
+## Later implementation evidence — 2026-10-06
+
+The preceding no-build statements describe this read-only architecture phase, not the later current
+candidate. ENG-037 source `575faf6` and report-only independent QA-038 `bf78b70` were subsequently
+fast-forward integrated to main. Separate implementation/QA JDK8 focused 22/22 and full 222/222
+pass; exact path/source/package/common-side audits pass. Product runtime remains PENDING MANUAL;
+real queue/TileTicks and post-EULA dedicated world remain NOT RUN. No audit evidence is promoted
+to runtime proof. See ENG-037 / QA-038 reports and BUILD_STATUS for current package identity.

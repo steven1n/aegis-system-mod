@@ -1,5 +1,38 @@
 # Build and Runtime Status
 
+## M2 navigation antennas — AUTOMATED PASS, PENDING MANUAL
+
+- **Date:** 2026-10-06
+- **Integrated source:** `575faf6e4c7efc6b29f2bdb3082612c448ebf767`, exact thirteen paths from
+  `0af7d68`; primary owner reviewed and fast-forward integrated unchanged source plus report-only
+  QA commit `bf78b70`, preserving user resources.
+- **Environment:** Azul/Zulu JDK8 `1.8.0_502`, Gradle 7.6.6 / Kotlin 1.7.0,
+  Forge/Minecraft 1.7.10-10.13.4.1614. Separate Sol/high implementation and independent QA agents.
+- **Independent automation:** focused 22/22; full `clean test assemble --no-daemon` exit 0,
+  40 XML suites / 222 tests / zero failures, errors or skipped; 20 tasks, 15 executed / five
+  up-to-date. Exact-source scope, original-source mapping, final packaged SRG overrides/common-side
+  isolation PASS. Primary owner independently read implementation and QA XML totals.
+- **Implementation:** original STRBlock/TileSTR and TACAN/TileTACAN, original 2D icons/MQOs/wgb,
+  four facings and render-only bounds versus unit physical bounds. White/Black physical adjacency
+  only. Approved metadata → single inherited schedule → existing dirty notification; non-ticking
+  Tiles and dormant channel fields. STR retains structural S35; TACAN retains inherited null.
+  No logical ports, custom NBT/ASM packet, business, asset or shared model API changes.
+- **Dedicated probe:** fresh `runServer --no-daemon` exit 0 at four-Mod discovery / `eula=false`.
+  No EULA consent or post-EULA world startup. The probe regenerated the development package;
+  QA reran assemble (exit 0, 17 tasks, three executed / fourteen up-to-date) and primary owner read
+  the final post-probe artifact hash. This was package verification, not an additional test run.
+- **Final QA package:** `Aegis-System-Mod-wp-m2-qa-038/build/libs/Aegis-System-Mod-0.0.jar`,
+  SHA-256 `a8a20fba8d6411c263dfa2c929ebc84b137975e5855be9448f626ecdb78b01b6`.
+- **PENDING MANUAL:** both creative entries/original 2D views; models/four facings/multiple
+  instances; White/Black joins versus Gray; unit collision/drop; save/rejoin/chunk reload/F3+T
+  and adjacent UYK/SPY/rotating-radar regression. No user runtime PASS or client launch claimed.
+- **NOT RUN:** real WorldServer queue/TileTicks persistence/consumption and post-EULA dedicated
+  world; stub call order and source one-call audits are not real queue instrumentation.
+- **Coverage:** accepted 24/46 logical entries / 26 stacks; candidate with these two is 26/46 /
+  28 stacks, not 26 complete business runtimes. Tier C and missing ESSM/SRBOC icons stay gated.
+- **Evidence:** ENG-037 source map and independent QA-038 report. User resources preserved;
+  no archive write or remote push.
+
 ## M2 passive EW trio — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-05
@@ -28,8 +61,8 @@
 - **Still NOT RUN:** real WorldServer queue/vanilla TileTicks instrumentation and completed post-EULA
   dedicated world. General product PASS does not prove these internal behaviors.
 - **Coverage:** accepted 24/46 logical original entries (26 stacks), not complete business runtimes.
-  STR/TACAN ARCH-036 was approved with user `保留` on 2026-10-05; ENG-037 is admitted with no
-  new STR/TACAN build/runtime result yet. Tier C remains separately gated.
+  STR/TACAN ARCH-036 was approved with user `保留` on 2026-10-05; the later ENG-037 / QA-038
+  automated result is recorded above, with runtime acceptance pending. Tier C stays separately gated.
 - **Evidence:** ENG-034 source report and independent `docs/reports/evidence/WP-M2-QA-035.md`.
   User resources preserved; no archive writes and no remote push.
 
