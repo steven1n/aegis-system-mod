@@ -35,12 +35,18 @@ and ENG-031 has been retrieved: the bounded class-level provenance gate is clear
 whole-JAR equivalence. The primary owner accepted and integrated the `WP-M2-ARCH-030` clarification
 from source commit `30d0c32` on 2026-10-05; ADR-007 remains unchanged. ClearBoard implementation
 `WP-M2-ENG-031` is implemented at source `be81242`, integrated identically at main `ad3b835`, and
-enters runtime acceptance: self-verification and independent `WP-M2-QA-032` both passed focused
-24/24 and full JDK 8 214/214. The server probe stopped at the EULA boundary after four-Mod discovery;
-full Mod initialization/registration and a ticking world were not observed. All game/client visuals
-and instrumented scheduler/TileTicks checks remain PENDING MANUAL. Source mapping and current final
-test-package identity are in `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md`; independent
-QA is in `docs/reports/evidence/WP-M2-QA-032.md`. No final product ACCEPT or remote push is claimed.
+is accepted after runtime handoff: self-verification and independent `WP-M2-QA-032` both passed
+focused 24/24 and full JDK 8 214/214. The primary owner's JDK 8 client run then completed Aegis
+initialization, four-Mod loading, integrated-world handshake/entry and normal shutdown. The product
+owner returned `成功 继续` on 2026-10-05 in response to the eight-item runtime checklist; this is
+overall user acceptance, not eight separately supplied measurements. Dedicated-server initialization
+after EULA and instrumented WorldServer queue/TileTicks observation remain NOT RUN; neither is
+inferred from product PASS. Source mapping and refreshed final package identity are in
+`docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md`; independent automation and the
+separately attributed acceptance addendum are in `docs/reports/evidence/WP-M2-QA-032.md`. No remote push.
+Next is the admitted passive EW trio, NOLQ-2/NORQ-1/ORQ1. `WP-M2-ARCH-033` confirms original
+placement scheduling in all three but is BLOCKED on the explicit ClearBoard-only contract boundary;
+no EW production code or registrations have been added. Do not broaden that exception silently.
 
 ## Active dependency flow
 
@@ -70,8 +76,9 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          ├─→ WP-M2-ARCH-029 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-ARCH-030 (COMPLETE — ACCEPT)
                                                          ├─→ WP-M2-BO-028 (COMPLETE — ACCEPT; inherited API evidence)
-                                                         └─→ WP-M2-ENG-031 (QA; integrated candidate ad3b835)
-                                                              └─→ WP-M2-QA-032 (QA; automated PASS, PENDING MANUAL)
+                                                         └─→ WP-M2-ENG-031 (COMPLETE; integrated ad3b835)
+                                                              └─→ WP-M2-QA-032 (COMPLETE — USER ACCEPT)
+                                                                   └─→ WP-M2-ARCH-033 (BLOCKED — EW lifecycle decision)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2124,7 +2131,7 @@ confirmation.
 
 ## WP-M2-ENG-031 — Restore ClearBoard Tier B2 from original source
 
-- **Status:** QA (2026-10-05) — source `be81242` integrated at `ad3b835`; self/independent automation 214/214 PASS, runtime pending
+- **Status:** COMPLETE — ACCEPT (2026-10-05); source `be81242` integrated at `ad3b835`, 214/214 automated PASS and overall user runtime acceptance
 - **Owner role:** Primary project owner / Implementation; optional bounded implementation subagent
 - **Model / reasoning:** implementation subagent `gpt-6-sol` / `high` (user decision 2026-10-05)
 - **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-031`, branch `codex/wp-m2-eng-031`
@@ -2264,7 +2271,7 @@ handoff notes. Do not merge or push. Do not stage or commit any user-owned resou
 
 ## WP-M2-QA-032 — Verify ClearBoard restoration candidate
 
-- **Status:** QA (2026-10-05) — frozen main candidate `ad3b835`; independent automated PASS, PENDING MANUAL
+- **Status:** COMPLETE — ACCEPT (2026-10-05); frozen functional candidate `ad3b835`, independent automation and overall user runtime acceptance
 - **Owner role:** Primary project owner / acceptance; scoped read-only QA subagent / verification
 - **Model / reasoning:** `gpt-6-sol` / `high`
 - **Subsystem:** ClearBoard Tier B2, client/common isolation and regression gate
@@ -2274,7 +2281,9 @@ handoff notes. Do not merge or push. Do not stage or commit any user-owned resou
 - **File ownership:** QA writes only its named report; primary owner updates shared ledgers
 - **Automated result:** report source `d86293d` accepted as independent automated evidence: 24/24
   focused and 214/214 full, no failures/errors/skips. Server discovery only (EULA stop), not full
-  server initialization or gameplay. No client GUI launched; no product/runtime ACCEPT yet.
+  server initialization or gameplay. The QA subagent did not launch a client GUI. Later primary-owner
+  client/world startup and overall user product acceptance are separately attributed in the report;
+  scheduler/TileTicks instrumentation and post-EULA dedicated-world verification remain NOT RUN.
 
 ### OBJECTIVE
 
@@ -2333,3 +2342,83 @@ TileTicks checks are separately identified, not inferred from a general user PAS
 Exact commit/worktree/environment; changed-path audit; commands/exits/XML totals/artifact hashes;
 source review results and confidence labels; actual startup scope; failures/risks; complete manual
 checklist and instrumentation gaps. No production repair, merge, push or shared-board edit.
+
+## WP-M2-ARCH-033 — Audit passive EW trio source and placement lifecycle gate
+
+- **Status:** BLOCKED — original-source audit performed, awaiting user lifecycle decision (2026-10-05)
+- **Owner role:** Primary project owner / Architecture and Evidence
+- **Model / reasoning:** primary-task runtime inherited, not agent-switchable; no subagent/model
+  override was dispatched for this documentation audit
+- **Subsystem:** NOLQ-2, NORQ-1, ORQ1 Tier B2 catalog presentation and placement
+- **Dependencies:** accepted ADR-007 and ARCH-023; completed ENG-031/QA-032
+- **Parallel group:** none; no peer-task dispatch or production implementation
+- **File ownership:** primary owner writes this board and
+  `docs/reports/architecture/WP-M2-ARCH-033-passive-ew-source-and-lifecycle.md` only for this audit;
+  ClearBoard acceptance ledgers/reports are separate primary-owner closeout work
+
+### OBJECTIVE
+
+Map the exact original Block/Tile/Model/Renderer and studied notes for the next serialized Tier B2
+batch, verify lifecycle-sensitive bytecode, and resolve its boundary against the accepted
+ClearBoard-only one-shot scheduling exception before any new production registration or code.
+
+### READ FIRST
+
+- Required root startup documents, `docs/tasks/WORK_PACKAGE_TEMPLATE.md`, ADR-003/ADR-007,
+  `docs/specifications/forge-lifecycle.md`, `docs/specifications/rendering.md`, and modelLoader AGENTS.
+- `docs/reports/architecture/WP-M2-ARCH-023-creative-catalog-restoration-contract.md`, BO-022,
+  ARCH-028/030 and BO-028 for the bounded inherited Forge API evidence (not a general tick exception).
+- Archive AGENTS and MIGRATION_TO_AGENT_ORG; all four `.kt` sources in each of
+  `decompile_clean/asm/machineO/nolQ2`, `norq1`, `orq1`, with the matching four `.md` notes in each
+  `reading_material/machineO__nolQ2`, `machineO__norq1`, `machineO__orq1`.
+- Archive `original/ASM.jar`, `decompile_clean/asm/ModAegisSystem.kt` registration methods,
+  `decompile_clean/asm/toolStruct/CustomTileEntity.kt`, `decompile_clean/asm/TickEventManager.kt`,
+  `decompile_clean/asm/ASMCommonProxy.kt`, `decompile_clean/asm/ASMClientProxy.kt`,
+  `decompile_clean/asm/cable/serializer/ConnectionHandlerCommon.kt`, and current registry/proxy/base/
+  Cable sources.
+
+### SCOPE
+
+Read-only original/current source, bytecode, registration and asset comparison. Documentation only:
+the named architecture report and primary-owner board updates. Define an exact future Engineering
+allowlist and QA checks, but do not admit Engineering while the user decision is outstanding.
+
+### DO NOT CHANGE
+
+Production Kotlin/tests/resources, original archive files, accepted ADRs or ARCH-023 wording,
+registry names, custom Packet/NBT, GUI, entities, Cable topology or user dirty resources. Do not
+delete original schedule/dirty-notification calls merely to fit the existing contract, or extend
+ClearBoard's exception to other devices by inference. No continuous ticking or fake communication.
+
+### ACCEPTANCE CRITERIA
+
+1. Exact class/method/note mapping, canonical names/icons/model paths/texture and render bounds.
+2. Bytecode plus BootstrapMethods confirmation of metadata → schedule → original topology-dirty
+   notification; inherited callback/delay and no invented lifecycle owner distinguished.
+3. Device-specific structural/default fields, vanilla Tile packet/NBT behavior, physical versus
+   logical Cable boundaries, and necessary compatibility glue separately recorded.
+4. All conflict/uncertainty labels remain explicit; user decision obtained before changing the
+   ClearBoard-only boundary and promoting a bounded implementation package.
+5. Protected resources unchanged; report/board diff only, no production implementation or remote push.
+
+### VERIFY
+
+JDK 8 `javap -p -c/-v` on original Blocks/Tiles/Models and registration; inspect dynamic bootstrap
+targets rather than guessing from descriptors. Compare original-JAR asset bytes to shipped assets
+with `cmp`; inspect version-matched inherited APIs. `git diff --check` and exact changed-path review.
+This documentation audit has no new full-test result; ClearBoard's 214/214 is inherited evidence.
+
+### REPORT
+
+Return source/document map, confidence labels, exact lifecycle conflict and user options, conditional
+Engineering/test scope, verification exits, report path and remaining risks. No merge/push or code.
+
+### CURRENT DISPOSITION
+
+All three original Blocks request one delay-10 inherited Block update after metadata flag 2, then
+call existing `TickEventManager.setUpdate()`. Original bytecode and bootstrap targets confirm this.
+ARCH-023 expressly limits the accepted scheduler exception to ClearBoard. Recommended user ruling:
+preserve the evidenced single request for these three named devices (including possible vanilla
+TileTicks persistence), permit only a notification through the already existing Cable dirty owner,
+and retain `canUpdate=false`, no device tick registration/logical ports/custom NBT/custom Packet.
+This is a proposal, not acceptance. Engineering remains BLOCKED; STR/TACAN are not included.

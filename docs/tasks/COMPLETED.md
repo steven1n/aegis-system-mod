@@ -227,5 +227,20 @@
   primary-owner contract review clear the ENG-031 architecture gate. `git diff --check` passed;
   no production build/runtime acceptance is claimed by this documentation package.
 
+## WP-M2-ENG-031 / WP-M2-QA-032 — ClearBoard Tier B2 restoration
+
+- **Accepted:** 2026-10-05; product owner returned `成功 继续` after the eight-item game handoff.
+- **Code baseline:** main `ad3b835`, identical eleven-file source implementation `be81242`.
+- **Outcome:** canonical ClearBoard Block/Tile, original three world variants and 2D icon, original
+  facing/activation, unit physical bounds, physical Gray Cable presentation without logical ports,
+  reload-safe world renderer and accepted one-shot metadata-then-schedule call. No assets/custom
+  NBT/custom Packet/Tile ticking/business runtime added.
+- **Evidence:** independent QA focused 24/24 and full JDK 8 214/214; primary-owner JDK 8 client run
+  completed Aegis initialization, four-Mod loading, integrated-world handshake/entry and normal
+  shutdown (Gradle exit 0); user overall product acceptance. Per-item measurements were not supplied.
+  See ENG-031 and QA-032 evidence reports, which retain the original independent QA findings.
+- **Limits:** real WorldServer scheduler/vanilla TileTicks instrumentation and a post-EULA dedicated
+  world remain NOT RUN, not inferred from user PASS. No remote push; user resource changes excluded.
+
 This file is an acceptance ledger, not a narrative changelog. Add only packages that passed their
 declared acceptance criteria.

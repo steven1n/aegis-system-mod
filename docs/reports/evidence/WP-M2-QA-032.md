@@ -1,6 +1,14 @@
 # WP-M2-QA-032 — Independent ClearBoard candidate verification
 
-## Verdict and scope
+## Current disposition (primary-owner addendum)
+
+**USER PRODUCT ACCEPT, 2026-10-05.** Independent automation below is historical evidence from the
+read-only QA phase. The later primary-owner client run and user's `成功 继续` response to the
+eight-item checklist close product acceptance; they do not turn the subagent's NOT RUN observations
+into independently observed passes. See the attributed addendum at the end. Real WorldServer queue/
+TileTicks instrumentation and post-EULA dedicated-world verification remain NOT RUN.
+
+## Independent phase verdict and scope (preserved)
 
 **AUTOMATED PASS; PRODUCT ACCEPT PENDING MANUAL.** Independent read-only QA checked integrated candidate `ad3b8355f93c0f5f8b1373c7f978cc08624db925` on branch `codex/wp-m2-qa-032` in `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-032` on 2026-10-05. Focused tests, the full clean JDK 8 build, source/bytecode review, and diff audit passed. No actual game-world placement, rendering, save/rejoin, scheduler queue, or `TileTicks` behavior was observed. The dedicated-server probe stopped at the EULA boundary. No production repair, merge, push, or shared-board update was performed.
 
@@ -53,3 +61,34 @@ Every item below is **PENDING MANUAL**: creative-tab visibility; original 2D ite
 The accepted Option 1 scheduler needs **separate instrumented WorldServer evidence**: one server placement request after metadata flag 2, inherited delay 10/default priority 0, no duplicate client queue, inherited empty callback without recurrence, and a pre-dispatch save/reload showing only vanilla `TileTicks` persistence/consumption. The 72-call test World records method order/count/delay but is not a real `WorldServer`; the EULA-stopped probe does not close this gap.
 
 No production/test/resource/ADR/archive/shared-document file was edited by this QA package. Only this report is its intended tracked output; generated `build/` and `run/` files are ignored. Final product acceptance remains with the primary owner after actual runtime evidence.
+
+## Later client run and user acceptance — primary owner, 2026-10-05
+
+This section is the primary owner's integration/acceptance addendum, not a claim that the independent
+QA subagent performed these steps.
+
+- Frozen functional source: `ad3b835`; clean QA checkout `codex/wp-m2-qa-032` at report commit
+  `d86293d`. The eleven production/test paths remain identical to the integrated implementation.
+- JDK 8 `./gradlew runClient --no-daemon`: exit 0, BUILD SUCCESSFUL; 16 actionable tasks,
+  2 executed/14 up-to-date. `latest.log` confirms Aegis initialization and successful four-Mod
+  loading, integrated-world protocol-version-2 handshake, player world entry, save/unload and normal
+  client shutdown. These are log observations, not screenshots or directly observed visual tests.
+- Log: `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-032/run/logs/latest.log`, SHA-256
+  `367a82996404eed6c14cf54491f1ad9cb8a7db27bd921c200a577f1b0785b797`. Relevant host-generated
+  entries: 20:33:23 initialization/four-Mod success; 20:33:37 handshake/world entry; 20:34:10–15
+  normal save/unload/shutdown. Times are quoted verbatim, not converted into the user's timezone.
+- User response to the eight-item ENG-031 handoff: **`成功 继续`**. Primary owner records this as
+  overall product acceptance. No individual checklist measurements or instrumented scheduler result
+  were supplied; no actual Packet 96 snapshot, GL trace or TileTicks capture is invented.
+- Remaining limits: original independent-phase source/test findings still apply; actual WorldServer
+  queue dispatch and pre-dispatch vanilla TileTicks persistence/consumption remain NOT RUN. The
+  separate dedicated-server probe still stopped at EULA, which agents did not accept.
+- Launch tasks regenerate `:jar`. After normal client exit the primary owner reran JDK 8
+  `assemble --no-daemon`: exit 0, 17 actionable tasks (3 executed/14 up-to-date); reobf/shadow/copy
+  succeeded. Current final JAR SHA-256 is
+  `25ba054c47c9128d2411035831de5622fbd012c8c236ddb88e92a19e328db589`; relocated Kotlin and
+  ClearBoard SRG overrides were rechecked. This is packaging-only verification, not new tests or a
+  claim the user ran this final packaged hash. Earlier independent assembly hashes remain unchanged.
+- No production/test/resource/archive file changed. Main's staged cfg deletion and dirty sounds/
+  metadata resources remain excluded. No remote push. Final disposition: **ACCEPT for the catalog
+  product slice with the separately retained verification limits above**.

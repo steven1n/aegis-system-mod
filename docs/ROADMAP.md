@@ -67,6 +67,15 @@ registry names, detached render shells, fake business behavior or new item model
 original device may be placeable before its business runtime is restored is gated by the active
 catalog/architecture packages and explicit product acceptance.
 
+Catalog progress accepted through 2026-10-05: eleven Tier B1 Items at `771e437`, then ClearBoard
+Tier B2 at `ad3b835` (214/214 independent JDK 8 tests and overall product-owner game acceptance).
+The current manifests expose 21 of the 46 evidenced original logical creative entries, or 23 stacks
+including Cable's three variants; this is catalog coverage, not 21 complete business runtimes.
+Next serialized batch is NOLQ-2/NORQ-1/ORQ1. ARCH-033 records a user gate because original placement
+has one-shot Block scheduling but the accepted ARCH-023 exception is expressly ClearBoard-only.
+No silent omission or automatic generalization is authorized. STR/TACAN follow their own evidence
+review; Tier C and missing ESSM/SRBOC icons remain separately gated.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

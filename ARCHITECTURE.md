@@ -74,8 +74,8 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 
 - MQO parsing is CPU-only; OpenGL display lists are created lazily on the render thread.
 - Resource reload disposes display lists before reparsing/rebuilding.
-- Direction-aware TESRs own world rendering for the eight accepted devices plus the ClearBoard
-  Tier B2 candidate (ENG-031, product runtime acceptance pending).
+- Direction-aware TESRs own world rendering for nine accepted devices, including the ClearBoard
+  Tier B2 restoration (ENG-031 / QA-032, user product acceptance 2026-10-05).
 - OPS-28 and SPS-49 use partial-tick shortest-arc rotation interpolation.
 - Handheld, inventory, and dropped block items retain their original presentation by user decision.
   They use their original texture icons unless a specific accepted ADR records an evidence-backed

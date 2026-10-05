@@ -129,6 +129,20 @@ Thirteen OBJ assets and many MQO weapon/device assets exist, but several owning 
 entities, or business flows do not. Renderers migrate with those vertical slices. Do not create
 detached display shells merely to increase asset coverage.
 
+## Remaining verification limits
+
+### QA-RISK-001 — ClearBoard scheduler instrumentation is not gameplay acceptance
+
+- **State:** evidence gap retained after ENG-031 / QA-032 overall product acceptance on 2026-10-05;
+  not a reproduced product defect and not a claim that the user's acceptance failed.
+- **Observed:** 214/214 independent automated tests, real integrated-world startup and overall user
+  acceptance. Tests record placement call order/count/delay in a test World.
+- **Not observed:** real WorldServer queue dispatch, pre-dispatch vanilla TileTicks save/reload and
+  consumption, or completed dedicated-world startup after EULA. No instrumentation evidence is
+  inferred from `成功 继续`; EULA remains unaccepted by agents.
+- **Owner/next action:** primary owner retains these limits in QA-032. Use a separately scoped
+  diagnostic package if these internals must be qualified; do not opportunistically modify code.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler

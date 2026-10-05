@@ -15,8 +15,8 @@
 World TESRs are registered for UYK43, UYK44, OPS-20, OPS-24B, OPS-28, SPS-49 and SPY-1D V5/V6.
 OPS-28 and SPS-49 render moving groups with partial-tick shortest-arc interpolation. SPS-49 retains
 its original scale. Render bounding boxes cover the actual multi-block visual extent.
-ClearBoard Tier B2 is registered as the ENG-031 candidate; its bounded contract is below. Automated
-verification does not close its pending manual visual/runtime acceptance.
+ClearBoard Tier B2 is accepted as ENG-031 / QA-032; its bounded contract is below. Independent
+automation and the later overall user product acceptance (2026-10-05) are separate evidence.
 
 Handheld, inventory, and dropped block items use their original presentation. They use original
 texture icons unless a specific accepted ADR records an evidence-backed original custom item
@@ -158,7 +158,7 @@ textures, or renderers for any other device.
 - `[CONFIRMED]` Existing handheld, inventory, and dropped UYK item icons are not part of the TESR screen
   pass and must remain unchanged.
 
-## ClearBoard Tier B2 candidate contract (ENG-031 / ARCH-029 / ARCH-030)
+## ClearBoard Tier B2 accepted contract (ENG-031 / ARCH-029 / ARCH-030)
 
 - `[CONFIRMED]` Canonical `asm:Clearboard` / `TileClearBoard` uses existing preInit registration and
   client init binding. The real placeable Tile owns original culling bounds; no business runtime,
@@ -177,9 +177,10 @@ textures, or renderers for any other device.
   is created. Block items retain the original `asm:cic_clearboard` texture icon.
 - `[CONFIRMED]` Physical Gray/Black Cable arms may join based on original Gray signal declaration;
   White is not compatible. This is not logical connectivity or simulated power/communication.
-- Unit/scope/asset tests and source audit are automated evidence. Actual world models/item contexts,
-  multi-instance directions, low-light GL isolation, save/rejoin and F3+T remain PENDING MANUAL until
-  observed under QA-032. See ENG-031 and QA-032 reports for exact candidate and test evidence.
+- Unit/scope/asset tests and source audit are automated evidence. The product owner returned
+  `成功 继续` after the eight-item runtime handoff on 2026-10-05; this is overall user acceptance,
+  not eight individually recorded observations by QA. Instrumented WorldServer queue/TileTicks
+  behavior and post-EULA dedicated-world startup remain NOT RUN. See ENG-031 and QA-032 reports.
 
 ## Acceptance matrix
 

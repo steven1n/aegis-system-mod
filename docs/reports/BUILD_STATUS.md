@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## M2 ClearBoard Tier B2 — AUTOMATED PASS, PENDING MANUAL
+## M2 ClearBoard Tier B2 — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-05
 - **Verified functional candidate:** main `ad3b835` (identical scoped implementation source `be81242`)
@@ -9,24 +9,31 @@
 - **Independent automated result:** focused 24/24 and `clean test assemble --no-daemon` PASS;
   38 suites, 214 tests, zero failures/errors/skips; 20 actionable tasks, 15 executed/5 up-to-date;
   reobf/shadow/final assembly succeeded. Source/diff/class-reference audits passed.
-- **Startup scope:** `runServer --no-daemon` exited 0 at fresh-worktree `eula=false` after Forge
-  identified four Mods. EULA was not accepted. No completed Mod initialization/registration, ticking
-  server world, client startup, or gameplay was observed. Pre-EULA discovery is not full-server PASS.
+- **Dedicated probe:** `runServer --no-daemon` exited 0 at fresh-worktree `eula=false` after Forge
+  identified four Mods. EULA was not accepted; this remains discovery only, not full-server PASS.
+- **Later client run:** primary owner used JDK 8 `runClient --no-daemon` in the frozen QA worktree.
+  Gradle exit 0 (`BUILD SUCCESSFUL`); logs confirm Aegis initialization, successful four-Mod loading,
+  integrated-world protocol-version-2 handshake/entry and normal save/shutdown. Log times are retained
+  verbatim as host-generated evidence; the acceptance date uses the user's Asia/Singapore context.
+  `run/logs/latest.log` SHA-256: `367a82996404eed6c14cf54491f1ad9cb8a7db27bd921c200a577f1b0785b797`.
 - **Implementation:** canonical `asm:Clearboard` / `TileClearBoard`, original three world models,
   2D item icon, four facings/three variants, unit physical bounds, original one-shot Block scheduling
   and physical Gray declaration only. No assets, custom NBT, logical ports, Tile ticking or business
   simulation were added. Existing UYK packed light 200 is unchanged; ClearBoard adds packed 160.
-- **Pending manual:** creative/item contexts, actual multi-instance/world rendering and placement,
-  activation/collision/drop, save/rejoin, Cable visual/logical separation, low-light GL isolation,
-  F3+T, and separately instrumented WorldServer scheduler/vanilla `TileTicks` behavior.
+- **User acceptance:** `成功 继续` on 2026-10-05 after the eight-item checklist. Recorded as overall
+  product-owner runtime acceptance, not separate per-item QA measurements or instrumented proof.
+- **Still NOT RUN:** separately instrumented WorldServer scheduler/vanilla `TileTicks` behavior and
+  completed dedicated-world startup after EULA. These are explicit limits, not inferred passes.
 - **Current final test package:** QA-worktree `build/libs/Aegis-System-Mod-0.0.jar`, SHA-256
-  `09836e5c6bc821143e484c765d1112a38e3c0fe8ee97d2729fd868219cc503d9`. After the server probe
-  regenerated the development JAR, the primary owner reran Java 8 `assemble` (exit 0; reobf/shadow/
-  copy complete) and checked SRG overrides and relocated Kotlin. This is a packaging handoff, not
-  another test run; original QA artifact measurements remain in the independent report.
+  `25ba054c47c9128d2411035831de5622fbd012c8c236ddb88e92a19e328db589`. `runClient` regenerated
+  the development JAR, so the primary owner reran Java 8 `assemble` after normal client exit
+  (exit 0; 17 tasks, 3 executed/14 up-to-date, reobf/shadow/copy complete) and rechecked SRG
+  overrides and relocated Kotlin. This is packaging verification, not another test run. The earlier
+  pre-client handoff hash `09836e5c...` and original QA hashes are historical measurements only.
 - **Evidence:** `docs/reports/evidence/WP-M2-ENG-031-clearboard-restoration.md` and
   `docs/reports/evidence/WP-M2-QA-032.md` (source `d86293d`).
-- **Recommendation:** continue manual acceptance; do not mark product ACCEPT yet. No remote push.
+- **Recommendation:** ACCEPT for the catalog product slice, with the explicit instrumentation and
+  dedicated-world limits above. No remote push. Next EW trio remains at the ARCH-033 user gate.
 
 ## M2 Tier B1 original catalog Items — PASS
 
