@@ -12,13 +12,13 @@ internal object FixedLightPass {
     private const val STATE_BITS = GL11.GL_LIGHTING_BIT or GL11.GL_CURRENT_BIT or GL11.GL_TEXTURE_BIT or
         GL11.GL_ENABLE_BIT or GL11.GL_COLOR_BUFFER_BIT or GL11.GL_TRANSFORM_BIT
 
-    fun render(emission: Float, renderGroup: () -> Unit) {
+    fun render(emission: Float, packedLight: Int = 200, renderGroup: () -> Unit) {
         val previousBrightnessX = OpenGlHelper.lastBrightnessX
         val previousBrightnessY = OpenGlHelper.lastBrightnessY
         GL11.glPushAttrib(STATE_BITS)
         try {
             GL11.glMaterial(GL11.GL_FRONT_AND_BACK, GL11.GL_EMISSION, emissionRgba(emission))
-            val (lightmapX, lightmapY) = lightmapCoordinates(200)
+            val (lightmapX, lightmapY) = lightmapCoordinates(packedLight)
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lightmapX, lightmapY)
             renderGroup()
         } finally {

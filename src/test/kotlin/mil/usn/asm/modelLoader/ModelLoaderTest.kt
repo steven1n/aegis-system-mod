@@ -86,6 +86,9 @@ class ModelLoaderTest {
             "spy_1d_v_6block.mqo" to setOf("obj1", "obj2"),
             "uyk_43.mqo" to setOf("obj1", "obj2"),
             "uyk_44.mqo" to setOf("obj1", "obj2", "obj3"),
+            "cic_clearboard_01.mqo" to setOf("obj1", "obj2", "obj3"),
+            "cic_clearboard_02.mqo" to setOf("obj1", "obj2", "obj3"),
+            "cic_clearboard_03.mqo" to setOf("obj1", "obj2", "obj3"),
         )
 
         expectedGroups.forEach { (fileName, expected) ->

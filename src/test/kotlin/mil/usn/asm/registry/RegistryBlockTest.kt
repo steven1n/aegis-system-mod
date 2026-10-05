@@ -25,6 +25,7 @@ class RegistryBlockTest {
                 "SPS49Block",
                 "SPY1D_V5",
                 "SPY1D_V6", "HitBoxBlock",
+                "Clearboard",
             ),
             RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
         )
