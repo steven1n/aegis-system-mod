@@ -83,7 +83,7 @@ WP-M2-BO-022 (COMPLETE) ─→ WP-M2-ARCH-023 (COMPLETE — CONDITIONAL ACCEPT)
                                                          └─→ WP-M2-ENG-031 (COMPLETE; integrated ad3b835)
                                                               └─→ WP-M2-QA-032 (COMPLETE — USER ACCEPT)
                                                                    └─→ WP-M2-ARCH-033 (COMPLETE) → ENG-034 / QA-035 (COMPLETE — USER ACCEPT)
-                                                                                                      └─→ ARCH-036 (STR/TACAN review)
+                                                                                                      └─→ ARCH-036 (BLOCKED — named lifecycle decision)
 ```
 
 ## WP-M2-ARCH-002 — Rule SPY-1D V5/V6 multi-block placement and collision
@@ -2550,3 +2550,69 @@ neighbor UYK/SPY/rotating-radar regression. No logical EW communication promised
 
 Exact candidate SHA/base/worktree/environment, source/path audit, commands/exits/XML/hashes,
 startup boundary, PASS/FAIL/NOT RUN matrix, manual checklist, instrumentation limits and risks.
+
+## WP-M2-ARCH-036 — STR / TACAN source and named lifecycle gate
+
+- **Status:** BLOCKED — source audit complete; awaits named user lifecycle approval, 2026-10-05
+- **Owner role:** Primary project owner / Architecture and Evidence
+- **Model / reasoning:** inherited primary-task runtime, not switchable by dispatch; no delegation
+- **Subsystem:** STR antenna / TACAN Tier B2 presentation and placement
+- **Dependencies:** completed ENG-034 / QA-035; accepted ADR-007 / ARCH-023
+- **Parallel group:** none; production remains blocked
+- **File ownership:** primary owner only: this board and
+  `docs/reports/architecture/WP-M2-ARCH-036-navigation-antennas-source-and-lifecycle.md`;
+  EW acceptance synchronization is separate primary-owner closeout work
+
+### OBJECTIVE
+
+Confirm exact original source/note/asset identities and lifecycle for the final two Tier B2 devices;
+resolve placement scheduling against ARCH-023's named exclusions before any implementation.
+
+### READ FIRST
+
+Root startup docs, modelLoader AGENTS, rendering/Forge specifications, ADR-002/003/007,
+WORK_PACKAGE_TEMPLATE, ARCH-023/033, BO-028. Archive AGENTS/MIGRATION_TO_AGENT_ORG; all four clean
+Block/Tile/Model/Renderer `.kt` classes and same-name studied `.md` per device in
+`decompile_clean/asm/machineO/{strAntena,tacan}` and
+`reading_material/{machineO__strAntena,machineO__tacan}`. Original ASM.jar, ModAegisSystem registry,
+CustomTileEntity; current model/registry/proxy/Tile/Cable seams.
+
+### SCOPE
+
+Read-only sources, bytecode, matching assets and Git state. Write only the named report and board;
+define conditional exact thirteen-file ENG-037 / QA-038 scope. No implementation dispatch yet.
+
+### DO NOT CHANGE
+
+Production/tests/resources, archive, ADRs/ARCH-023 named boundary, Packet/NBT, tick/graph owners,
+GUI/entities/business or user dirty files. Do not copy STR's packet into TACAN, omit original
+scheduling or infer named approval from generic continuation. No merge/push.
+
+### ACCEPTANCE CRITERIA
+
+1. Eight source/eight note map; exact registry/Tile/icon/model/groups/AABB/default fields confirmed.
+2. Both original Block bytecodes/Bootstrap confirm float facing → flag2 metadata → single schedule
+   → existing dirty notification; inherited semantics and real instrumentation gaps separated.
+3. STR vanilla S35 versus TACAN inherited null distinguished; no invented custom state/ticking/ports.
+4. Five assets match original JAR; protected resources and archive unchanged.
+5. Explicit named user lifecycle decision recorded before contract amendment/implementation admission.
+
+### VERIFY
+
+JDK 8 `javap -p -c/-v` original Blocks/Tiles/Models plus relevant version-matched inherited APIs;
+resolve Bootstrap targets. `cmp` each asset against original JAR, SHA-256 inventory, current device
+absence check, `git diff --check` and exact changed-path/dirty-resource review. No new build/runtime
+PASS; EW 218/218 is inherited independent evidence, not a STR/TACAN result.
+
+### REPORT
+
+Exact source/note map/confidence, differences, lifecycle conflict/user proposal, conditional
+implementation/test scope, command exits/assets, risks and safety status. No production code/push.
+
+### CURRENT DISPOSITION
+
+Both originals schedule one delay-10 inherited update after flag2 metadata then notify the existing
+dirty owner. ARCH-023 expressly excludes these devices from ARCH-033. Request retaining that exact
+sequence including possible vanilla TileTicks for STR/TACAN only, with canUpdate=false and no
+recurrence/ports/custom NBT/business. STR restores structural S35; TACAN does not. Source audit is
+complete; implementation remains BLOCKED pending user approval.

@@ -143,8 +143,6 @@ detached display shells merely to increase asset coverage.
 - **Owner/next action:** primary owner retains these limits in QA-032. Use a separately scoped
   diagnostic package if these internals must be qualified; do not opportunistically modify code.
 
-## Build-environment constraints
-
 ### QA-RISK-002 — Passive EW scheduler and dedicated-world instrumentation remain unobserved
 
 - **State:** retained evidence limits after ENG-034 / QA-035 overall user acceptance on 2026-10-05;
@@ -155,6 +153,8 @@ detached display shells merely to increase asset coverage.
   post-EULA dedicated world. No agent-observed EW client visuals or new runtime log is claimed.
 - **Owner/next action:** primary owner preserves these distinctions in QA-035; any internal
   qualification uses a separately scoped diagnostic package, not an opportunistic production fix.
+
+## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler
 
