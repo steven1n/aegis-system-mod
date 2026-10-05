@@ -97,6 +97,7 @@ See `docs/specifications/rendering.md`.
 1. Record the problem and evidence.
 2. Stop dependent implementation when the answer changes a gated contract.
 3. Create a proposed ADR from `docs/decisions/ADR-TEMPLATE.md`.
-4. Obtain user/Chief Architect acceptance.
+4. The primary project owner records architecture acceptance; obtain user acceptance for major
+   architecture/product changes or conflicts with accepted ADRs. No peer CTO dispatch is required.
 5. Update this document and affected specifications.
 6. Issue bounded Engineering and QA work packages.

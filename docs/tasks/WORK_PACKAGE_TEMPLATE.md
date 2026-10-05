@@ -5,11 +5,16 @@ Copy this template into `ACTIVE.md` or provide the same fields when delegating.
 ## WP-AREA-NNN — Short title
 
 - **Status:** READY | ACTIVE | BLOCKED | QA | COMPLETE
-- **Owner role:** Architect | Engineering Lead | Implementation | QA | Back Office
-- **Model / reasoning:** `gpt-6-luna` / `max` (all roles; user decision 2026-09-23)
+- **Owner role:** Primary project owner (phase: Architecture | Implementation | QA | Evidence) | Scoped subagent (name and role)
+- **Model / reasoning:** `gpt-6-sol` or `gpt-6-luna` / supported effort selected by the primary agent (user decision 2026-10-05)
 - **Subsystem:** one bounded subsystem
 - **Dependencies:** work-package IDs or `none`
 - **Parallel group:** identifier or `none`
+- **File ownership:** exact write owner for each allowed path; primary agent owns shared ledgers and integration
+
+Do not dispatch this package to historical same-level peer tasks. Delegation is optional and uses
+bounded subagents only. Preserve historical model/role records rather than retroactively relabeling
+them. Separate implementation self-checks from independent QA evidence.
 
 ### OBJECTIVE
 

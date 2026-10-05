@@ -87,6 +87,6 @@ catalog/architecture packages and explicit product acceptance.
 
 ## Milestone admission rule
 
-The General Contractor moves work from `BACKLOG.md` to `ACTIVE.md` only when dependencies,
+The primary project owner moves work from `BACKLOG.md` to `ACTIVE.md` only when dependencies,
 architecture questions, file ownership, acceptance criteria, and verification are explicit. A future
 idea is not permission for an Implementation Agent to begin speculative work.

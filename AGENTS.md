@@ -2,9 +2,9 @@
 
 ## Mission and authority
 
-This repository is developed through a hierarchical multi-agent workflow. The repository is the
-system of record; chat history is not. Agents must read the relevant repository documents before
-planning, delegating, reviewing, or changing files.
+This repository has one accountable primary project agent, with optional bounded subagents. The
+repository is the system of record; chat history is not. Agents must read the relevant repository
+documents before planning, delegating, reviewing, or changing files.
 
 Authority order:
 
@@ -32,37 +32,42 @@ Before any project work, read in order:
 For a status/report request, inspect these sources and Git state; do not change code. For an
 implementation request, work only from a bounded work package or create one before delegation.
 
-## Chain of command
+## Project ownership (user decision 2026-10-05)
 
-`USER → GENERAL CONTRACTOR → CHIEF ARCHITECT → ENGINEERING LEAD → IMPLEMENTATION AGENT → QA`
+`USER → PRIMARY PROJECT OWNER → OPTIONAL SCOPED SUBAGENTS`
 
 - The user owns product requirements and accepts major architectural changes.
-- The General Contractor owns milestones, dependencies, delegation, integration, and reporting.
-- The Chief Architect owns boundaries, public APIs, lifecycle rules, protocols, persistence, and ADRs.
-- Engineering Leads own bounded implementation packages and local design choices.
-- Implementation Agents own exactly one scoped work package.
-- QA verifies acceptance criteria and diagnoses failures; QA does not redesign or perform broad fixes.
-- Back-office agents may search, inventory, reduce logs, synchronize docs, and perform mechanical work.
+- The primary agent owns the entire project: planning, architecture analysis, implementation,
+  verification, documentation, integration, and reporting. Direct implementation is normal and does
+  not require a delegation exception.
+- Do not dispatch work to the historical CEO, CTO, Engineering, QA, or Back Office peer tasks, or
+  run those same-level tasks in parallel. Their existing evidence remains usable after review.
+- Optional subagents perform bounded architecture, implementation, QA, or evidence tasks under the
+  primary agent. They do not own the roadmap, shared board, integration, or project-level decisions.
+- QA is a verification/diagnosis phase; a QA subagent does not refactor or fix production code unless
+  a separate implementation scope is explicitly assigned by the primary agent.
 
-Lower roles must not override higher-role decisions. Every delegated task must state the role being
-performed. The General Contractor normally does not implement routine features; the Chief Architect
-normally does not implement business features. If only one agent is available, it must still separate
-planning, implementation, and QA phases and report that no independent review occurred.
+Architecture, implementation, and QA roles now describe phases or scoped expertise, not independent
+peer-task authorities. Every subagent reports to the primary agent and must state its role and file
+ownership. Keep planning, implementation, and verification separate; do not claim independent review
+when the implementation and review were performed by the same agent. This decision supersedes the
+previous peer-task and hierarchical-role dispatch rules; historical package records remain historical.
 
 ## Model and effort budget
 
-- User decision (2026-09-23): every role uses GPT-6 Luna (`gpt-6-luna`) with the highest supported
-  reasoning effort (`max`), including CEO, CTO, Engineering, QA and Back Office. This supersedes the
-  2026-09-08 Astra/low decision.
-- Dispatches must explicitly set this model and effort. Do not substitute another model or reduce
-  effort; report an unavailable configuration to the user. OpenAI's official GPT-6 Luna model page
-  lists `max` as a supported reasoning effort.
-- Multi-agent execution: only for genuinely independent work packages.
+- User decision (2026-10-05): project agents use GPT-6 Sol (`gpt-6-sol`) or GPT-6 Luna
+  (`gpt-6-luna`). The primary agent selects the supported reasoning effort appropriate to each task;
+  `max` is no longer mandatory. This supersedes the 2026-09-23 Luna/max and earlier Astra rules.
+- Subagent dispatches must explicitly name the selected model and effort. Do not use another model
+  or misreport the actual runtime; report an unavailable configuration to the user. If the primary
+  task's runtime cannot be changed by the agent, disclose that limitation rather than claiming it was.
+- Optional subagent parallelism is limited to genuinely independent work packages; no parallel peer
+  task orchestration.
 
 ## Delegation and worktrees
 
-In organization mode, the General Contractor should delegate bounded implementation, research, and
-QA work when agent tools are available. Every delegated work package must include:
+The primary agent may work alone or delegate bounded work to subagents when useful; delegation is
+optional, not a prerequisite for progress. Every delegated work package must include:
 
 - `ID`, `OWNER ROLE`, and `SUBSYSTEM`;
 - one concrete `OBJECTIVE`;
@@ -75,14 +80,18 @@ QA work when agent tools are available. Every delegated work package must includ
 
 Parallelize only independent work. Prefer a separate Git worktree per implementation task. When the
 runtime makes agents share one checkout, concurrent agents must have disjoint write scopes; otherwise
-serialize them. No two agents may edit the same file without an explicit integration owner.
+serialize them. Only one agent may write each file at a time. The primary agent alone updates shared
+task ledgers and accepts/integrates results. Subagents must not merge or push without explicit scope
+and user authorization for the external action.
 
 Use `docs/tasks/WORK_PACKAGE_TEMPLATE.md`. Update `ACTIVE.md` when work starts or changes state,
 `COMPLETED.md` when it is accepted, and `BACKLOG.md` when scope is deferred.
 
 ## Architecture gates
 
-An Engineering Lead must escalate before changing any of the following:
+An implementation subagent must stop and escalate to the primary agent before changing any of the
+following. When working alone, the primary agent must stop implementation and perform a documented
+architecture review rather than silently deciding inside a code change:
 
 - public APIs or module ownership;
 - a cross-module dependency direction;
@@ -92,7 +101,9 @@ An Engineering Lead must escalate before changing any of the following:
 - an accepted ADR;
 - behavior whose original semantics remain uncertain after evidence review.
 
-The Chief Architect records an accepted change as an ADR before implementation proceeds.
+The primary agent records the architectural disposition and any required ADR before implementation
+proceeds. Major architectural/product changes and conflicts with accepted ADRs still require the
+user's decision. An organizational role change does not waive compatibility or evidence gates.
 
 ## Repository boundaries
 
@@ -119,10 +130,10 @@ The Chief Architect records an accepted change as an ADR before implementation p
   original bytecode or an independent decompiler, and label conclusions `CONFIRMED`, `INFERENCE`, or
   `UNCERTAIN`.
 - When current code, a proposed enhancement, and original evidence disagree, stop implementation and
-  escalate to the Chief Architect. Only an accepted ADR or explicit user product decision may choose
-  behavior that intentionally departs from the original Mod.
+  escalate to the primary agent's architecture review. Only an accepted ADR or explicit user product
+  decision may choose behavior that intentionally departs from the original Mod.
 - If no original evidence exists, do not invent a feature contract from the rewrite alone. Record the
-  gap and obtain an Architect or user ruling before production implementation.
+  gap and obtain a documented architecture or user ruling before production implementation.
 
 ## Engineering invariants
 

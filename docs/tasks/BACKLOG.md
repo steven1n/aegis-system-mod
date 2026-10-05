@@ -1,8 +1,8 @@
 # Prioritized Backlog
 
-Items here are not authorized implementation packages. The General Contractor must promote and fully
-scope an item in `ACTIVE.md` before delegation. Sections explicitly marked completed are retained
-only as historical scope records and are not open candidates.
+Items here are not authorized implementation packages. The primary project owner must promote and
+fully scope an item in `ACTIVE.md` before implementation or optional subagent delegation. Sections
+explicitly marked completed are retained only as historical scope records and are not open candidates.
 
 ## Priority 1 — Reachable correctness
 
