@@ -1,6 +1,6 @@
 # ADR-011 — Original UYQ21 console and bounded connected radar power slice
 
-- **Status:** Proposed — USER direction `1` accepted, this exact contract NOT YET accepted
+- **Status:** Accepted — USER `接受`2026-10-07 after the named ADR011 handoff
 - **Date:** 2026-10-06
 - **Owners:** User / primary project owner (Architecture)
 - **Affected work:** ARCH064 direction; ARCH065/066 evidence; ARCH067 synthesis; future bounded Engineering/independent QA
@@ -188,5 +188,8 @@ effective tracking or performance PASS. EntityTrackerEntry calls Forge start-tra
 offset744 after send paths; source PlayerEvent.StartTracking exists. Static hook inspection is not
 delivery-order/runtime proof. New transient/arrival policy remains explicitly proposed, not original.
 
-Architecture acceptance and product/runtime acceptance are separate. No production writer, new
-build/game/EULA or remote push is authorized by USER's direction choice or this proposed document.
+Architecture acceptance and product/runtime acceptance are separate. USER `接受`2026-10-07
+accepts this exact ADS-side limited Entry/Power outcome and the explicitly named identity/save/
+seat/arrival/graph/GUI/authority/type/safety adaptations. ENG068 receives the frozen source contract,
+then distinct QA069. Accepted product coverage remains32/50/34 until runtime acceptance. No CIWS,
+other weapon/page, new distant-status protocol, protected asset change, game/EULA or remote push.

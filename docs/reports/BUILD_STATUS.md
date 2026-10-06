@@ -1,5 +1,12 @@
 # Build and Runtime Status
 
+## UYQ21 admission — ACCEPTED ARCHITECTURE, implementation active2026-10-07
+
+USER accepts named ADR011 with `接受`; ENG068 exact coupled Control/Seat/ADS/loaded radar Power
+source scope starts in a clean worktree, independent QA069 waits for full frozen candidate.
+No new tests/build/game result yet, inherited248 tests separate. Product32/50/34 unchanged,
+protected main resources excluded and archive immutable. No remote push or game/EULA admission.
+
 ## CIWS reference/control-entry investigation — SOURCE EVIDENCE ONLY
 
 ARCH063 scratch normalization/decompiler study complete:43indexed/64physical method call sites,

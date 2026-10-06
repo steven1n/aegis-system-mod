@@ -1,5 +1,15 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-067 / ADR011 — UYQ21 limited original connected Power admission
+
+- **Accepted:**2026-10-07, USER `接受` after named ADR011 handoff; architecture only.
+- **Scope:** exact Control/Tile_Fire/Seat4/state/68 and stable GUI2/8/9/10; ADS-only partial
+  original entry/Power for client/server-loaded existing radars. Explicit transient-seat/save/
+  arrival safety, narrow two-IPower adapter and bounded server session/graph69/71 authority.
+- **Next:** frozen ENG068 exact source/test contract, then independent QA069; no showcase-only
+  intermediate main integration. Current32/50/34 product acceptance unchanged; no game/EULA/push,
+  weapons/WCS-only genericPower claim, new distant protocol or protected resource changes.
+
 ## WP-M2-ARCH-065 / ARCH-066 — UYQ21 original runtime/seat and Power/security evidence
 
 - **Completed:**2026-10-06 two disjoint report-only Sol/high subagents; primary reviewed full reports,

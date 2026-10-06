@@ -270,6 +270,8 @@ detached display shells merely to increase asset coverage.
 
 ### KI-014 — Original CIWS player power entry and GUI-ID compatibility remain unadmitted
 
+- **Admission update2026-10-07:** USER accepts ADR011's ADS/loaded-radar Power slice, ENG068 starts;
+  CIWS/WCS-only genericPower remains gated. New live runtime outcome is not yet verified.
 - **State:** ARCH064 confirmed route; USER `1` selects original-control-first2026-10-06. Exact new
   surfaces remain unadmitted, not a new current CIWS regression.
 - **Evidence:** originalBlock activation loads/displays ammo, not power. UYQ21PowerGui enumerates
@@ -286,6 +288,8 @@ detached display shells merely to increase asset coverage.
 
 ### KI-015 — UYQ21 seat and power-type compatibility require explicit admission
 
+- **Admission update2026-10-07:** exact ADR011 adaptations accepted, ENG068 implementation active,
+  independent QA069 pending source. Evidence gap is not closed by approval or a new live-seat PASS.
 - **State:** source/current-gap evidence, not a regression in a registered UYQ21 (none exists yet).
 - **Evidence:** original EntitySeat repeats `blockX` writes and has empty read; activation fallback
   may create a seat before positioning/spawning. Original68 lacks delayed association handling.

@@ -105,6 +105,10 @@ Missile-header Power slice, loaded-radar targets, transient-seat and narrow two-
 glue. WCS-only Gun generic Power link not proven; no CIWS readiness or new distant status protocol.
 Other CIWS authority/ticket/sync/audio gates remain. Accepted32/50/34 unchanged.
 
+Named USER `接受`2026-10-07 accepts ADR011: ENG068 coupled Control/Seat/ADS/loaded-radar
+Power implementation promoted, QA069 waits for source freeze. All other UYQ pages/CIWS/weapon/
+new distant-status gates remain; no catalog product acceptance or remote push from this approval.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

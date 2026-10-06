@@ -153,7 +153,16 @@ LauncherItem has separate NBT/fire-request/icon gates; hidden2debugItems/3Blocks
 ARCH056/058 CIWS autonomous projectile/authority/ticket/sync/audio source study is not production
 admission. No weapon/renderer shell or placeholder projectile is authorized by corrected counts.
 
-## Testing seams
+## Accepted UYQ21 Power admission (ADR011; implementation pending)
+
+USER `接受`2026-10-07 admits only original Control/Tile_Fire/Seat4, ADS-selected limited Entry/
+Power and existing loaded radar control. Explicit transient seat/68 arrival and exact-UYQ69/71
+state/authority adapters, stable GUI2/8/9/10, device-owned bounded NORMAL graph and matching-build
+support follow ADR011 and frozen ENG068 contract. Source starts in an isolated worktree then
+independent QA069. No new product count/build/game result, WCS-only Power link, weapon launch,
+ACTS/distant status protocol or shared power-interface unification. Current32/50/34 unchanged.
+
+## Testing seams (verification ownership)
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.
 - Packet registration/security policy manifests are compared in tests.

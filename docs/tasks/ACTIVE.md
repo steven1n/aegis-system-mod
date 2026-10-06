@@ -6,6 +6,14 @@
 
 ## Current state
 
+### Latest admission — 2026-10-07
+
+USER `接受` after named ADR011 handoff accepts the ADS-only UYQ21/seat/loaded-radar Power
+slice and its explicit compatibility adaptations. ARCH067 COMPLETE architecture acceptance.
+ENG068 ACTIVE in a clean independent worktree, exact contract below; distinct QA069 waits for
+frozen full chain. No hollow intermediate into main, no weapon/page/status-protocol/resource
+expansion. Accepted catalog32/50/34 unchanged; user resource edits remain on main, no game/push.
+
 The promoted Cable package is accepted. World geometry, mixed kinds, endpoint joins, component
 collision, communication, reconnect, save/rejoin and F3+T passed the user matrix. After rejecting a
 flat material-tile candidate, the user accepted the original fixed six-faced Cable item segment at
@@ -135,6 +143,102 @@ first coupled UYQ21 route; localCIWS switch would require explicit compatibility
 No next source writer until scope/authority/sync/ticket/resource/identity decisions are named.
 
 ## Active dependency flow
+
+Current: ARCH065/066 evidence → ARCH067 / ADR011 (USER ACCEPT2026-10-07) → ENG068 → independent
+QA069 → separately authorized user runtime handoff. CIWS remains a later source/authority gate.
+
+## WP-M2-ENG-068 — Original UYQ21 connected Power implementation
+
+- **Status:** ACTIVE — USER accepts ADR0112026-10-07; no product/build acceptance yet
+- **Owner role:** scoped Implementation uyq_implementation; primary review/integration/docs
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** installed UYQ21/seat/ADS→C&D NORMAL→loaded supported radar Power
+- **Dependencies:** COMPLETE ARCH065/066/067 and Accepted ADR011
+- **Parallel group:** none; installed runtime then GUI/security, independent QA after freeze
+- **File ownership:** exact allowed paths in `docs/reports/architecture/WP-M2-ENG-068-contract.md`;
+  clean `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-068`, codex/wp-m2-eng-068
+
+### OBJECTIVE
+
+One actual source-backed Power-control outcome, no showcase-only console or fake launch controls.
+
+### READ FIRST
+
+All startup/local/spec/ADR/source/notes/JAR inputs explicitly enumerated in ENG068 contract.
+
+### SCOPE
+
+Only exact source/test paths and bounded adaptations frozen in ENG068 contract. Primary owns
+shared documents/source evidence; author does not modify docs/archive/resources/main worktree.
+
+### DO NOT CHANGE
+
+Contract exclusions apply: protected resources/other devices/common infrastructure/accepted
+interfaces/codec/source fixes outside scope; no weapon/status/mode66/newNBT/model/GUI-ID expansion.
+No source merge/push/game/EULA/peer/child-agent dispatch. Evidence gaps escalate to primary.
+
+### ACCEPTANCE CRITERIA
+
+All ten contract criteria: exact original mapping, Forge diagnostic seam checks first, transient
+installed seat/68 lifecycle, identities/state/model/icon/ports, bounded real graph/Entry/Power,
+exact-UYQ69/71 adaptation/authentication/negative cases, old248 plus new tests and package checks.
+Full coupled candidate only; source completion is not manual/product acceptance32/50/34.
+
+### VERIFY
+
+ENG068 exact JDK8 focused command then clean test assemble; XML/tasks/JAR/source/bytecode/
+asset/scope/common-side/cleanup/diff checks. No protected main build or game launch.
+
+### REPORT
+
+Contract's SHA/base/worktree/files/source-note map/glue/commands/exits/totals/hashes/limits;
+owned source local commit/freeze only. Primary review then independent QA069; no product PASS.
+
+## WP-M2-QA-069 — Independent frozen UYQ21 Power verification
+
+- **Status:** BLOCKED dependency — waits for complete frozen ENG068; not dispatched
+- **Owner role:** distinct scoped QA, not source author; primary integration/user acceptance
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** exact Control/Seat/ADS/radar Power and existing regression
+- **Dependencies:** frozen complete ENG068 and primary source review; Accepted ADR011
+- **Parallel group:** none
+- **File ownership:** only `docs/reports/evidence/WP-M2-QA-069.md` in new clean candidate worktree
+
+### OBJECTIVE
+
+Independent source/diagnostic/fixture/JDK8/package/security audit; diagnose without fixes.
+
+### READ FIRST
+
+Full startup/local/spec/ADR011/ARCH065/066 and ENG068 contract/source map/frozen diff; original
+exact methods/notes/JAR and Forge seat-save/tracking seams, actual current fixture limitations.
+
+### SCOPE
+
+Read-only frozen source/tests/assets/archive; generated diagnostics/build output and owned report.
+No production/test fixes or shared docs edits. Verify actual fixtures, not author totals alone.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/ADRs/ledgers/interfaces/IDs/NBT/policy or protected files.
+No game/EULA/push/merge/agents, no fabricated runtime acceptance from classloading or JUnit.
+
+### ACCEPTANCE CRITERIA
+
+Independent exact-path/source-map/accepted-exception/oldguards/96 records/seat save+cleanup+arrival/
+GUI route/graph-bounds/security negative tests; focused/fullJDK8 XML/hash/package/common-side PASS.
+Per-row PASS/FAIL/NOT RUN. Manual seat/GUI/facing/icons/save/rejoin/multiplayer/F3T/dedicatedworld
+remain pending; candidate33/50/35 is not accepted32/50/34. Failure returns to implementation.
+
+### VERIFY
+
+Repeat ENG068 focused command and clean test assemble under JDK8; source/package/SRG/asset/
+event/classloading/path/diffcheck and fixture diagnostics. No new game authorized in automatic QA.
+
+### REPORT
+
+Frozen SHA/base/worktree/env/paths/commands/exits/XML/tasks/JARhash/evidence/criteria/risks and
+manual checklist. Report-only local commit, primary reviews. No production fixes or product PASS.
 
 ```text
 BO-039 (COMPLETE, operator) ─┐
@@ -4437,7 +4541,7 @@ required user choices. Primary owns ProposedADR011 and shared board; no accepted
 
 ## WP-M2-ARCH-067 — UYQ21 Power slice synthesis and exact user architecture gate
 
-- **Status:** BLOCKED USER — Proposed ADR011, no implementation writer admitted
+- **Status:** COMPLETE — USER accepts named ADR0112026-10-07; ENG068 contract frozen
 - **Owner role:** primary project owner / Architect integration
 - **Subsystem:** Control registry/state/seat/Cable/Entry/Power69+71 authority
 - **Dependencies:** ARCH064 USER1; complete reviewed ARCH065/066; ADR002/003/007/009/010

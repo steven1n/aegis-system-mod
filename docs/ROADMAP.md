@@ -200,6 +200,10 @@ do not claim CIWS power readiness. Direction choice is not production admission.
 CIWS power switch, console-ID renumbering or unapproved protocol/save/lifecycle change.
 Catalog32/50/34stacks remains; no new source/build/game/push.
 
+USER `接受`2026-10-07 accepts named ADR011, clearing ENG068's exact coupled installed
+UYQ21/seat/ADS/radar Power contract, then distinct QA069. No full launch page or CIWS/distant
+protocol admitted; architecture acceptance does not advance product32/50/34 or authorize game/push.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
