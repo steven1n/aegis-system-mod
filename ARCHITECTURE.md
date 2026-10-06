@@ -120,7 +120,7 @@ one explicit init-time dirty→validate and per-Tile update, original one-shot B
 and physical White-only contract are admitted. No logical Cable, Packet70, GUI/sensor business,
 visible spin, resources, temporary names or migration. See ADR-008 and ARCH-043 for exact boundary.
 
-## NORA normal-route boundary (ADR-009; integrated, user runtime pending)
+## NORA normal-route boundary (ADR-009; integrated, USER product ACCEPT)
 
 USER `接受`2026-10-06 accepts normal White NORA→SatelliteTR→Gray C&D live-peer/presence only,
 new asm:NoraBlock/Tile_Nora, normalTileNora/normalNoraEnabled readonly dependency, original installed
@@ -130,8 +130,10 @@ ARCH052 freezes current base-owned single registration/unregistration and child 
 ordering. Source7ded50b/report-only independent QAe9d62b1 are integrated; separate focused35/35/
 full244/244 PASS, installed physical resolver/codec fixtures and original/package checks. No satellite
 data/GUI/ACTS/LSD migration, custom NBT, client topology search, world import or asset edits.
-Candidate29/46/31 stacks/17 TESRs, product accepted28/46/30 until live handoff; real request/reply/
-Packet96-mode installation ordering and visuals remain NOT RUN, not claimed by unit fixture PASS.
+USER `通过验收 继续`2026-10-06 accepts QA055 handoff overall; accepted29/46/31 stacks/17 TESRs.
+Client logs show startup/world rejoin/save/normal shutdown, not per-check visual instrumentation.
+Raw normal getter/Packet96-mode ordering/S35/queue/TileTicks/post-EULA world remain NOT RUN,
+not claimed by unit fixture PASS or aggregate user acceptance. No fabricated satellite business.
 
 ## Testing seams
 

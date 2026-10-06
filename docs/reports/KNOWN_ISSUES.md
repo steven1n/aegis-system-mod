@@ -212,18 +212,21 @@ detached display shells merely to increase asset coverage.
   Tests exercise rawstate/NBT/direct packet apply/callbacks, not actual network or scheduler.
   Accepted catalog28/46 advances by USER acceptance, not by relabeling these internal limits.
 
-### QA-RISK-005 — NORA live join, lifecycle and visual handoff remains unobserved
+### QA-RISK-005 — NORA product acceptance is not internal synchronization instrumentation
 
-- **State:** source7ded50b/independent QA054e9d62b1 integrated, automated PASS, product pending;
-  not a reproduced gameplay defect. USER accepts ADR009 architecture only.
+- **State:** source7ded50b/independent QA054e9d62b1 integrated, automated PASS and overall USER
+  `通过验收 继续` product ACCEPT2026-10-06; not a reproduced defect or rejection of acceptance.
 - **Observed:** distinct JDK8 focused35/35/full244/244, original source/JAR/assets/package checks;
   installed physical resolver/codec/removal/replacement/populated world/reset fixtures PASS.
-- **NOT RUN:** live same-build connection/save/rejoin, ordinary relay request/reply and Packet96
-  arrival versus mode Tile installation, visuals/F3T, raw S35/TileTicks and post-EULA dedicated
-  world. Plain JUnit parent reply requires Forge LaunchClassLoader. No race is inferred.
+- **Observed runtime/user distinction:** primary client logs prove2 integrated-world joins/save/
+  unload/normal exit; user accepts four-part handoff overall, not per-check measurements. Old
+  independent visual/physical NOT RUN matrix stays historical, no agent-observed visuals claimed.
+- **NOT RUN:** raw normal getter/ordinary relay request-reply and Packet96 arrival versus mode
+  Tile installation, S35/real queue/TileTicks and post-EULA dedicated world. Plain JUnit parent
+  reply requires Forge LaunchClassLoader. No race is inferred from this retained diagnostic gap.
 - **Limits/owner:** primary owns manual handoff; whole-world registry/snapshot clear does not null
   every field of an externally retained detached old Tile. No cached NORA getter state introduced.
-  Accepted28/46 versus candidate29/46 stays explicit; no next device until handoff/user direction.
+  Accepted29/46/31 stacks after USER acceptance; next CIWS investigation is separate, no code admitted.
 
 ## Build-environment constraints
 

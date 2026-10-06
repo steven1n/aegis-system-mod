@@ -19,7 +19,7 @@ deletion and dirty sounds/mcmod preserved; archive clean. No source/resource/EUL
 Pre-client QA release JAR hash0efe77368e9eaa36397258dcb302335355ab76bd74e5fb0a87baac0bbc487d01
 is historical after runClient regenerates development JAR; post-exit assemble needed for final package.
 
-## Manual handoff (pending)
+## Manual handoff (historical requested matrix)
 
 1. Creative NORA entry, original flat inventory/hand/drop icon, whole world model.
 2. Four facings/multiple instances/unit collision, break/drop and save/rejoin.
@@ -30,3 +30,24 @@ is historical after runClient regenerates development JAR; post-exit assemble ne
 No invented GUI indicator. Actual normal getter/Packet96 delivery and mode-installation ordering need
 diagnostic observation; user physical/visual PASS alone does not instrument them. Raw S35/real queue/
 TileTicks/unload and post-EULA dedicated world remain NOT RUN unless separately measured.
+
+## Completion / overall USER acceptance — 2026-10-06
+
+USER `通过验收 继续` accepts the bounded four-part handoff overall. No per-item visual/normal-getter/
+network diagnostic measurement was supplied; old independent NOT RUN matrix is not relabeled.
+ENG053/QA054/QA055 COMPLETE for scoped product delivery, accepted29/46 logical entries/31 stacks/
+17 TESRs. Actual internal peer/Packet96-mode ordering/raw S35/real queue/TileTicks/post-EULA world
+remain unmeasured, separately retained in QA-RISK005, not a rejection of USER acceptance.
+
+Primary polled session7383 after normal user exit:exit0/BUILD SUCCESSFUL,16 tasks(5executed/
+11up-to-date). Live log confirms2 integrated-server/client protocol2 handshakes/world entries,
+save/unload/rejoin and normal client/server shutdown; SPY1 ON chat is logged, not an independent
+visual observation of smooth rotation. No new candidate error found after world entry; known
+legacy scanner/version/sound warnings retained. Host log timestamps left verbatim.
+Final log SHA2564605f6c01a492b76f290e1d1ae1a5ed2fde8e4dc8098d8633c8662caef035d34.
+
+Post-exit JDK8 assemble exit0,17 tasks(3executed/14up-to-date), package-only verification, not
+new tests. Final runner JAR SHA25678a573166dd7dc46f0266ef384b2f3ac55caae9cac8b2bbb14d9a91309f4b782.
+Earlier QA054 hash is historical; no deterministic equality or user-tested-final-package claim.
+Source remains7ded50b; clean runner/saves retained, main user resources/archive untouched. No
+game kill/EULA/remote push or new feature scope. CIWS investigation is separately admitted by primary.

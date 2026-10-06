@@ -1,5 +1,28 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ENG-053 / QA-054 / QA-055 — NORA normal connected runtime
+
+- **Accepted:**2026-10-06, USER `通过验收 继续` after four-part game handoff; overall product
+  acceptance, not separately supplied per-check or internal diagnostic measurements.
+- **Source/integration:**7ded50bf5dec14b8c34c6801d0733ff1c088d885, exact8 production/6 test paths;
+  report-only independent QAe9d62b1 fast-forward on main, accepted ADR009/ARCH052 adaptation.
+- **Outcome:** canonical NoraBlock/Tile_Nora, real MQO/wgb/flat icon/unit bounds, original lifecycle/
+  structural S35; White NORA→SatelliteTR Gray→C&D normal computed peer/presence, no satellite data/
+  GUI/ACTS/LSD/weapon or new common infrastructure. Matching-build support boundary retained.
+- **Evidence:** independent Sol/high JDK8 focused35/35/full45 suites244/244 and original/package/
+  asset/physical-resolver/codec fixtures PASS. Primary client exit0,16 tasks(5executed/11up-to-date);
+  logs show4-Mod/Aegis init,2 integrated-world handshakes/entries, save/rejoin and normal shutdown.
+- **Final runner package:** post-exit JDK8 assemble exit0,17 tasks(3executed/14up-to-date), packaging
+  only, not new tests; SHA25678a573166dd7dc46f0266ef384b2f3ac55caae9cac8b2bbb14d9a91309f4b782.
+  Final client log SHA2564605f6c01a492b76f290e1d1ae1a5ed2fde8e4dc8098d8633c8662caef035d34.
+  No claim user tested this subsequently regenerated release hash.
+- **Limits:** raw normal getter/Packet96-mode ordering/S35/real queue/TileTicks and post-EULA
+  dedicated world remain NOT RUN; aggregate user acceptance does not instrument them. Detached
+  old Tile field nulling is not implied by registry clear. Historical QA054 NOT RUN matrix retained.
+- **Coverage/safety:** accepted29/46 logical entries/31 stacks/17 TESRs, not complete satellite
+  business. Other15 Tier C +2 icon-gated Items remain unadmitted. User resources/archive/historical
+  trees untouched, no game termination or remote push. Next CIWS evidence investigation only.
+
 ## WP-M2-ARCH-052 / ADR-009 — NORA normal-route architecture admission
 
 - **Accepted:**2026-10-06, USER `接受` after named ADR009 handoff, not NORA product/runtime PASS.

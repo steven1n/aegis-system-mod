@@ -2,7 +2,7 @@
 
 ## Status and ownership
 
-INTEGRATED / AUTOMATED PASS, user runtime acceptance pending. USER accepts named ADR0092026-10-06;
+INTEGRATED / AUTOMATED PASS / OVERALL USER PRODUCT ACCEPT. USER accepts named ADR0092026-10-06;
 ARCH052 exact lifecycle adaptation and14-path contract at23bb96d. Source author scoped
 nora_implementation(gpt-6-sol/high), clean codex/wp-m2-eng-053 worktree. Primary alone owns this
 report/shared ledgers/integration; distinct QA054 waits for source freeze. No historical peer task.
@@ -61,9 +61,14 @@ Final independent artifact SHA2560efe77368e9eaa36397258dcb302335355ab76bd74e5fb0
 primary rechecked alongside XML and complete report. Independent report-only commit
 e9d62b1b20d6b4add094beb97d44ee7651cc109f adds no source fix. Main fast-forward integrated unchanged
 source7ded50b plus QA reporte9d62b1. No main dirty-resource build, game/EULA or remote push.
-ENG053/QA054 remain QA/PENDING USER RUNTIME, not COMPLETE: mandatory live handoff below unmeasured.
+Subsequent USER `通过验收 继续`2026-10-06 accepts the bounded QA055 game handoff overall;
+ENG053/QA054/QA055 COMPLETE for scoped product delivery, accepted29/46/31 stacks/17 TESRs.
+No per-check/internal instrumentation supplied; independent old NOT RUN rows remain historical.
+Actual startup/world rejoin/save/normal client exit are in QA055; raw getter/Packet96-mode ordering/
+S35/queue/TileTicks and post-EULA world remain unmeasured. Post-exit package identity in QA055,
+not a claim user tested that subsequently reassembled hash. No source/resource/remote change.
 
-## Required user/runtime handoff — currently NOT RUN
+## Historical handoff / remaining internal verification limits
 
 Same candidate build on both sides. Check original NORA creative entry/flat icon in inventory/hand/
 drop, real whole model/four facings/multiple instances/unit collision, break/drop/save/rejoin/F3T.

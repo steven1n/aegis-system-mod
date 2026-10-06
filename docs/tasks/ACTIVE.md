@@ -88,9 +88,11 @@ C&D live-peer/presence outcome, canonical identities, readonly API/dependency, l
 port snapshot content and matching-build-only support. ARCH052 freezes exact child/base adaptation;
 only ENG053 then independent QA054 is admitted. Source7ded50b and report-only QAe9d62b1 are now
 fast-forward integrated; separate self/QA focused35/35/full244/244 PASS. Both packages remain
-QA/PENDING USER RUNTIME: live connect/replace/rejoin/Packet96-mode ordering/visual handoff NOT RUN.
-Candidate29/46 logical entries/31 stacks/17 TESRs, accepted28/46/30 stacks unchanged. Other15
-Tier C and2 icon-gated Items remain unadmitted. No game/EULA or push, protected resources unchanged.
+QA/PENDING USER RUNTIME at initial handoff. Subsequent USER `通过验收 继续`2026-10-06 closes
+ENG053/QA054/QA055 with overall product acceptance, not separately supplied per-check instrumentation.
+Accepted29/46 logical entries/31 stacks/17 TESRs; other15 Tier C and2 icon-gated Items unadmitted.
+Client logs prove startup,2 integrated-world joins/save/shutdown; raw normal getter/Packet96-mode
+timing/S35/TileTicks and post-EULA world remain NOT RUN. Protected resources unchanged; no push.
 
 ## Active dependency flow
 
@@ -3635,7 +3637,7 @@ candidate implementation/QA ID is treated as READY.
 
 ## WP-M2-ENG-053 — NORA original normal connected runtime
 
-- **Status:** QA / PENDING USER RUNTIME — source7ded50b integrated, independent35/35 and244/244 PASS
+- **Status:** COMPLETE — integrated7ded50b, independent35/35 and244/244 PASS, overall USER product ACCEPT
 - **Owner role:** Scoped Implementation subagent nora_implementation; primary integrates/documents
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** NORA White→SatelliteTR Gray→C&D live normal peer/presence
@@ -3681,7 +3683,7 @@ primary review then independent QA054. Candidate29/46 is not accepted28/46.
 
 ## WP-M2-QA-054 — Independent frozen NORA verification
 
-- **Status:** QA / PENDING USER RUNTIME — reporte9d62b1 integrated; independent automated PASS, live handoff NOT RUN
+- **Status:** COMPLETE — integrated reporte9d62b1, independent automated PASS; USER overall acceptance separately attributed
 - **Owner role:** Distinct scoped QA subagent, not source author
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** NORA device/relay/normal C&D route and snapshot/lifecycle regression
@@ -3726,7 +3728,7 @@ local report-only freeze, primary reviews and integrates. Do not close required 
 
 ## WP-M2-QA-055 — NORA clean client runtime handoff
 
-- **Status:** QA / PENDING USER — JDK8 client running, Aegis init/4-Mod load observed; manual matrix pending
+- **Status:** COMPLETE — USER `通过验收 继续`; startup/world rejoin/save/normal exit logged, internal instrumentation limits retained
 - **Owner role:** Primary project owner, runtime QA / user handoff
 - **Subsystem:** frozen NORA candidate client startup and manual same-build matrix
 - **Dependencies:** source7ded50b / independentQA054e9d62b1 automated PASS, accepted ADR009
@@ -3772,6 +3774,70 @@ No new full test run is implied; prior independent244/244 remains separately att
 
 Runner/source/status/session/startup findings, actual versus pending manual matrix, artifact identity
 limits, protected changes and no push. Leave running game under user control and await results.
+
+## WP-M2-ARCH-056 — CIWS complete autonomous runtime investigation
+
+- **Status:** ACTIVE — read-only evidence/architecture, no CIWS code admitted
+- **Owner role:** Scoped Architect/evidence subagent ciws_architecture; primary reviews/rules
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** CIWS platform, UYK44 relay/WCS targeting, ammunition/bullet/impact/cleanup
+- **Dependencies:** accepted NORA handoff; BO041/ARCH042 recommended next investigation
+- **Parallel group:** independent report only; primary updates NORA shared status docs
+- **File ownership:** only `docs/reports/architecture/WP-M2-ARCH-056-ciws-runtime-investigation.md`
+  on main; all production/archive/shared ledgers read-only to subagent
+
+### OBJECTIVE
+
+Prove the smallest complete original CIWS gameplay chain and exact compatibility/security gates,
+including target ownership, aiming/three-round firing, ammo consumption, bullet impact and cleanup;
+do not expose a catalog/render shell or infer firing from names/models.
+
+### READ FIRST
+
+Root startup docs, nearest network/modelLoader/radar rules as applicable, lifecycle/networking/
+rendering/radar specs, ADR002/003/007/009; BO041/ARCH042. Archive AGENTS/MIGRATION, clean sources
+and four studied notes weapon__ciwsBlock1B plus machineI__uyk44/TileUYK44CIWS.md. Exact inputs:
+weapon/ciwsBlock1B/{BlockCIWSBlock1B,TileCIWSBlock1B,CIWSBlock1BModel,CIWSBlock1BRenderer}.kt,
+TileCIWSBlock1B$uykPort$1 and bulletCIWS/{ItemBulletCIWS,EntityBulletCIWS,DamageSourceBulletCIWS,
+RenderBulletCIWS}; weapon/TileAutoWeapon and directly used aim/rotation/power/target bases;
+machineI/uyk44/TileUYK44CIWS and $wcsPort$1, UYK43 WCS/CD narrow producers; directly used
+network/tileSync/{GunMessage,SyncAutoWeaponMessage,PowerMessage,RPowerMessage,RotateONOFFMessage},
+network/other/PositionSoundMessage, particles, original ModAegisSystem/ASMClientProxy/PacketHandler.
+Current equivalent stubs/bases/registries/packet guards/policies/tick/cleanup and exact JAR.
+
+### SCOPE
+
+Named report only; targeted active/archive/source/note/JDK8 bytecode investigation. Fill missing
+base/bullet studied-note method map in active report, never edit immutable archive. Freeze proposed
+production/test owners and independent QA/manual criteria only as recommendations, not READY.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/accepted ADRs/shared ledgers/Git refs.
+No implementation, local commits, game/EULA/push/merge, child/peer dispatch or invented missing
+effect/UI/icon. Existing sounds.json changes remain user-owned; asset existence is not functionality.
+
+### ACCEPTANCE CRITERIA
+
+Exact method-level source/note/JAR map for original full route, IDs/sides/payloads/NBT/defaults,
+registration/creative ammo availability/entity tracking/renderer, installed lifecycle and target/ticket
+release; current reuse versus missing/incompatible owners. Resolve default-mask/target iteration/
+particle-loop ambiguities with bytecode, distinguish CONFIRMED/INFERENCE/UNCERTAIN. Name source
+gaps/unsafe original handlers and all new architecture/product decisions. No generic pending claim
+if narrowly provable. Recommend minimal complete batch, exact paths and acceptance tests; any new
+API/Packet/NBT/name/lifecycle/authority or ADR conflict remains primary/user gate before code.
+
+### VERIFY
+
+Targeted source/studied-note/registry/resource inventory and original Azul1.8.0_502 javap-p-c/-v
+on actual critical methods/synthetics; exact field/order/count/provenance/diffcheck. No build/runtime
+PASS inherited from NORA244/244; no fresh build or game required for report-only phase.
+
+### REPORT
+
+Only bounded report and concise route/mapping/findings/commands/exits/uncertainties/dependency/
+file-scope/user decision summary. Primary reviews and commits report; Proposed scope only, no ADR
+acceptance. Stop/escalate if evidence cannot establish complete original outcome.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 

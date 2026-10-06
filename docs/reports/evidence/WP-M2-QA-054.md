@@ -91,3 +91,19 @@ is not claimed. The final JAR hash above is the independent QA artifact after th
 No concrete automated/source/package failure or architecture conflict was found. Live NORA
 product acceptance remains pending. The exact current source's normal request/reply and snapshot
 arrival order, and real world unload behavior, require observation before promoting the catalog.
+
+## Primary acceptance addendum — 2026-10-06 (not independent QA observations)
+
+Subsequent USER `通过验收 继续` after QA055's four-part live handoff accepts NORA overall.
+ENG053/QA054/QA055 COMPLETE for scoped product delivery, accepted29/46 logical entries/31 stacks/
+17 TESRs. No per-check measurements or independent QA game observations supplied; original table
+above remains the historical independent evidence. Raw normal getter/Packet96-mode timing/S35/
+real queue/TileTicks/post-EULA world remain unmeasured, not retroactively PASS.
+
+Primary QA055 logs show4-Mod/Aegis init,2 integrated-world entries/rejoin/save and normal exit;
+client commandexit0,16 tasks(5executed/11up-to-date), log SHA256
+4605f6c01a492b76f290e1d1ae1a5ed2fde8e4dc8098d8633c8662caef035d34.
+Post-exit primary JDK8 assemble(exit0,17 tasks3executed/14up-to-date) is package-only, not new tests;
+current final runner release SHA25678a573166dd7dc46f0266ef384b2f3ac55caae9cac8b2bbb14d9a91309f4b782.
+The independent pre-client hash is historical; no user-tested-final-packaged-hash claim.
+Source unchanged7ded50b, user resources/archive protected, no remote push or source fix.

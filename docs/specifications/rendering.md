@@ -241,6 +241,9 @@ USER accepts named architecture2026-10-06, not new game/visual acceptance. ENG05
 independent QA054e9d62b1 are integrated, focused35/full244 PASS; live model/icon/facing/F3T and
 other-device manual visual regressions still NOT RUN. No17-device visual PASS inferred from tests.
 
+Subsequent USER `通过验收 继续`2026-10-06 accepts QA055 four-part handoff overall;17 accepted
+TESRs/catalog29/46, not individually agent-observed visuals. Independent old NOT RUN rows retained.
+
 ## Acceptance matrix
 
 | Area | Automated | Runtime |
