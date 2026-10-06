@@ -17,6 +17,8 @@ import mil.usn.asm.datalink.Link11
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.proxy.ASMProxy
 import mil.usn.asm.registry.RegistryBlock
+import mil.usn.asm.registry.RegistryEntity
+import mil.usn.asm.block.seat.SeatLifecycle
 import mil.usn.asm.registry.RegistryItem
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import net.minecraft.creativetab.CreativeTabs
@@ -55,6 +57,7 @@ object AegisSystemMod {
     @Mod.EventHandler
     @Suppress("UNUSED_PARAMETER")
     fun init(event: FMLInitializationEvent) {
+        RegistryEntity.registerAll()
         NetworkRegistry.INSTANCE.registerGuiHandler(this, ASMGuiHandler)
 
         val eventBus = cpw.mods.fml.common.FMLCommonHandler.instance().bus()
@@ -63,6 +66,7 @@ object AegisSystemMod {
         eventBus.register(ServerEntityRadarAccess)
         // World unload events live on the Forge bus, not the FML tick bus.
         MinecraftForge.EVENT_BUS.register(TickEventManager)
+        MinecraftForge.EVENT_BUS.register(SeatLifecycle)
 
         proxy.callRegisterRenderer()
         proxy.init()

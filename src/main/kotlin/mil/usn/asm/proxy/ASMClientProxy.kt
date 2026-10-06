@@ -6,6 +6,9 @@ import mil.usn.asm.cable.CableRenderType
 import mil.usn.asm.cable.client.CableWorldRenderer
 import mil.usn.asm.machineI.cicClearBoard.ClearBoardRenderer
 import mil.usn.asm.machineI.cicClearBoard.TileClearBoard
+import mil.usn.asm.machineI.uyq21.TileUYQ21
+import mil.usn.asm.machineI.uyq21.UYQ21Renderer
+import mil.usn.asm.block.seat.client.SeatClientSync
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.UYK43Renderer
 import mil.usn.asm.machineI.uyk44.TileUYK44
@@ -42,11 +45,15 @@ import mil.usn.asm.radar.spy1d_V6.TileSPY1DV6
 import mil.usn.asm.radarEntity.client.ClientEntityRadarAccess
 import mil.usn.asm.toolStruct.capability.IParallelModelLoad
 import net.minecraft.world.World
+import net.minecraftforge.common.MinecraftForge
+import cpw.mods.fml.common.FMLCommonHandler
 
 class ASMClientProxy : ASMProxy() {
     val radarData = ClientEntityRadarAccess()
 
     override fun init() {
+        FMLCommonHandler.instance().bus().register(SeatClientSync)
+        MinecraftForge.EVENT_BUS.register(SeatClientSync)
     }
 
     override fun callRegisterRenderer() {
@@ -56,6 +63,7 @@ class ASMClientProxy : ASMProxy() {
         RenderingRegistry.registerBlockHandler(CableWorldRenderer())
 
         val uyk43 = UYK43Renderer()
+        val uyq21 = UYQ21Renderer()
         val clearBoard = ClearBoardRenderer()
         val uyk44 = UYK44Renderer()
         val ops20 = OPS20Renderer()
@@ -74,6 +82,7 @@ class ASMClientProxy : ASMProxy() {
         val nora = NORARenderer()
 
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYK43::class.java, uyk43)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileUYQ21::class.java, uyq21)
         ClientRegistry.bindTileEntitySpecialRenderer(TileClearBoard::class.java, clearBoard)
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYK44::class.java, uyk44)
         ClientRegistry.bindTileEntitySpecialRenderer(TileOPS20::class.java, ops20)
@@ -93,12 +102,15 @@ class ASMClientProxy : ASMProxy() {
 
         // Parse all currently registered models during initialization so missing/corrupt resources
         // fail once with a useful startup error. Display lists are still created on the render thread.
-        listOf<IParallelModelLoad>(clearBoard, uyk43, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6,
+        listOf<IParallelModelLoad>(clearBoard, uyk43, uyq21, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6,
             nolq2, norq1, orq1, str, tacan, bmdL, bmdR, nora)
             .forEach(IParallelModelLoad::loadModel)
     }
 
     override fun onWorldUnload(world: World) {
-        if (world.isRemote) radarData.reset()
+        if (world.isRemote) {
+            radarData.reset()
+            SeatClientSync.reset()
+        }
     }
 }
