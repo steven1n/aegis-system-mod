@@ -200,6 +200,19 @@ NGui/OnOff labels use shadow=true because Kotlin defaultmask16 replaces placehol
 Power direct nondefault call uses shadow=false. Forward EdgeReact loops are JAR-proved. New source
 must use these actual semantics, not empty renamed vanilla wrappers or an invented panel palette.
 
+Primary viewer-state clarification2026-10-07: on successful authenticated server Entry/Power
+factory opening, send one existing Power69(console, actualpower) only to that opener, after full
+container validation. Rejected routes send no state; no new C2S caller, periodic retry, global
+broadcast or nearby71-radius change. This adapts original authoritative Power sync to the admitted
+window's requester audience. Far first-load world rendering remains an explicit inherited71 range
+limit until a valid window open/later authoritative update; do not claim a general rejoin fix.
+
+Chunk boundary clarification: installed UYQ onChunkUnload must retire/dismount seat, disconnect its
+owned reciprocal ports, unregister from existing tick owner and mark its side dirty. Base has no
+chunk-unload unregister hook; leaving an old registered Tile for a raw world lookup can reload it.
+No shared base/resolver change or duplicate init/validate registration. Repeated teardown callbacks
+must be safe; prove no retained UYQ member or unloaded-chunk lookup in the new device path.
+
 ## REPORT
 
 Frozen source SHA/base/worktree/paths, exact source/method/note maps and named ADR glue, diagnostic/
