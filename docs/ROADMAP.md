@@ -187,6 +187,14 @@ Next ARCH063 attempts scratch invocation normalization +singleclass independent 
 recover CIWS bullet's original missing readable method. No production/source-security changes or
 new CIWS admission; original behaviors stay studied separately from future necessary safe adaptations.
 
+ARCH063 completes scratch-only invocation normalization/Java-decompiler readability study while
+keeping originalbranch/fields/arithmetic/nullchecks unchanged. Recoveredwholeclass remains
+noncompiled, not aCIWS sourcewriter admission. ARCH064 identifies real originalUYQ21power entry,
+missing currentcontrol route and numericPowerGUI-ID conflict with acceptedUYK43. Next implementation
+awaits USER direction: original-control-first coupled route(recommended) or expressly permitted
+localinteraction exception. Neither path silentlychangestargeting,authority,protocol,tickets,audio,
+existingGUI IDs or otheracceptedfeatures. Catalog32/50/34stacks remains; no newsource/game/push.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

@@ -1,5 +1,24 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-063 — Scratch-only original CIWS bullet readability recovery
+
+- **Completed:**2026-10-06, scoped Sol/high evidence +primary method/helper/hash review and
+  reproduced structural normalization. No production/source-policy/ADR or runtime acceptance.
+- **Result:** original43indexed targets/64physical method sites validated, scratch26static/
+  31virtual/7interface replacements,0remainingInvokedynamic,15methods/8fields/CFG/constants/null/
+  annotations preserved. Exact original input/helper/map/source/artifact hashes in ARCH063.
+- **Readability:** CFR still fails two source merges; existingVineflower Java mode gives readable
+  onUpdate and correct DamageSource/fourbubble paths. Constructors contain illegal Java pre-super
+  checks; whole recoveredclass not compiled or production-ready. No original bug/policy change.
+- **Environment/limits:** JDK8 originaljavap/ASMhelper/CFR; JDK25 used only standaloneVineflower
+  tool(classversion61), never Mod/Kotlin build. No runtime/linkage-failure equivalence, BasicVerifier
+  or game test. Primary independently reproduced class/map hashes in separate scratch.
+- **Gate:** ARCH064 BLOCKED USER for original UYQ21 control route vs an explicit local-switch
+  compatibility exception; originalPower9 conflictswith currentUYK439. Existing registry/protocol/
+  serverauthority/ticket/resource/cleanup/source-language gates remain, no sourcewriter READY.
+- **Safety:** only named report/generated scratch; archive/production/user resources untouched,
+  no game/EULA/remote push or extra Item/device admitted. Acceptedcatalog32/50/34stacks unchanged.
+
 ## WP-M2-ENG-060 / QA-061 / QA-062 — Original three ammunition Item catalog
 
 - **Accepted:**2026-10-06, USER `通过 继续` after four-part3Item game handoff; overall product

@@ -1,5 +1,19 @@
 # Build and Runtime Status
 
+## CIWS reference/control-entry investigation — SOURCE EVIDENCE ONLY
+
+ARCH063 scratch normalization/decompiler study complete:43indexed/64physical method call sites,
+preserved15method/8field/CFG/constant/nullcheck shape, original/source/archive untouched. Primary
+reproduced normalizedclass/map hashes underJDK8. Java-mode Vineflower exposes readable original
+onUpdate; constructors rawJava noncompilable, no recovered-class/CIWS build/game verification.
+ExistingJDK25 used only standaloneVineflower(classversion61); projectbuilds remain JDK8.
+
+ARCH064 BLOCKED USER for originalUYQ21Power control route or explicit local-switch exception.
+BlockCIWS activation not power toggle; current GUI lacks original entry, originalPower.id9 conflicts
+with currentUYK43.id9 (currentPower8). Do not renumber accepted consoles or fabricate GUI/power
+availability. Future protocol/authority/ticket/sync/resource/registry choices remain gates. No CIWS
+production or new game/push; accepted32/50/34stacks, inherited Ammo248 tests separately attributed.
+
 ## Original ammo client handoff — COMPLETED, USER PRODUCT ACCEPT
 
 USER `继续 下一步` after explicit game-handoff next step2026-10-06 clears primary QA062 launch,

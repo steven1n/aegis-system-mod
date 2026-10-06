@@ -95,6 +95,12 @@ not per-check/internal instrumentation. ENG060/QA061/QA062 COMPLETE, no new weap
 scope. ARCH063 single bullet invocation normalization/decompiler evidence starts next; source
 readiness and CIWS registry/authority/sync/ticket/resource decisions remain separate user gates.
 
+ARCH063 scratch source-readability investigation COMPLETE; no compiledCIWS method/admission.
+ARCH064 BLOCKED USER: actual originalpower entry is UYQ21Power page/C&D reachablepower graph;
+newlocalCIWS switch is an explicit non-original exception. PowerGUI9/currentUYK439 collision must
+be ruled beforeUIcode; originalcontrol-first route recommended. Other CIWS source/authority/
+protocol/ticket/sync/audio/registry gates remain. Accepted32/50/34, no next production writer.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

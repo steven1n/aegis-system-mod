@@ -123,6 +123,17 @@ not separately supplied per-check instrumentation. Client logs prove3registered 
 one integrated-world join/save/normal exit. No weapon/Launcher/recipe/Packet/NBT/asset or extra
 business admission; cfg/sounds/mcmod/archive/historical changes unchanged, no push.
 
+### CIWS next boundary — reference recovery complete, player entry decision pending
+
+ARCH063 validates43indexed/64physical method sites in a scratch-only normalized bullet; original
+JAR/source unchanged, Java-mode independent decompiler yields readable onUpdate but raw Java
+constructors remain noncompilable. No CIWS/weapon/registry/packet/NBT/runtime admission.
+ARCH064 identifies original UYQ21PowerGui→C&D reachable controlled-power graph→Power69 entry;
+CIWS block right-click only loads/reports ammo. CurrentPower.id8/original9 conflict with current
+acceptedUYK43.id9 must not be silently renumbered. Status BLOCKED USER: recommend original-control-
+first coupled UYQ21 route; localCIWS switch would require explicit compatibility interaction exception.
+No next source writer until scope/authority/sync/ticket/resource/identity decisions are named.
+
 ## Active dependency flow
 
 ```text
@@ -4191,7 +4202,7 @@ inertuse/save-rejoin/F3T and old item/device regressions. Keep running game unde
 
 ## WP-M2-ARCH-063 — CIWS bullet invocation normalization and independent decompilation
 
-- **Status:** ACTIVE — reference recovery only; no CIWS production admission
+- **Status:** COMPLETE evidence — scratch normalization/readability and preserved-shape review; no CIWS production admission
 - **Owner role:** Scoped Architect/evidence subagent ciws_normalization; primary reviews/synthesizes
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** exact original EntityBulletCIWS missing readable constructors/onUpdate
@@ -4252,6 +4263,59 @@ Named report with scratch exact paths/hashes/tools/commands/exits, original invo
 proof and occurrence map/invariants, source readability/remaining defects and future gates. Do not
 mark sourcewriterREADY/ADRaccepted or claim semantic validation without exact evidence. No commit;
 primary alone shared ledgers/integration and user-facing architectural proposal.
+
+## WP-M2-ARCH-064 — CIWS original player power-control entry and next decision
+
+- **Status:** BLOCKED USER — original-control-first versus explicit local-interaction exception; no implementation admitted
+- **Owner role:** Primary project owner (Architecture)
+- **Subsystem:** original CIWS player power entry versus current reachable GUI/packet capability
+- **Dependencies:** ARCH056/058 findings, ARCH063 reference recovery; Ammo user acceptance
+- **Parallel group:** none; primary distinct report/shared docs, no production writer
+- **File ownership:** `docs/reports/architecture/WP-M2-ARCH-064-ciws-player-control-gate.md`
+  and shared ledgers, Proposed ADR only if fully frozen scope/choices are evidenced
+
+### OBJECTIVE
+
+Find actual original player route to power CIWS ON/OFF, distinguish autonomous firing from user
+control reachability, and present next product/architecture choice without inventing a local switch.
+
+### READ FIRST
+
+Root/rules/startup/ADR002/003/007/010, ARCH056/058/063; original BlockCIWS/TileCIWS/IPower,
+all original PowerMessage callsites, UYQ21PowerGui/UYQ21GunLaunchSetGui/TileUYQ21/GUI handler/
+NormalNetworkData and direct WCS/CD/CIWS port consumers, matching studied notes. Current GUI handler/
+TileModeSelectionGui/PowerMessage/RadarPowerInteraction/ServerPacketGuard/specs/local GUI/network rules.
+
+### SCOPE
+
+Read-only active/archive/JDK8 source/bytecode caller route; named report with exact original entry,
+missing owners/current reuse, minimal source-faithful dependency versus explicitly user-approved
+compatibility interaction option. Document security/resource/ticket/source gates separately.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/decompile_clean/acceptedADRs/GUI IDs/packet payload/policy/NBT/
+public API/lifecycle. No new UI/local switch/unsafe remote control, source/game/EULA/remote push.
+Do not infer user-visible control from IPower/enum/packet existence or weapon class alone.
+
+### ACCEPTANCE CRITERIA
+
+All relevant original human-client Power69 senders distinguished from server authoritative sync;
+trace actual CIWS membership/filter/control payload, block-activation and defaultpower. Verify
+suspicious UI iteration/callback viaJAR beforeclaim. Current reachability classified, not functionally
+promised. Propose original-control-first coupled route or explicit compatibility exception only,
+with no sourcewriter admitted. Keep original autonomous mechanics and mandatory server authority
+separate from user's product choice; preserve protected sounds.json and request exact future approval.
+
+### VERIFY
+
+Targeted callers/source/studied notes/original JDK8 javap-p-c/-v and current GUI/guard inventory,
+report diffcheck. No runtime/source compile/GUI observation beyond inherited Ammo QA062 logs.
+
+### REPORT
+
+Confirmed route/map/commands/exits/limits/current gaps/two bounded options and next approval;
+primary commits docs only, stops implementation pending named major user decision.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 
