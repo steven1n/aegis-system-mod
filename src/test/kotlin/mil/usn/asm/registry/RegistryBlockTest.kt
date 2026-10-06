@@ -31,6 +31,8 @@ class RegistryBlockTest {
                 "ORQ1",
                 "STRBlock",
                 "TACAN",
+                "BMDLBlock",
+                "BMDRBlock",
             ),
             RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
         )
@@ -39,10 +41,19 @@ class RegistryBlockTest {
     @Test
     fun `navigation antenna registrations follow the EW trio before hidden HitBox`() {
         val registrations = RegistryBlock.blockRegistrations
-        assertEquals(listOf("NOLQ2", "NORQ", "ORQ1", "STRBlock", "TACAN", "HitBoxBlock"),
-            registrations.takeLast(6).map { it.registryName })
+        assertEquals(listOf("NOLQ2", "NORQ", "ORQ1", "STRBlock", "TACAN"),
+            registrations.map { it.registryName }.filter { it in setOf("NOLQ2", "NORQ", "ORQ1", "STRBlock", "TACAN") })
         assertEquals(listOf("TileSTR", "TileTACAN"),
             registrations.filter { it.registryName in setOf("STRBlock", "TACAN") }.map { it.tileRegistryName })
+    }
+
+    @Test
+    fun `paired BMD registrations follow TACAN before hidden HitBox`() {
+        val registrations = RegistryBlock.blockRegistrations
+        assertEquals(listOf("TACAN", "BMDLBlock", "BMDRBlock", "HitBoxBlock"),
+            registrations.takeLast(4).map { it.registryName })
+        assertEquals(listOf("TileBMDL", "TileBMDR"),
+            registrations.filter { it.registryName in setOf("BMDLBlock", "BMDRBlock") }.map { it.tileRegistryName })
     }
 
     @Test

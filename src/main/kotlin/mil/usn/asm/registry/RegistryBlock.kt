@@ -27,6 +27,10 @@ import mil.usn.asm.machineI.uyk44.TileUYK44MissileFCS
 import mil.usn.asm.machineI.uyk44.TileUYK44MissileVLS
 import mil.usn.asm.machineI.uyk44.TileUYK44SatelliteTR
 import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+import mil.usn.asm.machineO.bmdL.BlockBMDL
+import mil.usn.asm.machineO.bmdL.TileBMDL
+import mil.usn.asm.machineO.bmdRUHF.BlockBMDR
+import mil.usn.asm.machineO.bmdRUHF.TileBMDR
 import mil.usn.asm.machineO.nolQ2.BlockNOLQ2
 import mil.usn.asm.machineO.nolQ2.TileNOLQ2
 import mil.usn.asm.machineO.norq1.BlockNORQ1
@@ -89,6 +93,8 @@ object RegistryBlock {
         BlockRegistration("ORQ1", "TileORQ1", { BlockORQ1 }, TileORQ1::class.java),
         BlockRegistration("STRBlock", "TileSTR", { BlockSTR }, TileSTR::class.java),
         BlockRegistration("TACAN", "TileTACAN", { BlockTACAN }, TileTACAN::class.java),
+        BlockRegistration("BMDLBlock", "TileBMDL", { BlockBMDL }, TileBMDL::class.java),
+        BlockRegistration("BMDRBlock", "TileBMDR", { BlockBMDR }, TileBMDR::class.java),
         BlockRegistration("HitBoxBlock", "TileHitBox", { BlockHitBox.INSTANCE }, TileHitBox::class.java),
     )
 
