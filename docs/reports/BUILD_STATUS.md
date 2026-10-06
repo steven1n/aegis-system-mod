@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## BMD_L/BMD_R — AUTOMATED PASS, PENDING USER RUNTIME ACCEPTANCE
+## BMD_L/BMD_R — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-06; accepted architecture ADR-008 is separate from new product acceptance.
 - **Integrated source:** b0929e78428159a19be3f0b82ed71a0af318facb from991bacd; exact fourteen
@@ -29,16 +29,20 @@
   Probe overwrote JAR; QA reassembled afterward (exit0,17 tasks/3 executed/14 up-to-date).
   This is packaging-only, not extra tests. ENG JAR hash in ENG-044 is historical; no deterministic
   equality across differently timed archive builds is inferred.
-- **PENDING USER/NOT RUN:** actual creative/item/world visuals, four facings/multiple devices,
-  collision/drop/Cable joins/no logical port, save/rejoin/chunk reload/F3T and rotating radar
-  regression; raw server step/NBT/S35 delivery, real queue/TileTicks and completed dedicated world.
-  Unit snapshots/recorded call order are not these observations. No product PASS supplied yet.
-- **Coverage:** accepted26/46 logical entries/28 stacks unchanged; integrated candidate exposes
-  28/46 logical entries/30 stacks and16 TESR bindings, not28 full business runtimes. Other16 Tier C
+- **USER acceptance:** `通过 清理git的分支 把最新的分支合并到main去` on2026-10-06 accepts
+  the bounded BMD handoff overall. No individually supplied matrix measurements or QA-observed
+  game session; historical independent NOT RUN rows stay preserved in QA-045. No new client
+  launch/log/test or tested-packaged-hash assertion is inferred from user PASS.
+- **NOT RUN:** independently instrumented raw server step/NBT/S35 delivery, real queue/TileTicks
+  and completed dedicated world. Unit snapshots/recorded call order do not prove these behaviors.
+- **Coverage:** accepted28/46 logical entries/30 stacks and16 TESR bindings, not28 full business
+  runtimes. Other16 Tier C
   devices and ESSM/SRBOC icons stay gated. STR material discrepancy not repaired here.
 - **Safety/evidence:** ENG-044 and independent QA-045 reports. Main's staged cfg deletion and
   sounds/mcmod dirty resource hashes preserved, archive clean. No remote push; sourceworktrees kept
   for later clean-candidate game handoff. No build run on main with dirty user resources.
+  User-requested OPS-046 deletes8 proven merged clean local branch refs only; all working directories,
+  artifacts/logs/worlds retained detached at exact SHAs,23 independent/dirty historical branches kept.
 
 ## BMD admitted for implementation — NOT YET VERIFIED, 2026-10-06
 

@@ -1,6 +1,22 @@
 # WP-M2-QA-045 — Independent BMD_L/BMD_R candidate verification
 
-## Result and ownership
+## Current disposition — primary-owner acceptance addendum
+
+**USER PRODUCT ACCEPT, 2026-10-06.** User `通过 清理git的分支 把最新的分支合并到main去`
+accepts the bounded BMD handoff overall. This is user acceptance, not separate per-check measurements
+or an independently observed QA game session. Source b0929e7/report f672043 were already integrated
+on main830c2eb; ancestry and latest merge check returned up-to-date. Product coverage is now28/46
+logical entries/30 stacks, not28 complete sensor/weapon business runtimes.
+
+The independent phase below is retained unchanged, including its NOT RUN runtime matrix. No
+new agent client launch/log, fresh automated test run, raw server/S35/queue/TileTicks instrumentation,
+post-EULA dedicated-world result or claim the user tested a particular final packaged hash is
+inferred from the aggregate PASS. The final QA JAR hash remains as recorded and was rechecked.
+Integrated clean task branch refs were safely deleted only after same-SHA worktree detachment;
+the QA worktree directory/artifacts/logs/worlds remain intact at f672043. Historical branch name
+below is a phase record, not its current detached checkout state. See OPS-046 for exact cleanup.
+
+## Independent phase result and ownership (preserved)
 
 **Independent automated/source/package QA: PASS.** Real BMD world, visual, save/rejoin,
 scheduler and user product acceptance: **NOT RUN / PENDING USER** as specified below. This

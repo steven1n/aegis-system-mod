@@ -1,5 +1,36 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-OPS-046 — Safe Git task-branch cleanup and BMD acceptance
+
+- **Completed:** 2026-10-06, explicit user request to accept/clean branches/integrate latest into main.
+- **Latest integration:** b0929e7 source/f672043 QA already main ancestors; latest merge up-to-date.
+- **Cleanup:**8 clean fully-main-merged local task refs removed non-force, worktrees detached at
+  identical SHAs. All32 directories/logs/artifacts/worlds remain; main plus23 historical refs kept,
+  including two dirty document trees. No unmerged/rejected candidate automatically merged/deleted.
+- **Recovery:** exact branch→SHA→retained-path table in
+  `docs/reports/evidence/WP-M2-OPS-046-git-cleanup.md`; all deleted tips main-reachable.
+- **Safety:** user cfg deletion/sounds/mcmod and archive untouched; no remote push/deletion, force
+  branch deletion, reset/stash/worktree removal or new code/build/game verification claim.
+
+## WP-M2-ENG-044 / WP-M2-QA-045 — BMD_L/BMD_R original local-runtime restoration
+
+- **Accepted:** 2026-10-06; user `通过 清理git的分支 把最新的分支合并到main去` accepts
+  the bounded handoff overall. No separately supplied per-check measurements or QA game observation.
+- **Integrated source:** b0929e78428159a19be3f0b82ed71a0af318facb,14 production/test paths;
+  separate report-only independent QA f6720439d736317a683d3550da8b2ea6e2f20e43, integrated on main830c2eb.
+- **Outcome:** canonical BMDLBlock/TileBMDL and BMDRBlock/TileBMDR, original rock/facing/Block
+  schedule/break; device-owned raw angle/18f/NBT/S35/init→validate/tick and static world models/
+  original flat icons. Physical White only, no logical port/Packet70/new sensor/weapon business.
+- **Evidence:** separate Sol/high self/independent JDK8 focused26/26 and full41 suites/229 tests/
+  zero failures/errors/skips; original source/study/JAR/assets/SRG/common-side checks. Final QA
+  release SHA256 edd527c734ec38419921d97a65fb2a413b9672a73bd8bddf319c2e2e3d6f2dba.
+- **Limits preserved:** old independent runtime NOT RUN matrix retained; no new client launch/log,
+  automated test, raw server/S35/queue/TileTicks or post-EULA dedicated world is inferred from PASS.
+  Server discovery stopped at eula=false. Accepted28/46 logical entries/30 stacks is catalog/local
+  runtime acceptance, not28 full business implementations. Other16 Tier C/2 icon-gated Items remain.
+- **Safety:** user resources/archive unchanged, no remote push. OPS-046 cleans only proven merged
+  clean branch refs and leaves worktree data/artifacts/logs/worlds intact and recoverable.
+
 ## WP-M2-ARCH-043 / ADR-008 — BMD pair original-runtime admission
 
 - **Accepted:** 2026-10-06, USER `继续` in direct response to the presented/link-named ADR-008

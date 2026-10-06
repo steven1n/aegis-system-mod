@@ -66,8 +66,9 @@ ARCH-042. User `同意 继续` authorizes BMD-first contract preparation. ARCH-0
 the exact source/JAR/mapping study and ADR-008. Subsequent USER `继续` accepts the already presented
 named decision, clearing only ENG-044. Source b0929e7 and report-only QA-045 f672043 are now
 fast-forward integrated; self-check and independent JDK8 focused26/26/full229/229 PASS. Both
-packages are QA/PENDING USER runtime acceptance, not running. Candidate manifests expose28/46
-logical entries(30 stacks), accepted product count remains26/46(28 stacks). No game launch/EULA
+packages are COMPLETE after overall USER `通过` on2026-10-06. Accepted catalog is28/46 logical
+entries(30 stacks), not28 complete business runtimes; no per-check agent observation is inferred.
+No game launch/EULA
 consent or remote push, and no other Tier C/STR repair is admitted. See
 `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md` for all dependencies
 and exact proposed contracts. ADR-007 is unchanged; no historical peers are dispatched.
@@ -77,7 +78,7 @@ and exact proposed contracts. ADR-007 is unchanged; no historical peers are disp
 ```text
 BO-039 (COMPLETE, operator) ─┐
 BO-040 (COMPLETE, sensor) ───┼→ ARCH-042 (COMPLETE) → ARCH-043 / ADR-008 (ACCEPTED)
-BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-045 (QA — AUTOMATED PASS; PENDING USER)
+BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-045 (COMPLETE — USER ACCEPT)
 
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
@@ -3082,7 +3083,7 @@ independent QA is separate. No remote push without explicit authorization.
 
 ## WP-M2-ENG-044 — Restore paired BMD original local runtime
 
-- **Status:** QA — source b0929e7 integrated; self/independent26/26 and229/229 PASS; PENDING USER runtime
+- **Status:** COMPLETE — source b0929e7 integrated; self/independent26/26 and229/229 PASS; USER overall ACCEPT
 - **Owner role:** Scoped Implementation subagent `bmd_implementation`; primary owns docs/integration
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** BMD_L / BMD_R complete original device-local slice
@@ -3178,9 +3179,15 @@ Actual game icons/models/facings/collision/drop/Cable/save/rejoin/F3T and raw se
 TileTicks/post-EULA world NOT RUN/PENDING USER. Accepted26/46 versus candidate28/46 kept separate.
 No client launch, EULA consent, archive/resource edit, other device admission or remote push.
 
+Later USER `通过 清理git的分支 把最新的分支合并到main去` on2026-10-06 records overall
+product acceptance, not separate measurements. Accepted28/46/30 stacks; the earlier pending
+phase above and independent NOT RUN matrix are preserved. Raw S35/queue/dedicated internals
+remain unobserved, no new run inferred. Source/QA already in main; clean branch refs removed
+by OPS-046, directories kept detached at frozen SHAs with all data. Recorded in COMPLETED.
+
 ## WP-M2-QA-045 — Independent paired BMD verification
 
-- **Status:** QA — independent automated/source/package PASS; report f672043 integrated; PENDING USER runtime
+- **Status:** COMPLETE — independent automated PASS plus separately attributed overall USER ACCEPT
 - **Owner role:** Distinct scoped QA subagent `bmd_qa`; primary integrates/updates ledgers
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** BMD candidate and accepted regression baseline
@@ -3242,3 +3249,85 @@ device initialization or completed dedicated world. Probe overwrote package; QA 
 test run. Frozen report-only f6720439d736317a683d3550da8b2ea6e2f20e43 reviewed and integrated
 without source fixes. Runtime rows remain NOT RUN/PENDING USER in QA-045; no actual visuals,
 vanilla S35 delivery, save/rejoin/chunk unload, queue/TileTicks or client run is invented.
+
+The later aggregate USER PASS closes product acceptance on2026-10-06; primary added a distinct
+acceptance section to QA-045 without relabeling historical independent findings. No per-check
+measurements, agent-observed visuals/S35/queue or post-EULA world is implied. Accepted catalog28/46.
+
+## WP-M2-OPS-046 — Accept BMD and safely clean integrated local task branches
+
+- **Status:** COMPLETE — BMD acceptance recorded; main verified;8 merged clean branch refs removed,23 retained
+- **Owner role:** Primary project owner (integration / Git maintenance); no subagent writes
+- **Model / reasoning:** inherited primary runtime
+- **Subsystem:** accepted BMD delivery metadata and active-repository local refs
+- **Dependencies:** integrated b0929e7 / f672043, user `通过 清理git的分支 把最新的分支合并到main去`
+- **Parallel group:** none
+- **File ownership:** primary only: task/roadmap/architecture/spec/build/known-issue/ENG/QA docs,
+  `docs/reports/evidence/WP-M2-OPS-046-git-cleanup.md`; Git metadata for validated local targets
+
+### OBJECTIVE
+
+Record overall user BMD product acceptance (not independently measured internals); confirm latest
+source/report in main, remove only fully merged clean task branch refs without deleting any worktree
+contents, ignored artifacts/logs/worlds or independent commits.
+
+### READ FIRST
+
+AGENTS/ARCHITECTURE/ROADMAP/ACTIVE/COMPLETED/BACKLOG/build/known-issue, accepted ADR-008 and
+ENG-044/independent QA-045 evidence; live branch/worktree/artifact inventory and protected hashes.
+Archive is evidence-only and has only clean main; do not modify it. App attachments currently empty.
+
+### SCOPE
+
+Eight clean fully-main-ancestor local branches, each detached at its exact current commit before
+non-force `git branch -d`; leave the worktree directories and all ignored files intact:
+
+- `codex/wp-m2-eng-012` at `83c1daa9e0a43c782e2dcac4b2a2e562cec60850`
+- `codex/wp-m2-eng-034` at `3192bbd9f2467dabacbb90c39ad251f5f1497e93`
+- `codex/wp-m2-eng-037` at `575faf6e4c7efc6b29f2bdb3082612c448ebf767`
+- `codex/wp-m2-eng-044` at `b0929e78428159a19be3f0b82ed71a0af318facb`
+- `codex/wp-m2-qa-004` at `13e9ad2baddaaa91f8bfaef10ee67949c6f1074a`
+- `codex/wp-m2-qa-035` at `8ac51a27bff02f25b83578771eadbd2f36148bc5`
+- `codex/wp-m2-qa-038` at `bf78b70fc13f1e69e6220b25dbe04c27aebfc2a5`
+- `codex/wp-m2-qa-045` at `f6720439d736317a683d3550da8b2ea6e2f20e43`
+
+All23 historical branches with independent commits remain, including dirty ARCH-006 and BO-005.
+Document exact ref/SHA/worktree/change checks and recovery from main-reachable SHA. User overall
+acceptance closes ENG044/QA045; retain old independent NOT RUN matrix and separately attributed
+acceptance addendum. No new feature or verification run is implied.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/remote refs, main's staged cfg deletion/sounds/mcmod, any dirty/
+unmerged/locked branch or worktree, ignored build/run/saves. No force branch deletion, reset, prune,
+worktree removal, stash, remote push or wholesale merge of historical/rejected candidates.
+
+### ACCEPTANCE CRITERIA
+
+Latest b0929e7/f672043 are main ancestors / latest merge reports up-to-date; overall user PASS
+recorded with accepted28/46 logical entries/30 stacks, not28 complete business runtimes.
+Each deleted ref had zero unique commits and clean unlocked worktree; detaching preserves SHA/files.
+Eight refs removed,23 retained, main intact. Protected hashes/index/archive unchanged; logs/artifacts
+remain recoverable in retained directories. Internal S35/queue/dedicated limits stay explicit.
+
+### VERIFY
+
+Recheck exact branch/HEAD/status/ancestor before each switch/delete; same-commit detached state
+and clean status afterward; final branch/ref/worktree/source-tree/diffcheck/hash/index checks.
+No JDK build needed: documentation/Git-only maintenance, unchanged source and prior229/229 evidence.
+No new client launch/log/runtime or individually supplied user measurements are fabricated.
+
+### REPORT
+
+OPS046 exact deleted/retained inventory, snapshots and recovery procedure; acceptance docs only
+commit separately from user resources. Final summary: main integration, cleanup count, preserved
+risk/data and no remote push. Stop after requested maintenance; no new implementation package.
+
+### CURRENT DISPOSITION
+
+Latest source/report already in main830c2eb; explicit latest merge returned up-to-date. Removed8
+validated clean fully-merged codex refs via same-SHA worktree detachment and non-force branch-d.
+All32 worktree directories/data remain, main plus23 historical refs kept (2 dirty document trees).
+Exact SHAs/recovery paths in OPS046 report; no remote operation, source edit or new test/game run.
+User aggregate BMD PASS closes ENG044/QA045 and advances accepted catalog28/46/30 stacks while
+preserving independent unobserved internals. Protected resources/index/archive unchanged.

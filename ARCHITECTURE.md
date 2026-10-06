@@ -34,7 +34,7 @@ Client view
 | Detection/C2 | `radarEntity`, `radar`, `datalink` | Server-authoritative tracks, formations, sensors, Link11 state |
 | Consoles | `machineI.uyk43`, `machineI.uyk44` | Mode-specific TileEntity state and routing between sensors and weapons |
 | Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1/strAntena/tacan` | Six accepted canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White declaration only; no business runtime/logical ports/custom NBT/Tile ticking; STR/TACAN product accepted 2026-10-06 |
-| BMD candidate | `machineO.bmd/bmdL/bmdRUHF` | Integrated b0929e7 with independent QA-045 automated PASS; original device-local ticking/raw NBT/S35 and physical White only; static original models; user runtime acceptance pending, no BMD sensor/weapon business |
+| BMD local runtime | `machineO.bmd/bmdL/bmdRUHF` | Integrated b0929e7, independent QA-045 automated PASS plus overall USER product ACCEPT2026-10-06; original local ticking/raw NBT/S35, physical White only, static original models; no BMD sensor/weapon business |
 | Weapons | `weapon`, `missile` | Partially migrated; runtime expansion must follow current domain contracts |
 | Presentation | `gui`, `modelLoader`, per-device models/renderers | Client-only GUI/OpenGL/resources; no authority over domain state |
 
@@ -103,14 +103,15 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 
 See `docs/specifications/rendering.md`.
 
-## Integrated BMD candidate boundary (ADR-008; automated PASS, runtime pending)
+## Accepted BMD local-runtime boundary (ADR-008; automated PASS, USER product ACCEPT)
 
 USER `继续` after the named ADR-008 handoff accepts only BMD_L/BMD_R original local runtime.
 Source b0929e7 and report-only QA-045 f672043 are integrated: new machineO/bmd, bmdL and bmdRUHF
 classes, two registry/proxy additions and focused tests. Separate Sol/high self/QA focused26/26,
-full229/229 and source/packaging/common-side PASS. This is not user product/runtime PASS; accepted
-catalog remains26/46 while candidate manifest exposes28/46 logical entries/30 stacks. Two extra
-TESRs bind original models, not full ballistic sensors. Actual game/S35/queue/dedicated world NOT RUN.
+full229/229 and source/packaging/common-side PASS. Subsequent USER `通过` records overall product
+acceptance on2026-10-06, not individually measured/agent-observed visuals or instrumentation.
+Accepted catalog28/46 logical entries/30 stacks;16 TESRs are not full ballistic sensors/business
+runtimes. Raw server/S35/queue/TileTicks and post-EULA dedicated world remain NOT RUN.
 
 The device-owned TileBMD derives from unchanged RotateModelTileBase, transplanting raw angle
 step/NBT/S35 instead of altering accepted normalized/interpolated OPS28/SPS49 state. Exact original

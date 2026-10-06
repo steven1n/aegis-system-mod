@@ -195,19 +195,19 @@ detached display shells merely to increase asset coverage.
 - **Owner/next action:** primary owner preserves these limits in QA-038; any internal qualification
   needs a separately scoped diagnostic package, not an opportunistic production fix.
 
-### QA-RISK-004 — BMD source integration is not game/S35/scheduler acceptance
+### QA-RISK-004 — BMD user product acceptance is not S35/scheduler instrumentation
 
-- **State:** NOT RUN/PENDING USER after ENG-044 b0929e7 and independent QA-045 f672043;
-  evidence gap, not a reproduced candidate defect.
+- **State:** retained evidence limits after overall USER `通过` acceptance2026-10-06;
+  ENG-044 b0929e7/independent QA-045 f672043, not a reproduced defect or reversal of acceptance.
 - **Observed:** separate Sol/high focused26/26, full229/229 JDK8 and source/assets/packaged
   SRG/common-side checks; source/report fast-forward integrated. Dedicated discovery4 Mods
   then eula=false, not complete mod/world initialization.
-- **NOT RUN:** actual BMD creative/icons/models/facings/multiple instances/collision/drop/
-  Cable/save/rejoin/chunk reload/F3T; raw server/S35 snapshot delivery, real WorldServer
-  queue/TileTicks and post-EULA dedicated world. No client launch or overall user product PASS.
-- **Owner/next:** primary retains frozen QA worktree/manual matrix; user game handoff next.
-  Tests exercise rawstate/NBT/direct packet apply and callbacks, not actual gameplay or transport.
-  Accepted catalog26/46 remains unchanged until separately attributed user acceptance.
+- **NOT RUN:** independently instrumented raw server/S35 snapshot delivery, real WorldServer
+  queue/TileTicks and post-EULA dedicated world. Old independent visual/game rows remain NOT RUN
+  history; overall user PASS supplies no per-check measurements or agent client-run evidence.
+- **Owner/next:** primary retains detached frozen QA worktree/old matrix and separate user addendum.
+  Tests exercise rawstate/NBT/direct packet apply/callbacks, not actual network or scheduler.
+  Accepted catalog28/46 advances by USER acceptance, not by relabeling these internal limits.
 
 ## Build-environment constraints
 

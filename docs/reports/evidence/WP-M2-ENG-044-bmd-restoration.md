@@ -3,8 +3,9 @@
 ## Current phase
 
 Frozen source `b0929e78428159a19be3f0b82ed71a0af318facb`, self-check and independent QA-045
-automated PASS, fast-forward integrated with report-only f672043. Real runtime/user product
-acceptance remains pending, not inferred from tests. No other feature is admitted.
+automated PASS, integrated with report-only f672043. User `通过 清理git的分支 把最新的分支合并到main去`
+on2026-10-06 records overall product acceptance after the handoff, not per-check/agent-observed
+runtime measurements. Other feature admission and instrumentation limits remain unchanged.
 User `继续` after the named ADR-008 handoff accepts the exact two-device contract, recorded in
 admission main commit `991bacd66b7161056764bfc0608b7ed8adc6bf0b`. Scope is not STR repair,
 another Tier C device, Packet70 activation, weapon/GUI business or remote push.
@@ -84,6 +85,13 @@ Accepted catalog baseline remains26/46 logical entries (28 stacks); two new entr
 only until runtime/user acceptance. Implementation or architecture approval is not product PASS.
 
 ## Runtime handoff (PENDING USER / NOT RUN)
+
+**Later user acceptance:** the aggregate2026-10-06 PASS closes this bounded product slice.
+The earlier pending handoff and matrix below remain phase history; no individual measurements,
+agent client run, raw S35/queue/TileTicks or post-EULA dedicated-world evidence is invented.
+Accepted coverage advances to28/46 logical entries/30 stacks, not28 complete business runtimes.
+Source and QA worktree directories are retained detached at their frozen SHAs after OPS-046
+branch-only cleanup; their historical branch names above remain source-phase provenance.
 
 Independent QA-045 separately reproduced focused26/26, full41 XML suites/229 tests/0 failures/
 errors/skips and exact source/assets/SRG/common-side audits. Primary directly read the independent

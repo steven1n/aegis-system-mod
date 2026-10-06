@@ -112,6 +112,13 @@ ENG-044/QA-045 stay QA/PENDING USER for the bounded runtime handoff. Candidate28
 entries/30 stacks are distinct from accepted26/46/28 stacks. Remaining16 Tier C and2 icon-gated
 Items are still unadmitted; no next restoration package runs before this handoff or user direction.
 
+User `通过 清理git的分支 把最新的分支合并到main去` on2026-10-06 closes ENG-044/QA-045
+with overall product acceptance; accepted catalog now28/46 logical entries/30 stacks, not full
+business runtimes. Prior independent runtime NOT RUN matrix and raw S35/queue/dedicated limits
+remain retained. Latest source/report were already in main; OPS-046 confirms this and cleans8
+fully merged clean local branch refs, leaving all worktree data and23 independent/dirty branches.
+No new feature work, client/test run or remote push is authorized by this maintenance request.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

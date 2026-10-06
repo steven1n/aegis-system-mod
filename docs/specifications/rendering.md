@@ -221,7 +221,9 @@ textures, or renderers for any other device.
 ## BMD_L/BMD_R admitted presentation boundary (ADR-008)
 
 ENG-044 b0929e7 and independent QA-045 f672043 are integrated with separate self/independent
-focused26/26 and full229/229 automated PASS. Actual runtime/visual/user acceptance remains pending.
+focused26/26 and full229/229 automated PASS; overall USER `通过` on2026-10-06 records product
+acceptance, not individual QA visual measurements. Historical independent NOT RUN matrix and
+raw S35/queue/TileTicks/dedicated-world limits stay explicit in QA-045; no new client run is inferred.
 Original left bmd_antenna_left.mqo(obj2), right
 bmd_antenna_right_uhf.mqo(obj1) use whole-model/wgb normal-light rendering, no emission or angle
 branch. Use unchanged DirectionModelParallelLoad/cache/reload path and original flat bmd_l/bmd_r
