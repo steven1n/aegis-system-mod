@@ -133,6 +133,11 @@ with matching-build-only support proposed. No satellite transmission/GUI is inve
 completion alone does not admit NORA code, change ADR007, or expose a renderer-only shell.
 Remaining16 Tier C devices and ESSM/SRBOC missing icons retain separate bounded gates.
 
+USER `接受` after named ADR009 handoff accepts only NORA's normal connected-presence and exact
+compatibility boundary on2026-10-06. ARCH052 child/base lifecycle adaptation and ENG05314 paths
+frozen; ENG053 starts then distinct QA054. No new product/runtime acceptance or catalog advance,
+and all other Tier C/missing-icon gates remain. No game launch or remote push inferred.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

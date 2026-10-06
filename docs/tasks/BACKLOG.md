@@ -59,6 +59,10 @@ Proposed/BLOCKED USER for the original normal C&D peer/presence route (no satell
 canonical identities, readonly dependency/API, lifecycle/ordered port records and matching-build-only
 support boundary. No NORA implementation is READY. Other16 Tier C and2 icon-gated Items remain.
 
+Named USER `接受`2026-10-06 accepts ADR009 after handoff, clearing only NORA ENG053/QA054
+under ARCH052 exact lifecycle and source ownership freeze. Other devices/items remain gated.
+Architecture admission does not change product catalog28/46 or prove live connection/visual PASS.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

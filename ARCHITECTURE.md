@@ -120,6 +120,17 @@ one explicit init-time dirty→validate and per-Tile update, original one-shot B
 and physical White-only contract are admitted. No logical Cable, Packet70, GUI/sensor business,
 visible spin, resources, temporary names or migration. See ADR-008 and ARCH-043 for exact boundary.
 
+## Admitted NORA normal-route boundary (ADR-009; implementation pending)
+
+USER `接受`2026-10-06 accepts normal White NORA→SatelliteTR→Gray C&D live-peer/presence only,
+new asm:NoraBlock/Tile_Nora, normalTileNora/normalNoraEnabled readonly dependency, original installed
+lifecycle/structural S35 and ordered Packet96 device records. Matching NORA-enabled builds only;
+no claim current version checks enforce exact matching, no new handshake/codec/security change.
+ARCH052 freezes current base-owned single registration/unregistration and child dirty/parent-mode
+ordering; ENG053 only then independent QA054 admitted. No satellite data/GUI/ACTS/LSD migration,
+new custom NBT, client topology search, world import or asset edits. Catalog product acceptance
+stays28/46 until observed runtime handoff; an accepted ADR alone is not implemented functionality.
+
 ## Testing seams
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.

@@ -1,5 +1,16 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-052 / ADR-009 — NORA normal-route architecture admission
+
+- **Accepted:**2026-10-06, USER `接受` after named ADR009 handoff, not NORA product/runtime PASS.
+- **Boundary:** canonical NoraBlock/Tile_Nora, normal readonly peer/presence accessors/dependency,
+  original lifecycle/S35/ordered logical port records and matching-build support; no satellite data/
+  GUI/ACTS/LSD, common infrastructure redesign, new custom NBT or enforced version handshake.
+- **Freeze:** ARCH052 addendum records exact base-owned single registration/unregistration and
+  child dirty/parent-mode ordering; ENG053 contract exact14 source/test paths then independentQA054.
+- **Evidence:** original source/notes/JDK8 JAR and current lifecycle/port/codec review. No new
+  implementation/test/world/visual result, catalog stays28/46 until bounded runtime acceptance.
+
 ## WP-M2-BO-047 / ARCH-049 / ENG-050 / QA-051 — Original Block Material constants
 
 - **Completed:**2026-10-06; primary scoped source-fidelity/automated acceptance, not new user game PASS.

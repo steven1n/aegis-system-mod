@@ -83,10 +83,11 @@ Both implementation and QA are COMPLETE, with actual game material interactions 
 new user visual acceptance. Catalog stays28/46 logical entries/30 stacks; no new device is exposed.
 No main dirty resource was built or committed, archive/historical worktrees preserved, no push.
 
-ARCH048 evidence is complete. Primary ARCH052 / Proposed ADR009 is BLOCKED USER for NORA's
-normal C&D live-peer/presence outcome, canonical identities, readonly API/dependency, lifecycle,
-logical-port snapshot content and matching-build-only support boundary. No NORA Engineering
-package is READY or running; no other Tier C runtime is admitted by this continuation.
+ARCH048 evidence is complete. USER `接受` after the named ADR009 handoff accepts NORA's normal
+C&D live-peer/presence outcome, canonical identities, readonly API/dependency, lifecycle, logical-
+port snapshot content and matching-build-only support. ARCH052 freezes exact child/base adaptation;
+only ENG053 then independent QA054 is admitted. Other Tier C runtimes remain gated. Product count
+stays28/46 until runtime acceptance; no game launch or push follows just from architecture approval.
 
 ## Active dependency flow
 
@@ -96,7 +97,7 @@ BO-040 (COMPLETE, sensor) ───┼→ ARCH-042 (COMPLETE) → ARCH-043 / ADR
 BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-045 (COMPLETE — USER ACCEPT)
 
 BO-047 → ARCH-049 → ENG-050 → QA-051 (all COMPLETE — scoped source/automated acceptance)
-BO-040 / ARCH-042 → ARCH-048 (COMPLETE evidence) → ARCH-052 / ADR-009 (BLOCKED USER / PROPOSED)
+BO-040 / ARCH-042 → ARCH-048 → ARCH-052 / ADR-009 (ACCEPTED) → ENG-053 → QA-054
 
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
@@ -3579,7 +3580,7 @@ PASSFAILNOTRUN/manualmatrix. Reportonlylocalcommit/freeze; primary integrates, n
 
 ## WP-M2-ARCH-052 — NORA normal-route admission proposal
 
-- **Status:** BLOCKED USER — ADR009 Proposed, no NORA implementation admitted
+- **Status:** COMPLETE — USER accepts ADR009; concrete lifecycle and ENG053 paths frozen
 - **Owner role:** Primary project owner (Architecture / integration)
 - **Subsystem:** NORA registry, SatelliteTR ports, C&D normal-route readonly presence
 - **Dependencies:** completed ARCH048/BO040/ARCH042; accepted existing ADRs
@@ -3628,6 +3629,97 @@ PortsContainer/Codec/CD/lifecycle review and document diff check. No new build/g
 ARCH052 disposition with ADR009 link, original mapping versus necessary adaptation, remaining user
 decision and future acceptance matrix. Scope remains BLOCKED USER until named acceptance; no
 candidate implementation/QA ID is treated as READY.
+
+## WP-M2-ENG-053 — NORA original normal connected runtime
+
+- **Status:** ACTIVE — accepted ADR009/ARCH052; independent worktree, freeze before QA054
+- **Owner role:** Scoped Implementation subagent nora_implementation; primary integrates/documents
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** NORA White→SatelliteTR Gray→C&D live normal peer/presence
+- **Dependencies:** COMPLETE ARCH048/ARCH052; USER accepts ADR0092026-10-06
+- **Parallel group:** none
+- **File ownership:** exact14 production/test paths in `docs/reports/architecture/WP-M2-ENG-053-contract.md`;
+  clean independent worktree only, no shared docs writer
+
+### OBJECTIVE
+
+Restore only canonical original normal connected presence, real model/flat icon and complete
+device-owned lifecycle; no invented satellite payload, GUI or power business.
+
+### READ FIRST
+
+All startup/local/spec/ADR/source/studied-note inputs enumerated in ENG053 contract; full accepted
+ADR009 and ARCH052 exact lifecycle addendum. JDK8 and archive evidence discipline mandatory.
+
+### SCOPE
+
+Only exact14 paths/edits frozen in ENG053 contract. Primary owns ENG053 evidence report/shared docs.
+
+### DO NOT CHANGE
+
+Contract exclusions: all other source/resources/archive/common infrastructure/API/NBT/Packet/security,
+accepted fixes, models/icons and user changes. No game/EULA/push/merge/child-agent dispatch.
+
+### ACCEPTANCE CRITERIA
+
+Every ENG053 contract criterion: original identities/source mapping/lifecycle/ordered ports, real
+physical resolver fixtures, normal readonly getters, snapshots/removal/replacement/reset, no cache,
+structural S35/no custom NBT and all existing regression gates. Runtime handoff remains NOT RUN.
+
+### VERIFY
+
+Contract's exact JDK8 focused six-suite command then clean test assemble, original/JAR/assets/
+package checks, exactdiff/whitespace/XML/tasks/hash. Freeze exact source SHA; no main dirty build.
+
+### REPORT
+
+Contract report fields, original method/document mapping and adaptation; scoped local commit only,
+primary review then independent QA054. Candidate29/46 is not accepted28/46.
+
+## WP-M2-QA-054 — Independent frozen NORA verification
+
+- **Status:** BLOCKED — waits for ENG053 frozen source
+- **Owner role:** Distinct scoped QA subagent, not source author
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** NORA device/relay/normal C&D route and snapshot/lifecycle regression
+- **Dependencies:** accepted ADR009/ARCH052 and frozen ENG053
+- **Parallel group:** none
+- **File ownership:** only `docs/reports/evidence/WP-M2-QA-054.md` in separate clean worktree
+
+### OBJECTIVE
+
+Independently audit original/source/packaged chain and actual test fixtures; diagnose only, no fixes.
+
+### READ FIRST
+
+Full startup/local/spec/ADR/original input list and ENG053/ARCH052 contracts; frozen source diff,
+source report and actual fixture details, not inherited author results.
+
+### SCOPE
+
+Read-only all14 frozen source/test paths/original archive/assets/common infrastructure; named report
+and generated build outputs only. Verify unchanged CD category shape and Packet policy/codec.
+
+### DO NOT CHANGE
+
+Source/tests/resources/archive/shared docs, identities/API/NBT/protocol/lifecycle. No source fix,
+EULA/client/game, merge/push, asset substitute, acceptance fabrication or agent dispatch.
+
+### ACCEPTANCE CRITERIA
+
+Independent contractfocused/fullJDK8/package/source PASS, concrete physical resolver/installed-world
+fixture evidence, snapshot and teardown outcomes; candid limits for actual Forge/world/delivery/
+visual tests. Distinguish matching-build-only support from enforced version rejection.
+
+### VERIFY
+
+Repeat contract focused six suites then clean test assemble underJDK8; XML/tasks/hash/exactdiff/
+source/JAR/SRG/assets/common-side audit. Manual matrix supplied, not silently marked PASS.
+
+### REPORT
+
+FrozenSHA/base/worktree/exactfiles/env/commands/exits/totals/hash and findings/PASSFAILNOTRUN;
+local report-only freeze, primary reviews and integrates. Do not close required user runtime handoff.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 

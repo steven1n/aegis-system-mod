@@ -1,5 +1,13 @@
 # Build and Runtime Status
 
+## NORA admitted — IMPLEMENTATION START, no new verification yet
+
+USER `接受`2026-10-06 accepts named ADR009; ARCH052 exact installed lifecycle adaptation and
+ENG05314-path contract frozen. Independent source worktree only; QA054 waits for frozen source.
+No NORA build/runtime/visual result yet; prior230/230 Material QA remains historical baseline.
+Accepted catalog28/46/30 stacks unchanged. Same-build-only normal connected presence admitted,
+no satellite payload/GUI or other Tier C. Main user resources/archive protected; no game/EULA/push.
+
 ## Original Block Material repair — SOURCE / AUTOMATED ACCEPTANCE, 2026-10-06
 
 - **Integrated source:** 1bdd7386a30a967a4228d8e3c7013d77ca3d495d from56ac837;

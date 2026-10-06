@@ -1,6 +1,6 @@
 # ADR-009 — NORA-1 original connected presence runtime
 
-- **Status:** Proposed — NOT accepted; no NORA production implementation admitted
+- **Status:** Accepted — USER `接受` on 2026-10-06 after the named ADR009 handoff
 - **Date:** 2026-10-06
 - **Owners:** User / primary project owner (Architecture)
 - **Affected work:** ARCH-048 evidence, primary ARCH-052; future bounded NORA Engineering/QA
@@ -15,7 +15,7 @@ returns the live NORA peer and a non-null presence flag. It does not establish s
 range, transmission, power toggle, radar/track contribution or a new GUI. Source names/assets
 cannot authorize those. Original unused private enabled=true is not the presence predicate.
 
-## Decision (proposed)
+## Decision (accepted)
 
 Admit a complete **normal-route structural/presence slice only**, not an empty display prop and
 not a fabricated satellite service. Preserve original Block/Tile/ports/lifecycle/save/render chain.
@@ -65,7 +65,7 @@ not a fabricated satellite service. Preserve original Block/Tile/ports/lifecycle
 - SatelliteTR keeps existing mode NBT meaning/replacement safeguards and initial mode request/
   reply; no key/schema/namespace migration or new Packet registration.
 
-### Packet96 compatibility boundary (needs named acceptance)
+### Packet96 compatibility boundary (accepted)
 
 Keep existing96 CLIENT/99 SERVER IDs, byte tags, compression/bounds/policy/audience/thread/reset
 logic and codec unchanged unless separately escalated. Admission **does change device port record
@@ -114,5 +114,8 @@ ARCH-048 records original constructor/peer callback/default-mask/port membership
 and LSD accessor bytecode, original registration and assets. Primary separately read original getter
 source/JAR plus current PortsContainer/CableStateCodec/TileUYK44/CD, confirming category order and
 old null-container skip behavior. Source/JAR checks are evidence only, not this proposal's acceptance.
-USER must decide whether normal-route presence (without GUI/transmission) and matching-build-only
-support are accepted. NORA engineering remains blocked; material repair has a separate scope.
+USER `接受` on2026-10-06 accepts the presented normal-route presence-only outcome and exact
+registry/readonly API/dependency/lifecycle/port-record/matching-build support boundary. This is
+architecture admission, not NORA product/game acceptance. Material repair has a separate scope.
+ARCH052's acceptance addendum freezes concrete lifecycle ordering and ENG053 source/test ownership;
+only that implementation followed by independent QA054 is unblocked. Other Tier C gates remain.
