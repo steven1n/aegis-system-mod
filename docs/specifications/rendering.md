@@ -218,6 +218,17 @@ textures, or renderers for any other device.
   independently observed or individually measured visuals. Real WorldServer queue/TileTicks and
   post-EULA dedicated world remain NOT RUN. No extra client launch or test run is claimed.
 
+## BMD_L/BMD_R admitted presentation boundary (ADR-008)
+
+ENG-044 b0929e7 and independent QA-045 f672043 are integrated with separate self/independent
+focused26/26 and full229/229 automated PASS. Actual runtime/visual/user acceptance remains pending.
+Original left bmd_antenna_left.mqo(obj2), right
+bmd_antenna_right_uhf.mqo(obj1) use whole-model/wgb normal-light rendering, no emission or angle
+branch. Use unchanged DirectionModelParallelLoad/cache/reload path and original flat bmd_l/bmd_r
+item icons, not a 3D item renderer. Both expanded render AABBs are(-.3,0,-.3)→(1.3,2.75,1.3),
+distinct from unit collision/selection. Raw mutable/persisted angle does not make these models spin
+or create a radar/communication capability. Existing OPS28/SPS49 interpolation remains untouched.
+
 ## Acceptance matrix
 
 | Area | Automated | Runtime |

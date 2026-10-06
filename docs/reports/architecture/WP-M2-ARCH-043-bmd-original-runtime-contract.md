@@ -144,9 +144,9 @@ Neither these bounds nor MQO extents enlarge collision/selection; ordinary unit 
 World whole-model/wgb rendering is distinct from inventory/hand/drop flat icons. No emissive pass,
 3D item renderer, new asset, spin, logical port, sensor physics or Packet70 activation is admitted.
 
-## Frozen proposed Engineering boundary — WP-M2-ENG-044
+## Frozen admitted Engineering boundary — WP-M2-ENG-044
 
-- **ID:** WP-M2-ENG-044 — NOT admitted, blocked by Accepted ADR-008/ARCH-043.
+- **ID:** WP-M2-ENG-044 — admitted after USER `继续` accepts presented ADR-008/ARCH-043.
 - **OWNER ROLE:** primary Implementation or one scoped Sol/Luna implementation subagent; single writer.
 - **SUBSYSTEM:** BMD pair original-complete local runtime only.
 - **OBJECTIVE:** restore the exact two Blocks/Tiles and original mutable state/save/S35/static models.
@@ -241,8 +241,9 @@ was found. It requested the explicit-init-time validate precision above, adopted
 It changed zero files and ran no build/game/delivery tests. This is a bounded architecture review,
 not independent implementation QA, not a USER decision or authority to mark ADR Accepted.
 
-Accept or reject **ADR-008 as proposed**: exact two identities; original device-owned raw state with
+Historical acceptance question: **ADR-008 as proposed**: exact two identities; original device-owned raw state with
 18f fresh speed, reset360 and missing-key0/0/false; S35/once-only validate/Tile ticking and original
 one-shot Block update; static real world models, flat item icons, physical-only White Cable;
 unchanged shared radar fixes and inactive Packet70. Acceptance admits only ENG-044 and later QA-045,
-not other Tier C devices or incidental STR repair. Until then no implementation is READY.
+not other Tier C devices or incidental STR repair. The subsequent acceptance resolved this gate;
+current ENG-044/QA-045 state and exact owners/worktrees are in ACTIVE.md.

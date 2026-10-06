@@ -34,6 +34,7 @@ Client view
 | Detection/C2 | `radarEntity`, `radar`, `datalink` | Server-authoritative tracks, formations, sensors, Link11 state |
 | Consoles | `machineI.uyk43`, `machineI.uyk44` | Mode-specific TileEntity state and routing between sensors and weapons |
 | Passive catalog | `machineI.cicClearBoard`, `machineO.nolQ2/norq1/orq1/strAntena/tacan` | Six accepted canonical placeable Tiles; original presentation, physical Gray (ClearBoard) / White declaration only; no business runtime/logical ports/custom NBT/Tile ticking; STR/TACAN product accepted 2026-10-06 |
+| BMD candidate | `machineO.bmd/bmdL/bmdRUHF` | Integrated b0929e7 with independent QA-045 automated PASS; original device-local ticking/raw NBT/S35 and physical White only; static original models; user runtime acceptance pending, no BMD sensor/weapon business |
 | Weapons | `weapon`, `missile` | Partially migrated; runtime expansion must follow current domain contracts |
 | Presentation | `gui`, `modelLoader`, per-device models/renderers | Client-only GUI/OpenGL/resources; no authority over domain state |
 
@@ -101,6 +102,22 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
   No new logical member/custom persistence/business; real queue/TileTicks remain unobserved.
 
 See `docs/specifications/rendering.md`.
+
+## Integrated BMD candidate boundary (ADR-008; automated PASS, runtime pending)
+
+USER `继续` after the named ADR-008 handoff accepts only BMD_L/BMD_R original local runtime.
+Source b0929e7 and report-only QA-045 f672043 are integrated: new machineO/bmd, bmdL and bmdRUHF
+classes, two registry/proxy additions and focused tests. Separate Sol/high self/QA focused26/26,
+full229/229 and source/packaging/common-side PASS. This is not user product/runtime PASS; accepted
+catalog remains26/46 while candidate manifest exposes28/46 logical entries/30 stacks. Two extra
+TESRs bind original models, not full ballistic sensors. Actual game/S35/queue/dedicated world NOT RUN.
+
+The device-owned TileBMD derives from unchanged RotateModelTileBase, transplanting raw angle
+step/NBT/S35 instead of altering accepted normalized/interpolated OPS28/SPS49 state. Exact original
+rock material, identities, constructor0/18/true versus NBT missing0/0/false, <=0 reset360,
+one explicit init-time dirty→validate and per-Tile update, original one-shot Block schedule/break
+and physical White-only contract are admitted. No logical Cable, Packet70, GUI/sensor business,
+visible spin, resources, temporary names or migration. See ADR-008 and ARCH-043 for exact boundary.
 
 ## Testing seams
 

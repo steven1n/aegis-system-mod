@@ -64,8 +64,11 @@ The one-shot continuation started at 2026-10-06 04:00 Asia/Singapore. BO-039/040
 all 18 remaining Tier C devices in three independent report-only scopes (Sol/high), reviewed in
 ARCH-042. User `同意 继续` authorizes BMD-first contract preparation. ARCH-043 now provides
 the exact source/JAR/mapping study and ADR-008. Subsequent USER `继续` accepts the already presented
-named decision, clearing only ENG-044 (ACTIVE, independent worktree). QA-045 waits for frozen source;
-no runtime or product acceptance is inferred and accepted catalog remains26/46. See
+named decision, clearing only ENG-044. Source b0929e7 and report-only QA-045 f672043 are now
+fast-forward integrated; self-check and independent JDK8 focused26/26/full229/229 PASS. Both
+packages are QA/PENDING USER runtime acceptance, not running. Candidate manifests expose28/46
+logical entries(30 stacks), accepted product count remains26/46(28 stacks). No game launch/EULA
+consent or remote push, and no other Tier C/STR repair is admitted. See
 `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md` for all dependencies
 and exact proposed contracts. ADR-007 is unchanged; no historical peers are dispatched.
 
@@ -74,7 +77,7 @@ and exact proposed contracts. ADR-007 is unchanged; no historical peers are disp
 ```text
 BO-039 (COMPLETE, operator) ─┐
 BO-040 (COMPLETE, sensor) ───┼→ ARCH-042 (COMPLETE) → ARCH-043 / ADR-008 (ACCEPTED)
-BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 (ACTIVE) → QA-045 (BLOCKED frozen source)
+BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-045 (QA — AUTOMATED PASS; PENDING USER)
 
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
@@ -3079,7 +3082,7 @@ independent QA is separate. No remote push without explicit authorization.
 
 ## WP-M2-ENG-044 — Restore paired BMD original local runtime
 
-- **Status:** ACTIVE — admitted by accepted ADR-008; freeze before independent QA
+- **Status:** QA — source b0929e7 integrated; self/independent26/26 and229/229 PASS; PENDING USER runtime
 - **Owner role:** Scoped Implementation subagent `bmd_implementation`; primary owns docs/integration
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** BMD_L / BMD_R complete original device-local slice
@@ -3161,9 +3164,23 @@ Return frozen SHA/base/worktree/14paths, original method/note map, necessary glu
 XML/tasks/artifact hash and PASS/FAIL/NOT RUN/risks. Commit only fourteen owned paths locally, freeze.
 Primary records `docs/reports/evidence/WP-M2-ENG-044-bmd-restoration.md`; no docs/merge/push by subagent.
 
+### CURRENT DISPOSITION
+
+Fourteen-file source frozen b0929e78428159a19be3f0b82ed71a0af318facb from991bacd; exact scope,
+no shared rotation/Packet/resources edits. Self-check and distinct QA-045 both focused26/26/full
+41 suites/229/0 failures/errors/skips under JDK8. Primary reviewed new classes/test/integration
+diffs and packaged bytecode/XML/hash, then fast-forward integrated source plus report-onlyf672043.
+QA final post-probe release SHA256:
+edd527c734ec38419921d97a65fb2a413b9672a73bd8bddf319c2e2e3d6f2dba.
+Discovery identified4 Mods then stopped at eula=false, not completed mod/world initialization.
+Raw S35 unit apply/tag roundtrip and call-order World stubs are not real packet/save/queue evidence.
+Actual game icons/models/facings/collision/drop/Cable/save/rejoin/F3T and raw server/S35/queue/
+TileTicks/post-EULA world NOT RUN/PENDING USER. Accepted26/46 versus candidate28/46 kept separate.
+No client launch, EULA consent, archive/resource edit, other device admission or remote push.
+
 ## WP-M2-QA-045 — Independent paired BMD verification
 
-- **Status:** BLOCKED — waits for exact frozen ENG-044 candidate
+- **Status:** QA — independent automated/source/package PASS; report f672043 integrated; PENDING USER runtime
 - **Owner role:** Distinct scoped QA subagent `bmd_qa`; primary integrates/updates ledgers
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** BMD candidate and accepted regression baseline
@@ -3215,3 +3232,13 @@ Do not launch client unless requested by primary/user. Runtime checklist separat
 
 Exact candidate/base/worktree/environment/source map/glue review, commands/exits/XML/tasks/hash,
 PASS/FAIL/NOT RUN/manual matrix/risks. Report-only local commit; no production or shared-board edits.
+
+### CURRENT DISPOSITION
+
+Separate Sol/high QA reproduced focused26/26, full41 XML suites/229/0 and exact14/source/JAR/
+asset/SRG/common-side checks PASS. Fresh no-EULA runServer exits0 at4-Mod discovery, not actual
+device initialization or completed dedicated world. Probe overwrote package; QA reassembled
+(17 tasks,3 executed/14 up-to-date), final release hash as above; packaging-only, not another
+test run. Frozen report-only f6720439d736317a683d3550da8b2ea6e2f20e43 reviewed and integrated
+without source fixes. Runtime rows remain NOT RUN/PENDING USER in QA-045; no actual visuals,
+vanilla S35 delivery, save/rejoin/chunk unload, queue/TileTicks or client run is invented.

@@ -105,6 +105,13 @@ Subsequent USER `继续` directly after the named ADR-008 handoff accepts the pr
 followed by separate frozen-source QA-045. Current catalog product acceptance remains26/46 until
 the new runtime slice is tested and accepted. No other Tier C or STR material fix is included.
 
+BMD source b0929e7 and independent report f672043 are now integrated: separate self/QA JDK8
+focused26/26, full229/229 and source/package audits PASS. QA discovery stops before complete
+mod/world initialization at eula=false; no client launch or actual game acceptance is inferred.
+ENG-044/QA-045 stay QA/PENDING USER for the bounded runtime handoff. Candidate28/46 logical
+entries/30 stacks are distinct from accepted26/46/28 stacks. Remaining16 Tier C and2 icon-gated
+Items are still unadmitted; no next restoration package runs before this handoff or user direction.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

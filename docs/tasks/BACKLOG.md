@@ -43,6 +43,11 @@ Focused read-only Sol/high review found no concrete contract blocker; no build o
 The later USER `继续` after the named ADR-008 handoff clears only BMD ENG-044 followed by QA-045;
 exact original-state/registry/lifecycle admission is accepted. Other listed gates remain pending.
 
+ENG-044 source b0929e7/QA-045 f672043 are integrated with independent229/229 automatic PASS,
+not product/game acceptance. BMD pair is pending user runtime handoff; of the18 audited Tier C,
+the other16 remain unadmitted. Candidate28/46 versus accepted26/46 is explicit in BUILD_STATUS;
+do not promote NORA/CIWS/STR repair or a protocol path merely because the current code compiles.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

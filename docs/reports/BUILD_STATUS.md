@@ -1,5 +1,45 @@
 # Build and Runtime Status
 
+## BMD_L/BMD_R — AUTOMATED PASS, PENDING USER RUNTIME ACCEPTANCE
+
+- **Date:** 2026-10-06; accepted architecture ADR-008 is separate from new product acceptance.
+- **Integrated source:** b0929e78428159a19be3f0b82ed71a0af318facb from991bacd; exact fourteen
+  production/test files, plus report-only independent QA f6720439d736317a683d3550da8b2ea6e2f20e43.
+  Primary source/path/bytecode review followed by fast-forward integration; no resource/Packet/
+  shared-rotation/other-device changes.
+- **Environment:** separate Sol/high Implementation and distinct Sol/high QA in clean worktrees;
+  Azul/Zulu JDK8 1.8.0_502, Gradle7.6.6/Kotlin1.7.0/Forge1.7.10-10.13.4.1614.
+- **Independent gates:** focused26/26; full clean test assemble exits0:41 suites/229 tests/
+  zero failures/errors/skips,20 tasks(15 executed/5 up-to-date). Self-check independently reached
+  the same totals; primary directly read both XML totals, not an inherited baseline.
+- **Scope/source:** original rock/facings/placement/break, constructor0/18/true versus missing
+  NBT0/0/false, raw<=0→360, explicit one-shot init dirty→validate then single Tile step, vanilla
+  S35 action1; physical White only/no logical Cable member, no Packet70 or invented visible spin.
+  Two real static MQOs/wgb and flat item icons. Nullable original callbacks retained; existing
+  live-metadata/reload cache/GL isolation and OPS28/SPS49 interpolation unchanged.
+- **Static packaged checks:** exact14 diff, original source/studied/JAR/SRG, all5 asset cmp,
+  nine new classes/asset presence, manifest/relocated Kotlin and common-side isolation PASS.
+- **Dedicated probe:** fresh QA runServer exits0 after identifying4 Mods then eula=false. It
+  did not complete mod initialization or a dedicated world and proves no actual BMD/S35/Tile
+  lifecycle. Legacy Kotlin multi-release scan and Forge JSON warnings did not stop discovery.
+  EULA unaccepted; no client run. QA log SHA256:
+  9d1cedaf2d03be450e6d5d18d65843cfa0447b482717430386d285c288d307cc.
+- **Final QA package:** Aegis-System-Mod-wp-m2-qa-045/build/libs/Aegis-System-Mod-0.0.jar,
+  SHA256 edd527c734ec38419921d97a65fb2a413b9672a73bd8bddf319c2e2e3d6f2dba.
+  Probe overwrote JAR; QA reassembled afterward (exit0,17 tasks/3 executed/14 up-to-date).
+  This is packaging-only, not extra tests. ENG JAR hash in ENG-044 is historical; no deterministic
+  equality across differently timed archive builds is inferred.
+- **PENDING USER/NOT RUN:** actual creative/item/world visuals, four facings/multiple devices,
+  collision/drop/Cable joins/no logical port, save/rejoin/chunk reload/F3T and rotating radar
+  regression; raw server step/NBT/S35 delivery, real queue/TileTicks and completed dedicated world.
+  Unit snapshots/recorded call order are not these observations. No product PASS supplied yet.
+- **Coverage:** accepted26/46 logical entries/28 stacks unchanged; integrated candidate exposes
+  28/46 logical entries/30 stacks and16 TESR bindings, not28 full business runtimes. Other16 Tier C
+  devices and ESSM/SRBOC icons stay gated. STR material discrepancy not repaired here.
+- **Safety/evidence:** ENG-044 and independent QA-045 reports. Main's staged cfg deletion and
+  sounds/mcmod dirty resource hashes preserved, archive clean. No remote push; sourceworktrees kept
+  for later clean-candidate game handoff. No build run on main with dirty user resources.
+
 ## BMD admitted for implementation — NOT YET VERIFIED, 2026-10-06
 
 Subsequent USER `继续` accepts the exact presented ADR-008; ARCH-043 is complete, ENG-044 starts
