@@ -31,3 +31,24 @@ artifact identity, package-only not new full tests.
 
 Static manifest/constructor/PNG assertions do not prove these visible/runtime observations.
 Dedicated world remains NOT RUN, EULA unaccepted. Await user matrix; no autonomous next device work.
+
+## Completion / overall USER acceptance — 2026-10-06
+
+USER `通过 继续` accepts the requested4-part3Item handoff overall; no per-check measurement or
+independent QA game observation supplied. ENG060/QA061/QA062 COMPLETE for scoped delivery,
+accepted32/50logical/34stacks. Historical independent manual NOT RUN table remains attributed to
+its original automatic-only phase; this is not a claim of instrumented3Item GUI/NBT/reload evidence.
+
+Primary polled session83585 after normal user exit:exit0/BUILD SUCCESSFUL,16tasks4executed/
+12up-to-date. Actual log records injected3names (Bullet_CIWS4107/Bullet_5inch4108/Bullet_127mm4109
+in this world mapping),4Mod/Aegis init, one integrated-world protocol2 handshake/entry, save/unload
+and normal client/server shutdown. These numeric IDs are observed run mappings, not new permanent
+registry contracts. No Item-specific runtime error found; known scanner/version/sound noise retained.
+Log SHA2569ec327ec8708b3e14bed61ff1afd1e4b48d40697a80fc0a1841309084b80ae2c.
+
+Post-exit primary JDK8 assemble exit0/17tasks5executed12up-to-date, package-only not new tests;
+final runner release JAR SHA2564d250fa7eaff8ea6e07b0c895da5ba12fa9304625fa29f15af2169faabc4c310.
+Independent QA061 pre-client artifact remains unchanged in its own directory. No deterministic
+equality or assertion that user tested this subsequently regenerated final packaged hash.
+Source c78950a unchanged, saved world retained, no EULA/game termination/source/resource/push.
+USER continuation admits next read-only CIWS evidence work, not undisclosed weapon behavior.

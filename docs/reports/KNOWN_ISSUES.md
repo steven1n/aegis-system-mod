@@ -255,16 +255,18 @@ detached display shells merely to increase asset coverage.
   registration, new fire condition or drop original effects to claim completion. No game failure,
   bullet compile, leak-free ticket or CIWS runtime PASS inferred from this source-only study.
 
-### QA-RISK-006 — Ammo catalog runtime presentation and stack handoff pending
+### QA-RISK-006 — Ammo user acceptance is not individually instrumented runtime evidence
 
-- **State:** ENG060c78950a/independent QA061b095fd3 integrated, automatic/static/package PASS,
-  not a reproduced defect or user acceptance. Candidate32/50/34stacks, accepted29/50/31.
+- **State:** ENG060c78950a/independent QA061b095fd3 integrated, automatic/static/package PASS and
+  USER `通过 继续`2026-10-06 overall productACCEPT, accepted32/50/34stacks. Not a reproduced defect.
 - **Observed:** independent JDK8 focused28/28/full46suites248/248, original4ctor/field/directItem
   inheritance/old11 +new3 registry/2 PNG/common-side assertions. No custom use/NBT/fire hooks.
-- **NOT RUN:** actual creative entries/order/names,31/20/22 stacking, inventory/hand/drop2Dicons,
-  inertuse/save-rejoin/F3T and client/dedicated-world startup. Static manifest is not live-game proof.
-- **Owner/next:** primary separate runtime handoff; no next weapon/Launcher/recipe/packet safety
-  admission or resource changes from automaticPASS. Old warnings remain, no zero-warning claim.
+- **Attribution/limits:** primary logs prove3 registry injections/world entry/save/normal exit;
+  USER accepts four-part handoff overall, not per-check GUI/31-20-22/hand-drop/inertuse/rejoin/F3T/
+  NBT measurements. Independent old manual NOT RUN table remains historical; dedicated world NOT RUN.
+- **Owner/next:** primary retains these distinctions; no weapon/Launcher/recipe/Packet safety
+  admission/resource change from PASS. ARCH063 is scratch reference recovery only, no sourcewriter.
+  Existing warnings remain, no zero-warning claim or rejection of the user's acceptance.
 
 ## Build-environment constraints
 

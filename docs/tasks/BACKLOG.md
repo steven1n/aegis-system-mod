@@ -90,6 +90,11 @@ JDK8 PASS, no production QA fix or extra exposure.3Ammo source candidate32/50/34
 accepted29/50/31; both packages QA/PENDING USER for creative/icon/stack/save/rejoin/F3T handoff.
 No next source package/game/EULA/remote push automatically admitted; CIWS/Launcher/Icon gates retained.
 
+Later USER `通过 继续`2026-10-06 accepts3Ammo QA062 handoff overall: accepted32/50/34stacks,
+not per-check/internal instrumentation. ENG060/QA061/QA062 COMPLETE, no new weapon or remote
+scope. ARCH063 single bullet invocation normalization/decompiler evidence starts next; source
+readiness and CIWS registry/authority/sync/ticket/resource decisions remain separate user gates.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

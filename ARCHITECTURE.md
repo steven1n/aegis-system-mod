@@ -135,7 +135,7 @@ Client logs show startup/world rejoin/save/normal shutdown, not per-check visual
 Raw normal getter/Packet96-mode ordering/S35/queue/TileTicks/post-EULA world remain NOT RUN,
 not claimed by unit fixture PASS or aggregate user acceptance. No fabricated satellite business.
 
-## Original catalog correction / ammunition slice (ADR-010; integrated, user runtime pending)
+## Original catalog correction / ammunition slice (ADR-010; integrated, USER product ACCEPT)
 
 BO057 source/JAR tab/subitem/registration reconciliation confirms50original logical entries/
 52stacks, not historical46:3 ammo +LauncherItem were omitted. Current29entries/31stacks accepted,
@@ -144,9 +144,11 @@ USER `接受`2026-10-06 accepts ADR010's corrected50-entry original target and o
 plain ammo identities/flaticons/31-20-22 limits. ARCH059 freezes6source/test paths for ENG060 then
 independent QA061, separate internal plain Item manifest; old11typed Missile list/API unchanged.
 Source c78950a/report-only independent QA b095fd3 are integrated, exact6source/test paths with
-separate self/QA focused28/28/full248/248 and original/package checks PASS. Product remains29/50/
-31stacks vs candidate32/50/34 until new Item runtime acceptance. No firing/recipe/resource or phase/
-side owner change; compiled constructors/static fixtures do not prove creative/hand/drop/F3T visuals.
+separate self/QA focused28/28/full248/248 and original/package checks PASS. USER `通过 继续`
+2026-10-06 accepts QA0624-part handoff overall; accepted32/50logical/34stacks. Logs prove3newItem
+injections/oneworldentry/save/normalexit, not per-check agent-observed visuals/rejoin/F3T/NBT.
+No firing/recipe/resource or phase/side owner change; original Constructor/static fixtures and
+aggregate user acceptance do not supply internal instrumentation or a CIWS sourcewriter contract.
 LauncherItem has separate NBT/fire-request/icon gates; hidden2debugItems/3Blocks stay excluded.
 ARCH056/058 CIWS autonomous projectile/authority/ticket/sync/audio source study is not production
 admission. No weapon/renderer shell or placeholder projectile is authorized by corrected counts.

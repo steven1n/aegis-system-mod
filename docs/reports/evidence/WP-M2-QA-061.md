@@ -43,3 +43,16 @@ The Gradle run emitted Kotlin warnings in previously existing code and deprecate
 | Stack save/rejoin and F3+T resource reload; no presentation/runtime regressions | **NOT RUN** |
 
 **Disposition:** All authorized independent automated/static/package gates PASS. No code finding requires repair. Manual matrix and user product acceptance remain pending; no CIWS/Launcher/material safety admission follows from this report. No archive/reference, shared doc, source/test/resource, remote ref, or game state was changed by QA.
+
+## Primary acceptance addendum — 2026-10-06, not independent QA game observation
+
+USER `通过 继续` after separate QA0624-part game handoff accepts3Ammo overall. ENG060/QA061/
+QA062 COMPLETE for scoped delivery; accepted32/50logical/34stacks. No per-check/independent visual/
+NBT/reload measurement supplied, historical manual NOT RUN table above retained, no retroactive
+agent game observation. Primary logs show3 registry injections/world entry/save/normal shutdown.
+Client commandexit0/16tasks4executed12up-to-date; logSHA256
+9ec327ec8708b3e14bed61ff1afd1e4b48d40697a80fc0a1841309084b80ae2c.
+Post-exit primary JDK8 assemble exit0/17tasks5executed12up-to-date, package-only not new tests;
+runner final JARSHA2564d250fa7eaff8ea6e07b0c895da5ba12fa9304625fa29f15af2169faabc4c310.
+Independent artifact0daf54... remains untouched in QA061; no user-tested-final-regenerated-hash claim.
+Source c78950a/resource/archive unchanged, no CIWS/Launcher/fire/sourcefix/EULA/remote admission.

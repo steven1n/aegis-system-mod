@@ -1,5 +1,27 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ENG-060 / QA-061 / QA-062 — Original three ammunition Item catalog
+
+- **Accepted:**2026-10-06, USER `通过 继续` after four-part3Item game handoff; overall product
+  acceptance, not separately supplied per-check visuals/stack/NBT diagnostics.
+- **Source:** c78950ab94835575f118ffa6c8388f9fbc1cffc6, exact4production/2test paths, report-only
+  independent QA b095fd3 integrated identically. ADR010/ARCH059 exact identities/field/glue upheld.
+- **Outcome:** Bullet_CIWS/Bullet_5inch/Bullet_127mm direct Item classes, original names/2flat PNGs/
+  ASMtab/max31-20-22, existing preInit owner and separate internal3Item list; old11typed Missile
+  list/signatures/order untouched. No weapon/entity/Tile/recipe/NBT/Packet/asset/runtime additions.
+- **Evidence:** independent Sol/high JDK8 focused28/28/full46suites248/248 automatic/package/source
+  checks PASS; Luna/high source self-check separate. Primary client commandexit0,16tasks4executed/
+  12up-to-date; log3Item injections/4Mod startup/oneworldentry/save/unload/normalexit.
+- **Post-exit artifact:** JDK8 assemble exit0,17tasks5executed/12up-to-date, package-only not new
+  tests; runner JAR SHA2564d250fa7eaff8ea6e07b0c895da5ba12fa9304625fa29f15af2169faabc4c310;
+  final log SHA2569ec327ec8708b3e14bed61ff1afd1e4b48d40697a80fc0a1841309084b80ae2c.
+  Independent pre-client artifact retained in QA061; no user-tested-final-regenerated-hash claim.
+- **Coverage/limits:** accepted32/50logical/34stacks, current19Blocks/17TESRs unchanged. Old
+  independent NOT RUN manual rows retained; no agent-observed visuals/rejoin/F3T measurements or
+  dedicated-world proof inferred. Other15devices +Launcher/ESSM/SRBOC still unadmitted.
+- **Safety:** user cfg/sounds/mcmod/archive/historical changes preserved, oldworld reused without
+  copy/delete/replace, branchrefs retained. No gamekill/EULA/push. Next CIWS reference recovery only.
+
 ## WP-M2-ARCH-059 / ADR-010 — Original ammunition catalog admission
 
 - **Accepted:**2026-10-06, USER `接受` after named ADR010 handoff; architecture/registration

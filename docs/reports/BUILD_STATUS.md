@@ -1,18 +1,28 @@
 # Build and Runtime Status
 
-## Original ammo authorized client handoff — RUNNING, USER MATRIX PENDING
+## Original ammo client handoff — COMPLETED, USER PRODUCT ACCEPT
 
 USER `继续 下一步` after explicit game-handoff next step2026-10-06 clears primary QA062 launch,
 not another source package/remote push. Clean retained QA054 runner detached at3abcf1a has identical
 src to verified QA061b095fd3, old QA054 branch ref retained. Existing New World retained, level.dat
 pre/postcheckout hash equal; no copy/delete/replace. Main dirty resources excluded. JDK8 runClient
-session83585 active; log confirms Aegis init/4Mods/final atlases. Known legacy scanner/version/sound/
+session83585 was active at startup; log confirms Aegis init/4Mods/final atlases. Known legacy scanner/version/sound/
 OpenAL warnings remain; no new ammo-specific startup failure seen. Manual3Item creative/stack/icon/
 use/save-rejoin/F3T acceptance pending, no command completion or game PASS inferred from startup.
 Independent QA061 artifact stays intact; runner JAR may be regenerated and final identity waits
 for post-exit assemble, not new tests. No source/resource/archive/EULA/game termination/push.
 
-## Original ammo — AUTOMATED PASS, USER RUNTIME PENDING
+Subsequent USER `通过 继续`2026-10-06 accepts the four-part3Item handoff overall, not per-check
+measurements. Session83585 exit0/BUILD SUCCESSFUL,16tasks4executed12up-to-date; actual log3new
+Item injections/oneworldentry/protocol2/save/unload/normalexit. No per-check visual/rejoin/F3T/NBT
+instrumentation inferred. Post-exit JDK8 assemble exit0/17tasks5executed12up-to-date, package-only,
+not new tests. Final runner JARSHA2564d250fa7eaff8ea6e07b0c895da5ba12fa9304625fa29f15af2169faabc4c310;
+logSHA2569ec327ec8708b3e14bed61ff1afd1e4b48d40697a80fc0a1841309084b80ae2c.
+Independent QA061 artifact stays untouched; no user-tested-final-regenerated-hash assertion.
+ENG060/QA061/QA062 COMPLETE, accepted32/50logical/34stacks;19Blocks/17TESRs unchanged.
+Next ARCH063 CIWS invocation-normalized reference recovery only, no new weapon/game/remote scope.
+
+## Original ammo — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date/admission:**2026-10-06, USER accepts named ADR010 architecture/count/registry scope,
   not3Item product acceptance. Corrected original target50logical/52stacks retained.
@@ -34,8 +44,9 @@ for post-exit assemble, not new tests. No source/resource/archive/EULA/game term
   SHA2560daf54a834a3d30bbeb62a296935053100bf4b72fe1d8d9ee41f39d6d27c9994.
   Author hash1ae46611... is separate build identity; ZIP names/sizes/CRCs match, wholehash equality
   or deterministic release output not assumed.
-- **Disposition:** ENG060/QA061 QA/PENDING USER RUNTIME, not COMPLETE. Candidate32/50logical/
-  34stacks vs accepted29/50/31. No new firing/loading/recipe/GUI/Tile/entity/Packet/NBT/phase/asset.
+- **Disposition:** subsequent USER `通过 继续` QA062 overall productACCEPT; ENG060/QA061/QA062
+  COMPLETE, accepted32/50logical/34stacks. No new firing/loading/recipe/GUI/Tile/entity/Packet/NBT/
+  phase/asset. Historical independent manual NOT RUN rows retained, not retroactive agent observation.
 - **NOT RUN:** actual3 creative entries/order/names,31/20/22 stacking,2D inventory/hand/drop
   icons/inert use/save-rejoin/F3T and client/dedicated-world checks. Game/EULA not launched.
 - **Safety:** no main dirty-resource build or commits; cfg deletion/sounds/mcmod/archive/historical

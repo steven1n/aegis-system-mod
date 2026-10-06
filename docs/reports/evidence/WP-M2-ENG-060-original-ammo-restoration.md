@@ -2,7 +2,7 @@
 
 ## Admission / ownership
 
-INTEGRATED / AUTOMATED PASS, user game acceptance pending. USER accepts named ADR010 on
+INTEGRATED / AUTOMATED PASS / OVERALL USER PRODUCT ACCEPT. USER accepts named ADR010 on
 2026-10-06; ARCH059 exact6-path freeze. Source author ammo_implementation(gpt-6-luna/high),
 clean `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-060`, codex/wp-m2-eng-060,
 base1f857b3. Primary owns this report/shared docs/integration; distinct Sol/high QA061 after freeze.
@@ -65,9 +65,16 @@ main after source/fixture/independent evidence review. ENG060/QA061 remain QA/PE
 not COMPLETE: source candidate32/50/34stacks, accepted29/50/31. No game/EULA/remote push or new
 user product acceptance. User resources/archive/historical trees unchanged, no main dirty build.
 
-## Runtime handoff (NOT RUN)
+## Historical runtime handoff / separately attributed acceptance
 
 Creative three entries/order/names; exact31/20/22 stacking, original2D inventory/hand/drop icons,
 no new use behavior, stack save/rejoin and F3T. Keep existing missiles/Cable/NORA/SPY/console/radar
 presentation and rotations unchanged. User aggregate acceptance, automated fixtures and actual
 client/log observations must be attributed separately; no GUI/model/packet PASS from a manifest.
+
+Subsequent USER `通过 继续`2026-10-06 accepts QA062 four-part handoff overall. ENG060/QA061/
+QA062 COMPLETE, accepted32/50logical/34stacks. No individually supplied readings or agent-observed
+visuals/rejoin/F3T/internal NBT diagnostics. Client logs prove3 registry injections/world entry/save/
+normal exit; post-exit package-only assembly/final artifact in QA062 is not new tests or claimed
+user-tested regenerated release hash. Historical independent NOT RUN rows remain intact.
+No weapon/Launcher/recipe/entity/Packet/NBT/resource/source fix or remote push from this acceptance.

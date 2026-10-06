@@ -179,6 +179,14 @@ Candidate32/50logical/34stacks vs accepted29/50/31. Both packages QA/PENDING USE
 not COMPLETE; actual creative/order/maxstacks/2Dicons/inertuse/save-rejoin/F3T NOT RUN. No game,
 next-device implementation or remote push; current19Blocks/17TESRs/weapon gates unchanged.
 
+USER `通过 继续` after QA0624-part game handoff2026-10-06 closes ENG060/QA061/QA062 with
+overall product acceptance; accepted32/50logical/34stacks. Source c78950a unchanged; logs prove
+3newItem injections/worldentry/save/normalexit, not separately supplied visual/rejoin/NBT/F3T
+measurements or new fulltests. Other15devices +Launcher/ESSM/SRBOC remain unadmitted.
+Next ARCH063 attempts scratch invocation normalization +singleclass independent decompilation to
+recover CIWS bullet's original missing readable method. No production/source-security changes or
+new CIWS admission; original behaviors stay studied separately from future necessary safe adaptations.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

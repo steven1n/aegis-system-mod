@@ -117,9 +117,11 @@ ENG060 source c78950a and independent report-only QA061 b095fd3 are fast-forward
 separate author/QA JDK8 focused28/28/full46suites248/248 PASS. Exact6source/test paths, original
 4-call constructors, old11typed manifest +separate3 plain Items,2 original PNGs/common-side checks
 PASS. Candidate32/50logical/34stacks versus accepted29/50/31;17TESRs/19Blocks unchanged. Both
-packages remain QA/PENDING USER RUNTIME, not COMPLETE. No game/client/EULA/remote push, protected
-cfg/sounds/mcmod/archive/historical changes unchanged. No weapon/Launcher/recipe/packet/NBT/asset
-or new business runtime admitted. Next safe step is the separate3Item manual game handoff.
+packages initially remained QA/PENDING USER. Subsequent USER `通过 继续`2026-10-06 accepts the
+four-part QA062 handoff overall: ENG060/QA061/QA062 COMPLETE, accepted32/50logical/34stacks,
+not separately supplied per-check instrumentation. Client logs prove3registered Item injections,
+one integrated-world join/save/normal exit. No weapon/Launcher/recipe/Packet/NBT/asset or extra
+business admission; cfg/sounds/mcmod/archive/historical changes unchanged, no push.
 
 ## Active dependency flow
 
@@ -4031,7 +4033,7 @@ count evidence conflict handled without silent scope expansion. No implementatio
 
 ## WP-M2-ENG-060 — Restore original three ammunition Items
 
-- **Status:** QA / PENDING USER RUNTIME — c78950a integrated, independent28/28/full248/248 PASS, manual matrix NOT RUN
+- **Status:** COMPLETE — integrated c78950a, independent28/28/full248/248 PASS, overall USER product ACCEPT
 - **Owner role:** Scoped Implementation subagent ammo_implementation; primary docs/integration
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** three plain Ammo Item constructors and preInit registration only
@@ -4088,7 +4090,7 @@ by author; primary reviews/writes ENG060 report then distinct QA. No user produc
 
 ## WP-M2-QA-061 — Independent original ammunition catalog verification
 
-- **Status:** QA / PENDING USER RUNTIME — report b095fd3 integrated, independent automated/static PASS, live handoff pending
+- **Status:** COMPLETE — report b095fd3 integrated, automatic PASS; USER product acceptance separately attributed
 - **Owner role:** Distinct scoped QA subagent ammo_qa, not source author
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** frozen3Ammo constructor/registry/presentation and old regressions
@@ -4138,7 +4140,7 @@ Leave live product acceptance pending; no remote push or game authorization from
 
 ## WP-M2-QA-062 — Original ammunition clean client handoff
 
-- **Status:** QA / PENDING USER — JDK8 client running, Aegis init/4-Mod load logged, manual3Item matrix pending
+- **Status:** COMPLETE — USER `通过 继续`; Item injection/world entry/save/normal exit logged, aggregate acceptance
 - **Owner role:** Primary project owner, runtime QA / user handoff
 - **Subsystem:** three original Ammo Item visibility/stack/icon/save/reload acceptance
 - **Dependencies:** frozen c78950a / independent QA061 b095fd3 automatic PASS; accepted ADR010
@@ -4186,6 +4188,70 @@ exit only when logged; no new full test result. Source/QA28/248 evidence stays s
 Runner/source/session/startup outcomes versus user matrix, limits/artifact identity/protected changes.
 Pending checklist:3 creative entries/order/names,31/20/22 stacks,flat inventory/hand/drop icons,
 inertuse/save-rejoin/F3T and old item/device regressions. Keep running game under user control.
+
+## WP-M2-ARCH-063 — CIWS bullet invocation normalization and independent decompilation
+
+- **Status:** ACTIVE — reference recovery only; no CIWS production admission
+- **Owner role:** Scoped Architect/evidence subagent ciws_normalization; primary reviews/synthesizes
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** exact original EntityBulletCIWS missing readable constructors/onUpdate
+- **Dependencies:** accepted Ammo handoff; ARCH056/058 original Bootstrap/branch/source-gap study
+- **Parallel group:** disjoint report/temporary artifacts; primary owns Ammo shared status docs
+- **File ownership:** only `docs/reports/architecture/WP-M2-ARCH-063-ciws-invocation-normalization.md`
+  plus new mktemp scratch directory for generated normalizer/class/decompiler/disassembly artifacts
+
+### OBJECTIVE
+
+Recover readable original bullet source by mechanically normalizing only proven CallSite_ASM.m
+invocations in a scratch copy before CFR/Vineflower, instead of hand-writing a generic projectile.
+
+### READ FIRST
+
+Root startup docs/ADR002/003/007/009/010 and network/lifecycle rules, ARCH056/058 full report,
+original ASM.jar exact hash/class, decompile_clean/asm/CallSite_ASM.java and JDK8 handler bytecode,
+bullet/Base/CIWS sources/notes; archived deobf_callsite.py is unsafe fidelity reference (drops some
+null checks), never run it or cfr_rescue to overwrite reference. Existing CFR/Vineflower/ASM JARs only.
+
+### SCOPE
+
+Named report and scratch output. Original single bullet class only. First prove bootstrap handler
+flag/lookup/asType semantics, exact owner/name/descriptors/static/interface/receiver/return stack
+compatibility for all indexed targets and physical instruction occurrences. Then replace proven
+m sites with equivalent direct invocation opcodes in temporary copy, preserving fields/methods/
+annotations/null checks/branches/constants/arithmetic/side guards/metadata. No original JAR write.
+Decompile normalized single class using existing CFR0.152; alternative existing Vineflower only
+as bounded independent diagnostic. Record full mapping/counts/hashes/limitations/readability result.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/shareddocs/ADRs/Gitrefs; no bug/policy changes,
+server guards, spread/age/NBT/ticket fixes, deleted null checks, added method behavior or bulkMod
+decompilation. No dependency install/network/build/game/EULA/commit/push/merge/agent dispatch.
+Generated Java helper must use apply_patch; class/decompiler output is generated scratch evidence.
+
+### ACCEPTANCE CRITERIA
+
+Exact original/tool/input class hashes; fail closed for unknown/non-equivalent bootstrap adaptation.
+Distinct43 Bootstrap entries vs physical site count accurately distinguished. Instruction/CFG and
+call target/type/null/field/constant invariants verified beyond 'CFR exited0'; assert no remaining
+m sites after proven transformation, do not hide unknown sites. Old raw-CFR invalid variables vs
+new readable onUpdate/constructors compared at branch/offset level, all ARCH058 safety-sensitive
+original outcomes unchanged. Structural verifier if available; no class execution/game-equivalence
+claim. Constructor source-language constraints and compile/runtime uncertainty remain explicit.
+Clear evidence-readiness vs production user/authority/sync/ticket/resource/registration gates.
+
+### VERIFY
+
+Existing JDK8 java/javac/javap-p-c/-v plus ASM9.3 core/tree cached libraries, original CallSite.m
+and target descriptors. Hash original/normalized/helper/generatedsource; ASM instruction/method
+shape/descriptor/CFG checks, targeted raw/normalized javap and singleclass CFR. No Mod build/game.
+
+### REPORT
+
+Named report with scratch exact paths/hashes/tools/commands/exits, original invocation semantic
+proof and occurrence map/invariants, source readability/remaining defects and future gates. Do not
+mark sourcewriterREADY/ADRaccepted or claim semantic validation without exact evidence. No commit;
+primary alone shared ledgers/integration and user-facing architectural proposal.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 
