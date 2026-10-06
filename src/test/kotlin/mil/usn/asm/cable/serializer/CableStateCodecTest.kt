@@ -2,14 +2,24 @@ package mil.usn.asm.cable.serializer
 
 import mil.usn.asm.cable.CableConnectableInfo
 import mil.usn.asm.cable.CableDevice
+import mil.usn.asm.cable.Connection
 import mil.usn.asm.cable.MasterPort
 import mil.usn.asm.cable.PortsContainer
 import mil.usn.asm.cable.SignalKind
 import mil.usn.asm.cable.SlavePort
+import mil.usn.asm.TickEventManager
+import mil.usn.asm.machineI.uyk43.TileUYK43_ADS
+import mil.usn.asm.machineI.uyk43.TileUYK43_CD
+import mil.usn.asm.machineI.uyk43.TileUYK43_WCS
+import mil.usn.asm.machineI.uyq21.TileUYQ21
+import mil.usn.asm.machineI.uyq21.UYQ21Mode
 import mil.usn.asm.radar.ops20.TileOPS20
 import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
 import mil.usn.asm.vector.Vec3I
+import java.io.ByteArrayInputStream
+import java.io.DataInputStream
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
@@ -119,5 +129,163 @@ class CableStateCodecTest {
 
         assertFalse(clientSurface.uykPort.accept)
         assertFalse(clientSpy.uykPort.accept)
+    }
+
+    @Test
+    fun `UYQ Packet96 Missile record keeps ADS then WCS and restores mirrored peers in either order`() {
+        try {
+            val server = uyqPeers()
+            server.console.mode = UYQ21Mode.Missile
+            Connection(server.console.adsPort, server.ads.uyq21Ports.availablePort(), SignalKind.Gray)
+            Connection(server.cd.adsPort, server.ads.cdPort, SignalKind.Gray)
+
+            assertEquals(listOf(2, 0), portShape(server.console))
+            assertEquals(listOf(0, 1), portShape(server.ads))
+            assertEquals(listOf(1, 0), portShape(server.wcs))
+            assertEquals(listOf(5, 2), portShape(server.cd))
+            assertEquals(2, server.ads.portContainer.allPorts().third.size, "old LSD plus new UYQ infinity receivers")
+            assertEquals(1, server.wcs.portContainer.allPorts().third.size)
+            assertEquals(1, server.cd.portContainer.allPorts().third.size)
+
+            for (order in listOf(server.devices, server.devices.reversed())) {
+                val encoded = CableStateCodec.encode(order)
+                val records = parseUYQRecords(encoded, order)
+                val console = records.single { it.name == "TileUYQ21" }
+                assertEquals(listOf(PortTag(1, server.ads.pos), PortTag(3)), console.masters,
+                    "first master is ADS, second disabled WCS")
+                assertEquals(14, console.payloadBytes, "one connected master and one disabled master")
+                val ads = records.single { it.name == "TileUYK43_ADS" }
+                assertEquals(emptyList<PortTag>(), ads.masters)
+                assertEquals(listOf(PortTag(0)), ads.slaves)
+                assertEquals(1, ads.payloadBytes, "neither ADS infinity receiver writes bytes")
+                val wcs = records.single { it.name == "TileUYK43_WCS" }
+                assertEquals(listOf(PortTag(2)), wcs.masters)
+                assertEquals(1, wcs.payloadBytes, "new WCS infinity receiver writes no bytes")
+                val cd = records.single { it.name == "TileUYK43_CD" }
+                assertEquals(listOf(PortTag(2), PortTag(1, server.ads.pos), PortTag(2), PortTag(2), PortTag(2)), cd.masters)
+                assertEquals(listOf(PortTag(0), PortTag(0)), cd.slaves)
+                assertEquals(19, cd.payloadBytes, "old five masters and two finite slaves only")
+
+                val client = uyqPeers()
+                applyUYQ(encoded, client)
+                assertSame(client.ads, client.console.adsPort.connection?.slaveTile)
+                assertFalse(client.console.wcsPort.accept)
+                assertFalse(client.console.wcsPort.hasConnection)
+                assertSame(client.cd, client.ads.cdPort.masterTile)
+                assertSame(client.console, client.ads.uyq21Ports.connected().single().masterTile)
+                assertTrue(client.wcs.uyq21Ports.connected().isEmpty())
+                assertEquals(null, client.console.mode, "Packet96 does not invent the separate mode S35 state")
+            }
+        } finally {
+            TickEventManager.resetCableTickUpdate(false)
+        }
+    }
+
+    @Test
+    fun `UYQ Packet96 Gun route then disconnected and empty snapshots clear mirrored links`() {
+        try {
+            val gun = uyqPeers()
+            gun.console.mode = UYQ21Mode.Gun
+            Connection(gun.console.wcsPort, gun.wcs.uyq21Ports.availablePort(), SignalKind.Gray)
+            Connection(gun.wcs.cdPort, gun.cd.wcsPort, SignalKind.Gray)
+            val connected = CableStateCodec.encode(gun.devices)
+            val records = parseUYQRecords(connected, gun.devices)
+            assertEquals(listOf(PortTag(3), PortTag(1, gun.wcs.pos)),
+                records.single { it.name == "TileUYQ21" }.masters)
+            assertEquals(listOf(PortTag(1, gun.cd.pos)),
+                records.single { it.name == "TileUYK43_WCS" }.masters)
+            assertEquals(13, records.single { it.name == "TileUYK43_WCS" }.payloadBytes)
+            assertEquals(7, records.single { it.name == "TileUYK43_CD" }.payloadBytes)
+
+            val client = uyqPeers()
+            applyUYQ(connected, client)
+            assertFalse(client.console.adsPort.accept)
+            assertSame(client.wcs, client.console.wcsPort.connection?.slaveTile)
+            assertSame(client.console, client.wcs.uyq21Ports.connected().single().masterTile)
+            assertSame(client.cd, client.wcs.cdPort.connection?.slaveTile)
+            assertTrue(client.ads.uyq21Ports.connected().isEmpty())
+
+            val disconnected = uyqPeers()
+            val blank = CableStateCodec.encode(disconnected.devices)
+            val blankRecords = parseUYQRecords(blank, disconnected.devices)
+            assertEquals(listOf(PortTag(2), PortTag(2)),
+                blankRecords.single { it.name == "TileUYQ21" }.masters)
+            applyUYQ(blank, client)
+            assertTrue(client.console.adsPort.accept)
+            assertTrue(client.console.wcsPort.accept)
+            assertFalse(client.console.adsPort.hasConnection)
+            assertFalse(client.console.wcsPort.hasConnection)
+            assertFalse(client.wcs.cdPort.hasConnection)
+            assertTrue(client.wcs.uyq21Ports.connected().isEmpty())
+            assertTrue(client.ads.uyq21Ports.connected().isEmpty())
+
+            applyUYQ(connected, client)
+            assertTrue(client.console.wcsPort.hasConnection)
+            val empty = CableStateCodec.encode(emptyList<CableDevice>())
+            assertEquals(listOf((-2).toByte()), empty.toList())
+            applyUYQ(empty, client)
+            assertFalse(client.console.wcsPort.hasConnection)
+            assertFalse(client.wcs.cdPort.hasConnection)
+            assertTrue(client.wcs.uyq21Ports.connected().isEmpty())
+        } finally {
+            TickEventManager.resetCableTickUpdate(false)
+        }
+    }
+
+    private data class UYQPeers(
+        val console: TileUYQ21, val ads: TileUYK43_ADS, val wcs: TileUYK43_WCS, val cd: TileUYK43_CD,
+    ) {
+        val devices: List<CableDevice> get() = listOf(console, ads, wcs, cd)
+    }
+
+    private fun uyqPeers(): UYQPeers {
+        val console = TileUYQ21().apply { xCoord = 0; yCoord = 64; zCoord = 0 }
+        val ads = TileUYK43_ADS().apply { xCoord = 2; yCoord = 64; zCoord = 0 }
+        val wcs = TileUYK43_WCS().apply { xCoord = 4; yCoord = 64; zCoord = 0 }
+        val cd = TileUYK43_CD().apply { xCoord = 6; yCoord = 64; zCoord = 0 }
+        return UYQPeers(console, ads, wcs, cd)
+    }
+
+    private fun portShape(device: CableDevice): List<Int> {
+        val (masters, slaves) = device.portContainer!!.allPorts()
+        return listOf(masters.size, slaves.size)
+    }
+
+    private fun applyUYQ(bytes: ByteArray, peers: UYQPeers) {
+        val positions = peers.devices.associateBy(CableDevice::pos)
+        CableStateCodec.apply(bytes, peers.devices, positions::get)
+    }
+
+    private data class PortTag(val code: Int, val target: Vec3I? = null)
+    private data class ParsedRecord(
+        val name: String, val position: Vec3I,
+        val masters: List<PortTag>, val slaves: List<PortTag>, val payloadBytes: Int,
+    )
+
+    /** Independent byte cursor: an extra infinity byte would corrupt the next record sentinel. */
+    private fun parseUYQRecords(bytes: ByteArray, devices: List<CableDevice>): List<ParsedRecord> {
+        val source = ByteArrayInputStream(bytes)
+        val input = DataInputStream(source)
+        val records = devices.map { expected ->
+            assertEquals(-1, input.readByte().toInt())
+            val name = input.readUTF()
+            val position = Vec3I(input.readInt(), input.readInt(), input.readInt())
+            assertEquals(expected.javaClass.simpleName, name)
+            assertEquals(expected.pos, position)
+            val start = source.available()
+            val (masterPorts, slavePorts) = expected.portContainer!!.allPorts()
+            fun tag(): PortTag {
+                val code = input.readByte().toInt()
+                assertTrue(code in 0..3)
+                val target = if (code == 1) Vec3I(input.readInt(), input.readInt(), input.readInt()) else null
+                return PortTag(code, target)
+            }
+            val masters = List(masterPorts.size) { tag() }
+            val slaves = List(slavePorts.size) { tag() }
+            ParsedRecord(name, position, masters, slaves, start - source.available())
+        }
+        assertEquals(-2, input.readByte().toInt())
+        assertEquals(0, source.available(), "exact end of Packet96 state payload")
+        return records
     }
 }
