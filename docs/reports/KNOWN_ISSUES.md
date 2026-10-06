@@ -228,6 +228,30 @@ detached display shells merely to increase asset coverage.
   every field of an externally retained detached old Tile. No cached NORA getter state introduced.
   Accepted29/46/31 stacks after USER acceptance; next CIWS investigation is separate, no code admitted.
 
+### KI-012 — Historical original creative denominator excluded four tab-assigned Items
+
+- **State:** BO057 SOURCE-EVIDENCE CORRECTION2026-10-06, not a current game failure.
+- **Confirmed:** original constructor/registration/creative/subitem paths give50logical/52stacks,
+  not46. LauncherItem/Bullet_CIWS/Bullet_5inch/Bullet_127mm have ASM tab; two debug Items and three
+  control Blocks are hidden. Current accepted29/31 unchanged; old report/ADR007 context conflict
+  explicitly reported, no silent new Item admission or retroactive user-acceptance rewrite.
+- **Next:** ARCH059/Proposed ADR010 count-context correction and3 original plain Ammo Items await
+  named acceptance. LauncherItem has real NBT/fire requests and no constructor texture, separately
+  gated; no invented substitute icon or no-op tool. ESSM/SRBOC missing-icon exclusions retained.
+
+### KI-013 — Original CIWS projectile/source/authority/sync/ticket gaps prevent admission
+
+- **State:** ARCH056/058 bounded evidence complete, no current registered CIWS platform regression.
+- **Confirmed:** autonomous original firing does not require Cable/WCS; malformed clean projectile/
+  invalid CFR onUpdate, missing effect-side guard, asymmetric yaw spread, empty internal loadedChunks
+  tracking and bypassed base ammo-sync init require documented decisions/reconstruction. Original
+  dedicated-server preInit throws, not current dedicated incompatibility proof. Audio domain mismatch
+  cannot be fixed by folding protected user sounds.json into source commits.
+- **Next:** primary/user full weapon contract for original versus safe authority/target/ticket/
+  sync/resource behavior before any CIWS source writer. Do not invent a projectile, duplicate
+  registration, new fire condition or drop original effects to claim completion. No game failure,
+  bullet compile, leak-free ticket or CIWS runtime PASS inferred from this source-only study.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler

@@ -135,6 +135,16 @@ Client logs show startup/world rejoin/save/normal shutdown, not per-check visual
 Raw normal getter/Packet96-mode ordering/S35/queue/TileTicks/post-EULA world remain NOT RUN,
 not claimed by unit fixture PASS or aggregate user acceptance. No fabricated satellite business.
 
+## Original catalog evidence correction / proposed next slice
+
+BO057 source/JAR tab/subitem/registration reconciliation confirms50original logical entries/
+52stacks, not historical46:3 ammo +LauncherItem were omitted. Current29entries/31stacks accepted,
+not new Item admission; ADR007's existing11Item/6prop manifest remains unchanged. Proposed ADR010
+adds only3 source-complete plain ammo identities/flaticons/31-20-22 limits after named USER approval.
+LauncherItem has separate NBT/fire-request/icon gates; hidden2debugItems/3Blocks stay excluded.
+ARCH056/058 CIWS autonomous projectile/authority/ticket/sync/audio source study is not production
+admission. No weapon/renderer shell or placeholder projectile is authorized by corrected counts.
+
 ## Testing seams
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.

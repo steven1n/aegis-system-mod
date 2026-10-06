@@ -1,5 +1,20 @@
 # Build and Runtime Status
 
+## Next catalog evidence — DOCUMENTATION ONLY, AMMO ADMISSION PROPOSED
+
+ARCH056/058 original-JAR/CFR study closes bounded CIWS investigation but does not admit source:
+autonomous firing is local, clean/CFR projectile body is not transplant-ready, damage/explosion
+authority, bypassed ammo-sync init, tickets and protected audio/resource decisions remain gates.
+No CIWS build/game/production change; prior244/244 belongs to accepted NORA, not these investigations.
+
+BO057 exact registration/constructor/tab/subitem bytecode confirms original50 logical entries/
+52 stacks. Historical46 omitted3 ammo and LauncherItem; debug2 and hidden3Blocks truly excluded.
+Accepted current29/31 stacks is unchanged. Original count correction is evidence, not silent
+ADR007 manifest expansion. Proposed ADR010/ARCH059 asks named approval for3 constructor-only
+ammo identities/icons/31-20-22 limits, no firing/launcher/entity/Tile/Packet/NBT/resource change.
+LauncherItem has NBT/use/fire-request and no constructor icon; missing icon/business gate distinct.
+No source writer, new tests/client/EULA or remote push. User resources/archive/historical trees intact.
+
 ## NORA authorized client handoff — COMPLETED, USER PRODUCT ACCEPT
 
 USER `继续` after explicit next-step game handoff2026-10-06 clears primary QA055 client launch,

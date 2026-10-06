@@ -74,6 +74,12 @@ starts next, target→aim→fire→ammo→bullet impact/cleanup complete route; 
 or other Tier C implementation admitted. New compatibility/security/lifecycle gates require named
 architecture/user disposition, no renderer-only or generic empty Tile catalog exposure.
 
+ARCH056/058 complete source/JAR/CFR investigation leaves full CIWS gated, not READY. BO057 source-
+corrected original target50/52 includes3Ammo +LauncherItem excluded by old46 report; accepted29/
+31 stacks unchanged, old ADR007 scopes not expanded. Primary ARCH059/Proposed ADR010 BLOCKED USER
+for3 original plain ammo Items as next catalog batch. LauncherItem NBT/fire/icon, ESSM/SRBOC and
+15devices remain separately gated. No new source/QA/game/push from evidence reconciliation.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

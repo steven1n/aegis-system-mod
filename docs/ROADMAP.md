@@ -151,6 +151,22 @@ Next ARCH056 investigates CIWS full autonomous target/ammo/bullet/impact route a
 No CIWS implementation is admitted before exact registry/API/NBT/Packet/lifecycle decisions;
 other15 Tier C/2 icon-gated Items remain unadmitted, no automatic push or invented shell.
 
+### Evidence correction / catalog-first next proposal
+
+BO057 complete original registration/constructor/tab/subitem bytecode reconciliation confirms50
+logical entries/52 stacks; historical46 missed3 ammo and LauncherItem. Accepted current29/31 stacks
+unchanged, old46-based reports preserved as historical and ADR007 admitted scopes unchanged.
+Original remaining21 =15 devices +6 Items (3Ammo +LauncherItem +ESSM/SRBOC). No new identity is
+admitted just by corrected membership. LauncherItem has real NBT/fire-request and no constructor
+icon; it is not a safe fourth no-op Item or a silently hidden debug Item.
+
+ARCH056/058 full CIWS source study identifies autonomous local firing, unsafe original effect-side
+and ticket/sync/audio gates plus incomplete clean/CFR bullet source. It is not an implementation
+candidate yet. Primary ARCH059/Proposed ADR010 therefore recommends3 source-complete ammo Items
+as catalog-first next slice: original identities/flaticons/31-20-22 limits, no new use/firing.
+Named user acceptance required for exact new Item registry surface/count-context correction before
+Engineering and independent QA. No generic weapon shell or altered original fire prerequisite.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

@@ -1,5 +1,24 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-056 / BO-057 / ARCH-058 — CIWS/source/count evidence investigations
+
+- **Completed:**2026-10-06, scoped Sol/high architecture/recovery and Luna/high count evidence
+  reports, reviewed by primary. No production admission, new CIWS build/runtime or accepted ADR.
+- **CIWS:** exact original local autonomous scan/three-shot loop with no Cable/WCS/aim-ready gate;
+  source/JAR callback/loop/default/packet/NBT/registry/model map. Child init calls Forge validate,
+  bypassing base ammo-sync hook. Full source/security/authority/ticket/audio decisions still gated.
+- **Bullet recovery:** exact-JAR CFR0.152 plus all43 Bootstrap targets/constructors/critical branch
+  offsets studied; CFR onUpdate is invalid source, not direct-transplant-ready. Ungated damage/
+  explosion, asymmetric spread and empty tracked-chunk list confirmed, not live-world failure.
+- **Creative count:** original36Blocks/19standaloneItems (23item calls incl4Block wrappers),
+  33visibleBlocks+17visibleItems=50logical/52stacks. Old46 omitted3ammo+Launcher; hidden3Blocks/
+  2debugItems truly excluded. No current registry/creative scope or old acceptance changed.
+- **Next:** ARCH059/Proposed ADR010 BLOCKED USER for source-complete3 plain ammo Items, not
+  Launcher/fire/weapon. Current29 accepted entries/31 stacks; original corrected denominator50
+  is evidence, no silent acceptedADR007 scope expansion. Remaining gates and missing icons preserved.
+- **Safety/evidence:** exact3 report files, temporary diagnostic CFR output, archive immutable;
+  user resources unchanged, no builds/game/EULA/push for reports. NORA packaging separately attributed.
+
 ## WP-M2-ENG-053 / QA-054 / QA-055 — NORA normal connected runtime
 
 - **Accepted:**2026-10-06, USER `通过验收 继续` after four-part game handoff; overall product

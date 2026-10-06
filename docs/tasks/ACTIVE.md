@@ -94,6 +94,21 @@ Accepted29/46 logical entries/31 stacks/17 TESRs; other15 Tier C and2 icon-gated
 Client logs prove startup,2 integrated-world joins/save/shutdown; raw normal getter/Packet96-mode
 timing/S35/TileTicks and post-EULA world remain NOT RUN. Protected resources unchanged; no push.
 
+### Source reconciliation and next gate — 2026-10-06
+
+ARCH056/058 CIWS evidence investigation complete, not implementation: original autonomous fire
+does not depend on Cable/WCS; bullet source/CFR remains unusable, damage/explosion lack a side
+guard, original init bypasses ammo-sync base, ticket/audio/authority choices still gated. BO057
+confirms original50 logical entries/52 stacks, not historical46: LauncherItem and3Ammo were omitted.
+Current accepted29 entries/31 stacks unchanged; corrected denominator is original evidence, not
+automatic expansion of accepted ADR007 scope or new registry admission.
+
+Primary ARCH059 / Proposed ADR010 recommends catalog-first3 plain ammo Items (31/20/22 stacks,
+original2 PNGs, no new use/firing) before CIWS runtime. Status BLOCKED USER for3 permanent names/
+count-context correction. LauncherItem owns real NBT/fire request and lacks constructor icon;
+it remains gated, as do ESSM/SRBOC. No source writer/QA/new game/push admitted by investigations.
+Original evidence remaining21 =15TierC devices +6Items;3Ammo pending new proposal,3otherItems gated.
+
 ## Active dependency flow
 
 ```text
@@ -103,6 +118,9 @@ BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-0
 
 BO-047 → ARCH-049 → ENG-050 → QA-051 (all COMPLETE — scoped source/automated acceptance)
 BO-040 / ARCH-042 → ARCH-048 → ARCH-052 / ADR-009 (ACCEPTED) → ENG-053 → QA-054
+                                              ENG-053 / QA-054 / QA-055 COMPLETE — USER ACCEPT
+BO-041 / ARCH-042 → ARCH-056 → ARCH-058 (COMPLETE evidence; full CIWS implementation gated)
+ARCH-056 → BO-057 (COMPLETE count evidence) → ARCH-059 / ADR-010 (BLOCKED USER / PROPOSED)
 
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
@@ -3777,7 +3795,7 @@ limits, protected changes and no push. Leave running game under user control and
 
 ## WP-M2-ARCH-056 — CIWS complete autonomous runtime investigation
 
-- **Status:** ACTIVE — read-only evidence/architecture, no CIWS code admitted
+- **Status:** COMPLETE — bounded CIWS investigation; source recovery/safety/product gates, no code admitted
 - **Owner role:** Scoped Architect/evidence subagent ciws_architecture; primary reviews/rules
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** CIWS platform, UYK44 relay/WCS targeting, ammunition/bullet/impact/cleanup
@@ -3838,6 +3856,166 @@ PASS inherited from NORA244/244; no fresh build or game required for report-only
 Only bounded report and concise route/mapping/findings/commands/exits/uncertainties/dependency/
 file-scope/user decision summary. Primary reviews and commits report; Proposed scope only, no ADR
 acceptance. Stop/escalate if evidence cannot establish complete original outcome.
+
+## WP-M2-BO-057 — Original creative exclusion bytecode reconciliation
+
+- **Status:** COMPLETE — original50/52 confirmed, historical46 short by4; no manifest expansion admitted
+- **Owner role:** Scoped Back Office/evidence subagent catalog_reconciliation
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** original registered Items/hidden Block exclusions and ASM creative membership
+- **Dependencies:** ARCH056 original ItemBulletCIWS ASM-tab bytecode versus BO02246-entry claim
+- **Parallel group:** CIWS-EVIDENCE; disjoint from ARCH058 output, primary owns shared docs
+- **File ownership:** only `docs/reports/evidence/WP-M2-BO-057-creative-bytecode-reconciliation.md`
+
+### OBJECTIVE
+
+Reconcile the historical46-entry denominator against actual original registration/JAR/creative
+tab/subitems behavior, not incomplete clean-source constructor grep. Keep accepted current29
+entries distinct from evidence-corrected future target, no new current creative exposure.
+
+### READ FIRST
+
+Startup/status/ADR007/BO022/ARCH056; archive rules, original ModAegisSystem preInit19Item/36Block
+registration, ItemBulletCIWS/ItemBullet127mm/ItemBullet5inch/LauncherItem/ItemDebugConnections/
+ItemDebugGetInfo constructors/static initializers, original ASMTabs/custom subitems/filters and
+hidden ANUYH3/FCS2_31/HitBox, matching studied notes or explicit note gaps. Exact JAR hash in ARCH056.
+
+### SCOPE
+
+Named report only; originalJAR JDK8 constructor/static/registration/tab/subitem checks of19Items,
+original36Block manifest and3 claimed hidden controls; source/currentmanifest read-only.
+Trace inheritance and post-construction tab mutation; source-call absence is not hidden proof.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/decompile_clean/acceptedADR/shareddocs/Gitrefs. No build/game/EULA/
+implementation/commit/merge/push/agents. Do not silently expand ADR007 Item identities or change
+accepted user evidence; any corrected count is evidence only, not new registry/creative authorization.
+
+### ACCEPTANCE CRITERIA
+
+Actual named registered/visible/hidden tables and exact confirmed total, tab/subitem/postassignment
+path proven, omissions/incomplete constructors versus real hide logic separated. Flag acceptedADR007
+46-count premise conflict without altering its admitted11Item/6prop scope. Note current29 accepted
+logical entries/31 stacks unchanged; no replacement icons. Uncertain cases remain explicitly uncertain.
+
+### VERIFY
+
+Azul1.8.0_502 original javap-p-c/-v class methods/registration/tab, file/source/note/asset counts,
+source/JAR method offsets, whitespace. No fresh build/runtimePASS or original GUI observation.
+
+### REPORT
+
+Exact tables/provenance/commands/exits/conflicts/corrected or unresolved denominator; named source
+paths and future gate recommendations. Only report, no commit; primary accepts evidence/syncs docs.
+
+## WP-M2-ARCH-058 — CIWS bullet independent source recovery and method study
+
+- **Status:** COMPLETE evidence study — constructors/branches mapped; CFR method not transplant-ready, production gated
+- **Owner role:** Scoped Architect/evidence subagent ciws_bullet_recovery
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** missing original EntityBulletCIWS constructors/onUpdate/impact/ticket state
+- **Dependencies:** COMPLETE ARCH056 investigation identifies malformed clean source
+- **Parallel group:** CIWS-EVIDENCE; disjoint BO057 report, no common source writer
+- **File ownership:** only `docs/reports/architecture/WP-M2-ARCH-058-ciws-bullet-source-study.md`
+  plus generated temporary decompiler outputs in a new mktemp directory, never archive writes
+
+### OBJECTIVE
+
+Recover usable original bullet behavior from exact originalJAR using independent CFR0.152 and
+method/branch/Bootstrap/SRG study; distinguish source recovery from implementation/user admission.
+
+### READ FIRST
+
+Startup/local/network/lifecycle/acceptedADR rules, ARCH056 full map/sourcegaps, archive AGENTS/
+MIGRATION, clean bullet/base sources and note gaps. Original EntityBulletCIWS/EntityWeaponBase/
+DamageSourceBulletCIWS/IChunkLoadHandler and ModAegisSystem ticket callback. Existing archive
+tool/cfr_rescue.py and deobf_callsite.py are read-only references, not executable archive overwrite
+workflows. tool/cfr.jar available; check tool version/hash, JAR original hash before recovery.
+
+### SCOPE
+
+Exact originalJAR independent single-class decompilation to temporary output, focused javap-p-c/-v
+on both bullet constructors, onUpdate, death/NBT/ticket and base firstUpdate; produce active method
+study with exact recovered-code/offset/Bootstrap mapping and unresolved branches. Temporary raw
+Java is generated evidence only; report may contain bounded recovered excerpts/method mapping.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/shareddocs/ADRs/Gitrefs. No archive cfr_rescue
+script execution (overwrites reference), hand-written generic projectile, inferred semantics,
+fullmod bulk decompile, build/game/EULA/commit/merge/push/agents. No policy/balance/lifecycle choice.
+
+### ACCEPTANCE CRITERIA
+
+Tool/original/class hashes exact, both constructors/onUpdate recovered or precise remaining failure;
+every safety-sensitive side/collision/target/damage/explosion/age/motion/ticket exit/default/NBT
+branch mapped to original bytecode and exact invokedynamic Bootstrap targets/SRG names. Resolve
+multiple obfuscation/decompiler anomalies or keep named uncertainties. Determine evidence readiness,
+not production readiness: server authority/resource/chunk budget/registry decisions still gated.
+
+### VERIFY
+
+Existing JDK8 CFR help/version and jarfilter/singleclass output, originalJAR/classbyte hash,
+javap-p-c/-v offsets/mappings and sourcecomparison; no network install needed. Report diffcheck;
+do not label generated decompiler success as compiled or runtime-verified code.
+
+### REPORT
+
+Named report only, recovered temporary artifact paths/hashes, class/method/source/Bootstrap mapping,
+command/exits/readiness/remaining gates. Primary reviews/commits doc; no acceptedADR/source dispatch.
+
+## WP-M2-ARCH-059 — Original ammo catalog admission proposal
+
+- **Status:** BLOCKED USER — ADR010 Proposed; exact3Item source/test boundary ready for named decision only
+- **Owner role:** Primary project owner (Architecture / integration)
+- **Subsystem:** original Bullet_CIWS/Bullet_5inch/Bullet_127mm constructor-only catalog slice
+- **Dependencies:** BO057 confirmed missing creative entries; ARCH056/058 defer full CIWS safety gates
+- **Parallel group:** none; primary alone report/ADR/shared docs
+- **File ownership:** `docs/decisions/ADR-010-original-ammunition-catalog.md`,
+  `docs/reports/architecture/WP-M2-ARCH-059-ammunition-catalog-contract.md`, shared ledgers;
+  generated temporary single-class CFR output only, no production code
+
+### OBJECTIVE
+
+Propose source-faithful3 original plain Item identities/icons/stack limits as catalog-first next
+batch, without detached weapon shells or activation of incomplete firing/launcher/entity runtime.
+
+### READ FIRST
+
+Startup/rules/ADR002/003/007/009, BO057 exact original50/52 count and exclusion conflict, ARCH056
+autonomous/sync/audio/constructor gates;3 original ammo classes/JAR/Mod registration, active
+RegistryItem/11Item tests and original textures. LauncherItem full use/NBT/fire path is excluded.
+
+### SCOPE
+
+Proposed ADR010 and exact future source/test contract; independently recover3 constructor bodies
+via available JDK8 CFR into mktemp output and map Forge setter names/JAR bytes. Source namespace
+normalization only; retain original filenames/icons. No automatic acceptedADR change/admission.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/acceptedADR007, Item identities already admitted,
+missile typed internal manifest/API, firing/NBT/Packet/GUI/entity/Tile/world side/lifecycle, user
+changes/remote refs. No game/EULA/build/push or speculative crafting/use/ammo-loading behavior.
+
+### ACCEPTANCE CRITERIA
+
+Exact3 names/classes/constructor methods/notes/recovery/bytecode and2 original PNGs, same default
+vanilla Item behavior,31/20/22 limits. Proposed new permanent preInit registration and separate
+internal plain-Item manifest preserve11 typed Missile Items/order/signatures; source/test ownership,
+QA/manualmatrix and rollback frozen only after named acceptance. BO057 factual50/52 target distinct
+from accepted29/31 and historical46 baseline; LauncherItem keeps own protocol/NBT gate, debug2hidden.
+
+### VERIFY
+
+ExactJAR/tool/class hashes, JDK8 CFR jarfilter3classes, javap constructors/method listings + Forge
+SRG names; texture cmp and current manifest read-only; document diffcheck. No new tests/gamePASS.
+
+### REPORT
+
+ADR010 Proposed, exact future paths/behavior/exclusions/regression/rollback and user choice;
+count evidence conflict handled without silent scope expansion. No implementation writer dispatched.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 
