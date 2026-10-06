@@ -2,11 +2,12 @@
 
 ## Disposition and authority
 
-**TECHNICAL REVIEW COMPLETE; PROPOSED CONTRACT, USER ADMISSION PENDING**, 2026-10-06.
+**ACCEPTED CONTRACT, USER `继续` AFTER NAMED ADR-008 HANDOFF**, 2026-10-06.
 User `同意 继续` accepts BMD-first contract preparation after ARCH-042; it does not accept an
-unseen registry/NBT/lifecycle ADR. Proposed ADR-008 defines the precise decision. No production,
-tests, assets, archive or accepted ADR changed. This is primary-owner architecture/evidence review,
-not independent QA. Candidate ENG-044/QA-045 remain blocked until named acceptance.
+unseen registry/NBT/lifecycle ADR. The subsequent USER `继续`, after presentation/link of ADR-008,
+accepts that exact named decision and clears ENG-044 admission. This is architecture acceptance,
+not product/runtime acceptance; original proposal evidence below is retained. Engineering and
+independent QA remain separate, with no authority for another Tier C device or remote push.
 
 Baseline main `d97140e`; archive clean main `5b34b25`. Original ASM.jar SHA-256:
 `66f2b77214b94259a0245f7c4d145b3261caff31e741d1018a9563cd8bf30bd8`.
@@ -227,6 +228,10 @@ mcmod SHA256 remainsa4d128a0e1976e6851864284780c37c8fda8002e78c12ad6e3aac5e49041
 Archive main5b34b25 remains clean. No new implementation worktree or historical peer task was created.
 
 ## USER decision required
+
+**Resolved:** subsequent USER `继续` accepts the already presented named ADR-008 contract on
+2026-10-06. The prior proposal/reviewer text below is retained as history; ENG-044 is now admitted,
+QA-045 depends on its frozen candidate, and no runtime result or product acceptance is inferred.
 
 ### Focused zero-write architecture review
 

@@ -1,6 +1,6 @@
 # ADR-008 — Restore the complete original BMD_L/BMD_R device-local runtime
 
-- **Status:** Proposed — NOT accepted; Engineering remains blocked
+- **Status:** Accepted — USER `继续` on 2026-10-06 in direct response to the named ADR-008 handoff
 - **Date:** 2026-10-06
 - **Owners:** User / primary project owner (Architecture)
 - **Affected work packages:** WP-M2-ARCH-043, candidate WP-M2-ENG-044 / WP-M2-QA-045
@@ -18,7 +18,7 @@ It corrects BO-040/ARCH-042: `func_145829_t` maps to `validate`, not `updateCont
 The two default speeds of 18.0f are omitted from the child decompiler texts but present in both
 original JAR constructors. No original logical port or BMD-specific rotation control caller was found.
 
-## Decision (proposed)
+## Decision
 
 ### Exact admission and identity
 
@@ -141,7 +141,10 @@ The new current namespace is not an original-world import. Rolling back to a bui
 registrations requires first removing both placed devices and their stacks from inventories/storage/
 drops; otherwise missing entries/data loss are expected, not a clean rollback.
 
-Engineering may start only after USER accepts this named Proposed decision. ENG-044 owns exactly
+The later USER `继续` responds directly to the ADR-008 acceptance/implementation handoff and is
+recorded as acceptance of this already presented exact two-device decision, not just the earlier
+architecture-order approval. No exact reply phrase is required; acceptance is scoped to this ADR.
+ENG-044 owns exactly
 fourteen production/test files listed in ARCH-043; QA-045 uses a clean independent frozen-candidate
 worktree and report-only scope. No remote push without separate explicit authorization.
 

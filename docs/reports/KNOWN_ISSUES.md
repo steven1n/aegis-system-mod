@@ -140,7 +140,8 @@ detached display shells merely to increase asset coverage.
   null; Mk137 normal gate is false with an unvalidated direct-click bypass; Mk158 64-cell geometry
   conflicts with shared32 initialization. Further failed methods/variant study gaps stay open.
 - **Disposition:** no silent defect repair, new capability or ADR-007 relaxation. ARCH-043 BMD
-  admission awaits USER; other per-device complete routes need separate architecture decisions.
+  admission is accepted via named ADR-008/user `继续`; only ENG-044 then QA-045 is cleared.
+  Other per-device complete routes need separate architecture decisions; no new runtime PASS.
 - **Verification:** original source/study/JDK8 bytecode only; new-device build/game/manual NOT RUN.
   Prior KI-006 historical selectable-path counts are not retroactively relabeled by this audit.
 

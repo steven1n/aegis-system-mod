@@ -40,6 +40,9 @@ Proposed ADR-008 now freeze raw state/18f/new-versus-missing-NBT defaults/vanill
 init-time validate/static models/rock material. Named ADR acceptance still required before ENG-044.
 Focused read-only Sol/high review found no concrete contract blocker; no build or runtime QA yet.
 
+The later USER `继续` after the named ADR-008 handoff clears only BMD ENG-044 followed by QA-045;
+exact original-state/registry/lifecycle admission is accepted. Other listed gates remain pending.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

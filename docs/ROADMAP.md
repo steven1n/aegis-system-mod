@@ -100,6 +100,11 @@ is not accepted yet; code/creative coverage is unchanged. Shared accepted radar 
 remain untouched. Original validate mapping correction and separate STR material evidence are
 recorded without silently changing production code. ENG-044/QA-045 still await named admission.
 
+Subsequent USER `继续` directly after the named ADR-008 handoff accepts the presented contract on
+2026-10-06. ARCH-043 is complete; only BMD ENG-044 is admitted, in an independent source worktree,
+followed by separate frozen-source QA-045. Current catalog product acceptance remains26/46 until
+the new runtime slice is tested and accepted. No other Tier C or STR material fix is included.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

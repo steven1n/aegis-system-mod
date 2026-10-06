@@ -1,5 +1,13 @@
 # Build and Runtime Status
 
+## BMD admitted for implementation — NOT YET VERIFIED, 2026-10-06
+
+Subsequent USER `继续` accepts the exact presented ADR-008; ARCH-043 is complete, ENG-044 starts
+in a clean independent worktree and QA-045 waits for frozen source. No new build/runtime result
+yet; previous architecture and222/222 baseline evidence below remain separately attributed.
+Accepted product coverage26/46 is unchanged. STR material discrepancy/other Tier C are excluded,
+user resource changes stay on main, Packet70 inactive, no remote push authorized.
+
 ## BMD original-runtime architecture — PROPOSED, 2026-10-06
 
 User `同意 继续` authorizes the BMD-first contract order. Primary completed ARCH-043 source/note/

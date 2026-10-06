@@ -63,9 +63,9 @@ require new bounded evidence/architecture packages. No client launch or extra te
 The one-shot continuation started at 2026-10-06 04:00 Asia/Singapore. BO-039/040/041 account for
 all 18 remaining Tier C devices in three independent report-only scopes (Sol/high), reviewed in
 ARCH-042. User `同意 继续` authorizes BMD-first contract preparation. ARCH-043 now provides
-the exact source/JAR/mapping study and Proposed ADR-008; final registry/NBT/S35/tick and
-device-owned-original-angle admission awaits acceptance of that named decision. No implementation is
-READY or running. Candidate ENG-044/QA-045 are not admitted or dispatched. See
+the exact source/JAR/mapping study and ADR-008. Subsequent USER `继续` accepts the already presented
+named decision, clearing only ENG-044 (ACTIVE, independent worktree). QA-045 waits for frozen source;
+no runtime or product acceptance is inferred and accepted catalog remains26/46. See
 `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md` for all dependencies
 and exact proposed contracts. ADR-007 is unchanged; no historical peers are dispatched.
 
@@ -73,8 +73,8 @@ and exact proposed contracts. ADR-007 is unchanged; no historical peers are disp
 
 ```text
 BO-039 (COMPLETE, operator) ─┐
-BO-040 (COMPLETE, sensor) ───┼→ ARCH-042 (COMPLETE) → ARCH-043 (BLOCKED USER)
-BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-045 (candidates, not admitted)
+BO-040 (COMPLETE, sensor) ───┼→ ARCH-042 (COMPLETE) → ARCH-043 / ADR-008 (ACCEPTED)
+BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 (ACTIVE) → QA-045 (BLOCKED frozen source)
 
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
@@ -2992,7 +2992,7 @@ slice, exact decisions needed. No production implementation until Tier C gate ac
 
 ## WP-M2-ARCH-043 — BMD pair original-complete behavior admission
 
-- **Status:** BLOCKED — technical contract/review complete; named Proposed ADR-008 awaits USER acceptance
+- **Status:** COMPLETE — exact ADR-008 accepted by USER `继续` after the named contract handoff
 - **Owner role:** Primary project owner (Architecture); USER owns acceptance
 - **Model / reasoning:** inherited primary runtime; any scoped evidence subagent Sol/Luna as authorized
 - **Subsystem:** BMD_L / BMD_R only
@@ -3038,6 +3038,11 @@ No source branch or live game launched while awaiting the decision.
 
 ### PROPOSED CONTRACT / CURRENT HANDOFF
 
+**Resolved:** later USER `继续` in direct response to the named ADR-008 handoff accepts that exact
+presented decision. Earlier Proposed/blocked text below remains historical. ENG-044 is admitted
+only for the fourteen named source/test paths; QA-045 waits for its frozen candidate. No product
+PASS, other device contract, Packet70 activation or remote push is included in this acceptance.
+
 `docs/decisions/ADR-008-bmd-original-runtime.md` remains Proposed. ARCH-043 recommends a new BMD
 Tile base deriving from unchanged RotateModelTileBase, owning original raw angle/step/NBT/S35;
 fresh0/18/true, absent NBT0/0/false, <=0→360, once-only init with an explicit dirty→validate call
@@ -3071,3 +3076,142 @@ compatibility/name/default audit, diffcheck. Runtime/build NOT RUN for the admis
 Accepted/rejected decision, exact contract/paths/defaults, source/glue/compatibility boundaries and
 remaining uncertainty. Promote candidate ENG-044 only after acceptance; subsequent frozen-source
 independent QA is separate. No remote push without explicit authorization.
+
+## WP-M2-ENG-044 — Restore paired BMD original local runtime
+
+- **Status:** ACTIVE — admitted by accepted ADR-008; freeze before independent QA
+- **Owner role:** Scoped Implementation subagent `bmd_implementation`; primary owns docs/integration
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** BMD_L / BMD_R complete original device-local slice
+- **Dependencies:** COMPLETE ARCH-043, Accepted ADR-008; BO-040 corrected source/bytecode map
+- **Parallel group:** none; serialize source integration / QA
+- **File ownership:** implementation only fourteen paths below in
+  `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-044`,
+  branch `codex/wp-m2-eng-044`; primary alone writes reports/shared ledgers on main
+
+### OBJECTIVE
+
+Transplant exact original Block/Tile/raw-state/NBT/S35/static-render slice, not a display-only shell.
+No logical Cable, rotating visual, sensor/GUI/weapon business or other-device repair.
+
+### READ FIRST
+
+Root startup docs, nearest modelLoader/network/radar AGENTS; lifecycle/rendering/networking specs,
+ADR-002/003/007 and accepted ADR-008, ARCH-043 full method study and BO-040 corrected mapping.
+Archive AGENTS/MIGRATION; exact original `machineO/bmd/TileBMD.kt`,
+`machineO/bmdL/{BlockBMDL,TileBMDL,BMDLModel,BMDLRenderer}.kt`,
+`machineO/bmdRUHF/{BlockBMDR,TileBMDR,BMDRModel,BMDRRenderer}.kt` and nine studied notes,
+`roateModelBase/RotateModelTile{,Base}.kt` and original JAR constructors/NBT/validate/Bootstrap.
+Original ModAegisSystem registration and ASMClientProxy binds; current fourteen target files/base
+interfaces and existing Catalog/ModelLoader/RegistryBlock test seams. No guessed template mapping.
+
+### SCOPE
+
+Exactly these production/test paths; no documentation write by subagent:
+
+- `src/main/kotlin/mil/usn/asm/machineO/bmd/TileBMD.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdL/BlockBMDL.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdL/TileBMDL.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdL/BMDLModel.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdL/BMDLRenderer.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdRUHF/BlockBMDR.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdRUHF/TileBMDR.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdRUHF/BMDRModel.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/bmdRUHF/BMDRRenderer.kt`
+- `src/main/kotlin/mil/usn/asm/registry/RegistryBlock.kt`
+- `src/main/kotlin/mil/usn/asm/proxy/ASMClientProxy.kt`
+- `src/test/kotlin/mil/usn/asm/machineO/bmd/BmdCatalogTest.kt`
+- `src/test/kotlin/mil/usn/asm/registry/RegistryBlockTest.kt`
+- `src/test/kotlin/mil/usn/asm/modelLoader/ModelLoaderTest.kt`
+
+Registry/proxy edits are two canonical entries/imports/binds/preloads only, left before right;
+preserve all existing relative order and phases. New device base derives unchanged
+RotateModelTileBase, copies original raw step/NBT/S35 and current onUpdate seam. No shared API edit.
+
+### DO NOT CHANGE
+
+All docs/resources/archive; shared rotateModel/modelLoader/CustomTileEntity/TickEvent/Cable/Packet
+code, other devices, GUI/API, current namespace/remaps, STR material issue, accepted OPS28/SPS49
+smooth interpolation, user cfg deletion/sounds/mcmod. No Packet70 activation, ports/topology member,
+per-tick broadcast/markDirty, new schedule owner, additional keys or numeric/default sanitization.
+No merge/push, peer/child dispatch, EULA consent or game launch. Any contract discrepancy escalates.
+
+### ACCEPTANCE CRITERIA
+
+Exact IDs/icons/rock material/four facings; original Block metadata flag2→single inherited schedule→
+dirty and superclass break→side dirty; unit collision separate from render AABB.
+Constructor0/18/true; raw <=0→360 step once, enabled/disabled behavior and unconditional NBT getters
+(missing0/0/false); vanilla S35 action1 and onDataPacket; original explicit init-time dirty→validate
+once, not just one lifetime validate (Forge can validate separately). No logical Cable membership.
+Original whole MQOs/wgb/static groups, original flat item icons and safe live metadata/reload;
+packaged common-side/SRG sound. Source mapping and exact fourteen-file scope; full JDK8 gates.
+Manual runtime remains NOT RUN until separately observed; do not advance accepted26/46 count.
+
+### VERIFY
+
+JDK8 path `/Users/akiyama/Library/Java/JavaVirtualMachines/azul-1.8.0_502/Contents/Home`.
+Focused `./gradlew test --tests '*BmdCatalogTest' --tests '*RegistryBlockTest' --tests '*ModelLoaderTest' --no-daemon`,
+then `./gradlew clean test assemble --no-daemon` with JDK8 JAVA_HOME/PATH; XML suites/tests/fail/errors/skips
+and tasks, `git diff --check`, exact source/note/JAR fidelity/path audit, final packaged SRG/NBT/S35/
+common-side references and SHA256. No JDK25 failure diagnosis. Escalate missing evidence, not guesses.
+
+### REPORT
+
+Return frozen SHA/base/worktree/14paths, original method/note map, necessary glue, commands/exits/
+XML/tasks/artifact hash and PASS/FAIL/NOT RUN/risks. Commit only fourteen owned paths locally, freeze.
+Primary records `docs/reports/evidence/WP-M2-ENG-044-bmd-restoration.md`; no docs/merge/push by subagent.
+
+## WP-M2-QA-045 — Independent paired BMD verification
+
+- **Status:** BLOCKED — waits for exact frozen ENG-044 candidate
+- **Owner role:** Distinct scoped QA subagent `bmd_qa`; primary integrates/updates ledgers
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** BMD candidate and accepted regression baseline
+- **Dependencies:** accepted ADR-008/ARCH-043 and frozen ENG-044
+- **Parallel group:** none; no production author doubles as QA
+- **File ownership:** only `docs/reports/evidence/WP-M2-QA-045.md` in clean independent
+  `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-045`, branch `codex/wp-m2-qa-045`
+
+### OBJECTIVE
+
+Independent source/scope/JDK8/package checks and diagnosis, not opportunistic repair.
+Separate automated, real runtime, inherited and user acceptance; freeze evidence.
+
+### READ FIRST
+
+All startup/local rules/specs, accepted ADR002/003/007/008, ARCH043, frozen ENG044 map/diff and all
+exact original BMD/rotation/Block/model/renderer/JAR/Forge mapping inputs above. No prior test
+count, prop behavior or original naming assumption is current candidate proof.
+
+### SCOPE
+
+Read-only production/test/archive/bytecode/assets; generated build/test output and only named QA
+report. Independently check fourteen files, rock≠iron, explicit validate≠cache-refresh, raw360,
+constructor versus missing-NBT semantics, physical/logical separation, static model and packaging.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/shared docs, protocol/NBT/registrations/authority; no fixes,
+agents, EULA consent, merge/push or unrelated STR material repair. No invented game measurements.
+
+### ACCEPTANCE CRITERIA
+
+Independent focused/full JDK8 XML/tasks/artifact identity and source/SRG/common-side checks PASS.
+Manual world/visual/runtime remain pending unless observed: both entries/all icon contexts/real
+models/four facings/two orientations/unit collision/drop, White/Black joins versus Gray exclusion,
+no logical port/Packet96 membership, save/rejoin/chunk unload/F3T and initial S35 state.
+No BMD visible-spin requirement; OPS28/SPS49 interpolation and SPY multi-instance remain intact.
+Real scheduler/TileTicks and post-EULA dedicated world need actual instrumentation/run, not stubs.
+
+### VERIFY
+
+Confirm JDK8; reproduce focused command and clean test assemble; XML/task counts, exact14-path
+diff, original source/bytecode/asset/manifest review, final packaged SRG and common-side isolation.
+Fresh runServer discovery may be probed without accepting EULA; reassemble afterward if launch
+tasks overwrite JAR and distinguish packaging-only verification from tests.
+Do not launch client unless requested by primary/user. Runtime checklist separate; NOT RUN labels.
+
+### REPORT
+
+Exact candidate/base/worktree/environment/source map/glue review, commands/exits/XML/tasks/hash,
+PASS/FAIL/NOT RUN/manual matrix/risks. Report-only local commit; no production or shared-board edits.

@@ -1,5 +1,18 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-043 / ADR-008 — BMD pair original-runtime admission
+
+- **Accepted:** 2026-10-06, USER `继续` in direct response to the presented/link-named ADR-008
+  acceptance and implementation handoff; earlier `同意 继续` approved architecture preparation only.
+- **Outcome:** exact BMDLBlock/TileBMDL and BMDRBlock/TileBMDR under asm; device-owned original
+  raw angle/18f/new-versus-NBT defaults/S35/static model/lifecycle contract, unchanged shared
+  radar fixes and inactive Packet70, original rock material and physical White only.
+- **Evidence:** primary source/note/JDK8 bytecode/Forge mapping and five original asset comparisons;
+  separate Sol/high zero-write contract review. validate mapping correction is recorded with
+  provenance; implementation QA/build/game acceptance is not inferred from architecture review.
+- **Scope cleared:** ENG-044 exact fourteen files then independent QA-045. No other Tier C,
+  STR repair, protocol extension, archive edits or remote push. Product count remains26/46.
+
 ## WP-M2-BO-039 / BO-040 / BO-041 / ARCH-042 — Remaining Tier C evidence audit
 
 - **Completed:** 2026-10-06 one-shot 04:00 Asia/Singapore continuation; evidence review only.
