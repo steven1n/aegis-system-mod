@@ -194,6 +194,56 @@ asset/scope/common-side/cleanup/diff checks. No protected main build or game lau
 Contract's SHA/base/worktree/files/source-note map/glue/commands/exits/totals/hashes/limits;
 owned source local commit/freeze only. Primary review then independent QA069; no product PASS.
 
+## WP-M2-ARCH-070 — Required original UYQ21 widget source precision
+
+- **Status:** ACTIVE — report-only source support, not implementation QA
+- **Owner role:** scoped source/evidence uyq_widget_source; primary accepts within ADR011
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** only admitted Entry/Power buttons, background and scroll
+- **Dependencies:** accepted ADR011/ENG068; ordinary vanilla wrapper is not original widget fidelity
+- **Parallel group:** report-only disjoint main path; source author continues safety/fixtures only
+- **File ownership:** only `docs/reports/architecture/WP-M2-ARCH-070-uyq21-widget-source-contract.md`
+
+### OBJECTIVE
+
+Give exact original required drawing/input/constants and a narrow Forge adapter map, no UI redesign.
+
+### READ FIRST
+
+Root/local GUI/model/network rules/startup/ADR011/ENG068/ARCH066; archive rules/MIGRATION;
+original gui/newGui/{NGuiButtonBase,OnOffButtonBase,SimpleContainerGuiElement,ScrollGuiElement,
+EdgeReactRenderer}, buttons/{NGuiButton,NCustomGuiButtonOnOff,NCustomGuiButtonPower},
+GuiContainerGuiElement, required GLTool/KotlinUtil calls, UYQ Entry/launch-header/Power methods and
+matching studied notes. Original ASM.jar, current shipped GUI textures; no production authority here.
+
+### SCOPE
+
+One report, original JDK8 source/JAR/static/synthetic/loop checks and read-only current UI/API review.
+Exact names/colors/textures/push/hover/geometry/clipping/wheel/drag/close semantics; source snippets
+and method/offset maps for necessary current adapters, no wholeframework port or guessed palette.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/shared docs/accepted ADR/IDs/Gitrefs; no implementation/runtime/
+build/game/EULA/commit/merge/push/agents. Author owns all source files. Report remains original evidence.
+
+### ACCEPTANCE CRITERIA
+
+Exact original PowerOn40@(170,106) visibility/type, WeaponSystem78×18@(90,9), Power400×216/
+scroll325×155@(40,36)/four80-wide columns/20row/close365,6; push/hover/textures/ARGB and segmented
+draw math/default masks/scroll.01/5px bar/drag/clipping proven fromJAR. Compare current minimal
+GuiButton/row-scroll wrappers without claiming them faithful. Explicit source gaps and narrow glue.
+
+### VERIFY
+
+Original ASM.jarSHA/JDK8 javap-p-c/-v constructors/clinit/hover/scroll/draw/bootstrap;
+existing texturebytecmp/names; owned reportdiffcheck. No live GL/GUI PASS from static study.
+
+### REPORT
+
+Owned report+concise exact map/constants/snippets/currentadapters/risks/commands/exits. No commit;
+primary integrates, source author reads then ports only accepted paths. Independent QA069 later.
+
 ## WP-M2-QA-069 — Independent frozen UYQ21 Power verification
 
 - **Status:** BLOCKED dependency — waits for complete frozen ENG068; not dispatched
