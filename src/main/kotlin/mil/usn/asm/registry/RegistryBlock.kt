@@ -7,6 +7,8 @@ import mil.usn.asm.block.hitbox.ItemBlockHitBox
 import mil.usn.asm.block.hitbox.TileHitBox
 import mil.usn.asm.machineI.cicClearBoard.BlockClearBoard
 import mil.usn.asm.machineI.cicClearBoard.TileClearBoard
+import mil.usn.asm.machineI.uyq21.BlockUYQ21
+import mil.usn.asm.machineI.uyq21.TileUYQ21
 import mil.usn.asm.machineI.uyk43.BlockUYK43
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.TileUYK43_ACTS
@@ -82,6 +84,7 @@ object RegistryBlock {
 
     val blockRegistrations: List<BlockRegistration> = listOf(
         BlockRegistration("Clearboard", "TileClearBoard", { BlockClearBoard }, TileClearBoard::class.java),
+        BlockRegistration("Control", "Tile_Fire", { BlockUYQ21 }, TileUYQ21::class.java),
         BlockRegistration("UYK-43", "TileUYK43", { BlockUYK43 }, TileUYK43::class.java),
         BlockRegistration("UYK-44", "TileSimpleUYK44", { BlockUYK44 }, TileSimpleUYK44::class.java),
         BlockRegistration("OPS20", "TileOPS20", { BlockOPS20.INSTANCE }, TileOPS20::class.java),

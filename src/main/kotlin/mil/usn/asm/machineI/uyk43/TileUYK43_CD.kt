@@ -97,6 +97,9 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     override val portContainer = PortsContainer(this, bmdPort, wcsPort, adsPort, spyPort, linkPort, actsPort, satellitePort, surfaceRadarPorts)
     override val info = CableConnectableInfo(setOf(SignalKind.Gray, SignalKind.White))
 
+    /** null means the live NORMAL graph is unavailable or exceeds the accepted bounds. */
+    fun getNormalPowerTiles(): List<net.minecraft.tileentity.TileEntity>? = NormalPowerGraph.collect(this)
+
     var erAccess: ServerEntityRadarAccess = ServerEntityRadarAccess()
     var radarEnabledBuff = false
     var updateLI = false

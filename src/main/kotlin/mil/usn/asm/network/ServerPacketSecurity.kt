@@ -3,6 +3,8 @@ package mil.usn.asm.network
 import cpw.mods.fml.relauncher.Side
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.entity.player.EntityPlayerMP
+import net.minecraft.tileentity.TileEntity
+import mil.usn.asm.machineI.uyq21.TileUYQ21
 import net.minecraft.world.World
 import java.util.Collections
 import java.util.WeakHashMap
@@ -16,6 +18,13 @@ interface TileBoundServerContainer {
     val boundWorld: World
     val boundPos: Vec3I
     fun permits(action: ServerTileAction): Boolean
+}
+
+/** Dedicated installed UYQ21 session branch; ordinary local tile guards remain unchanged. */
+interface UYQ21PowerSession {
+    fun allowOwnPowerOn(player: EntityPlayerMP, target: TileUYQ21, requested: Boolean): Boolean
+    fun allowOwnPowerRead(player: EntityPlayerMP, target: TileUYQ21): Boolean
+    fun allowRemote(player: EntityPlayerMP, target: TileEntity, mutation: Boolean): Boolean
 }
 
 enum class ServerTileAction {

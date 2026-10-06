@@ -26,6 +26,7 @@ class RegistryBlockTest {
                 "SPY1D_V5",
                 "SPY1D_V6", "HitBoxBlock",
                 "Clearboard",
+                "Control",
                 "NOLQ2",
                 "NORQ",
                 "ORQ1",
@@ -37,6 +38,16 @@ class RegistryBlockTest {
             ),
             RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
         )
+    }
+
+    @Test
+    fun `UYQ21 adds only canonical Control and Tile Fire identities`() {
+        val entry = RegistryBlock.blockRegistrations.single { it.registryName == "Control" }
+        assertEquals("Tile_Fire", entry.tileRegistryName)
+        assertSame(mil.usn.asm.machineI.uyq21.BlockUYQ21, entry.block())
+        assertSame(mil.usn.asm.machineI.uyq21.TileUYQ21::class.java, entry.tileClass)
+        assertEquals(4, RegistryEntity.SEAT_ID)
+        assertEquals("Seat", RegistryEntity.SEAT_NAME)
     }
 
     @Test
