@@ -3331,3 +3331,273 @@ All32 worktree directories/data remain, main plus23 historical refs kept (2 dirt
 Exact SHAs/recovery paths in OPS046 report; no remote operation, source edit or new test/game run.
 User aggregate BMD PASS closes ENG044/QA045 and advances accepted catalog28/46/30 stacks while
 preserving independent unobserved internals. Protected resources/index/archive unchanged.
+
+## M2 continuation — 2026-10-06
+
+User `继续` after the overall roadmap discussion authorizes bounded M2 continuation. First restore
+original consistency, while independently researching the next catalog slice. Main baseline d5d5943,
+accepted28/46 logical entries/30 stacks, previous229/229 JDK8 baseline. Main user staged cfg deletion,
+sounds/mcmod and two dirty historical trees stay protected. No automatic push or game launch.
+The two report-only investigations below have disjoint ownership; primary alone edits shared docs.
+
+## WP-M2-BO-047 — Registered Block original Material mapping audit
+
+- **Status:** COMPLETE —18 constructors reconciled,12 mismatches/6 matches; primary narrow repair ruling accepted
+- **Owner role:** Scoped Back Office evidence subagent material_audit
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** 16 migrated device Blocks + Cable visible control + hidden HitBox control
+- **Dependencies:** accepted BMD/source baseline, BO-040/ARCH-042; existing AGENTS/spec/ADRs
+- **Parallel group:** M2-EVIDENCE-20261006; independent report paths, no source writer yet
+- **File ownership:** only `docs/reports/evidence/WP-M2-BO-047-material-source-map.md` on main; primary owns task board/integration
+
+### OBJECTIVE
+
+Reconcile exact original/JAR/SRG Material against all currently registered Blocks; count16 devices/1 Cable/1 hidden control separately and name only confirmed mismatches.
+
+### READ FIRST
+
+Root AGENTS/ARCHITECTURE/ROADMAP/ACTIVE/BACKLOG/COMPLETED/BUILD_STATUS/KNOWN_ISSUES; applicable
+local AGENTS and lifecycle/rendering/networking/radar specs, ADR002/003/007/008, source-transplant
+rules, archive AGENTS/MIGRATION and exact source/notes below. All JDK bytecode work uses8.
+
+### SCOPE
+
+Read active production/tests and archive evidence, write exactly owned report. Inputs:
+Current RegistryBlock.kt and its17 Block entries plus separately registered Cable; exact mapped archive Block classes under machineI/cicClearBoard,uyk43,uyk44; machineO/bmdL,bmdRUHF,nolQ2,norq1,orq1,strAntena,tacan; radar/ops20,ops24b,ops28,sps49,spy1d_V5,spy1d_V6; block/cable,hitBox; matching studied notes, original ModAegisSystem registration/JAR and version-matched Forge srg-mcp.srg Material fields.
+Inventory exact paths/names first; label CONFIRMED/INFERENCE/UNCERTAIN and method/line/offset provenance.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean, shared docs/ADR acceptance/task state, Git refs,
+user changes, existing Packet/NBT/registry/lifecycle/authority. No commits/build/game/EULA/merge/push/
+peer/child-agent dispatch. Never infer a functional device from assets or port/class names alone.
+
+### ACCEPTANCE CRITERIA
+
+18 actual registered names/classes accounted for (17 visible,1 hidden), exact source/note/JAR field/MCP/current value table; no guesses from field numbers or current templates; constructor versus explicit later setter distinguished; conflicts with accepted ADRs flagged; observable impact classified, no untested gameplay claim.
+All remaining uncertainties and proposed bounded implementation/test ownership clearly named; no
+code repair or new gameplay inside investigation. Existing user acceptance is not revoked.
+
+### VERIFY
+
+Targeted rg/source/study reads; original ASM.jar JDK8 javap-p-c/-v constructors/callbacks and exact
+Forge SRG/MCP mappings. Count against actual manifest/classes, report whitespace check including
+untracked no-index check. Build/runtime NOT RUN for report-only phase, not inherited229/229 PASS.
+No invented evidence to close failed decompilation/default masks.
+
+### REPORT
+
+Only report plus concise coverage/findings/commands/exits/provenance/risks/decision questions.
+No commit: primary reviews and integrates. Material code waits for exact mismatch ruling;
+NORA code waits for separate accepted registry/port/lifecycle architecture decision.
+
+## WP-M2-ARCH-049 — Material source-fidelity correction ruling
+
+- **Status:** COMPLETE — primary admits exact original-constant repair, no new ABI/save/protocol contract
+- **Owner role:** Primary project owner (Architecture)
+- **Model / reasoning:** inherited primary runtime; BO047 evidence Luna/high
+- **Subsystem:**12 confirmed Block Material mismatches via11 existing constructor owners
+- **Dependencies:** COMPLETE BO047 and existing acceptedADR boundaries
+- **Parallel group:** none
+- **File ownership:** primary only ARCH049 report and shared ledgers; no production writes in review
+
+### OBJECTIVE
+
+Freeze a source-faithful one-constant repair and independent verification scope without altering
+models/icons/SPY geometry/rotation/registry/NBT/network/lifecycle or revoking prior product acceptance.
+
+### READ FIRST
+
+Startup docs, BO047 complete18-row source/note/JAR table, KI011, ADR002/003/004/007/008,
+original affected constructors/matching studied notes and current shared BigBlockContainer subclasses.
+
+### SCOPE
+
+`docs/reports/architecture/WP-M2-ARCH-049-material-mapping-ruling.md`; shared task/status docs.
+Primary confirms exact source field mapping and no conflicting accepted Materialiron decision.
+
+### DO NOT CHANGE
+
+Source/tests/resources/archive during architecture, public signatures, names, save/packet/port/
+lifecycle/authority, user dirty resources or hidden HitBox fallback icon. No new balance properties.
+
+### ACCEPTANCE CRITERIA
+
+18 accounted,12 mismatch/6 match confirmed;11 constant-owner paths/1 new test frozen, raw expected
+14rock/4iron table; inheritedSPY coverage and hiddencontrol separate. No wider refactor/API/save
+change needed. Existing integrity/generation/geometry/rotation/item regressions remain required.
+
+### VERIFY
+
+Primary source/JDK8 originalCtor/ForgeMaterial/SRG spotchecks and acceptedADR/subclass inventory,
+reportwhitespace. Runtime is not inferred from material identity or old229 tests.
+
+### REPORT
+
+ARCH049 disposition/paths/provenance/limits plus bounded ENG050/independentQA051 contracts.
+Code only under accepted scope, no NORA implementation or remote push included.
+
+## WP-M2-ENG-050 — Restore original Material constants
+
+- **Status:** ACTIVE — admitted ARCH049; freeze before independentQA051
+- **Owner role:** Scoped Implementation subagent `material_implementation`; primary integrates/documents
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** original constructor Material only,12 Block instances/11 owners
+- **Dependencies:** completed BO047/ARCH049
+- **Parallel group:** none; NORA report/decision independent and read-only
+- **File ownership:** exactly12 paths below in clean
+  `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-050`, branch `codex/wp-m2-eng-050`
+
+### OBJECTIVE
+
+Replace proven mistaken superclassMaterialiron with originalrock, retain6 matching entries and
+all unrelated source behavior; add provenance regression across18 actual registered Blocks.
+
+### READ FIRST
+
+Startup/local rules/specs/ADRs, BO047 complete originalsource/note/JAR table, acceptedARCH049,
+KI011; exact11 owner source classes (including originalSPY constructors supplyingMaterial),
+currentSharedBigBlockContainer and subclass inventory. Archive rules; JDK8 only.
+
+### SCOPE
+
+Only these12 paths; production diffs exactly11 Materialconstant argument substitutions:
+
+- `src/main/kotlin/mil/usn/asm/machineO/nolQ2/BlockNOLQ2.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/norq1/BlockNORQ1.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/orq1/BlockORQ1.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/strAntena/BlockSTR.kt`
+- `src/main/kotlin/mil/usn/asm/machineO/tacan/BlockTACAN.kt`
+- `src/main/kotlin/mil/usn/asm/radar/ops20/BlockOPS20.kt`
+- `src/main/kotlin/mil/usn/asm/radar/ops24b/BlockOPS24B.kt`
+- `src/main/kotlin/mil/usn/asm/radar/ops28/BlockOPS28.kt`
+- `src/main/kotlin/mil/usn/asm/radar/sps49/BlockSPS49.kt`
+- `src/main/kotlin/mil/usn/asm/block/hitbox/BlockHitBox.kt`
+- `src/main/kotlin/mil/usn/asm/block/hitbox/BigBlockContainer.kt`
+- `src/test/kotlin/mil/usn/asm/registry/MaterialProvenanceTest.kt`
+
+No docs write by subagent; primary owns ENG050 report and shared ledgers.
+
+### DO NOT CHANGE
+
+All other code/tests/docs/resources/archive, geometry/placement/collision/rotation/item fallback,
+Packet/NBT/names/lifecycle/authority, newproperties/publicparams/services, healthy Materialvalues.
+No formatting/refactor/unusedimportscleanup, sourcepush/merge, game/EULA or peer/childagent dispatch.
+
+### ACCEPTANCE CRITERIA
+
+Exact12-path scope with only11 onetoken superclassMaterial substitutions plus newtest. Test reaches
+actual registry+separateCable and checks18 names,14rock/4iron postrepair, healthy6 unchanged and
+inheritedSPY/hiddencontrol. Original hiddenHitBox minecraft:iron_block icon staysunchanged.
+Prior geometry/placement/rotation/flatitem/Signal/Packet/NBT tests retainPASS, no catalogcountadvance.
+
+### VERIFY
+
+JDK8 `./gradlew test --tests '*MaterialProvenanceTest' --tests '*RegistryBlockTest' --tests '*ModelLoaderTest' --no-daemon`,
+then `./gradlew clean test assemble --no-daemon`; XML/totals/tasks/hashes/exactdiff/whitespace and
+packaged Material/SRG values. No gameimpactPASS fromsource/table alone; usermanual separate.
+
+### REPORT
+
+ExactSHA/base/worktree/12paths, originalrow/methodmap, commands/exits/XML/tasks/packagehash/
+PASSFAILNOTRUN/risks. Local exact-path commit/freeze only. Primary writes
+`docs/reports/evidence/WP-M2-ENG-050-material-restoration.md`; no docs/merge/push by sourceagent.
+
+## WP-M2-QA-051 — Independent Material provenance and regression verification
+
+- **Status:** BLOCKED — waits for frozenENG050
+- **Owner role:** Separate scoped QA subagent `material_qa`, not production author
+- **Model / reasoning:** `gpt-6-sol` / high
+- **Subsystem:** frozen original Materialrepair and accepted regressionbaseline
+- **Dependencies:** BO047/acceptedARCH049/frozenENG050
+- **Parallel group:** none
+- **File ownership:** only `docs/reports/evidence/WP-M2-QA-051.md` in clean
+  `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-051`, branch `codex/wp-m2-qa-051`
+
+### OBJECTIVE
+
+Independently verify sourceconstant/packaged behavior and regression; diagnose only, no fixes or
+invented gameimpact/cross-version result. Oldacceptance and current automated results remain distinct.
+
+### READ FIRST
+
+Startup/local/spec/ADRs, BO047 complete18-row originalsource/study/JAR map, ARCH049, exact frozen
+ENG050 source diff and primarysource report. RestoreactualMaterial fields fromSRG, not label guesses.
+
+### SCOPE
+
+Read-only candidate/archive/originalJAR/Forge mapping/assets; generatedtestbuildoutput and namedreport.
+Check every18 Blockconstructor outcome via direct/inheritedpaths; compareexact11 substitutions andtest.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/shareddocs, geometry/Packet/NBT/names/API, hiddenfallback or
+healthyvalues; no fixes, model/texture substitutions, EULA/game launch, merge/push/agents.
+
+### ACCEPTANCE CRITERIA
+
+Independentfocused/fullJDK8/XML/tasks/hashPASS; source/packagedMaterialtable and no otherchanges.
+Healthy6 and hiddenicon/registry counts match; priorSPY placement/proxy geometry/rotation/Cable/
+NBT/network/modeltestsPASS. Actual mapcolour/harvest/gameinteraction NOTRUN unless separately observed.
+
+### VERIFY
+
+FocusedMaterialProvenance/RegistryBlock/ModelLoader then clean test assemble underJDK8;
+exact12paths/productiononetoken diffs, originalJAR/SRG/packaged18 materialchecks, artifact identity.
+No server/client launch needed for constant-onlyrepair; world/manual regression separate.
+
+### REPORT
+
+FrozenSHA/base/worktree/env/commands/exits/XML/tasks/hashes, originalmap/packaged/findings/
+PASSFAILNOTRUN/manualmatrix. Reportonlylocalcommit/freeze; primary integrates, no source repair.
+
+## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
+
+- **Status:** COMPLETE evidence investigation — Proposed NORA admission remains gated, no code permitted
+- **Owner role:** Scoped Architect/evidence subagent nora_architecture; primary accepts decisions
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** NORA-1 → UYK44SatelliteTR → UYK43 C&D connected route
+- **Dependencies:** accepted BMD/source baseline, BO-040/ARCH-042; existing AGENTS/spec/ADRs
+- **Parallel group:** M2-EVIDENCE-20261006; independent report paths, no source writer yet
+- **File ownership:** only `docs/reports/architecture/WP-M2-ARCH-048-nora-connected-runtime-contract.md` on main; primary owns task board/integration
+
+### OBJECTIVE
+
+Resolve the minimum complete source-faithful NORA slice and observable connected outcome, all peer/port/lifecycle/registry/NBT/Packet dependencies, and remaining user decisions; no production exposure.
+
+### READ FIRST
+
+Root AGENTS/ARCHITECTURE/ROADMAP/ACTIVE/BACKLOG/COMPLETED/BUILD_STATUS/KNOWN_ISSUES; applicable
+local AGENTS and lifecycle/rendering/networking/radar specs, ADR002/003/007/008, source-transplant
+rules, archive AGENTS/MIGRATION and exact source/notes below. All JDK bytecode work uses8.
+
+### SCOPE
+
+Read active production/tests and archive evidence, write exactly owned report. Inputs:
+Archive machineO/nora1/{BlockNORA,TileNORA,NORAModel,NORARenderer}.kt and TileNORA synthetic uykPort callback; machineI/uyk44/TileUYK44SatelliteTR.kt and synthetic cdPort callback; machineI/uyk43/TileUYK43_CD.kt peer and consumer methods; radar/lsd/TileLSD.kt only directly related NORA consumers; cable/{ConnectionKt,PortsContainer,ICableUpdateTile} and directly called dependencies; original ModAegisSystem/ASMClientProxy/PacketHandlerASM; matching machineO__nora1/machineI__uyk44/machineI__uyk43/cable studied notes. Current same classes, Cable interfaces/ports/serializer/TickEventManager/CustomTileEntity/registry/proxy; BO040/ARCH042 and accepted ADR002/003/007/008.
+Inventory exact paths/names first; label CONFIRMED/INFERENCE/UNCERTAIN and method/line/offset provenance.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean, shared docs/ADR acceptance/task state, Git refs,
+user changes, existing Packet/NBT/registry/lifecycle/authority. No commits/build/game/EULA/merge/push/
+peer/child-agent dispatch. Never infer a functional device from assets or port/class names alone.
+
+### ACCEPTANCE CRITERIA
+
+Exact runtime graph, synthetic/default-mask bytecode verified or explicitly uncertain; original structural/data outcome evidenced rather than name/assets; all needed current owners/paths and full acceptance/independentQA/manual tests proposed; NORA not assumed satellite transmission. Canonical NoraBlock/Tile_Nora and lifecycle/logical-port admission are new gated choices; Proposed recommendation only, no Accepted ADR by subagent.
+All remaining uncertainties and proposed bounded implementation/test ownership clearly named; no
+code repair or new gameplay inside investigation. Existing user acceptance is not revoked.
+
+### VERIFY
+
+Targeted rg/source/study reads; original ASM.jar JDK8 javap-p-c/-v constructors/callbacks and exact
+Forge SRG/MCP mappings. Count against actual manifest/classes, report whitespace check including
+untracked no-index check. Build/runtime NOT RUN for report-only phase, not inherited229/229 PASS.
+No invented evidence to close failed decompilation/default masks.
+
+### REPORT
+
+Only report plus concise coverage/findings/commands/exits/provenance/risks/decision questions.
+No commit: primary reviews and integrates. Material code waits for exact mismatch ruling;
+NORA code waits for separate accepted registry/port/lifecycle architecture decision.
