@@ -1,5 +1,20 @@
 # Build and Runtime Status
 
+## BMD original-runtime architecture — PROPOSED, 2026-10-06
+
+User `同意 继续` authorizes the BMD-first contract order. Primary completed ARCH-043 source/note/
+JDK8 bytecode/mapping study and Proposed ADR-008; a separate Sol/high zero-write reviewer found
+no concrete source/ancestry blocker. This is architecture evidence, not independent implementation QA.
+New canonical registry/NBT/S35/tick admission still requires acceptance of that named decision.
+Fresh build/tests/client/server/delivery/manual game checks NOT RUN; catalog stays26/46 (28 stacks).
+
+All five BMD current assets compare byte-for-byte to original JAR (cmp0). Original constructors,
+raw360 step, NBT missing0/0/false, static-model renderAll and validate mapping were directly
+checked using Azul1.8.0_502. Earlier BO-040/ARCH-042 label func145829_t is corrected to validate,
+not updateContainingBlockInfo. Current STR iron-versus-original-rock mismatch is separately
+recorded as KI-011; no repair or reversal of accepted product evidence. No production/test/resource/
+archive change, no EULA consent or push. User resource hashes/staged deletion remain protected.
+
 ## One-shot Tier C audit — DOCUMENTATION ONLY, 2026-10-06
 
 BO-039/040/041 (Sol/high report-only subagents) and primary ARCH-042 reviewed all 18 remaining

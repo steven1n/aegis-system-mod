@@ -94,6 +94,12 @@ a coupled complete route, and original Mk137/Mk141/VLS gaps require explicit dec
 than automatic fixes. The exact 18-entry grouping/order/gates and proposed package chain are in
 `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md`. ADR-007 stays unchanged.
 
+User `同意 继续` authorizes preparation of BMD-first ARCH-043 on 2026-10-06. Its exact raw-state/
+save/sync/lifecycle/source mapping is now documented with Proposed ADR-008. The final named decision
+is not accepted yet; code/creative coverage is unchanged. Shared accepted radar logic and ADR-007
+remain untouched. Original validate mapping correction and separate STR material evidence are
+recorded without silently changing production code. ENG-044/QA-045 still await named admission.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

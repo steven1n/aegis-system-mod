@@ -17,6 +17,7 @@ explicitly marked completed are retained only as historical scope records and ar
 | BL-P1-GUN-SELECTION | Resolve the four historical naval-gun entries before restoring a current selectable gun GUI, against concrete platform/projectile/fire paths | Requires Gun LI protocol and gun/CIWS ownership decision |
 | BL-P1-CIWS | Resolve the selectable CIWS mode and bullet stub into a complete bounded runtime outcome | Requires autonomous targeting, projectile/effect, registration, and persistence contract |
 | BL-P1-COEFF | Recover/verify failed `Coefficients` decompilation before dependent physics work | Bytecode evidence required |
+| BL-P1-MATERIAL-MAP | Audit original/current material mappings separately, starting with confirmed STR rock→iron mismatch | KI-011 source-fidelity finding; actual gameplay impact NOT RUN; no repair or loss of product acceptance implied |
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
@@ -33,6 +34,11 @@ VLS init/capacity/SM2-TcTM chain; Mk137 original bypass and Mk141 disabled/null 
 Missing weapon-variant studied notes require active evidence study, not archive edits or guessed
 behavior. ESSM/SRBOC icons remain unresolved and no replacement is authorized. See ARCH-042 for
 the count table, original-source/bytecode findings, dependencies, future file ownership and gates.
+
+User accepted the BMD-first contract preparation order (`同意 继续`, 2026-10-06); ARCH-043 and
+Proposed ADR-008 now freeze raw state/18f/new-versus-missing-NBT defaults/vanilla S35/explicit
+init-time validate/static models/rock material. Named ADR acceptance still required before ENG-044.
+Focused read-only Sol/high review found no concrete contract blocker; no build or runtime QA yet.
 
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 

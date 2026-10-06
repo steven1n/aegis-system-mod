@@ -144,6 +144,18 @@ detached display shells merely to increase asset coverage.
 - **Verification:** original source/study/JDK8 bytecode only; new-device build/game/manual NOT RUN.
   Prior KI-006 historical selectable-path counts are not retroactively relabeled by this audit.
 
+### KI-011 — STR original/current Material mapping discrepancy
+
+- **State:** SOURCE-FIDELITY FINDING, NOT REPRODUCED RUNTIME DEFECT; 2026-10-06 ARCH-043.
+- **Scope/evidence:** original `ASM-Recovere/decompile_clean/asm/machineO/strAntena/BlockSTR.kt:19`
+  uses Material.field_151576_e; mapped Forge SRG row4969 is rock. Current
+  `src/main/kotlin/mil/usn/asm/machineO/strAntena/BlockSTR.kt` uses Material.iron (field_151573_f,
+  mapping row3757). Direct source/mapping comparison confirms mismatch, not its gameplay severity.
+- **Impact:** actual harvest/tool/sound interaction NOT RUN. Prior user STR/TACAN acceptance
+  remains accepted; do not relabel that result as failure or infer other device mismatches.
+- **Owner/next:** primary, BL-P1-MATERIAL-MAP; promote a separate source-map audit/contract if
+  needed. No STR/material repair inside BMD Engineering. New BMD contract names rock explicitly.
+
 ## Remaining verification limits
 
 ### QA-RISK-001 — ClearBoard scheduler instrumentation is not gameplay acceptance

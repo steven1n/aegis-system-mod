@@ -67,7 +67,7 @@ coverage remains evidence review, not actual gameplay verification.
 
 `[CONFIRMED]` JDK8 `javap -p -c` of original TileBMDL proves constructor `angleSPD=18.0f`, which is
 missing from the clean-source TileBMDL text and its short studied note. `initEntity` invokes
-`TileBMD.func_145829_t` (updateContainingBlockInfo), not `super.initEntity`. Original RotateModelTile
+`TileBMD.func_145829_t` (**validate**, corrected by ARCH-043), not `super.initEntity`. Original RotateModelTile
 bytecode confirms three NBT keys (`angle`, `angleSPD`, `rotateONOFF`), subtract-then-reset-to-360
 update behavior and vanilla S35 action 1. Current shared rotation logic is accepted normalized,
 shortest-arc interpolation for OPS-28/SPS-49 and must not be reverted to reproduce another Tile.
@@ -83,6 +83,12 @@ Directly copying the unsafe original handler conflicts with current security/aut
 Activating it is a separate architecture/security gate, not an automatic catalog prerequisite.
 
 ## Final sequencing and disposition
+
+Primary correction 2026-10-06 (ARCH-043): the original init invocation's previously recorded MCP
+label was wrong. SRG row19249 maps func_145829_t to validate; updateContainingBlockInfo is
+func_145836_u. Original CustomTileEntity and Forge bytecode confirm the distinction. This is an
+evidence correction, not a code fix or a new acceptance claim. User `同意 继续` subsequently
+authorizes the BMD-first contract preparation; the exact new ADR-008 remains Proposed until accepted.
 
 The three reports account for **3 + 7 + 8 = 18 distinct Tier C Blocks**, with all original Block/Tile
 IDs and client bindings, reachable/stub distinctions, source/studied-note mapping and explicit

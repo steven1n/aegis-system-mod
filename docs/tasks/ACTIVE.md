@@ -62,8 +62,9 @@ require new bounded evidence/architecture packages. No client launch or extra te
 
 The one-shot continuation started at 2026-10-06 04:00 Asia/Singapore. BO-039/040/041 account for
 all 18 remaining Tier C devices in three independent report-only scopes (Sol/high), reviewed in
-ARCH-042. BMD_L/BMD_R is the proposed next original-complete slice; ARCH-043 is BLOCKED USER
-pending separate registry/NBT/S35/tick and state-versus-visual admission. No implementation is
+ARCH-042. User `同意 继续` authorizes BMD-first contract preparation. ARCH-043 now provides
+the exact source/JAR/mapping study and Proposed ADR-008; final registry/NBT/S35/tick and
+device-owned-original-angle admission awaits acceptance of that named decision. No implementation is
 READY or running. Candidate ENG-044/QA-045 are not admitted or dispatched. See
 `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md` for all dependencies
 and exact proposed contracts. ADR-007 is unchanged; no historical peers are dispatched.
@@ -2991,7 +2992,7 @@ slice, exact decisions needed. No production implementation until Tier C gate ac
 
 ## WP-M2-ARCH-043 — BMD pair original-complete behavior admission
 
-- **Status:** BLOCKED — USER admission/major decision required; not implementation
+- **Status:** BLOCKED — technical contract/review complete; named Proposed ADR-008 awaits USER acceptance
 - **Owner role:** Primary project owner (Architecture); USER owns acceptance
 - **Model / reasoning:** inherited primary runtime; any scoped evidence subagent Sol/Luna as authorized
 - **Subsystem:** BMD_L / BMD_R only
@@ -3000,6 +3001,13 @@ slice, exact decisions needed. No production implementation until Tier C gate ac
 - **File ownership:** primary only: ACTIVE, a future
   `docs/reports/architecture/WP-M2-ARCH-043-bmd-original-runtime-contract.md`, and if necessary
   `docs/decisions/ADR-008-bmd-original-runtime.md` as Proposed until user acceptance
+
+User `同意 继续` accepts the proposed BMD-first architecture order, not an unseen final ADR.
+The primary prepares the exact contract; scoped Sol/high ARCH-043-REVIEW has read-only/zero-write
+ownership for focused contract checks, not implementation QA. Documentation scope also includes an attributed
+mapping correction to BO-040/ARCH-042 and synchronization of ROADMAP/BACKLOG/BUILD_STATUS/
+KNOWN_ISSUES; no production file or historical acceptance is changed. No implementation or QA
+subagent is dispatched before the named registry/NBT/lifecycle decision is accepted.
 
 ### OBJECTIVE
 
@@ -3027,6 +3035,24 @@ Code/tests/resources/archive, existing ADR-007, shared accepted rotation/Packet/
 Tier C devices, ESSM/SRBOC presentation, user cfg deletion/sounds/mcmod, lifecycle phases, remote refs.
 Packet70 stays inactive unless a separately proven caller/security contract is explicitly admitted.
 No source branch or live game launched while awaiting the decision.
+
+### PROPOSED CONTRACT / CURRENT HANDOFF
+
+`docs/decisions/ADR-008-bmd-original-runtime.md` remains Proposed. ARCH-043 recommends a new BMD
+Tile base deriving from unchanged RotateModelTileBase, owning original raw angle/step/NBT/S35;
+fresh0/18/true, absent NBT0/0/false, <=0→360, once-only init with an explicit dirty→validate call
+and original placement schedule. Packet70 stays inactive; models static, icons flat, White
+physical-only. Material is mapped original rock, not a guessed iron template. Shared radar
+interpolation/state stays untouched. BO-040/ARCH-042 incorrect func145829_t label is corrected
+with provenance: validate, not cache refresh. Candidate ENG-044 owns exactly14 named files;
+QA-045 remains independent frozen-source diagnosis. No code/resources/archive changed.
+Sol/high ARCH-043-REVIEW performed focused read-only checks and found no concrete contract blocker;
+it owns no file, cannot accept ADR/USER gates and is not implementation QA. It requested precision
+that only the explicit init-time validate call is counted, not Forge's separate install validation.
+Primary adopted that wording and handles all documents. Build/runtime/delivery still NOT RUN.
+
+Incidental current STR iron-versus-original-rock mismatch is a separate evidence issue/backlog,
+not a BMD scope extension or a reversal of accepted STR/TACAN product testing.
 
 ### ACCEPTANCE CRITERIA
 
