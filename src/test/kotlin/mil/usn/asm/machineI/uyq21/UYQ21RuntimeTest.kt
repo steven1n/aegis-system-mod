@@ -153,14 +153,23 @@ internal class UYQTestWorld(remote: Boolean = false) : World(null, "uyq21-fixtur
     private val entities = mutableMapOf<Int, Entity>()
     private val otherBlock = object : Block(Material.rock) {}
     var chunkLoaded = true
+    var tileLookupCount = 0
     var tileLookupsWhileUnloaded = 0
     var allowMine = true
+    var deniedMineAt: mil.usn.asm.vector.Vec3I? = null
 
     init { isRemote = remote }
 
     fun install(x: Int, y: Int, z: Int, tile: TileEntity, facing: Int = 0) {
         setTileEntity(x, y, z, tile)
         metadata(x, y, z, facing)
+    }
+    /** Client-only logical graph fixture: avoid a real FML network send in radar validate(). */
+    fun installLogical(x: Int, y: Int, z: Int, tile: TileEntity) {
+        tiles[Pos(x, y, z)] = tile
+        tile.setWorldObj(this)
+        tile.xCoord = x; tile.yCoord = y; tile.zCoord = z
+        loadedTileEntityList.add(tile)
     }
     fun metadata(x: Int, y: Int, z: Int, facing: Int) { metadata[Pos(x, y, z)] = facing }
     fun remove(x: Int, y: Int, z: Int) { tiles.remove(Pos(x, y, z))?.invalidate() }
@@ -173,6 +182,7 @@ internal class UYQTestWorld(remote: Boolean = false) : World(null, "uyq21-fixtur
         loadedTileEntityList.add(tile)
     }
     override fun getTileEntity(x: Int, y: Int, z: Int): TileEntity? {
+        tileLookupCount++
         if (!chunkLoaded) tileLookupsWhileUnloaded++
         return tiles[Pos(x, y, z)]
     }
@@ -180,7 +190,8 @@ internal class UYQTestWorld(remote: Boolean = false) : World(null, "uyq21-fixtur
     override fun getBlock(x: Int, y: Int, z: Int): Block =
         if (tiles[Pos(x, y, z)] is TileUYQ21) BlockUYQ21 else otherBlock
     override fun blockExists(x: Int, y: Int, z: Int): Boolean = chunkLoaded && y in 0..255
-    override fun canMineBlock(player: net.minecraft.entity.player.EntityPlayer, x: Int, y: Int, z: Int): Boolean = allowMine
+    override fun canMineBlock(player: net.minecraft.entity.player.EntityPlayer, x: Int, y: Int, z: Int): Boolean =
+        allowMine && deniedMineAt != mil.usn.asm.vector.Vec3I(x, y, z)
     override fun markBlockForUpdate(x: Int, y: Int, z: Int) = Unit
     override fun spawnEntityInWorld(entity: Entity): Boolean {
         entities[entity.entityId] = entity

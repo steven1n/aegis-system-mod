@@ -16,7 +16,22 @@ import mil.usn.asm.network.TileEntityMessage
 import mil.usn.asm.machineI.uyq21.TileUYQ21
 import mil.usn.asm.toolStruct.power.IPower
 import mil.usn.asm.toolStruct.power.IPowerControlledByUser
+import net.minecraft.entity.player.EntityPlayerMP
+import net.minecraft.inventory.Container
 import net.minecraft.tileentity.TileEntity
+import net.minecraft.world.World
+
+/** Reject a queued request crossing a UYQ window or world boundary; legacy-to-legacy is unchanged. */
+internal class UYQ21PowerReceipt(player: EntityPlayerMP) {
+    private val container: Container? = player.openContainer
+    private val world: World? = player.worldObj
+
+    fun permitsExecution(player: EntityPlayerMP): Boolean {
+        val current = player.openContainer
+        if (container !is UYQ21PowerSession && current !is UYQ21PowerSession) return true
+        return container is UYQ21PowerSession && current === container && player.worldObj === world
+    }
+}
 
 /** Packet 69: client request / authoritative server response for a Tile's power state. */
 class PowerMessage : TileEntityMessage {
@@ -43,7 +58,9 @@ class PowerMessage : TileEntityMessage {
             when (ctx.side) {
                 Side.SERVER -> {
                     val player = ctx.serverHandler.playerEntity
+                    val receipt = UYQ21PowerReceipt(player)
                     TickEventManager.onServerTick {
+                        if (!receipt.permitsExecution(player)) return@onServerTick
                         val session = player.openContainer as? UYQ21PowerSession
                         if (session != null) {
                             if (message.actsPos != null ||
@@ -126,7 +143,9 @@ class RPowerMessage : TileEntityMessage {
         override fun onMessage(message: RPowerMessage, ctx: MessageContext): IMessage? {
             if (ctx.side != Side.SERVER) return null
             val player = ctx.serverHandler.playerEntity
+            val receipt = UYQ21PowerReceipt(player)
             TickEventManager.onServerTick {
+                if (!receipt.permitsExecution(player)) return@onServerTick
                 val session = player.openContainer as? UYQ21PowerSession
                 if (session != null) {
                     if (message.actsPos != null ||
