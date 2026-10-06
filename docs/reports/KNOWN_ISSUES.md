@@ -145,17 +145,20 @@ detached display shells merely to increase asset coverage.
 - **Verification:** original source/study/JDK8 bytecode only; new-device build/game/manual NOT RUN.
   Prior KI-006 historical selectable-path counts are not retroactively relabeled by this audit.
 
-### KI-011 — STR original/current Material mapping discrepancy
+### KI-011 — Original/current registered Block Material discrepancies
 
-- **State:** SOURCE-FIDELITY FINDING, NOT REPRODUCED RUNTIME DEFECT; 2026-10-06 ARCH-043.
-- **Scope/evidence:** original `ASM-Recovere/decompile_clean/asm/machineO/strAntena/BlockSTR.kt:19`
-  uses Material.field_151576_e; mapped Forge SRG row4969 is rock. Current
-  `src/main/kotlin/mil/usn/asm/machineO/strAntena/BlockSTR.kt` uses Material.iron (field_151573_f,
-  mapping row3757). Direct source/mapping comparison confirms mismatch, not its gameplay severity.
-- **Impact:** actual harvest/tool/sound interaction NOT RUN. Prior user STR/TACAN acceptance
-  remains accepted; do not relabel that result as failure or infer other device mismatches.
-- **Owner/next:** primary, BL-P1-MATERIAL-MAP; promote a separate source-map audit/contract if
-  needed. No STR/material repair inside BMD Engineering. New BMD contract names rock explicitly.
+- **State:** RESOLVED SOURCE-FIDELITY FINDING at1bdd738, independent QA051 and primary scoped
+  acceptance2026-10-06; no reproduced runtime defect or new user game PASS claimed.
+- **History/evidence:** ARCH043 identified STR iron versus original field_151576_e/rock. Separate
+  BO047 reconciled all18 registered Blocks against original source/notes/JAR/SRG:12 mismatches,
+  6 matches. ARCH049 admitted only original Material constants, outside BMD implementation.
+- **Repair:**11 existing superclass arguments restore rock for5 passive props,4 surface radars,
+  both inherited SPY variants and hidden HitBox. Matching4 iron/2 BMD rock remain unchanged;
+  names/NBT/Packet/lifecycle, geometry/rotation/icons/assets and hidden fallback untouched.
+- **Verification/limits:** distinct JDK8 focused21/21/full230/230, original/packaged18-row checks
+  PASS. Actual mapcolor/harvest/tool/sound/game interactions NOT RUN. Previous user device
+  acceptance remains accepted; do not turn source identity into a measured gameplay claim.
+- **Owner/evidence:** primary; BO047/ARCH049/ENG050/QA051 reports, integrated main d88f3b5.
 
 ## Remaining verification limits
 

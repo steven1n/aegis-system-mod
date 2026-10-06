@@ -1,5 +1,28 @@
 # Build and Runtime Status
 
+## Original Block Material repair — SOURCE / AUTOMATED ACCEPTANCE, 2026-10-06
+
+- **Integrated source:** 1bdd7386a30a967a4228d8e3c7013d77ca3d495d from56ac837;
+  report-only independent QA d88f3b5b324ea3758d382322d62db623e1d09ea0 fast-forward integrated on main.
+- **Scope:**18 registered Blocks audited (16 devices, Cable, hidden HitBox).12 wrong values
+  corrected by11 Material.iron→Material.rock superclass arguments;6 matching entries unchanged.
+  One provenance test added; no other production behavior/resources/names/Packet/NBT/lifecycle change.
+- **Environment:** independent Implementation and QA Sol/high clean worktrees; Azul/Zulu
+  JDK8 1.8.0_502, Gradle7.6.6/Kotlin1.7.0/Forge1.7.10-10.13.4.1614.
+- **Verification:** separate self/QA focused21/21 and full42 suites/230 tests/zero failures/errors/
+  skips. Independent clean test assemble exit0,20 tasks(15 executed/5 up-to-date). Original/JAR/
+  SRG/packaged18-row material table and exact12-path diff PASS; existing regressions remain green.
+- **Final independent QA artifact:** QA051/build/libs/Aegis-System-Mod-0.0.jar,
+  SHA256 d4a525f3240617c3242c25c615f76bd43a7595b8a2f94eda11df8f4193f10f49.
+  Source-author JAR has a separate identity recorded in ENG050; no reproducible-hash claim.
+- **Acceptance/limits:** primary accepts scoped original-constant correction after independent QA.
+  Actual mapcolor/mining/harvest/drop/save/visual/game interactions NOT RUN; no new user PASS,
+  client/server launch or EULA consent. Accepted catalog stays28/46 logical entries/30 stacks.
+- **Safety:** protected staged cfg deletion and dirty sounds/mcmod excluded, archive unchanged;
+  source built only in clean worktrees. Local integration only, no remote push this continuation.
+- **Next gate:** ARCH048 source/bytecode investigation complete, ARCH052 / ADR009 Proposed and
+  BLOCKED USER. New NORA registry/API/lifecycle/logical-port record content is not implemented.
+
 ## Authorized main push and completed client run — 2026-10-06
 
 User `推送并运行` explicitly authorizes this push/client launch, separate from the earlier BMD

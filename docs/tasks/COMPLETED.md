@@ -1,5 +1,32 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-BO-047 / ARCH-049 / ENG-050 / QA-051 — Original Block Material constants
+
+- **Completed:**2026-10-06; primary scoped source-fidelity/automated acceptance, not new user game PASS.
+- **Audit/ruling:**18 registered Blocks (16 devices/Cable/hidden HitBox),12 mismatches/6 matches;
+  original source/studied notes/JDK8 JAR/SRG table verified. No new API/save/protocol/lifecycle decision.
+- **Integration:** frozen source1bdd7386a30a967a4228d8e3c7013d77ca3d495d plus report-only independent
+  QAd88f3b5b324ea3758d382322d62db623e1d09ea0 fast-forward on main.11 constructor Material constants
+  restore12 instances; one provenance test, exact12-path source scope. Models/icons/geometry/
+  rotation/names/Packet/NBT/lifecycle unchanged; hidden HitBox iron fallback retained.
+- **Evidence:** separate Sol/high Implementation and QA clean worktrees; JDK8 focused21/21,
+  full42 suites/230 tests/0 failures/errors/skips and clean assembly PASS. Original/packaged18-row
+  checks PASS, postrepair14rock/4iron. Primary reviewed diff/XML/hash and separate QA report.
+  QA artifact SHA256 d4a525f3240617c3242c25c615f76bd43a7595b8a2f94eda11df8f4193f10f49.
+- **Limits:** actual material game interactions NOT RUN; catalog stays28/46 logical entries/30 stacks.
+  No new runtime acceptance/device/remote push. User resources/archive/historical trees protected.
+- **Reports:** BO047 material source map, ARCH049 ruling, ENG050 restoration and independent QA051.
+
+## WP-M2-ARCH-048 — NORA connected-route evidence investigation
+
+- **Completed:**2026-10-06, report-only Sol/high original source/notes/JDK8 bytecode investigation.
+- **Outcome:** verified White NORA→SatelliteTR→Gray C&D normal peer-presence chain, synthetic
+  callback/default-mask membership, lifecycle/registration/NBT/render and current adaptation gates.
+  No evidenced satellite data service, power control or new GUI; no production implementation.
+- **Authority:** primary review yields Proposed ADR009 / ARCH052 BLOCKED USER, not accepted
+  registry/API/lifecycle/Packet96 content or same-build support boundary. Source evidence completion
+  does not admit code, runtime PASS or advance catalog. Archive immutable; no build/game/push.
+
 ## WP-M2-OPS-046 — Safe Git task-branch cleanup and BMD acceptance
 
 - **Completed:** 2026-10-06, explicit user request to accept/clean branches/integrate latest into main.

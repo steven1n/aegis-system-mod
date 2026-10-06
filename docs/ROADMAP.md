@@ -119,6 +119,20 @@ remain retained. Latest source/report were already in main; OPS-046 confirms thi
 fully merged clean local branch refs, leaving all worktree data and23 independent/dirty branches.
 No new feature work, client/test run or remote push is authorized by this maintenance request.
 
+### Current continuation — original constants complete, NORA decision pending
+
+BO047/ARCH049/ENG050/QA051 restored12 proven Material mismatches through11 constructor owners
+at1bdd738, independently verified21/21 focused and230/230 full JDK8 tests, integrated with report
+d88f3b5. This is scoped source/automated acceptance, not new observed game interaction. Coverage
+stays28/46 logical entries/30 stacks; accepted visuals/icons/rotation/geometry and resources unchanged.
+
+Next smallest proposed slice: NORA-1→UYK44 SatelliteTR→C&D normal connected-peer presence.
+ARCH048 verifies the original route; ARCH052 / ADR009 is Proposed/BLOCKED USER for canonical
+registry, readonly API/dependency, installed lifecycle and ordered Packet96 port record content,
+with matching-build-only support proposed. No satellite transmission/GUI is invented. Evidence
+completion alone does not admit NORA code, change ADR007, or expose a renderer-only shell.
+Remaining16 Tier C devices and ESSM/SRBOC missing icons retain separate bounded gates.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

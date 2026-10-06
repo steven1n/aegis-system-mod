@@ -49,6 +49,18 @@ Evidence labels below mean **CONFIRMED** by named clean source plus the focused 
 
 ## Decisions, uncertainties, and verification record
 
+### Primary review / proposal boundary (2026-10-06)
+
+Primary directly checked original NormalNetworkData.getTileNora bytecode and current CD, UYK44,
+PortsContainer and CableStateCodec. Current allPorts already categorizes masters before slaves,
+so no common codec/order rewrite follows just from the bridge field declaration order. Old NORA/
+SatelliteTR null containers are omitted by sender and skipped by receiver; the generic mixed-shape
+risk above is not a claim a concrete old/new parser crash was reproduced. New registry/port/API/
+lifecycle admission remains required. Proposed ADR-009 recommends normal-route presence and
+matching-build-only support, without silently adding version negotiation or asserting existing
+version checks enforce it. The exact child/base lifecycle adaptation must be frozen after USER
+accepts before code dispatch; no NORA production or accepted ADR is changed by this review.
+
 - **Needs primary/user admission:** Is a live C&D NORA peer/presence datum, with no original transmission payload and no presently admitted LSD screen, an acceptable first complete NORA outcome? If yes, decide new canonical registry/Tile identity, lifecycle/logical-port and Packet 96 shape under ADR-002/003/007. If a player-visible instrument is demanded, source-faithful UI evidence and a separate bounded package are needed.
 - **UNCERTAIN:** The inspected sources do not prove a NORA-specific visual status indicator, transmission, business action, or a valid cross-version Packet 96 transition. They also do not prove whether an untouched original-save import can load under `asm`; ADR-007 expressly excludes it. ACTS world cloning and LSD full runtime are separate dependencies only if later product scope requires them.
 - **Verification:** targeted `rg`/numbered source and studied-note reads; Azul JDK 8 `javap -p -c` on original `TileNORA`, both synthetic callbacks, `TileUYK44SatelliteTR`, `TileUYK43_CD`, `MasterPort`, `SlavePort`, `PortsContainer`, `NormalNetworkData`, `TileLSD`, plus `javap -p -v` on both callbacks to verify bootstrap targets `getNorPort` and `getSatellitePort`; original JAR inventory; Forge 1.7.10 `methods.csv` maps `func_145843_s`→`invalidate`, `func_145844_m`→`getDescriptionPacket`, `func_145841_b`→`writeToNBT`, `func_145839_a`→`readFromNBT`, `func_149689_a`→`onBlockPlacedBy`, `func_147464_a`→`scheduleBlockUpdate`. Active/original NORA MQO, Block icon and wgb texture hashes match. All relevant inspections exited 0; unsuccessful guessed path probes were corrected with `rg --files` and are not evidence of a defect. Full build, tests, client/server game, real TileTicks, live Packet 96, visual and manual acceptance: **NOT RUN** for this report-only phase; inherited BMD 229/229 is not this package's QA.

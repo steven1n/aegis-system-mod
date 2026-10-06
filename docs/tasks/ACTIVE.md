@@ -73,12 +73,30 @@ consent or remote push, and no other Tier C/STR repair is admitted. See
 `docs/reports/architecture/WP-M2-ARCH-042-tier-c-restoration-sequencing.md` for all dependencies
 and exact proposed contracts. ADR-007 is unchanged; no historical peers are dispatched.
 
+### Current disposition — Material repair and NORA gate, 2026-10-06
+
+BO047/ARCH049 complete:18 registered Blocks reconciled,12 incorrect Material values corrected
+through11 original constructor owners. ENG050 source1bdd738 and report-only independent QA051
+d88f3b5 are fast-forward integrated on main. Independent JDK8 focused21/21/full230/230 and original/
+packaged18-row Material checks PASS; primary accepts the scoped constant-only correction.
+Both implementation and QA are COMPLETE, with actual game material interactions NOT RUN, not
+new user visual acceptance. Catalog stays28/46 logical entries/30 stacks; no new device is exposed.
+No main dirty resource was built or committed, archive/historical worktrees preserved, no push.
+
+ARCH048 evidence is complete. Primary ARCH052 / Proposed ADR009 is BLOCKED USER for NORA's
+normal C&D live-peer/presence outcome, canonical identities, readonly API/dependency, lifecycle,
+logical-port snapshot content and matching-build-only support boundary. No NORA Engineering
+package is READY or running; no other Tier C runtime is admitted by this continuation.
+
 ## Active dependency flow
 
 ```text
 BO-039 (COMPLETE, operator) ─┐
 BO-040 (COMPLETE, sensor) ───┼→ ARCH-042 (COMPLETE) → ARCH-043 / ADR-008 (ACCEPTED)
 BO-041 (COMPLETE, weapon) ──┘                           → ENG-044 / QA-045 (COMPLETE — USER ACCEPT)
+
+BO-047 → ARCH-049 → ENG-050 → QA-051 (all COMPLETE — scoped source/automated acceptance)
+BO-040 / ARCH-042 → ARCH-048 (COMPLETE evidence) → ARCH-052 / ADR-009 (BLOCKED USER / PROPOSED)
 
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
@@ -3391,6 +3409,14 @@ Only report plus concise coverage/findings/commands/exits/provenance/risks/decis
 No commit: primary reviews and integrates. Material code waits for exact mismatch ruling;
 NORA code waits for separate accepted registry/port/lifecycle architecture decision.
 
+Primary NORA disposition: ARCH048 evidence complete; new Proposed
+`docs/decisions/ADR-009-nora-original-connected-runtime.md` recommends normal C&D live peer/
+presence only, no satellite payload/GUI/range/power. New canonical NoraBlock/Tile_Nora,
+public readonly normal-route getters, logical ports/lifecycle and Packet96 record content need
+USER acceptance. Same-build-only support is proposed, not proof of enforced version negotiation.
+Existingnull-container skip behavior avoids a blanket claim of reproduced mixed-version crash.
+No NORA sourcewriter is admitted or dispatched; materialENG050/QA051 remain independent scopes.
+
 ## WP-M2-ARCH-049 — Material source-fidelity correction ruling
 
 - **Status:** COMPLETE — primary admits exact original-constant repair, no new ABI/save/protocol contract
@@ -3439,7 +3465,7 @@ Code only under accepted scope, no NORA implementation or remote push included.
 
 ## WP-M2-ENG-050 — Restore original Material constants
 
-- **Status:** ACTIVE — admitted ARCH049; freeze before independentQA051
+- **Status:** COMPLETE — source1bdd738 integrated; independent QA051/primary scoped acceptance, game impact NOT RUN
 - **Owner role:** Scoped Implementation subagent `material_implementation`; primary integrates/documents
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** original constructor Material only,12 Block instances/11 owners
@@ -3505,7 +3531,7 @@ PASSFAILNOTRUN/risks. Local exact-path commit/freeze only. Primary writes
 
 ## WP-M2-QA-051 — Independent Material provenance and regression verification
 
-- **Status:** BLOCKED — waits for frozenENG050
+- **Status:** COMPLETE — reportd88f3b5 integrated; independent21/21 and230/230 PASS, no game launch
 - **Owner role:** Separate scoped QA subagent `material_qa`, not production author
 - **Model / reasoning:** `gpt-6-sol` / high
 - **Subsystem:** frozen original Materialrepair and accepted regressionbaseline
@@ -3550,6 +3576,58 @@ No server/client launch needed for constant-onlyrepair; world/manual regression 
 
 FrozenSHA/base/worktree/env/commands/exits/XML/tasks/hashes, originalmap/packaged/findings/
 PASSFAILNOTRUN/manualmatrix. Reportonlylocalcommit/freeze; primary integrates, no source repair.
+
+## WP-M2-ARCH-052 — NORA normal-route admission proposal
+
+- **Status:** BLOCKED USER — ADR009 Proposed, no NORA implementation admitted
+- **Owner role:** Primary project owner (Architecture / integration)
+- **Subsystem:** NORA registry, SatelliteTR ports, C&D normal-route readonly presence
+- **Dependencies:** completed ARCH048/BO040/ARCH042; accepted existing ADRs
+- **Parallel group:** none; material correction is complete, separate scope
+- **File ownership:** primary only ADR009, ARCH052 report and shared task/status ledgers
+
+### OBJECTIVE
+
+Present the smallest complete original connected outcome and exact new compatibility boundaries
+for user acceptance before any NORA source writer is dispatched.
+
+### READ FIRST
+
+Root/local rules, architecture/roadmap/tasks/status, networking/lifecycle/rendering specs and accepted
+ADRs; complete ARCH048 original source/study/JAR evidence; current NORA/SatelliteTR/CD,
+PortsContainer/CableStateCodec/CustomTileEntity; exact original inputs named in ARCH048.
+
+### SCOPE
+
+`docs/decisions/ADR-009-nora-original-connected-runtime.md`,
+`docs/reports/architecture/WP-M2-ARCH-052-nora-admission-ruling.md`, shared ledgers;
+read-only active/archive review. Proposed identities, normal-only accessors, logical category order,
+Packet96 content/lifecycle/NBT and same-build support boundary, no common codec redesign.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean, accepted ADR007, Packet IDs/security/bounds,
+existing names/NBT/common lifecycle, user changes; no hidden satellite service/UI/power behavior,
+code dispatch, game/EULA consent or remote push. Do not claim enforced version rejection.
+
+### ACCEPTANCE CRITERIA
+
+Separate CONFIRMED original normal peer/presence from absent satellite data/GUI. State new names,
+public readonly dependency/API, ordered master/slave record content, installed lifecycle adaptation
+and supported builds honestly. No invented blanket old/new parser crash (null containers skip).
+Obtain named user approval before freezing exact lifecycle ordering and source/test paths for
+Engineering; independent QA and real connected/disconnected/rejoin handoff remain mandatory.
+
+### VERIFY
+
+Original JDK8 source/JAR getter/callback/default-mask checks from ARCH048; primary read-only
+PortsContainer/Codec/CD/lifecycle review and document diff check. No new build/game result.
+
+### REPORT
+
+ARCH052 disposition with ADR009 link, original mapping versus necessary adaptation, remaining user
+decision and future acceptance matrix. Scope remains BLOCKED USER until named acceptance; no
+candidate implementation/QA ID is treated as READY.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 
