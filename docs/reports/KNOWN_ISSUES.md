@@ -299,8 +299,6 @@ detached display shells merely to increase asset coverage.
   and a narrow exact-UYQ21 state adapter without invented category or broad interface refactor.
   New registry/save/lifecycle/security/presentation remains BLOCKED USER. No live seat/UI PASS.
 
-## Build-environment constraints
-
 ### KI-016 — New UYQ mode-reset dirty notification lost at current phase barrier
 
 - **State:** confirmed in unintegrated ENG068 candidate2026-10-07, not an accepted-device regression.
@@ -310,6 +308,8 @@ detached display shells merely to increase asset coverage.
 - **Ruling:** existing accepted reconnect contract permits only a UYQ-private one-shot next installed
   server tick dirty notice. No shared Tick/phase/packet/save change. Author repairs within scope,
   then independent QA069 repeats; no product/game PASS from the fixture alone.
+
+## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler
 
