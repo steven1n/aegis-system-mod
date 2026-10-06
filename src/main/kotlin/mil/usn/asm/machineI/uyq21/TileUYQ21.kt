@@ -31,6 +31,7 @@ class TileUYQ21 : CustomTileEntity(), CableDevice, IPower, RadarViewer, ISeat {
     override var power: Boolean = false
     val viewRadarScale = 6000
     private var currentMode: UYQ21Mode? = null
+    private var deferredModeReconnect = false
     var mode: UYQ21Mode?
         get() = currentMode
         set(value) {
@@ -84,15 +85,30 @@ class TileUYQ21 : CustomTileEntity(), CableDevice, IPower, RadarViewer, ISeat {
 
     override fun doSomethingPhase() {
         when (mode) {
-            UYQ21Mode.Missile -> if (!adsPort.hasConnection) mode = null
-            UYQ21Mode.Gun -> if (!wcsPort.hasConnection) mode = null
+            UYQ21Mode.Missile -> if (!adsPort.hasConnection) loseSelectedMode()
+            UYQ21Mode.Gun -> if (!wcsPort.hasConnection) loseSelectedMode()
             null -> Unit
         }
     }
 
+    private fun loseSelectedMode() {
+        mode = null
+        // The tick manager clears dirty after this business phase. Reissue it once next Tile tick.
+        if (worldObj?.isRemote == false) deferredModeReconnect = true
+    }
+
     override fun onUpdate() {
         val world = worldObj ?: return
-        if (!world.isRemote) ensureInstalledSeat()
+        if (!world.isRemote) {
+            if (deferredModeReconnect) {
+                deferredModeReconnect = false
+                if (!isInvalid && world.blockExists(xCoord, yCoord, zCoord) &&
+                    world.getTileEntity(xCoord, yCoord, zCoord) === this) {
+                    TickEventManager.setUpdateAuto(false)
+                }
+            }
+            ensureInstalledSeat()
+        }
         if (world.isRemote && !requestedPower) {
             PacketHandlerASM.sendPacketServer(RPowerMessage(this))
             requestedPower = true
@@ -124,6 +140,7 @@ class TileUYQ21 : CustomTileEntity(), CableDevice, IPower, RadarViewer, ISeat {
         worldObj?.getTileEntity(xCoord, yCoord, zCoord) === this
 
     fun retireSeat() {
+        deferredModeReconnect = false
         val old = seat
         seat = null
         if (old != null && !old.isDead) {

@@ -5,7 +5,11 @@ import mil.usn.asm.cable.SignalKind
 import mil.usn.asm.cable.Connection
 import mil.usn.asm.TickEventManager
 import mil.usn.asm.machineI.uyk43.TileUYK43_ADS
+import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyk43.TileUYK43_WCS
+import mil.usn.asm.cable.CableKind
+import mil.usn.asm.cable.TileCable
+import cpw.mods.fml.relauncher.Side
 import net.minecraft.block.Block
 import net.minecraft.block.material.Material
 import net.minecraft.entity.Entity
@@ -141,6 +145,79 @@ class UYQ21RuntimeTest {
             assertTrue(tile.seatAtExpectedPosition(seat), "Forge32 facing $facing")
             seat.setPosition(x + 0.03, y, z)
             assertFalse(tile.seatAtExpectedPosition(seat), "forged facing $facing")
+        }
+    }
+
+    @Test
+    fun `lost selected route reconnects available opposite role after normal tick without another edit`() {
+        val parts = TickEventManager.serverParts
+        val publish = TickEventManager.SidedParts::class.java.getDeclaredField("afterUpdate").apply { isAccessible = true }
+        val oldPublish = publish.get(parts)
+        // Keep the real singleton update order but omit the FML packet send unavailable in a unit JVM.
+        publish.set(parts, { _: List<mil.usn.asm.cable.ICableUpdateTile> -> Unit })
+        try {
+            for (lostMode in listOf(UYQ21Mode.Gun, UYQ21Mode.Missile)) {
+                parts.resetCableTickUpdate()
+                val world = UYQTestWorld()
+                val console = TileUYQ21().also { it.seatSync = { _, _ -> } }
+                val ads = TileUYK43_ADS()
+                val wcs = TileUYK43_WCS()
+                val cd = TileUYK43_CD()
+                val near = if (lostMode == UYQ21Mode.Gun) ads else wcs
+                val far = if (lostMode == UYQ21Mode.Gun) wcs else ads
+                listOf(0 to console, 2 to near, 4 to cd, 6 to far).forEach { (x, tile) ->
+                    world.install(x, 64, 0, tile)
+                    parts.registerCableTickUpdate(tile)
+                }
+                val cables = (0..6).associateWith { x ->
+                    TileCable(mil.usn.asm.vector.Vec3I(x, 64, 1), CableKind.Gray).also {
+                        world.install(x, 64, 1, it)
+                        parts.registerCable(it)
+                    }
+                }
+                console.mode = lostMode
+                parts.updateCable()
+                assertTrue(if (lostMode == UYQ21Mode.Gun) console.wcsPort.hasConnection else console.adsPort.hasConnection)
+                assertTrue(if (lostMode == UYQ21Mode.Gun) cd.adsPort.hasConnection else cd.wcsPort.hasConnection)
+
+                world.remove(6, 64, 1)
+                parts.unRegisterCable(cables.getValue(6))
+                parts.updateCable()
+                assertNull(console.mode, "lost $lostMode route should release selected mode")
+                assertFalse(parts.needUpdate, "business-phase dirty notification was swallowed by the barrier")
+                console.onUpdate()
+                assertTrue(parts.needUpdate, "next valid Tile tick reissues the notification once")
+                parts.updateCable()
+                assertTrue(if (lostMode == UYQ21Mode.Gun) console.adsPort.hasConnection else console.wcsPort.hasConnection,
+                    "available opposite route must reconnect after $lostMode loss without another world edit")
+                val reconciliations = parts.bCheck
+                console.onUpdate()
+                assertFalse(parts.needUpdate, "deferred notification must not recur")
+                parts.updateCable()
+                assertEquals(reconciliations, parts.bCheck)
+            }
+        } finally {
+            parts.resetCableTickUpdate()
+            publish.set(parts, oldPublish)
+            TickEventManager.resetCableTickUpdate(true)
+        }
+    }
+
+    @Test
+    fun `retired seat and world owner clear a pending mode reconnect`() {
+        val world = UYQTestWorld()
+        val console = TileUYQ21().also { it.seatSync = { _, _ -> } }
+        world.install(0, 64, 0, console)
+        try {
+            console.mode = UYQ21Mode.Gun
+            console.doSomethingPhase()
+            assertNull(console.mode)
+            TickEventManager.resetCableTickUpdate(false)
+            console.retireSeat() // SeatLifecycle uses this on WorldEvent.Unload.
+            console.onUpdate()
+            assertFalse(TickEventManager.serverParts.needUpdate)
+        } finally {
+            TickEventManager.resetCableTickUpdate(false)
         }
     }
 }
