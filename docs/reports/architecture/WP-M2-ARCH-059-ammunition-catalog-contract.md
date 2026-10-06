@@ -1,6 +1,6 @@
 # WP-M2-ARCH-059 — Source-complete original ammunition catalog proposal
 
-## Disposition — BLOCKED USER, 2026-10-06
+## Initial disposition — BLOCKED USER, 2026-10-06
 
 Proposed ADR010 only. USER accepted NORA handoff and requested continuation; this authorizes source
 investigation/preparation, not undisclosed new permanent Item names. No production writer starts
@@ -40,7 +40,7 @@ aegissystemmod entries both exit0. Original LauncherItem.<init> bytecode0-29 ass
 only, no texture; its class also declares real use/rightclick/NBT/fire-request paths. It must not
 be treated as a fourth plain no-op Item. Missing-icon/launch protocol investigation separate.
 
-## Exact future source/test ownership (not admitted yet)
+## Exact source/test ownership (admitted only by acceptance addendum below)
 
 Only these6 paths recommended after named acceptance; primary freezes dispatch then:
 
@@ -78,3 +78,16 @@ checks exited0; no archive cfr_rescue overwrite workflow executed. Docs diffchec
 No production/resource/archive changes, game/EULA/remote push. Ask USER to accept ADR010 count
 correction and exact3-Item additive catalog slice; full CIWS safety/sync/audio/ticket choices remain
 separate major architecture gates. No new fake ammo-loading or gun capability is implied.
+
+## Named acceptance / frozen implementation boundary — 2026-10-06
+
+USER `接受` after ADR010 handoff accepts exact new3Item names/constructors/tab/icons/maxstacks
+and source-corrected50/52 target. ARCH059 COMPLETE; only ENG060 followed by independent QA061
+admitted. Exact6 paths above are now frozen; source agent owns them in an independent clean
+worktree, primary alone docs/integration. Root ownership/rules unchanged, no weapon/packet/NBT/
+resource/lifecycle/publicAPI/enum expansion. Original clean3class + active recovered method study
+and named rawCFR files are implementation inputs; if tempfiles missing, regenerate only exact3
+classes with existing tool/newtempdir, never archive overwrite. Decode/header warnings do not
+authorize speculative constructor behavior. QA must check compiled original4-call outcomes and
+plain Item behavior plus old11typed manifest. Accepted29/50/31 stacks; candidate32/50/34 after
+implementation, no game acceptance from approval. No game/EULA or remote push authorized.

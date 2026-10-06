@@ -1,5 +1,17 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-059 / ADR-010 — Original ammunition catalog admission
+
+- **Accepted:**2026-10-06, USER `接受` after named ADR010 handoff; architecture/registration
+  admission only, not new Item product/test/game acceptance.
+- **Scope:** original Bullet_CIWS/Bullet_5inch/Bullet_127mm plain classes, names/icons/tab/31-20-22
+  limits, existing preInit owner, separate internal plain Item list preserving old11typed Missile
+  manifest/order/signatures. Exact6source/test paths frozen; ENG060 then independent QA061 only.
+- **Count:** confirmed original50/52 target adopted, old46-based reports remain historical and
+  accepted ADR007 Item/prop batches unchanged. Current29/50/31 accepted until3Item runtime handoff.
+- **Evidence:** originalJAR/CFR ctor/Forge mapping/2PNG bytecmp and active deliberate study,
+  no new build/runtime result. No CIWS/Launcher/fire/recipe/NBT/Packet/asset/phase/side or remote scope.
+
 ## WP-M2-ARCH-056 / BO-057 / ARCH-058 — CIWS/source/count evidence investigations
 
 - **Completed:**2026-10-06, scoped Sol/high architecture/recovery and Luna/high count evidence

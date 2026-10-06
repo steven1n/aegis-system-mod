@@ -167,6 +167,12 @@ as catalog-first next slice: original identities/flaticons/31-20-22 limits, no n
 Named user acceptance required for exact new Item registry surface/count-context correction before
 Engineering and independent QA. No generic weapon shell or altered original fire prerequisite.
 
+USER `接受` after named ADR010 handoff2026-10-06 accepts count-context correction50/52 and exact
+3plainAmmo registration/constructor slice. ARCH059 COMPLETE, ENG060 starts in clean independent
+worktree then distinct QA061 on frozen source. Accepted current29/50/31 stacks; candidate32/50/
+34 after implementation remains pending game acceptance. No CIWS/Launcher/fire/recipe/resources/
+Packet/NBT/phase changes, no automatic game/EULA/remote push. Other gates unaffected.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

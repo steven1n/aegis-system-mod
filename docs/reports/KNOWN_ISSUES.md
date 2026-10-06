@@ -238,6 +238,9 @@ detached display shells merely to increase asset coverage.
 - **Next:** ARCH059/Proposed ADR010 count-context correction and3 original plain Ammo Items await
   named acceptance. LauncherItem has real NBT/fire requests and no constructor texture, separately
   gated; no invented substitute icon or no-op tool. ESSM/SRBOC missing-icon exclusions retained.
+- **Later decision:** USER `接受`2026-10-06 accepts ADR010 correction50/52 and only3Ammo batch,
+  clearing ENG060/QA061 under exact6paths. Current29/50/31 accepted, no new Item/game PASS or
+  admission of Launcher/CIWS/other missing icons. Historical scopes/acceptance preserved.
 
 ### KI-013 — Original CIWS projectile/source/authority/sync/ticket gaps prevent admission
 

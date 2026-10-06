@@ -80,6 +80,11 @@ corrected original target50/52 includes3Ammo +LauncherItem excluded by old46 rep
 for3 original plain ammo Items as next catalog batch. LauncherItem NBT/fire/icon, ESSM/SRBOC and
 15devices remain separately gated. No new source/QA/game/push from evidence reconciliation.
 
+Subsequent named USER `接受`2026-10-06 accepts ADR010: only3 original plain Ammo Items are now
+ENG060/QA061 admitted under ARCH059 exact6-path scope. Corrected50-entry target adopted, current
+29/50/31 product acceptance unchanged; Launcher/CIWS/3otherItem/15device gates remain. No code or
+runtime PASS inferred from decision, no resource/Packet/NBT/weapon change or remote push.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

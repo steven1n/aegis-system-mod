@@ -1,6 +1,6 @@
 # ADR-010 — Correct original catalog evidence and admit three ammunition Items
 
-- **Status:** Proposed — USER acceptance required; no new Item/source implementation admitted
+- **Status:** Accepted — USER `接受`2026-10-06 after the named ADR010 handoff
 - **Date:**2026-10-06
 - **Owners:** User / primary project owner (Architecture)
 - **Affected work:** BO057, ARCH059; future bounded ammunition Implementation/independent QA
@@ -21,7 +21,7 @@ WCS prerequisite; bullet clean source/CFR remain unusable for direct transplant 
 explosion side, ticket/bookkeeping, sync/audio ownership need a separate accepted contract. Do not
 expose a weapon/model shell or manufacture a bullet runtime to move the catalog count.
 
-## Decision (proposed)
+## Decision (accepted)
 
 Admit only these original constructor-only Item identities in existing asm preInit registration:
 
@@ -74,3 +74,9 @@ old11Item/registry/Block/model/Packet/NBT regressions, JDK8 focused then clean t
 followed by distinct QA. Manual creative visibility/order/name/31-20-22 stacks/inventory-hand-drop
 icons/inert use/save-rejoin/F3T; no3-Item product PASS merely from original static membership.
 No implementation writer, build, new game or remote push is authorized before this named acceptance.
+
+USER `接受` after the named handoff accepts the corrected50-entry original target and only the
+exact3-Item additive catalog contract. ARCH059 scope is frozen: ENG060 six source/test paths,
+then independent QA061. This is architecture/registration admission, not3-Item product acceptance;
+current29/50 entries/31 stacks remains until runtime acceptance. No CIWS/Launcher/firing/recipe/
+resource change, game/EULA or remote push is inferred from this approval.

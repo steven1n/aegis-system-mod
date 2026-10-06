@@ -103,9 +103,11 @@ confirms original50 logical entries/52 stacks, not historical46: LauncherItem an
 Current accepted29 entries/31 stacks unchanged; corrected denominator is original evidence, not
 automatic expansion of accepted ADR007 scope or new registry admission.
 
-Primary ARCH059 / Proposed ADR010 recommends catalog-first3 plain ammo Items (31/20/22 stacks,
-original2 PNGs, no new use/firing) before CIWS runtime. Status BLOCKED USER for3 permanent names/
-count-context correction. LauncherItem owns real NBT/fire request and lacks constructor icon;
+Primary ARCH059 / ADR010 recommends catalog-first3 plain ammo Items (31/20/22 stacks,
+original2 PNGs, no new use/firing) before CIWS runtime. Subsequent USER `接受`2026-10-06 accepts
+exact3 permanent names/count-context correction. Only ENG060 then independent QA061 admitted.
+Accepted29/50 entries/31 stacks until game acceptance; no CIWS/Launcher/source-safety gate waived.
+LauncherItem owns real NBT/fire request and lacks constructor icon;
 it remains gated, as do ESSM/SRBOC. No source writer/QA/new game/push admitted by investigations.
 Original evidence remaining21 =15TierC devices +6Items;3Ammo pending new proposal,3otherItems gated.
 
@@ -120,7 +122,7 @@ BO-047 → ARCH-049 → ENG-050 → QA-051 (all COMPLETE — scoped source/autom
 BO-040 / ARCH-042 → ARCH-048 → ARCH-052 / ADR-009 (ACCEPTED) → ENG-053 → QA-054
                                               ENG-053 / QA-054 / QA-055 COMPLETE — USER ACCEPT
 BO-041 / ARCH-042 → ARCH-056 → ARCH-058 (COMPLETE evidence; full CIWS implementation gated)
-ARCH-056 → BO-057 (COMPLETE count evidence) → ARCH-059 / ADR-010 (BLOCKED USER / PROPOSED)
+ARCH-056 → BO-057 (COMPLETE count evidence) → ARCH-059 / ADR-010 (ACCEPTED) → ENG-060 → QA-061
 
 WP-M2-ARCH-002 (COMPLETE) ─→ WP-M2-ENG-003 (COMPLETE) ─→ WP-M2-QA-004 (COMPLETE)
 
@@ -3967,7 +3969,7 @@ command/exits/readiness/remaining gates. Primary reviews/commits doc; no accepte
 
 ## WP-M2-ARCH-059 — Original ammo catalog admission proposal
 
-- **Status:** BLOCKED USER — ADR010 Proposed; exact3Item source/test boundary ready for named decision only
+- **Status:** COMPLETE — USER accepts ADR010; exact6 source/test paths frozen for ENG060
 - **Owner role:** Primary project owner (Architecture / integration)
 - **Subsystem:** original Bullet_CIWS/Bullet_5inch/Bullet_127mm constructor-only catalog slice
 - **Dependencies:** BO057 confirmed missing creative entries; ARCH056/058 defer full CIWS safety gates
@@ -4016,6 +4018,113 @@ SRG names; texture cmp and current manifest read-only; document diffcheck. No ne
 
 ADR010 Proposed, exact future paths/behavior/exclusions/regression/rollback and user choice;
 count evidence conflict handled without silent scope expansion. No implementation writer dispatched.
+
+## WP-M2-ENG-060 — Restore original three ammunition Items
+
+- **Status:** ACTIVE — accepted ADR010/ARCH059; freeze source before independent QA061
+- **Owner role:** Scoped Implementation subagent ammo_implementation; primary docs/integration
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** three plain Ammo Item constructors and preInit registration only
+- **Dependencies:** USER accepts ADR0102026-10-06; COMPLETE BO057/ARCH059 source/JAR/CFR study
+- **Parallel group:** none
+- **File ownership:** exactly6 source/test paths frozen in ARCH059, clean ENG060 worktree only
+
+### OBJECTIVE
+
+Add original Bullet_CIWS/Bullet_5inch/Bullet_127mm with original concrete classes, flat icons and
+31/20/22 maxstacks to ASM catalog, preserving vanilla Item behavior and accepted11Missile Items.
+
+### READ FIRST
+
+Startup/root rules/WORK_PACKAGE_TEMPLATE, accepted ADR010 and ARCH059 full source-method map,
+BO057/ADR003/007/lifecycle spec; original3 clean Item files, ModAegisSystem registration and exact
+JAR constructors/recovered3CFR files under /tmp/aegis-ammo-source.KxGsv0 (or targeted regeneration).
+No weapon-local AGENTS exists; root applies. Active RegistryItem/CreativeCatalogItemTest mandatory.
+
+### SCOPE
+
+Only3 Item classes and RegistryItem.kt, new OriginalAmmoCatalogTest.kt and existing
+CreativeCatalogItemTest.kt at exact ARCH059 paths. Original4 constructor calls/order only, package/
+MCP/asm normalization glue. Separate internal AmmoItemRegistration/3Item list, appended register
+loop after unchanged11typed Missile list. Primary alone ENG060 evidence report/shared docs.
+
+### DO NOT CHANGE
+
+All other code/tests/docs/resources/archive/decompile_clean; oldtyped record/list/order/signatures,
+Block/Tile/entities/Cable/Packets/NBT/enum/GUI/crafting/weapon/Launcher/ESSM/SRBOC/debug, assets/item3D,
+user cfg/sounds/mcmod. No refactor/helper/generalization, game/EULA/merge/push or agent dispatch.
+
+### ACCEPTANCE CRITERIA
+
+Exact3 immutable canonical records/classes/names/flaticons/maxstacks and ASM tab; original5inch
+shares127mm icon. Newclasses only plain Item constructors, no use/NBT/load/fire hooks. Old11 list
+count/type/order/kinds/presentation/inert behavior unchanged; total14standaloneItems names unique,
+no forbidden Items/entities/Blocks exposed. Existing19Blocks/17TESRs source unchanged. Newtests
+prove manifest and original field outcomes/use-hook inheritance/2asset existence and coexistence;
+do not add gameplay to fake acceptance. Sourcecandidate32/50/34 stacks not accepted29/50/31.
+
+### VERIFY
+
+JDK8 /Users/akiyama/Library/Java/JavaVirtualMachines/azul-1.8.0_502/Contents/Home via JAVA_HOME/PATH.
+`./gradlew test --tests '*OriginalAmmoCatalogTest' --tests '*CreativeCatalogItemTest' --tests '*RegistryBlockTest' --tests '*MaterialProvenanceTest' --tests '*ModelLoaderTest' --no-daemon`
+then `./gradlew clean test assemble --no-daemon`. Record exits/XML/totals/tasks/artifactSHA256,
+exact6paths/diffcheck and packaged original4-setter/field/common-side/resource checks. No game.
+
+### REPORT
+
+Local exact6path source commit/freeze, SHA/base/worktree/files, exact originalclass/ctor/JAR/active
+study mapping and glue; commands/exits/XML/tasks/hash/criteriaPASSFAILNOTRUN/risks. No docs write
+by author; primary reviews/writes ENG060 report then distinct QA. No user productPASS inferred.
+
+## WP-M2-QA-061 — Independent original ammunition catalog verification
+
+- **Status:** BLOCKED — waits for frozen ENG060 source
+- **Owner role:** Distinct scoped QA subagent ammo_qa, not source author
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** frozen3Ammo constructor/registry/presentation and old regressions
+- **Dependencies:** accepted ADR010/ARCH059 and frozen ENG060
+- **Parallel group:** none
+- **File ownership:** only `docs/reports/evidence/WP-M2-QA-061.md` in separate clean candidate worktree
+
+### OBJECTIVE
+
+Independently verify exact original ctor/registry/plain Item/source/packaged outcomes and tests;
+diagnose only, no production fixes or fake game acceptance.
+
+### READ FIRST
+
+Startup/root/lifecycle/ADR003/007/010, BO057/ARCH059 full JAR/CFR map and exact frozen diff;
+ENG060 source report (primary path), original3 source/JAR/mappedForge setters and2PNG inputs.
+
+### SCOPE
+
+Read-only source/original/assets/common registry/phase; generated build output and QA061 report
+only. Check compiled3 original4-call fields, old11typed registration/list/kinds unchanged and new
+plain3 records/order; no Packet/Block/Tile/entity/GUI/NBT/resource change, exact6 source paths.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/shareddocs/source names/APIs/protocol/lifecycle, hidden Items
+or missing icons. No refactor/fix, client/game/EULA/commit-source/merge/push/child-agent dispatch.
+
+### ACCEPTANCE CRITERIA
+
+Independent JDK8 focused/full/packaged/source/asset/diff PASS; all gates of ENG060 verified at
+static/fixture level. No inherited244 baseline substituted. Manual creative visibility/order,
+31/20/22 limits/inventory-hand-drop flaticons/inert use/save-rejoin/F3T remain NOT RUN unless
+observed separately. Candidate32/50 versus accepted29/50 kept explicit.
+
+### VERIFY
+
+Repeat ENG060 exact focused command then clean test assemble under JDK8. Actual XML/exits/tasks/
+hash/diffcheck, originalJAR/CFR/packaged ctor/common-side,2assets bytecmp/no extra exposure.
+No full dedicated world/client launch authorized in this automatic phase.
+
+### REPORT
+
+Named report, frozenSHA/base/worktree/env/files/commands/exits/XML/tasks/finalhash/criteria/findings/
+PASSFAILNOTRUN and manual matrix. Local report-only commit; primary reviews/integrates, not codefix.
+Leave live product acceptance pending; no remote push or game authorization from architecture alone.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 

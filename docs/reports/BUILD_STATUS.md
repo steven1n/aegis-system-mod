@@ -1,5 +1,13 @@
 # Build and Runtime Status
 
+## Original ammo admitted — IMPLEMENTATION START, no new tests yet
+
+USER `接受`2026-10-06 accepts named ADR010 corrected50/52 target and exact3 constructor-only
+Ammo identities/icons/tab/maxstacks. ARCH0596paths frozen, ENG060 independent clean worktree starts;
+distinct QA061 waits for frozen source. Current29/50/31 product acceptance unchanged, previous
+NORA244/244 is inherited baseline, not Ammo verification. No game/EULA/remote push or CIWS/
+Launcher/firing/recipe/NBT/Packet/resource/phase change. User changes and archive preserved.
+
 ## Next catalog evidence — DOCUMENTATION ONLY, AMMO ADMISSION PROPOSED
 
 ARCH056/058 original-JAR/CFR study closes bounded CIWS investigation but does not admit source:
