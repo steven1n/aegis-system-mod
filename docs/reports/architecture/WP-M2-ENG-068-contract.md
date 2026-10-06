@@ -215,6 +215,17 @@ must be safe; prove no retained UYQ member or unloaded-chunk lookup in the new d
 
 ## REPORT
 
+Primary reconnect ruling2026-10-07: a real singleton-phase fixture proves current TickEventManager
+clears a dirty request raised inside doSomethingPhase. After losing Gun/Missile peer, original
+mode-null setter enables the opposite master, but no connect phase runs again without another
+world edit. Permit only a UYQ device-private one-shot pending dirty flag: next valid installed
+server Tile onUpdate reissues existing setUpdateAuto(false) once, then clears it. Keep immediate
+mode/null/accept/S35 semantics, existing base install owner and all common phase code unchanged.
+Clear pending on invalidation/chunk/world retirement. Symmetric fixtures must prove opposite
+route reconnection without an unrelated edit and no recurring update. This is necessary current-
+phase compatibility for the already admitted original reconnect contract, not a new tick manager,
+NBT/API/packet/phase or WCS GUI feature. Production scope adds no path: TileUYQ21 only.
+
 Frozen source SHA/base/worktree/paths, exact source/method/note maps and named ADR glue, diagnostic/
 test commands/exits/XML/tasks/JAR/hash/common-side findings, PASS/FAIL/NOT RUN and actual limits.
 Local exact-path source commit(s) only, then stop source writing for review/independent QA069.
