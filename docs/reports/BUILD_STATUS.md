@@ -8,11 +8,16 @@ reproduced normalizedclass/map hashes underJDK8. Java-mode Vineflower exposes re
 onUpdate; constructors rawJava noncompilable, no recovered-class/CIWS build/game verification.
 ExistingJDK25 used only standaloneVineflower(classversion61); projectbuilds remain JDK8.
 
-ARCH064 BLOCKED USER for originalUYQ21Power control route or explicit local-switch exception.
+ARCH064 direction resolved by USER `1`2026-10-06: original UYQ21 Power route before CIWS.
 BlockCIWS activation not power toggle; current GUI lacks original entry, originalPower.id9 conflicts
 with currentUYK43.id9 (currentPower8). Do not renumber accepted consoles or fabricate GUI/power
 availability. Future protocol/authority/ticket/sync/resource/registry choices remain gates. No CIWS
 production or new game/push; accepted32/50/34stacks, inherited Ammo248 tests separately attributed.
+ARCH065/066 report-only runtime/seat and GUI/security investigations are complete, reviewed by
+primary. ARCH067 Proposed ADR011 awaits USER: ADS-only restricted Entry/Power for loaded radar
+targets, original IDs/state, explicit transient-seat/arrival and scoped69/71 adaptations. WCS-only
+generic Power route remains unproven; no CIWS readiness. Local source/JDK8 bytecode/hash/doc checks
+only, not new248-test/build/game acceptance. Protected resources and archive remain unchanged.
 
 ## Original ammo client handoff — COMPLETED, USER PRODUCT ACCEPT
 

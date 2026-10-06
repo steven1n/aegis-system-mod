@@ -270,17 +270,30 @@ detached display shells merely to increase asset coverage.
 
 ### KI-014 — Original CIWS player power entry and GUI-ID compatibility remain unadmitted
 
-- **State:** ARCH064 confirmed source/bytecode route, BLOCKED USER, not a new current CIWS regression.
+- **State:** ARCH064 confirmed route; USER `1` selects original-control-first2026-10-06. Exact new
+  surfaces remain unadmitted, not a new current CIWS regression.
 - **Evidence:** originalBlock activation loads/displays ammo, not power. UYQ21PowerGui enumerates
   C&D NORMAL reachable IPowerControlledByUser graph then sendsPower69. CurrentGUI factories only
   UYK43/44, no originalUYQ21/CIWS power entry. OriginalPower numericID9; currentPower8/currentUYK439.
-- **Next:** source-first recommendation restoresUYQ21/control/power chain beforeCIWS; independent
-  local-switch route requires explicit user interaction exception. No globalGUI-ID reset, broad
+- **Next:** ARCH065/066 evidence complete, Proposed ADR011 awaits USER; first recommended route
+  is ADS-only limited original Missile header→Power, client/server-loaded radar targets only.
+  Original WCS-only auto-Gun generic Power link is not proven. No local-switch exception, GUI-ID reset, broad
   distance relaxation or invented button in implementation. CIWS entity/authority/sync/ticket/audio
   gates still apply. Protected sounds.json cannot be folded into source commits as a hidden fix.
 - **Source progress:** ARCH063 makes original bullet onUpdate readable in scratch, not compiled
   wholeclass or game-equivalence proof. Original unsafe behaviors preserved in reference; no source
   code/policy guard/cleanup was silently added. Currentaccepted32/50/34stacks unchanged.
+
+### KI-015 — UYQ21 seat and power-type compatibility require explicit admission
+
+- **State:** source/current-gap evidence, not a regression in a registered UYQ21 (none exists yet).
+- **Evidence:** original EntitySeat repeats `blockX` writes and has empty read; activation fallback
+  may create a seat before positioning/spawning. Original68 lacks delayed association handling.
+  Current state-only `toolStruct.IPower` differs from network's category/name-bearing power.IPower;
+  original UYQ21 fails current69 constructor/server/client and71 constructor/reply type paths.
+- **Next:** ADR011 proposes transient server-owned seats, bounded delayed68/StartTracking sync,
+  and a narrow exact-UYQ21 state adapter without invented category or broad interface refactor.
+  New registry/save/lifecycle/security/presentation remains BLOCKED USER. No live seat/UI PASS.
 
 ## Build-environment constraints
 

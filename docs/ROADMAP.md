@@ -191,9 +191,14 @@ ARCH063 completes scratch-only invocation normalization/Java-decompiler readabil
 keeping originalbranch/fields/arithmetic/nullchecks unchanged. Recoveredwholeclass remains
 noncompiled, not aCIWS sourcewriter admission. ARCH064 identifies real originalUYQ21power entry,
 missing currentcontrol route and numericPowerGUI-ID conflict with acceptedUYK43. Next implementation
-awaits USER direction: original-control-first coupled route(recommended) or expressly permitted
-localinteraction exception. Neither path silentlychangestargeting,authority,protocol,tickets,audio,
-existingGUI IDs or otheracceptedfeatures. Catalog32/50/34stacks remains; no newsource/game/push.
+awaited USER direction: original-control-first coupled route or expressly permitted local exception.
+USER `1`2026-10-06 selects original-control-first. ARCH065/066 evidence is complete and primary
+reviewed; ARCH067 synthesizes Proposed ADR011, BLOCKED USER for exact new surfaces. Recommended
+first slice is ADS-only original Missile Power affordance in an explicitly limited Entry, actual
+seat and connected loaded SPY/surface targets. WCS-only Gun generic Power link is not proven;
+do not claim CIWS power readiness. Direction choice is not production admission. No local
+CIWS power switch, console-ID renumbering or unapproved protocol/save/lifecycle change.
+Catalog32/50/34stacks remains; no new source/build/game/push.
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 

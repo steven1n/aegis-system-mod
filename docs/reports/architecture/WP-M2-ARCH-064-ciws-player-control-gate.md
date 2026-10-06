@@ -1,6 +1,6 @@
 # WP-M2-ARCH-064 — Original CIWS player power-control entry
 
-## Disposition — investigation complete, BLOCKED USER for next scope
+## Initial disposition — investigation complete, BLOCKED USER for next scope
 
 2026-10-06, primary Architecture read-only investigation after Ammo product acceptance. No code,
 GUI ID/policy/NBT/resource/lifecycle or original reference was changed. Current accepted catalog
@@ -89,3 +89,20 @@ getListPower confirms named paths/offsets. Source GUI loops are not treated as e
 decompiler shape is invalid. A full UYQ21/seat/all-GUI input audit and actual powered-CIWS original
 game session remain NOT RUN; this identifies proven entry and current gates, not UI runtime PASS.
 Document diffcheck only writes; no Mod/test/game/EULA/remote work or new CIWS source acceptance.
+
+## Direction selection — 2026-10-06
+
+USER `1` chooses original-control-first option1 after the two-option handoff. LocalCIWS switch
+exception is not authorized. ARCH064 direction decision complete; primary prepares ARCH065 runtime/
+seat and ARCH066 originalPowerGUI/security contract then ProposedADR011 for named new registry/
+NBT/GUI/API/packet/lifecycle/admission. This selects sequence, not unseen exact surfaces/code.
+Current32/50/34 acceptance/source unchanged; no sourcewriter/game/EULA/resource/remoteGO.
+
+## Subsequent precision — ARCH065/066 review
+
+Generic Power is proven on the original null-mode selection and ADS-selected Missile page, not
+the WCS-only auto-Gun page. Do not infer player reachability solely from C&D CIWS graph membership.
+Proposed ADR011 first restores a restricted ADS/radar power outcome with an explicit partial-entry
+exception; it does not complete the later CIWS control route. Original seat persistence/arrival
+gaps and two current IPower types also require named adaptations. Original direction remains;
+new exact surfaces await USER and no production was changed.

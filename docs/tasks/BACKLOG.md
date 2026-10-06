@@ -96,10 +96,14 @@ scope. ARCH063 single bullet invocation normalization/decompiler evidence starts
 readiness and CIWS registry/authority/sync/ticket/resource decisions remain separate user gates.
 
 ARCH063 scratch source-readability investigation COMPLETE; no compiledCIWS method/admission.
-ARCH064 BLOCKED USER: actual originalpower entry is UYQ21Power page/C&D reachablepower graph;
-newlocalCIWS switch is an explicit non-original exception. PowerGUI9/currentUYK439 collision must
-be ruled beforeUIcode; originalcontrol-first route recommended. Other CIWS source/authority/
-protocol/ticket/sync/audio/registry gates remain. Accepted32/50/34, no next production writer.
+ARCH064 direction resolved by USER `1`2026-10-06: restore original UYQ21 Power page/C&D reachable
+power graph before CIWS, no local-switch exception. ARCH065/066 prepare runtime/seat and GUI/
+remote-authority contracts using existing powered targets first. Original Power9/current UYK439
+collision, exact new registry/save/entity/packet/lifecycle surfaces require Proposed ADR011 before
+UI code. ARCH065/066 complete reviewed evidence, ARCH067 BLOCKED USER: ADS-only restricted
+Missile-header Power slice, loaded-radar targets, transient-seat and narrow two-IPower/security
+glue. WCS-only Gun generic Power link not proven; no CIWS readiness or new distant status protocol.
+Other CIWS authority/ticket/sync/audio gates remain. Accepted32/50/34 unchanged.
 
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 

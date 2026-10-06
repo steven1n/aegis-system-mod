@@ -15,4 +15,5 @@ Index:
 - `ADR-005-cable-endpoint-extension-contract.md` — accepted restoration of the original Cable endpoint-extension capability.
 - `ADR-006-cable-item-segment-rendering.md` — accepted original small Cable-segment rendering for Cable items only.
 - `ADR-007-staged-original-creative-catalog.md` — accepted staged restoration of evidence-confirmed original creative Items and placeable devices.
+- `ADR-011-uyq21-connected-power-slice.md` — proposed ADS-side original UYQ21/seat/Power slice, explicit limited presentation and authenticated loaded-target control; awaits USER, no production admission.
 - `ADR-TEMPLATE.md` — required format for new decisions.

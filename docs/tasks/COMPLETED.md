@@ -1,5 +1,27 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-065 / ARCH-066 — UYQ21 original runtime/seat and Power/security evidence
+
+- **Completed:**2026-10-06 two disjoint report-only Sol/high subagents; primary reviewed full reports,
+  original/current source and targeted JDK8 bytecode. No implementation/product acceptance.
+- **Result:** exact Control/Tile_Fire/Seat4, two masters/zero-byte infinity additions, power/mode/
+  seat offsets/assets/UI callbacks/ID collision and original C&D graph. ADS-only Missile generic
+  Power link proved; WCS-only Gun generic link not proved. Original seat NBT/arrival unsafe gaps,
+  two current IPower types and client-loaded-only status limits explicitly recorded.
+- **Disposition:** primary Proposed ADR011 / ARCH067 awaits USER for limited working Power chain,
+  named seat/state/authority/presentation compatibility adaptations. No code/build/game/EULA/push,
+  new runtime PASS or new catalog acceptance;32/50/34 unchanged. Independent evidence is not QA.
+
+## WP-M2-ARCH-064 — Original CIWS player power entry and direction ruling
+
+- **Completed:**2026-10-06 evidence review; USER `1` selects original-control-first route.
+- **Outcome:** source-confirmed CIWS activation is ammo-only; UYQ21 Power page uses C&D connected
+  power graph. Restore that control chain before CIWS, not a new local switch. Original Power9
+  conflicts with accepted current UYK439; accepted console IDs must remain stable.
+- **Limits:** direction only, not permission for new registry/NBT/entity/Packet/UI/security/lifecycle.
+  ARCH065/066 investigate exact minimum complete contract; primary then proposes ADR011 for approval.
+  No production/build/game/push, catalog32/50/34 unchanged.
+
 ## WP-M2-ARCH-063 — Scratch-only original CIWS bullet readability recovery
 
 - **Completed:**2026-10-06, scoped Sol/high evidence +primary method/helper/hash review and
@@ -13,7 +35,7 @@
 - **Environment/limits:** JDK8 originaljavap/ASMhelper/CFR; JDK25 used only standaloneVineflower
   tool(classversion61), never Mod/Kotlin build. No runtime/linkage-failure equivalence, BasicVerifier
   or game test. Primary independently reproduced class/map hashes in separate scratch.
-- **Gate:** ARCH064 BLOCKED USER for original UYQ21 control route vs an explicit local-switch
+- **Historical gate:** ARCH064 awaited USER for original UYQ21 control route vs a local-switch
   compatibility exception; originalPower9 conflictswith currentUYK439. Existing registry/protocol/
   serverauthority/ticket/resource/cleanup/source-language gates remain, no sourcewriter READY.
 - **Safety:** only named report/generated scratch; archive/production/user resources untouched,

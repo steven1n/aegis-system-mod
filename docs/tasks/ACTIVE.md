@@ -4266,7 +4266,7 @@ primary alone shared ledgers/integration and user-facing architectural proposal.
 
 ## WP-M2-ARCH-064 — CIWS original player power-control entry and next decision
 
-- **Status:** BLOCKED USER — original-control-first versus explicit local-interaction exception; no implementation admitted
+- **Status:** COMPLETE direction ruling — USER `1` selects original-control-first; exact UYQ21 contract still pending
 - **Owner role:** Primary project owner (Architecture)
 - **Subsystem:** original CIWS player power entry versus current reachable GUI/packet capability
 - **Dependencies:** ARCH056/058 findings, ARCH063 reference recovery; Ammo user acceptance
@@ -4316,6 +4316,176 @@ report diffcheck. No runtime/source compile/GUI observation beyond inherited Amm
 
 Confirmed route/map/commands/exits/limits/current gaps/two bounded options and next approval;
 primary commits docs only, stops implementation pending named major user decision.
+
+## WP-M2-ARCH-065 — UYQ21 installed runtime, seat and source dependency contract
+
+- **Status:** COMPLETE evidence — primary reviewed; Proposed ADR011 remains unaccepted
+- **Owner role:** Scoped Architect/evidence subagent uyq_runtime; primary synthesizes/accepts
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** original Control/TileUYQ21 model/placement/state/Cable/seat lifecycle
+- **Dependencies:** USER `1`2026-10-06 original-control-first direction; ARCH064/BO039/ARCH042
+- **Parallel group:** UYQ21-CONTRACT; disjoint report from ARCH066, primary owns shared docs
+- **File ownership:** only `docs/reports/architecture/WP-M2-ARCH-065-uyq21-runtime-seat-contract.md`;
+  generated optional single-class diagnostic outputs in newtempdir, no production/archive writes
+
+### OBJECTIVE
+
+Freeze recommended original installed UYQ21/seat/graph/persistence/presentation boundary for one
+minimum complete player-reachable power-control slice using existing working powered targets first.
+
+### READ FIRST
+
+Root/startup/local/spec/ADR002/003/007/009/010, ARCH064/BO039/ARCH042, archive rules. Exact sources:
+machineI/uyq21/{BlockUYQ21,TileUYQ21,UYQ21Mode,UYQ21Model,UYQ21Renderer} and2port callbacks;
+block/seat/EntitySeat, toolStruct/{ISeat,RadarViewer,CustomTileEntity}, network/tileSync/MSetSeat,
+originalMod registry/entity/phase/client bindings; matching machineI__uyq21/toolStruct/gui/seat notes
+where available. Current ADS/WCS/CD/ports/CustomTileEntity/registry/model/cache/entity/seat stubs.
+
+### SCOPE
+
+Named report; read-only source/JAR/study/asset/registered-current graph. Exact original identities,
+entity IDs/tracking/NBT/defaults/descriptors, placement/mount/seat offset/lifetime/cleanup, power/
+mode/packets/physical+logical ports, actual ADS/CD path and meaningful power-page backend. Map
+current reuse/missing/incompatible owners, enumerate necessary adaptations and exact future paths.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/decompile_clean/shared ledgers/ADRs/Git refs; no generic seat/display
+shell, invented lifecycle/entity/power/mode/recipe/weapon behavior or broadbase refactor. No Mod
+build/game/EULA/commit/merge/push/agent dispatch. No implementation permission from direction choice.
+
+### ACCEPTANCE CRITERIA
+
+Full class/method/note/JAR mapping for original install/placement/init/tick/mount/dismount/remove/
+world boundary/NBT/sync/model/port identity; suspicious masks/constructors/loops resolved with
+bytecode or bounded diagnostic recovery, not guessed. Distinguish renderer extent/unit collision,
+structural seat versus usable GUI. Minimum complete contract can control current real powered
+device via original graph without registering CIWS or exposing unsupported other UYQ21 modes.
+If original power-page requires broader route, explicitly prove it. No hypothetical GUI/backend
+success: recommend packet/lifecycle/safety/registry/API rulings and independentQA/manual cases.
+
+### VERIFY
+
+JDK8 javap-p-c/-v on critical original methods/callbacks/entity/NBT; actual original/current
+registry/assetbytecmp and field/shape/default counts, reportdiffcheck. Auxiliary existingdecompiler
+only generatedtemp/read-only if needed, runtime/version precise; no projectbuild/gamePASS.
+
+### REPORT
+
+Named report+concise findings/commands/exits/maps/proposed exactpaths/dependencies/unresolved
+decisions. Primary freezes ProposedADR011 only after review, USER owns new surfaces. No commit.
+
+## WP-M2-ARCH-066 — UYQ21 power screen, GUI IDs and authenticated remote authority
+
+- **Status:** COMPLETE evidence — primary reviewed; no GUI/packet change admitted
+- **Owner role:** Scoped Architect/UI/network subagent uyq_power_gui; primary synthesizes
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** original UYQ21 entry→Power page→CD connected powers→guardedPower69
+- **Dependencies:** USER original-route choice; ARCH064; current accepted console/UI/security contracts
+- **Parallel group:** UYQ21-CONTRACT; independent report from ARCH065
+- **File ownership:** only `docs/reports/architecture/WP-M2-ARCH-066-uyq21-power-gui-security.md`;
+  optional generatedtemp diagnostics, no source/shared docs/archive writes
+
+### OBJECTIVE
+
+Define smallest complete source-faithful power screen/backend contract with stable current GUI
+IDs, authenticated connected-target power actions, original supported presentation, no fake gun UI.
+
+### READ FIRST
+
+Root/startup/GUI+network local rules/specs/ADR002/003/007/010, ARCH064, original gui/{GuiId,
+GuiHandler,UYQ21SelectModeGui,UYQ21PowerGui,ContainerRadar} and button callbacks/requirednewGui
+primitives; CD.getListPower NORMAL and PortsContainer.walk, RadarViewer/TileUYQ21/ADS/CD,
+network/tileSync/{PowerMessage,RPowerMessage} and exact used mode/UI messages; corresponding
+studied notes. Current GUIhandler/GuiId/TileModeContainer/TileModeSelectionGui/ServerPacketSecurity/
+Power69/71/Cable snapshot graph/power capabilities and current real powered targets.
+
+### SCOPE
+
+Named report source/bytecode/current-route security analysis. Exactoriginal input/display/entry/
+mode/power category/callback/container semantics, genuine prerequisites, missing widgets/framework
+versus safe existingreuse. Freeze proposed GUI mapping (current Power8 preserved? original9 conflicts
+UYK439; no table reset), supported-only originalPower slice and authoritative server GUI/graph checks.
+
+### DO NOT CHANGE
+
+Source/tests/resources/archive/decompile_clean/shared docs/ADRs/payloadIDs/security/NBT/lifecycle.
+No localCIWS switch, remote range relaxation, client target-list authority, disabled-by-guess or
+new UI identity. No Modbuild/game/EULA/commit/merge/push/agents; originalroute is direction not codeGO.
+
+### ACCEPTANCE CRITERIA
+
+OriginalUI factory/entry and Power69 send/payload/thread/list/callback sourceJAR/note mapping,
+mode/category fields/unknown/unsupported cases explicit. Propose bounded functionalPower page
+with current existing powered endpoints, not launch-control/ACTS UI masquerading as functional.
+Preserve current9/10console IDs and all working69/71 behavior, exact new public API/module/policy/
+session ownership additions named. Remote authorization must revalidate current actual server
+graph, console/load/edit/range/capability/active-session/target identity; do not trust client lists
+or bypass existing guard for ordinary nonGUI packets. Recommend acceptance/rejection/unload/mode/
+disconnect/rate/ID-negative tests and manual original interaction matrix. Unproved source staysgated.
+
+### VERIFY
+
+Targeted original JDK8 javap-p-c/-v enums/GuiHandler/PowerGui/callback/container/getter/port walk;
+current source guards/activefactory/query/clientreset inspection, reportdiffcheck. Original/current
+API compatibility recommendation only, no claim live GUI/snapshot security alreadyimplemented.
+
+### REPORT
+
+Named report findings/maps/exact proposed files/contracts/messageIDs/safety/limits/commands/exits/
+required user choices. Primary owns ProposedADR011 and shared board; no acceptedADR/sourceGO.
+
+## WP-M2-ARCH-067 — UYQ21 Power slice synthesis and exact user architecture gate
+
+- **Status:** BLOCKED USER — Proposed ADR011, no implementation writer admitted
+- **Owner role:** primary project owner / Architect integration
+- **Subsystem:** Control registry/state/seat/Cable/Entry/Power69+71 authority
+- **Dependencies:** ARCH064 USER1; complete reviewed ARCH065/066; ADR002/003/007/009/010
+- **File ownership:** primary only Proposed ADR011, shared ledgers and ARCH064 precision note;
+  subagent reports retain distinct author/evidence ownership
+
+### OBJECTIVE
+
+Obtain named approval for one source-backed, complete ADS→C&D NORMAL→loaded radar Power outcome,
+with explicit partial Entry, transient seat and narrow power/security adaptations, before code.
+
+### READ FIRST
+
+Root startup/local GUI/network/model/lifecycle rules/specs and accepted ADRs, ARCH064/065/066,
+exact original source/notes/JAR mappings there; current twoIPower types, GUI/router/guard/codec.
+
+### SCOPE
+
+`docs/decisions/ADR-011-uyq21-connected-power-slice.md` and shared current-state docs. Record
+original Control/Tile_Fire/Seat4/state/mode/packet68 identity; stable GUI2/8/9/10; ADS-only limited
+header/Power, loaded-target limit, exact graph/session bounds, ephemeral seat safety and type glue.
+Primary additional JDK8 Forge Entity save/tracker/event evidence; future source paths and QA gates.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/accepted ADRs/Git refs except explicit local doc
+commit. No original WCS-only/CIWS reachability claim, fabricated launch GUI/category/seat NBT,
+globaldistance relaxation, new status protocol, build/game/EULA/push. No protected resource mixing.
+
+### ACCEPTANCE CRITERIA
+
+Proposal separates original facts from new named adaptations; USER direction not exact acceptance.
+Future registry/save/API/graph/GUI/packet/lifecycle/security choices and rollback/tests explicit;
+current32/50/34 remains and raw runtime untested. Sourcewriter remains gated until named acceptance
+and bounded exact-path/source-map implementation package frozen. No detached catalog shell.
+
+### VERIFY
+
+JDK8 original Missile header and local Forge1614 Entity writeToNBTOptional/writeMountToNBT,
+Riding save, EntityTracker clamp, EntityTrackerEntry StartTracking javap; original/local JAR SHA;
+all changed/new doc diffcheck, explicit-path commit, protected hashes/staged deletion/archive status.
+No project test/assemble/game result; inherited Ammo248 tests remain separate.
+
+### REPORT
+
+Two reports reviewed, Proposed ADR011 exact choice, current catalog/source unchanged, verification
+limits, protected Git safety and required USER approval. After approval freeze serial source scopes
+and independent QA; no game/remote authorization inferred.
 
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 
