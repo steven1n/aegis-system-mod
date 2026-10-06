@@ -1,5 +1,28 @@
 # Build and Runtime Status
 
+## Authorized main push and live client run — 2026-10-06
+
+User `推送并运行` explicitly authorizes this push/client launch, separate from the earlier BMD
+acceptance and independent QA phase. Main8f1f46a600087dde1e46689164b09df3257ab71a was pushed
+normally to origin/main; live ls-remote confirmed the exact SHA. No force/other-branch/archive push.
+
+The retained clean QA045 directory was moved from detached f672043 to detached8f1f46a, with
+unchanged source/resources versus the verified candidate; ignored worktree data was retained.
+JDK8 JAVA_HOME/PATH runClient is active. Actual client log confirms Aegis initialization complete,
+successful4-Mod loading and block/item texture atlases; later integrated-server/client connection
+and player world entry were logged. This proves startup/world entry, not independently measured
+per-device visuals, raw BMD S35/queue/TileTicks or post-EULA dedicated-world behavior.
+
+Existing legacy Forge scanner/version-check and original sound namespace/audio warnings remain;
+startup proceeds. No sounds/assets repair or application/game termination performed. Main staged
+cfg deletion and dirty sounds/mcmod remain user-owned/uncommitted and were not packaged from main.
+Source remains accepted b0929e7. No new full test run is claimed by this launch.
+
+RunClient regenerates :jar. The earlier final QA JAR hash below is historical as of independent
+QA's post-probe assemble, not a claim about the currently regenerated development package.
+After normal game exit, reassemble with JDK8 and record the final package separately if needed;
+do not race a second build or terminate the user's running game just to restore that artifact.
+
 ## BMD_L/BMD_R — AUTOMATED PASS, USER PRODUCT ACCEPT
 
 - **Date:** 2026-10-06; accepted architecture ADR-008 is separate from new product acceptance.
