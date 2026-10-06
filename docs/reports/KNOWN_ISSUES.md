@@ -255,6 +255,17 @@ detached display shells merely to increase asset coverage.
   registration, new fire condition or drop original effects to claim completion. No game failure,
   bullet compile, leak-free ticket or CIWS runtime PASS inferred from this source-only study.
 
+### QA-RISK-006 — Ammo catalog runtime presentation and stack handoff pending
+
+- **State:** ENG060c78950a/independent QA061b095fd3 integrated, automatic/static/package PASS,
+  not a reproduced defect or user acceptance. Candidate32/50/34stacks, accepted29/50/31.
+- **Observed:** independent JDK8 focused28/28/full46suites248/248, original4ctor/field/directItem
+  inheritance/old11 +new3 registry/2 PNG/common-side assertions. No custom use/NBT/fire hooks.
+- **NOT RUN:** actual creative entries/order/names,31/20/22 stacking, inventory/hand/drop2Dicons,
+  inertuse/save-rejoin/F3T and client/dedicated-world startup. Static manifest is not live-game proof.
+- **Owner/next:** primary separate runtime handoff; no next weapon/Launcher/recipe/packet safety
+  admission or resource changes from automaticPASS. Old warnings remain, no zero-warning claim.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler

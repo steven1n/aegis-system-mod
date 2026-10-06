@@ -85,6 +85,11 @@ ENG060/QA061 admitted under ARCH059 exact6-path scope. Corrected50-entry target 
 29/50/31 product acceptance unchanged; Launcher/CIWS/3otherItem/15device gates remain. No code or
 runtime PASS inferred from decision, no resource/Packet/NBT/weapon change or remote push.
 
+ENG060 c78950a / independent QA061 b095fd3 now integrated with separate28/28focused/248/248full
+JDK8 PASS, no production QA fix or extra exposure.3Ammo source candidate32/50/34stacks versus
+accepted29/50/31; both packages QA/PENDING USER for creative/icon/stack/save/rejoin/F3T handoff.
+No next source package/game/EULA/remote push automatically admitted; CIWS/Launcher/Icon gates retained.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

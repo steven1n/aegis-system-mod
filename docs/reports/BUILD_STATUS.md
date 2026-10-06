@@ -1,12 +1,33 @@
 # Build and Runtime Status
 
-## Original ammo admitted — IMPLEMENTATION START, no new tests yet
+## Original ammo — AUTOMATED PASS, USER RUNTIME PENDING
 
-USER `接受`2026-10-06 accepts named ADR010 corrected50/52 target and exact3 constructor-only
-Ammo identities/icons/tab/maxstacks. ARCH0596paths frozen, ENG060 independent clean worktree starts;
-distinct QA061 waits for frozen source. Current29/50/31 product acceptance unchanged, previous
-NORA244/244 is inherited baseline, not Ammo verification. No game/EULA/remote push or CIWS/
-Launcher/firing/recipe/NBT/Packet/resource/phase change. User changes and archive preserved.
+- **Date/admission:**2026-10-06, USER accepts named ADR010 architecture/count/registry scope,
+  not3Item product acceptance. Corrected original target50logical/52stacks retained.
+- **Source/integration:** c78950ab94835575f118ffa6c8388f9fbc1cffc6 from1f857b3, exact4production/
+  2test paths; report-only independentQA b095fd3f43f088316fff167b30dbd7ecb7991b5d fast-forward
+  integrated unchanged after primary source/fixture/report/XML/hash review, no QA source fix.
+- **Environment:** Luna/high source author +distinct Sol/high QA, separate clean worktrees,
+  Azul/ZuluJDK8 1.8.0_502, Gradle7.6.6/Kotlin1.7.0/Forge1.7.10-10.13.4.1614.
+- **Independent gates:** focused5suites28/28, exit0/12tasks11executed1up-to-date; full46suites/
+  248tests/0failures/errors/skips, clean test assemble exit0/20tasks15executed5up-to-date.
+  Author final focused28/full248 separately PASS; first author clean attempt hit only newtest
+  genericClass assertion inference, fixed before final reruns. Earlier provisional29 superseded.
+  Existing warnings/test deprecated getters remain, no zero-warning claim or JDK25 attribution.
+- **Original/static/package:** exact3 direct Item classes/4ctorcalls/order/name/tab/icons/31-20-22,
+  old11typed Missile manifest/order/kinds/signatures and separate3 plain records/loop PASS;
+  14unique Item names,2 original/current/packaged PNG bytecmp, common-side class-reference checks.
+  Static absence of hooks is not a live-game use/visual observation.19Blocks/17TESRs unchanged.
+- **Final QA artifact:** QA061/build/libs/Aegis-System-Mod-0.0.jar,
+  SHA2560daf54a834a3d30bbeb62a296935053100bf4b72fe1d8d9ee41f39d6d27c9994.
+  Author hash1ae46611... is separate build identity; ZIP names/sizes/CRCs match, wholehash equality
+  or deterministic release output not assumed.
+- **Disposition:** ENG060/QA061 QA/PENDING USER RUNTIME, not COMPLETE. Candidate32/50logical/
+  34stacks vs accepted29/50/31. No new firing/loading/recipe/GUI/Tile/entity/Packet/NBT/phase/asset.
+- **NOT RUN:** actual3 creative entries/order/names,31/20/22 stacking,2D inventory/hand/drop
+  icons/inert use/save-rejoin/F3T and client/dedicated-world checks. Game/EULA not launched.
+- **Safety:** no main dirty-resource build or commits; cfg deletion/sounds/mcmod/archive/historical
+  trees preserved. Local integration only, no remote push. CIWS/Launcher/missing icons still gated.
 
 ## Next catalog evidence — DOCUMENTATION ONLY, AMMO ADMISSION PROPOSED
 

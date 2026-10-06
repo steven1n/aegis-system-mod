@@ -173,6 +173,12 @@ worktree then distinct QA061 on frozen source. Accepted current29/50/31 stacks; 
 34 after implementation remains pending game acceptance. No CIWS/Launcher/fire/recipe/resources/
 Packet/NBT/phase changes, no automatic game/EULA/remote push. Other gates unaffected.
 
+Ammo ENG060 source c78950a and report-only independent QA061 b095fd3 are fast-forward integrated:
+separate self/QA JDK8 focused28/28/full248/248, original4ctor/staticregistry/package/2PNG checks PASS.
+Candidate32/50logical/34stacks vs accepted29/50/31. Both packages QA/PENDING USER RUNTIME,
+not COMPLETE; actual creative/order/maxstacks/2Dicons/inertuse/save-rejoin/F3T NOT RUN. No game,
+next-device implementation or remote push; current19Blocks/17TESRs/weapon gates unchanged.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

@@ -111,6 +111,16 @@ LauncherItem owns real NBT/fire request and lacks constructor icon;
 it remains gated, as do ESSM/SRBOC. No source writer/QA/new game/push admitted by investigations.
 Original evidence remaining21 =15TierC devices +6Items;3Ammo pending new proposal,3otherItems gated.
 
+### Original ammo current disposition — integrated, user runtime pending
+
+ENG060 source c78950a and independent report-only QA061 b095fd3 are fast-forward integrated;
+separate author/QA JDK8 focused28/28/full46suites248/248 PASS. Exact6source/test paths, original
+4-call constructors, old11typed manifest +separate3 plain Items,2 original PNGs/common-side checks
+PASS. Candidate32/50logical/34stacks versus accepted29/50/31;17TESRs/19Blocks unchanged. Both
+packages remain QA/PENDING USER RUNTIME, not COMPLETE. No game/client/EULA/remote push, protected
+cfg/sounds/mcmod/archive/historical changes unchanged. No weapon/Launcher/recipe/packet/NBT/asset
+or new business runtime admitted. Next safe step is the separate3Item manual game handoff.
+
 ## Active dependency flow
 
 ```text
@@ -4021,7 +4031,7 @@ count evidence conflict handled without silent scope expansion. No implementatio
 
 ## WP-M2-ENG-060 — Restore original three ammunition Items
 
-- **Status:** ACTIVE — accepted ADR010/ARCH059; freeze source before independent QA061
+- **Status:** QA / PENDING USER RUNTIME — c78950a integrated, independent28/28/full248/248 PASS, manual matrix NOT RUN
 - **Owner role:** Scoped Implementation subagent ammo_implementation; primary docs/integration
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** three plain Ammo Item constructors and preInit registration only
@@ -4078,7 +4088,7 @@ by author; primary reviews/writes ENG060 report then distinct QA. No user produc
 
 ## WP-M2-QA-061 — Independent original ammunition catalog verification
 
-- **Status:** BLOCKED — waits for frozen ENG060 source
+- **Status:** QA / PENDING USER RUNTIME — report b095fd3 integrated, independent automated/static PASS, live handoff pending
 - **Owner role:** Distinct scoped QA subagent ammo_qa, not source author
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** frozen3Ammo constructor/registry/presentation and old regressions
