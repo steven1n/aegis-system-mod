@@ -2,6 +2,12 @@
 
 ## UYQ21 admission — ACCEPTED ARCHITECTURE, implementation active2026-10-07
 
+Latest source64ccc40 closes direct new96 record fixture and confirmed KI016 one-shot reconnect
+compatibility.39 allowed paths, self52suites281/0/0/0, clean test assembleexit0; sourceJAR
+a8fbebbac7473d163533630207225df6c360fb07f85c76215d853a10ea2ff850, primaryXML/hash checked.
+Independent initial QA9851b96/277 is historical; final QA069 repeats64 in its clean candidate.
+No main source integration or game acceptance yet. Existing manual/performance/nonce/71 limits retained.
+
 Source09e0bc4 is now frozen in ENG068:38 allowed paths, selfJDK8 focusedexit0/full52suites277/0/0/0,
 clean test assembleexit0, final JARb2d3337448be58a5fa713325b1032a18e1fbcc563b6e998e19a95fb20a9e13ee.
 Primary confirmed XML/hash/scope; source report records physical versus logical/queue fixture levels

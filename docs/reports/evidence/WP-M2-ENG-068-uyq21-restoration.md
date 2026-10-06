@@ -1,11 +1,38 @@
 # WP-M2-ENG-068 — Original UYQ21 connected Power source candidate
 
-**Status2026-10-07:** self automated PASS and primary source/scope review; independent QA069
-pending. NOT product acceptance. Accepted catalog32/50 logical/34 stacks unchanged; prospective
+**Latest status2026-10-07:** source64ccc40 self281/281; independent QA069 re-verifies this SHA.
+Earlier09e0bc4/277 and initial independent9851b96 remain historical phases below. NOT product
+acceptance. Accepted catalog32/50 logical/34 stacks unchanged; prospective
 candidate33/50/35,20 registered Blocks including hidden HitBox,18 TESRs and only Seat4 entity.
 No weapon/launch/ACTS/distant-status admission, protected resource change or remote push.
 
+## Final codec/reconnect freeze — supersedes earlier source/QA phase
+
+- Source64ccc406e72d93de0b03f6236f15b6df3480959c, clean same ENG068 worktree/branch, base5bb7741.
+  Exact39 allowed source/test paths:30production and9tests. One additional existing test path is
+  test/kotlin/mil/usn/asm/cable/serializer/CableStateCodecTest.kt; no new production path.
+- Final delta from09: only TileUYQ21, that codec test and UYQ21RuntimeTest. Self final focusedexit0,
+  clean test assembleexit0/1m22s/20tasks15executed5up-to-date; XML52suites281/0fail/errors/skips,
+  directly checked by primary. Source JARa8fbebbac7473d163533630207225df6c360fb07f85c76215d853a10ea2ff850
+  independently rehashed by primary. Initial279 and failed diagnostic are historical, not final PASS.
+- Required direct Codec96 encode/apply proof now exists: two ordered UYQ master tags for ADS/WCS,
+  connected/disabled/disconnected, exact -1/class/xyz/-2/EOF bytes, original ADS/WCS/CD finite record
+  shapes despite zero-byte infinity receivers; fresh mirrored peers restore either record order,
+  clear on disconnected/empty state. Deterministic codec fixture, not live delivery/import proof.
+- KI016 singleton server-phase physical fixture first failed Gun-loss→available ADS automatic
+  reconnect: current shared framework cleared a business-phase dirty notice. Accepted existing
+  mode/reconnect outcome now uses one private next-installed-server-Tiletick dirty notice, cleared
+  after issue/retirement; no common Tick/phase manager/NBT/API/message change. Both directional
+  cases pass with no extra world edit and no recurring notice. Ruling/method map in updated ENG068
+  contract/ADR011. The original mode-null/port/S35 behavior stays immediate.
+- Independent QA9851b96 at source09 passed277 but noted missing direct codec fixture. Primary
+  held integration until that existing criterion and newly proved phase defect were closed;
+  QA069 now repeats exact final64 candidate. No production fix by QA or product acceptance inferred.
+
 ## Identity, environment and source ownership
+
+The following source09/38-path/277 data records the earlier frozen phase; use the final section
+above for current source/count/hash. Original map and remaining manual limits continue to apply.
 
 - Author: scoped gpt-6-sol/high `uyq_implementation`; primary owns all reports/shared integration.
 - Worktree: `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-068`, codex/wp-m2-eng-068.

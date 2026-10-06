@@ -149,7 +149,7 @@ QA069 → separately authorized user runtime handoff. CIWS remains a later sourc
 
 ## WP-M2-ENG-068 — Original UYQ21 connected Power implementation
 
-- **Status:** QA — final source09e0bc4 frozen, self277/277; independent QA069 starts, product pending
+- **Status:** QA — latest source64ccc40 frozen,39paths/self281; independent final repeat, product pending
 - **Owner role:** scoped Implementation uyq_implementation; primary review/integration/docs
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** installed UYQ21/seat/ADS→C&D NORMAL→loaded supported radar Power
@@ -246,7 +246,7 @@ primary integrates, source author reads then ports only accepted paths. Independ
 
 ## WP-M2-QA-069 — Independent frozen UYQ21 Power verification
 
-- **Status:** ACTIVE — frozen source09e0bc4 plus current main documentation; read-only QA
+- **Status:** ACTIVE — repeats latest64ccc40; initial09/277 report preserved, read-only QA
 - **Owner role:** distinct scoped QA, not source author; primary integration/user acceptance
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** exact Control/Seat/ADS/radar Power and existing regression
