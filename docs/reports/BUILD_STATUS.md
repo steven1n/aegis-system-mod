@@ -2,6 +2,12 @@
 
 ## UYQ21 admission — ACCEPTED ARCHITECTURE, implementation active2026-10-07
 
+Source09e0bc4 is now frozen in ENG068:38 allowed paths, selfJDK8 focusedexit0/full52suites277/0/0/0,
+clean test assembleexit0, final JARb2d3337448be58a5fa713325b1032a18e1fbcc563b6e998e19a95fb20a9e13ee.
+Primary confirmed XML/hash/scope; source report records physical versus logical/queue fixture levels
+and initial271 superseded evidence. Independent QA069 starts; source not yet integrated/product
+accepted. No live GUI/GL/game/seat/rejoin/multiplayer or remote operation; accepted32/50/34 unchanged.
+
 USER accepts named ADR011 with `接受`; ENG068 exact coupled Control/Seat/ADS/loaded radar Power
 source scope starts in a clean worktree, independent QA069 waits for full frozen candidate.
 No new tests/build/game result yet, inherited248 tests separate. Product32/50/34 unchanged,
