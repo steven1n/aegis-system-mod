@@ -25,7 +25,18 @@ migrated and must be restored as bounded vertical slices.
 Do not restore a selection control for an unsupported runtime type without an explicit disabled/error
 behavior. Do not copy decompiler-generated UI loops without checking suspicious control flow.
 
-## Verification
+## UYQ21 admitted limited Power candidate (ADR011 / ENG068 / QA069)
+
+Integrated64ccc40 supplies ADS-only Missile Entry and Power local views in one authenticated server
+window, current Entry2/Power8 with UYK439/UYK4410 unchanged. Original required layout/button/scroll
+semantics map to ARCH070; launch/ACTS/operating/BMD controls are withheld with scope notices.
+Server console/seat/ADS/CD/target identity and loaded logical graph, permissions/range/rates govern
+actions, never the client view flag/index. Initial target identities are captured once per session;
+reopen for newly loaded/replaced targets. Successful authenticated opening sends one state69 to
+opener; no new GUI request wire or read-radius expansion. Candidate automated71/281 PASS does
+not observe native window/input/GL; those remain user runtime gates before product acceptance.
+
+## Verification (all production screens)
 
 Each GUI package specifies persistence across reopen where applicable, server rejection cases, screen
 resize/input behavior, and a runtime interaction path. Screenshot appearance alone is not proof that

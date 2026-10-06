@@ -270,6 +270,8 @@ detached display shells merely to increase asset coverage.
 
 ### KI-014 — Original CIWS player power entry and GUI-ID compatibility remain unadmitted
 
+- **Candidate update:** integrated64ccc40/e23e315 has automated ADS/radar power outcome and stable
+  GUI IDs; user runtime still pending. CIWS and WCS-only genericPower remain unadmitted as before.
 - **Admission update2026-10-07:** USER accepts ADR011's ADS/loaded-radar Power slice, ENG068 starts;
   CIWS/WCS-only genericPower remains gated. New live runtime outcome is not yet verified.
 - **State:** ARCH064 confirmed route; USER `1` selects original-control-first2026-10-06. Exact new
@@ -288,6 +290,8 @@ detached display shells merely to increase asset coverage.
 
 ### KI-015 — UYQ21 seat and power-type compatibility require explicit admission
 
+- **Candidate update:** admitted adaptations implemented at64ccc40, independent71/281 PASS and
+  source integrated. Native seat/GUI/world/dedicated behavior unobserved; no live acceptance inferred.
 - **Admission update2026-10-07:** exact ADR011 adaptations accepted, ENG068 implementation active,
   independent QA069 pending source. Evidence gap is not closed by approval or a new live-seat PASS.
 - **State:** source/current-gap evidence, not a regression in a registered UYQ21 (none exists yet).
@@ -301,6 +305,9 @@ detached display shells merely to increase asset coverage.
 
 ### KI-016 — New UYQ mode-reset dirty notification lost at current phase barrier
 
+- **Repair update:** source64ccc40 integrated; device-only one-shot notice and independent two-way
+  singleton-phase fixture PASS at281. Scoped source/automatic finding resolved, no live-world proof
+  or common Tick/phase change. Initial failed fixture remains in ENG068 provenance.
 - **State:** confirmed in unintegrated ENG068 candidate2026-10-07, not an accepted-device regression.
 - **Evidence:** actual TickEventManager.serverParts fixture loses Gun peer, resets mode/null and
   enables ADS during business phase; outer update clears dirty, next Tiletick/cycle never connects

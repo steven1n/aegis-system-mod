@@ -6,6 +6,19 @@ acceptance. Accepted catalog32/50 logical/34 stacks unchanged; prospective
 candidate33/50/35,20 registered Blocks including hidden HitBox,18 TESRs and only Seat4 entity.
 No weapon/launch/ACTS/distant-status admission, protected resource change or remote push.
 
+## Integration / independent verification — final candidate
+
+Final independent QA069e23e315 repeats64ccc40: focused71 and52suites281/0/0/0, clean buildexit0,
+release JARff447c3f89cd7fb43587915412889f9bd292137fdbb046020b35f704cfe54430 (primary rehashed).
+Direct codec gap and both-way deferred reconnect now independently pass at fixture level; phase1
+277/9851b96 is retained history. Source and report integrated atfed3411, source equality to64 exit0.
+Main ordinary merge was stopped by pre-existing staged cfg deletion; clean INT068 merge followed
+by main fast-forward preserved that deletion and exact sounds/mcmod hashes without stash/reset or
+resource commit. No main build/game/EULA/push. Source39 paths/user acceptance/manual limits unchanged.
+
+Both ENG068/QA069 remain QA/PENDING USER RUNTIME. This integration and automated acceptance do not
+close the product gate, advance accepted32/50/34 or authorize another device/weapon source writer.
+
 ## Final codec/reconnect freeze — supersedes earlier source/QA phase
 
 - Source64ccc406e72d93de0b03f6236f15b6df3480959c, clean same ENG068 worktree/branch, base5bb7741.

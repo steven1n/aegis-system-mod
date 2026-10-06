@@ -1,5 +1,30 @@
 # Build and Runtime Status
 
+## UYQ21 final candidate — INTEGRATED / AUTOMATED PASS / PENDING USER RUNTIME
+
+- **Date:**2026-10-07, architecture ADR011 accepted separately; no new product acceptance yet.
+- **Source:**64ccc406e72d93de0b03f6236f15b6df3480959c, exact39 paths(30production/9tests).
+  Report-only independent QAe23e3151a17ce9d486615a26b6d088f1d04ed3c9 integrated atfed3411.
+  Primary source equality to64 after integration exit0; no generated release built on dirty main.
+- **Independent QA:** AzulJDK8, focused11suites71/0/0/0 then clean test assembleexit0,
+  full52suites281/0fail/errors/skips,20tasks15executed5up-to-date. Self281 separately PASS.
+  Primary directly recomputed final XML and release hash, read full report/addendum and fixture/code diff.
+- **QA artifact:** clean QA069/build/libs/Aegis-System-Mod-0.0.jar SHA256
+  ff447c3f89cd7fb43587915412889f9bd292137fdbb046020b35f704cfe54430. Independent source artifact
+  a8fb... is different build identity; no reproducible ZIP/equality claim. Five packaged assets match.
+- **Outcome:** real Control/Seat4/model/icon/ADS→C&D NORMAL→loaded radar Power, exact authenticated
+  single window, guarded69/71, bounded68 arrival, direct inner96 encode/apply and KI016 two-way reconnect
+  fixtures. Old guards/IDs/codec/radar rotation/resources unchanged; no launch/ACTS/WCS-only Power claim.
+- **NOT RUN:** actual native GUI/window/input/GL, seat/packet ordering, live96 envelope, actual game
+  remote effects/multiplayer/save/rejoin/F3T, full dedicated startup or large-world performance.
+  Logical graph caps are not a whole-world CPU/memory budget. Unchanged wire lacks first-receipt
+  nonce; far initial71 still8-block guarded, verified successful window sends one state69 snapshot.
+- **Coverage:** candidate33/50/35stacks/20Blocks/18TESRs versus accepted32/50/34stacks. Both packages
+  QA/PENDING USER RUNTIME; no full product COMPLETE or next source writer from green tests.
+- **Git safety:** main ordinary merge stopped on user's staged cfg deletion. Primary merged in clean
+  INT068 checkout, then fast-forwarded main; cfg remained staged-deleted, sounds/mcmod hashes identical,
+  no stash/index reset/resource mixing. Archive/historical dirty trees unchanged, no remote push.
+
 ## UYQ21 admission — ACCEPTED ARCHITECTURE, implementation active2026-10-07
 
 Latest source64ccc40 closes direct new96 record fixture and confirmed KI016 one-shot reconnect

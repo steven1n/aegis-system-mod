@@ -34,7 +34,21 @@ Do not trust a client TileEntity class, mode, target ID, or coordinate merely be
 - Partial packet accumulators and client caches clear on world transitions.
 - Global request limiters tolerate clock/world reset without retaining prior-server state.
 
-## Work-package requirements
+## UYQ21 limited Power admission (ADR011; candidate64ccc40)
+
+Activate68 CLIENT only: Tile header +ordered seatId/entityId ints, single-seat-1, NORMAL21bytes;
+33-byte ACTS-framed header exists but NORMAL handler rejects ACTS. Bounded256/100tick client
+pending is world/Tile/entity identity-bound, precise/Forge1/32 pose validated, cleared at boundaries.
+Existing69/71 bytes/sides/policy stay intact; exact-UYQ state-only adapter and powered seated session
+may reach supported loaded graph targets without globally widening old nearby guards. C2S receipt
+window/world guard prevents queued boundary elevation before lookup; unchanged wire has no nonce
+to identify a packet first received after another session opens. Successful authenticated window
+gets one requester69 snapshot, not a global/periodic sync. Logical512/2048/128 and1mutation/8reads
+per5ticks bounds are not a measured whole-world resource budget. New96 device content has two
+ADS/WCS masters, old finite shapes unchanged and infinity receivers emit no bytes; direct inner
+codec fixture passes independently, live delivery/ordering/mixed-build behavior remains unqualified.
+
+## Work-package requirements (future messages)
 
 A new message package names its reserved ID and side, payload schema, maximum sizes, validation policy,
 thread handoff, audience, compatibility evidence, unit tests, and runtime handshake test. Protocol

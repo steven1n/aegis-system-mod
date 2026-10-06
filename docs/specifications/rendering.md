@@ -244,7 +244,17 @@ other-device manual visual regressions still NOT RUN. No17-device visual PASS in
 Subsequent USER `通过验收 继续`2026-10-06 accepts QA055 four-part handoff overall;17 accepted
 TESRs/catalog29/46, not individually agent-observed visuals. Independent old NOT RUN rows retained.
 
-## Acceptance matrix
+## UYQ21 admitted world presentation (ADR011; automated candidate, runtime pending)
+
+Integrated64ccc40 binds real UYQ21 to original uyq_21.mqo and on/off model textures, normal obj2
+then obj3 at light200/emission(0,.6,.9,1); requested original obj1 is absent, no fabricated group.
+Use unchanged live-metadata/transform/reload/FixedLightPass owners. Original flat cic_fire_control
+item icon remains, no MQO item model. Expanded render AABB is not unit Block collision. Five original/
+current/packaged assets match; native appearance/GL/F3T/other-device visual regression stays NOT RUN.
+Far first-loaded state can remain OFF under existing71 range; verified window-open state snapshot
+does not claim a general far-view world fix. Candidate18TESRs is not18 live observed visuals.
+
+## Acceptance matrix (automated versus runtime)
 
 | Area | Automated | Runtime |
 |---|---|---|

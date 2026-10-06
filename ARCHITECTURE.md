@@ -153,14 +153,17 @@ LauncherItem has separate NBT/fire-request/icon gates; hidden2debugItems/3Blocks
 ARCH056/058 CIWS autonomous projectile/authority/ticket/sync/audio source study is not production
 admission. No weapon/renderer shell or placeholder projectile is authorized by corrected counts.
 
-## Accepted UYQ21 Power admission (ADR011; implementation pending)
+## Accepted UYQ21 Power admission (ADR011; integrated candidate, runtime pending)
 
 USER `接受`2026-10-07 admits only original Control/Tile_Fire/Seat4, ADS-selected limited Entry/
 Power and existing loaded radar control. Explicit transient seat/68 arrival and exact-UYQ69/71
 state/authority adapters, stable GUI2/8/9/10, device-owned bounded NORMAL graph and matching-build
-support follow ADR011 and frozen ENG068 contract. Source starts in an isolated worktree then
-independent QA069. No new product count/build/game result, WCS-only Power link, weapon launch,
-ACTS/distant status protocol or shared power-interface unification. Current32/50/34 unchanged.
+support follow ADR011 and frozen ENG068 contract. Final64ccc40 and independent QA069e23e315
+are integrated atfed3411 after primary source/fixture/XML/hash review; independent focused71/71,
+full52suites281/281 PASS. Actual20 registered Blocks/18TESRs include the new candidate; accepted
+32/50/34 versus candidate33/50/35, not full weapon business. Native GUI/seat/GL/world/packet timing/
+dedicated startup remain NOT RUN. WCS-only Power link, launch/ACTS/new distant status and broad
+power-interface unification remain excluded. No main dirty-resource build or remote push.
 
 ## Testing seams (verification ownership)
 

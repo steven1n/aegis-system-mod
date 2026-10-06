@@ -204,6 +204,12 @@ USER `接受`2026-10-07 accepts named ADR011, clearing ENG068's exact coupled in
 UYQ21/seat/ADS/radar Power contract, then distinct QA069. No full launch page or CIWS/distant
 protocol admitted; architecture acceptance does not advance product32/50/34 or authorize game/push.
 
+ENG068 source64ccc40/QA069 report e23e315 now integrated atfed3411, same source/resources as
+verified candidate. Independent71focused/281full PASS, direct96 inner codec and both-way one-shot
+reconnect fixtures PASS; initial271/277 phases retained. QA/PENDING USER RUNTIME for actual native
+seat/Entry/Power/remote device state/world/rejoin/F3T checks. Candidate33/50/35 versus accepted
+32/50/34, no next weapon/device writer. User resources/index unchanged; no push or game authorized.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

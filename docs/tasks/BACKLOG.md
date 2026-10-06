@@ -109,6 +109,11 @@ Named USER `接受`2026-10-07 accepts ADR011: ENG068 coupled Control/Seat/ADS/lo
 Power implementation promoted, QA069 waits for source freeze. All other UYQ pages/CIWS/weapon/
 new distant-status gates remain; no catalog product acceptance or remote push from this approval.
 
+Later source64ccc40/independent QA069e23e315 integrated,71/281 automated PASS; coupled Control
+candidate awaits USER runtime, not another source scope. No additional device admitted before
+handoff/direction. Source39-path/96/reconnect evidence and logical/performance/native/nonce/71
+limits remain explicit. Accepted32/50/34 unchanged, candidate33/50/35 only; no remote push.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

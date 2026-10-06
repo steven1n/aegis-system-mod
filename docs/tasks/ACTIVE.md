@@ -10,9 +10,12 @@
 
 USER `接受` after named ADR011 handoff accepts the ADS-only UYQ21/seat/loaded-radar Power
 slice and its explicit compatibility adaptations. ARCH067 COMPLETE architecture acceptance.
-ENG068 ACTIVE in a clean independent worktree, exact contract below; distinct QA069 waits for
-frozen full chain. No hollow intermediate into main, no weapon/page/status-protocol/resource
-expansion. Accepted catalog32/50/34 unchanged; user resource edits remain on main, no game/push.
+ENG068 final64ccc40 and independent QA069e23e315 are integrated atfed3411 with exact source
+equality:39 allowed paths, independent71focused/281full PASS. Both remain QA/PENDING USER RUNTIME,
+not full product COMPLETE. No implementation writer active or next device admitted. No hollow
+intermediate, weapon/page/status-protocol/resource expansion. Accepted32/50/34 versus candidate
+33/50/35; user resources/index retained, no game/EULA/push. Clean QA069 runner is ready only for a
+separately authorized handoff; no automatic client launch from architecture acceptance.
 
 The promoted Cable package is accepted. World geometry, mixed kinds, endpoint joins, component
 collision, communication, reconnect, save/rejoin and F3+T passed the user matrix. After rejecting a
@@ -149,7 +152,7 @@ QA069 → separately authorized user runtime handoff. CIWS remains a later sourc
 
 ## WP-M2-ENG-068 — Original UYQ21 connected Power implementation
 
-- **Status:** QA — latest source64ccc40 frozen,39paths/self281; independent final repeat, product pending
+- **Status:** QA / PENDING USER RUNTIME — integrated64ccc40, independent71/281 PASS, no product PASS
 - **Owner role:** scoped Implementation uyq_implementation; primary review/integration/docs
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** installed UYQ21/seat/ADS→C&D NORMAL→loaded supported radar Power
@@ -246,7 +249,7 @@ primary integrates, source author reads then ports only accepted paths. Independ
 
 ## WP-M2-QA-069 — Independent frozen UYQ21 Power verification
 
-- **Status:** ACTIVE — repeats latest64ccc40; initial09/277 report preserved, read-only QA
+- **Status:** QA / PENDING USER RUNTIME — final automatic repeat COMPLETE e23e315, source64; manual pending
 - **Owner role:** distinct scoped QA, not source author; primary integration/user acceptance
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** exact Control/Seat/ADS/radar Power and existing regression

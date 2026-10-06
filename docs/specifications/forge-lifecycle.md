@@ -11,10 +11,11 @@
 
 `AegisSystemMod.init` performs:
 
-1. GUI handler registration;
-2. FML and Forge event-bus registration;
-3. client renderer/model registration through the sided proxy;
-4. remaining proxy initialization.
+1. admitted Seat entity registration (RegistryEntity, original mod-local ID4; ADR011);
+2. GUI handler registration;
+3. FML and Forge event-bus registration;
+4. client renderer/model registration through the sided proxy;
+5. remaining proxy initialization.
 
 Do not move a service to another phase merely for code organization. A phase change is an architecture
 gate because registry timing, resource manager availability, and dedicated-server classloading differ.
@@ -35,6 +36,14 @@ gate because registry timing, resource manager availability, and dedicated-serve
 - Resource reload is a client resource boundary, not a server lifecycle event.
 
 ## Change acceptance
+
+ADR011 UYQ candidate64ccc40 uses only common Forge StartTracking/world unload plus client FML END/
+Forge unload owners for existing68. Base deferred Tile install remains sole initial Cable owner;
+UYQ chunk unload explicitly retires/clears/disconnects/unregisters because base lacks that hook.
+Its business-phase mode loss preserves immediate mode/S35 state and reissues one device-private
+dirty notice on next installed server onUpdate, clearing it on issue/retirement. No shared phase,
+timer, new thread or saved field. Independent singleton/cleanup fixtures pass at281; real Forge
+world/entity/packet scheduling and dedicated initialization remain NOT RUN pending user handoff.
 
 Any new event bus subscription documents bus, side, event phase, owner, cleanup, and test seam. Any new
 global registry documents scope and reset event. Forge startup/runtime smoke testing is required for
