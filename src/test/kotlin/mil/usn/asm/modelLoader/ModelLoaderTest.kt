@@ -96,6 +96,7 @@ class ModelLoaderTest {
             "tacan.mqo" to setOf("obj1"),
             "bmd_antenna_left.mqo" to setOf("obj2"),
             "bmd_antenna_right_uhf.mqo" to setOf("obj1"),
+            "nora_1.mqo" to setOf("obj1", "obj2"),
         )
 
         expectedGroups.forEach { (fileName, expected) ->

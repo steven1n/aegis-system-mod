@@ -33,6 +33,7 @@ class RegistryBlockTest {
                 "TACAN",
                 "BMDLBlock",
                 "BMDRBlock",
+                "NoraBlock",
             ),
             RegistryBlock.blockRegistrations.map { it.registryName }.toSet(),
         )
@@ -50,10 +51,19 @@ class RegistryBlockTest {
     @Test
     fun `paired BMD registrations follow TACAN before hidden HitBox`() {
         val registrations = RegistryBlock.blockRegistrations
-        assertEquals(listOf("TACAN", "BMDLBlock", "BMDRBlock", "HitBoxBlock"),
-            registrations.takeLast(4).map { it.registryName })
+        assertEquals(listOf("TACAN", "BMDLBlock", "BMDRBlock", "NoraBlock", "HitBoxBlock"),
+            registrations.takeLast(5).map { it.registryName })
         assertEquals(listOf("TileBMDL", "TileBMDR"),
             registrations.filter { it.registryName in setOf("BMDLBlock", "BMDRBlock") }.map { it.tileRegistryName })
+    }
+
+    @Test
+    fun `NORA has its canonical tile identity and ordinary block item registration path`() {
+        val entry = RegistryBlock.blockRegistrations.single { it.registryName == "NoraBlock" }
+        assertEquals("Tile_Nora", entry.tileRegistryName)
+        assertSame(mil.usn.asm.machineO.nora1.BlockNORA, entry.block())
+        assertSame(mil.usn.asm.machineO.nora1.TileNORA::class.java, entry.tileClass)
+        assertEquals("HitBoxBlock", RegistryBlock.blockRegistrations.last().registryName)
     }
 
     @Test

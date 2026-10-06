@@ -31,6 +31,8 @@ import mil.usn.asm.machineO.bmdL.BlockBMDL
 import mil.usn.asm.machineO.bmdL.TileBMDL
 import mil.usn.asm.machineO.bmdRUHF.BlockBMDR
 import mil.usn.asm.machineO.bmdRUHF.TileBMDR
+import mil.usn.asm.machineO.nora1.BlockNORA
+import mil.usn.asm.machineO.nora1.TileNORA
 import mil.usn.asm.machineO.nolQ2.BlockNOLQ2
 import mil.usn.asm.machineO.nolQ2.TileNOLQ2
 import mil.usn.asm.machineO.norq1.BlockNORQ1
@@ -95,6 +97,7 @@ object RegistryBlock {
         BlockRegistration("TACAN", "TileTACAN", { BlockTACAN }, TileTACAN::class.java),
         BlockRegistration("BMDLBlock", "TileBMDL", { BlockBMDL }, TileBMDL::class.java),
         BlockRegistration("BMDRBlock", "TileBMDR", { BlockBMDR }, TileBMDR::class.java),
+        BlockRegistration("NoraBlock", "Tile_Nora", { BlockNORA }, TileNORA::class.java),
         BlockRegistration("HitBoxBlock", "TileHitBox", { BlockHitBox.INSTANCE }, TileHitBox::class.java),
     )
 

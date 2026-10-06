@@ -14,6 +14,8 @@ import mil.usn.asm.machineO.bmdL.BMDLRenderer
 import mil.usn.asm.machineO.bmdL.TileBMDL
 import mil.usn.asm.machineO.bmdRUHF.BMDRRenderer
 import mil.usn.asm.machineO.bmdRUHF.TileBMDR
+import mil.usn.asm.machineO.nora1.NORARenderer
+import mil.usn.asm.machineO.nora1.TileNORA
 import mil.usn.asm.machineO.nolQ2.NOLQ2Renderer
 import mil.usn.asm.machineO.nolQ2.TileNOLQ2
 import mil.usn.asm.machineO.norq1.NORQ1Renderer
@@ -69,6 +71,7 @@ class ASMClientProxy : ASMProxy() {
         val tacan = TACANRenderer()
         val bmdL = BMDLRenderer()
         val bmdR = BMDRRenderer()
+        val nora = NORARenderer()
 
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYK43::class.java, uyk43)
         ClientRegistry.bindTileEntitySpecialRenderer(TileClearBoard::class.java, clearBoard)
@@ -86,11 +89,12 @@ class ASMClientProxy : ASMProxy() {
         ClientRegistry.bindTileEntitySpecialRenderer(TileTACAN::class.java, tacan)
         ClientRegistry.bindTileEntitySpecialRenderer(TileBMDL::class.java, bmdL)
         ClientRegistry.bindTileEntitySpecialRenderer(TileBMDR::class.java, bmdR)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileNORA::class.java, nora)
 
         // Parse all currently registered models during initialization so missing/corrupt resources
         // fail once with a useful startup error. Display lists are still created on the render thread.
         listOf<IParallelModelLoad>(clearBoard, uyk43, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6,
-            nolq2, norq1, orq1, str, tacan, bmdL, bmdR)
+            nolq2, norq1, orq1, str, tacan, bmdL, bmdR, nora)
             .forEach(IParallelModelLoad::loadModel)
     }
 

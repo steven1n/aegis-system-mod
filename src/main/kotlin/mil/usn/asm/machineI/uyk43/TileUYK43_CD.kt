@@ -2,6 +2,7 @@ package mil.usn.asm.machineI.uyk43
 
 import mil.usn.asm.machineI.uyk44.TileUYK44SatelliteTR
 import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
+import mil.usn.asm.machineO.nora1.TileNORA
 
 import mil.usn.asm.cable.*
 import mil.usn.asm.datalink.ILink11Member
@@ -87,6 +88,10 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     val linkPort = MasterPort<TileUYK43_CD, TileUYK43_LINK>(this, listOf(TileUYK43_LINK::class.java), SignalKind.Gray) { it.cdPort }
     val actsPort = MasterPort<TileUYK43_CD, TileUYK43_ACTS>(this, listOf(TileUYK43_ACTS::class.java), SignalKind.Gray) { it.cdPort }
     val satellitePort = SlavePort<TileUYK43_CD, TileUYK44SatelliteTR>(this)
+    val normalTileNora: TileNORA?
+        get() = satellitePort.masterTile?.norPort?.masterTile
+    val normalNoraEnabled: Boolean
+        get() = normalTileNora != null
     val surfaceRadarPorts = InfinitySlavePorts<TileUYK43_CD, TileUYK44SurfaceRadar>(this)
 
     override val portContainer = PortsContainer(this, bmdPort, wcsPort, adsPort, spyPort, linkPort, actsPort, satellitePort, surfaceRadarPorts)
