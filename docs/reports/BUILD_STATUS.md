@@ -1,6 +1,6 @@
 # Build and Runtime Status
 
-## Authorized main push and live client run — 2026-10-06
+## Authorized main push and completed client run — 2026-10-06
 
 User `推送并运行` explicitly authorizes this push/client launch, separate from the earlier BMD
 acceptance and independent QA phase. Main8f1f46a600087dde1e46689164b09df3257ab71a was pushed
@@ -8,10 +8,13 @@ normally to origin/main; live ls-remote confirmed the exact SHA. No force/other-
 
 The retained clean QA045 directory was moved from detached f672043 to detached8f1f46a, with
 unchanged source/resources versus the verified candidate; ignored worktree data was retained.
-JDK8 JAVA_HOME/PATH runClient is active. Actual client log confirms Aegis initialization complete,
+JDK8 JAVA_HOME/PATH runClient completed normally (exit0/BUILD SUCCESSFUL,16 tasks,
+2 executed/14 up-to-date). Actual client log confirms Aegis initialization complete,
 successful4-Mod loading and block/item texture atlases; later integrated-server/client connection
 and player world entry were logged. This proves startup/world entry, not independently measured
 per-device visuals, raw BMD S35/queue/TileTicks or post-EULA dedicated-world behavior.
+The later log records world/player save, integrated-server stop and normal client shutdown.
+Final client log SHA256 f5bd9f47b38b0e7cc097afce6f3dae0bd8b7d0400cf23fbf5b772b17cebb2466.
 
 Existing legacy Forge scanner/version-check and original sound namespace/audio warnings remain;
 startup proceeds. No sounds/assets repair or application/game termination performed. Main staged
@@ -20,8 +23,11 @@ Source remains accepted b0929e7. No new full test run is claimed by this launch.
 
 RunClient regenerates :jar. The earlier final QA JAR hash below is historical as of independent
 QA's post-probe assemble, not a claim about the currently regenerated development package.
-After normal game exit, reassemble with JDK8 and record the final package separately if needed;
-do not race a second build or terminate the user's running game just to restore that artifact.
+After normal user game exit, primary reran JDK8 assemble:exit0,17 tasks/3 executed/14 up-to-date,
+packaging-only (not new tests). Current final runner JAR SHA256 a23f9c9e2a00dd1e4001a0a076d89b2ef8c654f11c46dd5a653c27689841649d.
+Packaged SRG NBT/S35 declarations and relocated Kotlin were rechecked. This does not assert the
+user tested this subsequently regenerated final packaged hash. The source remains identical to
+accepted b0929e7, with no production/resource change or game termination by the agent.
 
 ## BMD_L/BMD_R — AUTOMATED PASS, USER PRODUCT ACCEPT
 
