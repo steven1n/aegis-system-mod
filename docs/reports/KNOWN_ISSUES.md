@@ -301,6 +301,16 @@ detached display shells merely to increase asset coverage.
 
 ## Build-environment constraints
 
+### KI-016 — New UYQ mode-reset dirty notification lost at current phase barrier
+
+- **State:** confirmed in unintegrated ENG068 candidate2026-10-07, not an accepted-device regression.
+- **Evidence:** actual TickEventManager.serverParts fixture loses Gun peer, resets mode/null and
+  enables ADS during business phase; outer update clears dirty, next Tiletick/cycle never connects
+  available ADS without another edit. Reverse case also requires verification before acceptance.
+- **Ruling:** existing accepted reconnect contract permits only a UYQ-private one-shot next installed
+  server tick dirty notice. No shared Tick/phase/packet/save change. Author repairs within scope,
+  then independent QA069 repeats; no product/game PASS from the fixture alone.
+
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler
 
 Kotlin 1.7.0 may fail while parsing Java version `25.0.3`. Build with JDK 8. This is an environment

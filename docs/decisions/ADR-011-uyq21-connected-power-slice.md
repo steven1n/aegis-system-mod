@@ -199,3 +199,9 @@ UYQ21PowerContainer/window for local Entry/Power views. Initial unpowered sessio
 true PowerOn; powered session can authorize admitted graph targets under every existing condition.
 Displayed page is never server authority. This follows original shared UYQ container ownership and
 avoids a client-only GUI pretending to create a server session; no new C2S GUI/action transport.
+
+Installed-phase clarification2026-10-07: source/real singleton-phase fixture confirms an active
+framework dirty request inside the UYQ business phase is cleared at that barrier. Preserve the
+admitted original mode-reset/reconnect outcome with only one device-local deferred dirty notice
+on the next installed server onUpdate; no common owner/phase redesign, new task/timer/NBT/packet,
+mode semantics or WCS UI. ENG068 contract records exact teardown and symmetric regression gates.
