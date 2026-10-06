@@ -1,5 +1,16 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-070 — Required original UYQ21 widget source precision
+
+- **Completed:**2026-10-07 Luna/high report-only support, primary full report/source review and
+  independent Kotlin default-mask check. No GUI runtime or source acceptance from evidence alone.
+- **Outcome:** original dimensions/controls, black zero-background semantics, widgets2/push/palette,
+  source forward EdgeReact loops, .01 raw-wheel/5px bar/drag/clip mapped. Original/current widgets2
+  matches bytes. NGUi/OnOff text shadow TRUE via defaultmask16, Power direct shadow FALSE; early
+  transparent-background and placeholder-false assumptions explicitly corrected before sourcefreeze.
+- **Limits:** only named report, no production/archive/resource changes or game/build/QA claim.
+  ENG068 author receives exact source map, retains file ownership; independent QA069 follows freeze.
+
 ## WP-M2-ARCH-067 / ADR011 — UYQ21 limited original connected Power admission
 
 - **Accepted:**2026-10-07, USER `接受` after named ADR011 handoff; architecture only.

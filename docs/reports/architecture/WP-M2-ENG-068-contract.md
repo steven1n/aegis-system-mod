@@ -194,6 +194,12 @@ entity. Use live metadata for four-facing offsets. Pending missing chunks remain
 force-loaded; capture receipt-world identity before68 dispatch. These specify already admitted
 source/Forge compatibility criteria, not a new save/payload or product exception.
 
+Reviewed ARCH070 adds exact original widget map without scope expansion: backgroundinteger0 means
+opaque black (only-1 skips background); source-scaled controls and colors/textures/scroll drag/clip.
+NGui/OnOff labels use shadow=true because Kotlin defaultmask16 replaces placeholderfalse;
+Power direct nondefault call uses shadow=false. Forward EdgeReact loops are JAR-proved. New source
+must use these actual semantics, not empty renamed vanilla wrappers or an invented panel palette.
+
 ## REPORT
 
 Frozen source SHA/base/worktree/paths, exact source/method/note maps and named ADR glue, diagnostic/

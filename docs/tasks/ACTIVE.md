@@ -196,7 +196,7 @@ owned source local commit/freeze only. Primary review then independent QA069; no
 
 ## WP-M2-ARCH-070 — Required original UYQ21 widget source precision
 
-- **Status:** ACTIVE — report-only source support, not implementation QA
+- **Status:** COMPLETE evidence — primary reviewed source/JAR/mask corrections, not implementation QA
 - **Owner role:** scoped source/evidence uyq_widget_source; primary accepts within ADR011
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** only admitted Entry/Power buttons, background and scroll
