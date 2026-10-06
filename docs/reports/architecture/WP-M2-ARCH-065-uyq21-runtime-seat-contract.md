@@ -51,6 +51,25 @@
 - **UNCERTAIN:** loaded ownerless seat's exact vanilla save/spawn sequencing and whether the original world would momentarily duplicate seats; packet delivery order and missed association on chunk join; interaction of an activation-created but unspawned seat with the next Tile tick; original `getListPower`'s exact UI ordering across dynamic graph topology. These do not justify invented behavior. The proposed adaptation must explicitly settle them or instrument the target environment.
 - No project build/game/EULA/manual PASS was attempted in this documentation task. All production, test, resource, archive, ledger, ADR, and Git-ref changes remain outside this report's scope.
 
+## Primary exact Forge/mapping precision — 2026-10-07
+
+The earlier table's generic "mounted offset" phrase is imprecise. Original EntitySeat.func70043V
+Bootstrap7 calls Entity.func70033W, mapped by Forge1614 srgs/srg-mcp.srg to virtual getYOffset(),
+not func70042X/getMountedYOffset(). Current Entity also has a public float yOffset field; using a
+Kotlin property can bypass EntityPlayer.getYOffset()'s subtraction0.5. Restoration must explicitly
+invoke getYOffset(), with a distinct field/getter/mounted-getter regression and compiled-call check.
+Primary JDK8 original -v/bootstrap and mapped Entity/EntityPlayer -c checks exit0; source correction,
+not a new product behavior or live-player measurement.
+
+Forge1614 FMLMessage.EntitySpawnMessage.java177-180 encodes floor(position*32) integers. Exact
+client association must permit that quantized original pose (or a subsequent precise pose), not
+reject ordinary +/-0.3/1.3 seat offsets with an unjustified .01 tolerance. Preserve tight server
+owner identity/pose and exact client quantized matching, never an arbitrary nearby EntitySeat.
+Cross-chunk owner arrival stays in bounded100tick/256entry pending without loading absent chunks.
+Queued68 captures/validates its receipt world; live metadata determines seat orientation, preserving
+the established KI008 fix. These are documented current-Forge adapters under accepted ADR011,
+not new NBT/packet fields or original-world parity claims. Dynamic fixtures/manual remain separate.
+
 ## Verification record
 
 Read active AGENTS/ARCHITECTURE/ROADMAP/ACTIVE package/BACKLOG/COMPLETED/BUILD_STATUS/KNOWN_ISSUES, local GUI/network/model/radar rules and specs, ADR-002/003/007/009/010, ARCH-064/042, BO-039, archive AGENTS/MIGRATION, exact originals and notes. JDK8 Azul `.../bin/javap -classpath original/ASM.jar -p -c` exited **0** for Block activation, Tile constructor/mode/tick/NBT/seat methods, `UYQ21Mode.<clinit>`, `EntitySeat` tick/write/constructors, MSetSeat read/write, and C&D power list. `shasum -a 256 original/ASM.jar` exited **0** with hash above. The four model/texture/icon JAR streams and current files produced identical individual SHA-256s. No build or runtime verification is inferred from these static checks.

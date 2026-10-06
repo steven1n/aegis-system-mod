@@ -186,6 +186,14 @@ new packet/API/product exception. No generic OpenGUI request exists; Packet5 is 
 not a GUI request. Do not activate another ASM or vanilla C2S action merely to switch views.
 Require a single window/container identity test across view/back, and late/missing-session denial.
 
+Primary exact-mapping review2026-10-07 also requires original virtual rider.getYOffset() (Bootstrap7/
+func70033W), not getMountedYOffset or the same-named public yOffset field. Player override differs;
+test three distinct values and compiled virtual call. Seat association on the client accepts exact
+source pose or exact Forge floor(pos*32)/32 spawn pose with rounding epsilon, never a broad nearby
+entity. Use live metadata for four-facing offsets. Pending missing chunks remain bounded and never
+force-loaded; capture receipt-world identity before68 dispatch. These specify already admitted
+source/Forge compatibility criteria, not a new save/payload or product exception.
+
 ## REPORT
 
 Frozen source SHA/base/worktree/paths, exact source/method/note maps and named ADR glue, diagnostic/
