@@ -4136,6 +4136,57 @@ Named report, frozenSHA/base/worktree/env/files/commands/exits/XML/tasks/finalha
 PASSFAILNOTRUN and manual matrix. Local report-only commit; primary reviews/integrates, not codefix.
 Leave live product acceptance pending; no remote push or game authorization from architecture alone.
 
+## WP-M2-QA-062 — Original ammunition clean client handoff
+
+- **Status:** QA / PENDING USER — JDK8 client running, Aegis init/4-Mod load logged, manual3Item matrix pending
+- **Owner role:** Primary project owner, runtime QA / user handoff
+- **Subsystem:** three original Ammo Item visibility/stack/icon/save/reload acceptance
+- **Dependencies:** frozen c78950a / independent QA061 b095fd3 automatic PASS; accepted ADR010
+- **Parallel group:** none; no source writer
+- **File ownership:** primary shared status docs and `docs/reports/evidence/WP-M2-QA-062-client-handoff.md`;
+  generated ignored run/build data in retained clean QA054 runner only
+
+### OBJECTIVE
+
+Launch verified JDK8 client for user3Item runtime acceptance, keeping startup/log/manual outcomes
+separate. Reuse existing test world without copying/deleting/replacing saves or user source resources.
+
+### READ FIRST
+
+Startup docs/ADR010/ARCH059/ENG060/independent QA061, lifecycle/original2D item presentation rules;
+check runner cleanliness/source equality/main user changes and absence of an existing client process.
+
+### SCOPE
+
+Clean retained `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-054` moves from e9d62b1 branch
+to detached3abcf1a (src identical to verified QA061b095fd3), retaining old branch ref, ignored logs/
+worlds/config/build. RunClient under JDK8; user controls world entry/testing/save/exit. Named docs only.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/IDs/NBT/Packet/weapon/crafting, main staged cfg deletion/sounds/
+mcmod or other worktrees. No EULA consent, world copy/deletion, game termination, source fix/next
+feature or remote push. Existing QA061 independent artifact remains unmodified in its own worktree.
+
+### ACCEPTANCE CRITERIA
+
+Aegis init/4Mods/atlases load or diagnose exact failure. User3Item matrix pending until supplied,
+not inferred from unit/static tests. Verified source frozen; preserved world level.dat across same-
+content checkout. Regenerated runner development JAR is not QA061 final release hash; final runner
+identity established by post-exit assemble, not new tests. Do not claim command completion while running.
+
+### VERIFY
+
+Exact Azul1.8.0_502 JAVA_HOME/PATH `./gradlew runClient --no-daemon`; trackedsrc equality/clean
+runner/saved-level pre/postcheckout hash/session/live logs/candidate error checks. World entry/save/
+exit only when logged; no new full test result. Source/QA28/248 evidence stays separately attributed.
+
+### REPORT
+
+Runner/source/session/startup outcomes versus user matrix, limits/artifact identity/protected changes.
+Pending checklist:3 creative entries/order/names,31/20/22 stacks,flat inventory/hand/drop icons,
+inertuse/save-rejoin/F3T and old item/device regressions. Keep running game under user control.
+
 ## WP-M2-ARCH-048 — NORA-1 original connected runtime and admission investigation
 
 - **Status:** COMPLETE evidence investigation — Proposed NORA admission remains gated, no code permitted

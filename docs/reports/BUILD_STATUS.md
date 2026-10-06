@@ -1,5 +1,17 @@
 # Build and Runtime Status
 
+## Original ammo authorized client handoff — RUNNING, USER MATRIX PENDING
+
+USER `继续 下一步` after explicit game-handoff next step2026-10-06 clears primary QA062 launch,
+not another source package/remote push. Clean retained QA054 runner detached at3abcf1a has identical
+src to verified QA061b095fd3, old QA054 branch ref retained. Existing New World retained, level.dat
+pre/postcheckout hash equal; no copy/delete/replace. Main dirty resources excluded. JDK8 runClient
+session83585 active; log confirms Aegis init/4Mods/final atlases. Known legacy scanner/version/sound/
+OpenAL warnings remain; no new ammo-specific startup failure seen. Manual3Item creative/stack/icon/
+use/save-rejoin/F3T acceptance pending, no command completion or game PASS inferred from startup.
+Independent QA061 artifact stays intact; runner JAR may be regenerated and final identity waits
+for post-exit assemble, not new tests. No source/resource/archive/EULA/game termination/push.
+
 ## Original ammo — AUTOMATED PASS, USER RUNTIME PENDING
 
 - **Date/admission:**2026-10-06, USER accepts named ADR010 architecture/count/registry scope,
