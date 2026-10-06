@@ -53,7 +53,7 @@ while author active. Required new/device files:
 - src/main/kotlin/mil/usn/asm/network/tileSync/MSetSeat.kt
 - src/main/kotlin/mil/usn/asm/gui/UYQ21EntryGui.kt
 - src/main/kotlin/mil/usn/asm/gui/UYQ21PowerGui.kt
-- src/main/kotlin/mil/usn/asm/gui/UYQ21PowerContainer.kt (Entry/Power capability kind)
+- src/main/kotlin/mil/usn/asm/gui/UYQ21PowerContainer.kt (one authenticated Entry/Power session)
 - src/main/kotlin/mil/usn/asm/gui/UYQ21PowerLayout.kt (source grouping/layout pure internal seam)
 - src/main/kotlin/mil/usn/asm/gui/newGui/buttons/NGuiButton.kt
 - src/main/kotlin/mil/usn/asm/gui/newGui/buttons/NCustomGuiButtonOnOff.kt
@@ -129,8 +129,10 @@ guarantee. No game/EULA/merge/push/other agents. Original unclear behavior retur
 7. Entry/Power server containers bind player/session/console/seat/ADS/CD/target Tile identities,
    validate NORMAL/Missile/rider/edit/mine/load/world/range8, fail/close on loss. Bind target identity
    at session capture, reject same-coordinate replacement until reopen. Empty/new/departed targets
-   stay authoritative; no client index/list is authentication. Power GUI opening requires powered
-   console; Entry permits own true PowerOn only, not false or remote targets.
+   stay authoritative; no client index/list is authentication. Power view requires powered console;
+   the initial unpowered Entry permits only own true PowerOn. The same authenticated container
+   gains the admitted remote Power capability only while server console power is true; local view
+   state never grants permission. Entry UI itself sends no remote-target action.
 8. Exact-UYQ state-only69 outbound/server/client and71 outbound/reply adapters, existing rich API
    unchanged; arbitrary state-only LSD remains rejected. Remote69/71 only valid Power session/current
    graph/allowed SPY terminal+array/surface family, console+target permission/capability, loaded same
@@ -160,6 +162,29 @@ overrides, original/current model+2textures+icon bytecmp, unique registries/enti
 69/71 unchangedbytes/oldguard tests/96 record order, common-side and event cleanup checks; diffcheck/
 exact paths. No Mod/Kotlin under JDK25, no build on protected main. Independent QA repeats later.
 Actual visuals/seat/save/rejoin/network ordering/multiplayer/GL/F3T remain NOT RUN until observed.
+
+## Primary GUI window clarification — 2026-10-07, within accepted ADR011
+
+Original KotlinUtil.openGui simply calls player.openGui; original server GuiHandler returns the
+same ContainerLaunchingItem type for Entry/Power routes. Primary inspected exact Forge1614
+FMLNetworkHandler.java69-95: only EntityPlayerMP branch opens/assigns an authoritative window;
+client branch opens a local screen. JDK8 GuiContainer.onGuiClosed calls client container close.
+Treating a client-only Power screen as a new authenticated server session would be incorrect.
+
+Freeze one UYQ21PowerContainer/window opened on server through Entry2. Entry/Power are local
+views of that same GuiContainer, with original button/layout/callback intent and back behavior;
+do not client-open a second Forge GUI or close/recreate the server container on local page switch.
+Remote authorization uses this actual seated powered server session/current graph/target identities,
+not a client view flag. Stable Power8 server factory may open the same validated session directly
+when called legitimately by the server, but no new request transport is admitted. Initial unpowered
+session denies remote Power, allows only own true PowerOn; powered session remains subject to
+every accepted guard. WCS/both/unavailable explanation can use existing vanilla chat when server
+factory refuses an unsupported actionable session. Real close/Escape releases the single session.
+
+This clarifies private window/view implementation and existing admitted Power capability, not a
+new packet/API/product exception. No generic OpenGUI request exists; Packet5 is CLIENT SendChat,
+not a GUI request. Do not activate another ASM or vanilla C2S action merely to switch views.
+Require a single window/container identity test across view/back, and late/missing-session denial.
 
 ## REPORT
 

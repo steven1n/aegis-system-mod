@@ -193,3 +193,9 @@ accepts this exact ADS-side limited Entry/Power outcome and the explicitly named
 seat/arrival/graph/GUI/authority/type/safety adaptations. ENG068 receives the frozen source contract,
 then distinct QA069. Accepted product coverage remains32/50/34 until runtime acceptance. No CIWS,
 other weapon/page, new distant-status protocol, protected asset change, game/EULA or remote push.
+
+Implementation clarification2026-10-07 (ENG068 contract): use one authenticated server
+UYQ21PowerContainer/window for local Entry/Power views. Initial unpowered session permits only own
+true PowerOn; powered session can authorize admitted graph targets under every existing condition.
+Displayed page is never server authority. This follows original shared UYQ container ownership and
+avoids a client-only GUI pretending to create a server session; no new C2S GUI/action transport.
