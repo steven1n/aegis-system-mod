@@ -231,13 +231,15 @@ item icons, not a 3D item renderer. Both expanded render AABBs are(-.3,0,-.3)→
 distinct from unit collision/selection. Raw mutable/persisted angle does not make these models spin
 or create a radar/communication capability. Existing OPS28/SPS49 interpolation remains untouched.
 
-## NORA admitted presentation boundary (ADR-009; implementation pending)
+## NORA presentation boundary (ADR-009; integrated, user runtime pending)
 
 Original whole nora_1.mqo/wgb world path and flat asm:nora_1 Block icon, no emission/visible motion/
 item3D. Device-owned render AABB(-.5,0,-.5)→(1.5,2.1,1.5), ordinary unit physical bounds. Reuse
 unchanged DirectionModelParallelLoad live metadata/exception-safe GL/reload-aware lookup behind
 client init binding/preload. Real connected runtime must accompany renderer; no isolated shell.
-USER accepts named architecture2026-10-06, not new game/visual acceptance. ENG053/QA054 pending.
+USER accepts named architecture2026-10-06, not new game/visual acceptance. ENG053 source7ded50b/
+independent QA054e9d62b1 are integrated, focused35/full244 PASS; live model/icon/facing/F3T and
+other-device manual visual regressions still NOT RUN. No17-device visual PASS inferred from tests.
 
 ## Acceptance matrix
 

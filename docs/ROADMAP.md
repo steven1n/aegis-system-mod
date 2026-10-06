@@ -138,6 +138,12 @@ compatibility boundary on2026-10-06. ARCH052 child/base lifecycle adaptation and
 frozen; ENG053 starts then distinct QA054. No new product/runtime acceptance or catalog advance,
 and all other Tier C/missing-icon gates remain. No game launch or remote push inferred.
 
+NORA ENG053 source7ded50b and independent QA054 reporte9d62b1 are integrated with separate
+focused35/35/full244/244 JDK8 PASS. Candidate29/46/31 stacks/17 TESRs; accepted28/46/30 stacks
+unchanged until user runtime handoff. ENG053/QA054 remain QA/PENDING USER, live join/Packet96-mode
+ordering/visuals unmeasured. Other15 Tier C and2 icon-gated Items remain unadmitted; next package
+waits for this handoff/user direction, not automatic continuation from green tests. No game/push.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

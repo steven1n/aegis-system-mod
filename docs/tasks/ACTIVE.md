@@ -86,8 +86,11 @@ No main dirty resource was built or committed, archive/historical worktrees pres
 ARCH048 evidence is complete. USER `接受` after the named ADR009 handoff accepts NORA's normal
 C&D live-peer/presence outcome, canonical identities, readonly API/dependency, lifecycle, logical-
 port snapshot content and matching-build-only support. ARCH052 freezes exact child/base adaptation;
-only ENG053 then independent QA054 is admitted. Other Tier C runtimes remain gated. Product count
-stays28/46 until runtime acceptance; no game launch or push follows just from architecture approval.
+only ENG053 then independent QA054 is admitted. Source7ded50b and report-only QAe9d62b1 are now
+fast-forward integrated; separate self/QA focused35/35/full244/244 PASS. Both packages remain
+QA/PENDING USER RUNTIME: live connect/replace/rejoin/Packet96-mode ordering/visual handoff NOT RUN.
+Candidate29/46 logical entries/31 stacks/17 TESRs, accepted28/46/30 stacks unchanged. Other15
+Tier C and2 icon-gated Items remain unadmitted. No game/EULA or push, protected resources unchanged.
 
 ## Active dependency flow
 
@@ -3632,7 +3635,7 @@ candidate implementation/QA ID is treated as READY.
 
 ## WP-M2-ENG-053 — NORA original normal connected runtime
 
-- **Status:** ACTIVE — accepted ADR009/ARCH052; independent worktree, freeze before QA054
+- **Status:** QA / PENDING USER RUNTIME — source7ded50b integrated, independent35/35 and244/244 PASS
 - **Owner role:** Scoped Implementation subagent nora_implementation; primary integrates/documents
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** NORA White→SatelliteTR Gray→C&D live normal peer/presence
@@ -3678,7 +3681,7 @@ primary review then independent QA054. Candidate29/46 is not accepted28/46.
 
 ## WP-M2-QA-054 — Independent frozen NORA verification
 
-- **Status:** BLOCKED — waits for ENG053 frozen source
+- **Status:** QA / PENDING USER RUNTIME — reporte9d62b1 integrated; independent automated PASS, live handoff NOT RUN
 - **Owner role:** Distinct scoped QA subagent, not source author
 - **Model / reasoning:** gpt-6-sol / high
 - **Subsystem:** NORA device/relay/normal C&D route and snapshot/lifecycle regression

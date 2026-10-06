@@ -1,12 +1,34 @@
 # Build and Runtime Status
 
-## NORA admitted — IMPLEMENTATION START, no new verification yet
+## NORA normal connected runtime — AUTOMATED PASS, USER RUNTIME PENDING
 
-USER `接受`2026-10-06 accepts named ADR009; ARCH052 exact installed lifecycle adaptation and
-ENG05314-path contract frozen. Independent source worktree only; QA054 waits for frozen source.
-No NORA build/runtime/visual result yet; prior230/230 Material QA remains historical baseline.
-Accepted catalog28/46/30 stacks unchanged. Same-build-only normal connected presence admitted,
-no satellite payload/GUI or other Tier C. Main user resources/archive protected; no game/EULA/push.
+- **Date/authority:**2026-10-06; USER `接受` accepts named ADR009 architecture only, not product PASS.
+- **Integration:** source7ded50bf5dec14b8c34c6801d0733ff1c088d885 from23bb96d, exactly8 production/
+  6 test paths; report-only independent QAe9d62b1b20d6b4add094beb97d44ee7651cc109f fast-forward
+  integrated unchanged. Primary reviewed exactscope/source/fixtures/full QA report/XML/hash.
+- **Environment:** separate Implementation and distinct QA Sol/high clean worktrees, Azul/Zulu
+  JDK8 1.8.0_502, Gradle7.6.6/Kotlin1.7.0/Forge1.7.10-10.13.4.1614.
+- **Independent gates:** focused6 suites/35 tests; full45 suites/244 tests,0 failures/errors/skips,
+  exit0; clean test assemble20 tasks(15executed/5up-to-date). Self independently reached same totals.
+  Original JAR/callback/default-mask/port order,3 original asset comparisons, packaged SRG/common-side
+  and exactdiff PASS. No inherited230-test result substituted for NORA verification.
+- **Outcome:** canonical rock NoraBlock/Tile_Nora, original unit bounds/facing/single schedule,
+  real world MQO/wgb/flat icon; device-owned ports/lifecycle/structural S35/no customNBT, normal
+  White NORA→SatelliteTR Gray→C&D computed peer/presence. No satellite data/GUI/ACTS/LSD/weapon,
+  new service, resources/item3D or common codec/policy/base edits. Matching builds only supported.
+- **Fixture evidence:** real installed devices/TileCable/current physical resolver, either cable
+  removal/reconnect and peers/mode replacements, repeated NORA init, populated world/reset membership,
+  ordered snapshots/restoration/empty graph clear/null-container skip/incomplete accumulator reset.
+  Whole-world registry clear is not proof retained detached old Tile port fields are all nulled.
+- **Final QA artifact:** Aegis-System-Mod-wp-m2-qa-054/build/libs/Aegis-System-Mod-0.0.jar,
+  SHA2560efe77368e9eaa36397258dcb302335355ab76bd74e5fb0a87baac0bbc487d01.
+- **NOT RUN:** actual Forge chain/normal parent request-reply/Packet96 arrival versus mode Tile
+  installation on join, save/rejoin, visuals/icons/F3T/old-device manual regressions, raw S35/
+  real queue/TileTicks/unload and post-EULA dedicated world. No race or product failure inferred.
+- **Acceptance:** ENG053/QA054 stay QA/PENDING USER RUNTIME, not COMPLETE. Candidate29/46 logical
+  entries/31 stacks/17 TESRs versus accepted28/46/30 stacks; not full satellite business runtimes.
+- **Safety:** main staged cfg deletion and dirty sounds/mcmod preserved/excluded, archive and two
+  historical dirty trees untouched. Only clean worktrees built. Local integration, no game/EULA/push.
 
 ## Original Block Material repair — SOURCE / AUTOMATED ACCEPTANCE, 2026-10-06
 
