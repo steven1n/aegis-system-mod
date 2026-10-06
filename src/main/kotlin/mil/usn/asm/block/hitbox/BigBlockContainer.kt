@@ -12,7 +12,7 @@ import net.minecraft.util.AxisAlignedBB
 import net.minecraft.util.MathHelper
 import net.minecraft.world.World
 
-abstract class BigBlockContainer(val geometry: BigBlockGeometry.Structure) : BlockContainer(Material.iron) {
+abstract class BigBlockContainer(val geometry: BigBlockGeometry.Structure) : BlockContainer(Material.rock) {
     init { setCreativeTab(AegisSystemMod.ASMTabs) }
 
     fun placementMeta(entity: EntityLivingBase): Int =

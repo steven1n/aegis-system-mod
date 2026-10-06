@@ -17,7 +17,7 @@ import mil.usn.asm.vector.Vec3I
 import net.minecraft.world.World
 import mil.usn.asm.radar.RadarPowerInteraction
 
-class BlockSPS49 : BlockContainer(Material.iron), ICableConnectableBlock {
+class BlockSPS49 : BlockContainer(Material.rock), ICableConnectableBlock {
     init {
         this.setCreativeTab(AegisSystemMod.ASMTabs)
         this.setBlockName("SPS49")

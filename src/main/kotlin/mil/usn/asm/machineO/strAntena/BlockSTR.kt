@@ -14,7 +14,7 @@ import net.minecraft.tileentity.TileEntity
 import net.minecraft.util.MathHelper
 import net.minecraft.world.World
 
-object BlockSTR : BlockContainer(Material.iron), ICableConnectableBlock {
+object BlockSTR : BlockContainer(Material.rock), ICableConnectableBlock {
     init {
         setCreativeTab(AegisSystemMod.ASMTabs)
         setBlockName("STR-antenna")

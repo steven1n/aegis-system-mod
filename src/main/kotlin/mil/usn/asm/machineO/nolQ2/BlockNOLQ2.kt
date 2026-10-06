@@ -14,7 +14,7 @@ import net.minecraft.tileentity.TileEntity
 import net.minecraft.util.MathHelper
 import net.minecraft.world.World
 
-object BlockNOLQ2 : BlockContainer(Material.iron), ICableConnectableBlock {
+object BlockNOLQ2 : BlockContainer(Material.rock), ICableConnectableBlock {
     init {
         setCreativeTab(AegisSystemMod.ASMTabs)
         setBlockName("NOLQ-2,ECM")

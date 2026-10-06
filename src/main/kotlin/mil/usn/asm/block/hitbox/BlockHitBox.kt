@@ -14,7 +14,7 @@ import net.minecraft.util.AxisAlignedBB
 import net.minecraft.util.MovingObjectPosition
 import net.minecraft.world.World
 
-object BlockHitBox : BlockContainer(Material.iron), ICableConnectableBlock {
+object BlockHitBox : BlockContainer(Material.rock), ICableConnectableBlock {
     val INSTANCE: BlockHitBox get() = this
     init {
         setBlockName("HitBoxBlock")
