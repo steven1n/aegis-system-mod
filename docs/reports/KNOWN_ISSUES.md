@@ -323,7 +323,8 @@ detached display shells merely to increase asset coverage.
 
 ### KI-017 — Original UYK communication and selector fidelity differences
 
-- **State:** CONFIRMED comparison; USER `确认` accepts ADR0122026-10-07, ENG075 active. Not yet fixed/QA PASS.
+- **State:** scoped source FIXED/AUTOMATED PASS92ceec9/ac2d73c81/289; PENDING USER RUNTIME.
+  Broader CD/LINK/ACTS/status/business gaps remain open, not closed by selector/source tests.
 - **Communication:** original SurfaceRadar.cdPort Gray at bytecode29, inherited Gray+White Tile
   info; current accepted White master/White-only info. Restoring both may disconnect old White-
   only relay layouts; no measured save failure or automatic Cable metadata migration authorized.
@@ -333,7 +334,8 @@ detached display shells merely to increase asset coverage.
 - **Limits:**22-mode matrix is not22 business runtimes. Full CD status/freshness/getters, LINK
   actions and ACTS WCS data incomplete. Existing100/76 does not distinguish unknown from false.
   No unsafe original client mutation/fake status/code/build/test/game admitted this phase.
-- **Next:** named relay/wiring and Power UI decisions → freeze ENG075 → independent QA076.
+- **Next:** authorized native client/user checklist, including manual old White bridge→CD rewire;
+  no game/world edit automatically triggered. No full native/multiplayer/status freshness claim.
 
 ## Build-environment constraints
 

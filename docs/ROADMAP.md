@@ -234,6 +234,12 @@ extra direct Power removal. ARCH074 COMPLETE; first frozen ENG0753production/10t
 Original selectors/None/highlight/SPY BitSet and existing radar-chain fidelity only; remaining
 CD/LINK/ACTS/status/weapon gates unchanged. No product count advance/new build/game/push from approval.
 
+ENG07592ceec9/independent QA076ac2d73c integrated locally: exact6source/test paths, independent
+JDK8 focused81/full53suites289 PASS. Original selectors/None/loaded SPYBitSet and Gray relay only;
+ENG075/QA076 QA/PENDING USER RUNTIME,33/50/35 unchanged. Real GUI/input/window/GL/saved-world/
+multiplayer/dedicated/performance not measured. Old White-only relay must be manually rewired
+Gray/Black by user; no world migration or push. Other pages/devices/weapon gates unchanged.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

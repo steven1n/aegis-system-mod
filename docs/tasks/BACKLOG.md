@@ -22,6 +22,11 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Latest ENG07592ceec9/QA076ac2d73c integrated localmain with81/289 automatic PASS; source original
+selector/SPYBitSet/Gray relay now pending USER runtime, not another source writer. Full CD status
+(100/76 unknown/freshness), LINK/ACTS/weapon endpoints remain separate gates.33/50/35 unchanged;
+no game/EULA/automatic saved Cable rewire/remote push from green tests.
+
 Latest USER `确认`2026-10-07 accepts ADR012 Gray relay/manual White rewiring and direct Power
 removal. ENG075 frozen selector/SPYBitSet/existing relay scope ACTIVE, QA076 waits source; no new
 catalog/product/test acceptance from approval. Other business/status/API/protocol gates unchanged.

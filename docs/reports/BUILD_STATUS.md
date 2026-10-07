@@ -1,6 +1,37 @@
 # Build and Runtime Status
 
-## Original UYK communication / GUI — ADR012 ACCEPTED / ENG075 ACTIVE
+## Original UYK selector / Gray relay — INTEGRATED / AUTOMATED PASS / USER RUNTIME PENDING
+
+- **Date:**2026-10-07, architecture ADR012 accepted separately; no new product/game result.
+- **Source:**92ceec9c4c45ab271530694b11537543de5d15fe, exactly3production/3tests paths, base9c1b77e.
+  Independent report-only QA076ac2d73cdf896295681a1e6727910b79168d4c363 fast-forward integrated
+  to localmain, exact source equality exit0. Root reviewed allsource/tests/full QA report and hashes.
+- **Independent automatic gate:** Luna/high, exact AzulJDK8 focused11suites81/0fail/errors/skips,
+  clean test assembleexit0,53suites289/0/0/0,20tasks15executed5up-to-date. Author81/289 separate.
+  Old281 baseline retained,8addedcases; legacy warnings remain, no zero-warning claim.
+- **QA release artifact:** clean QA076/build/libs/Aegis-System-Mod-0.0.jar SHA256
+  f39d9d0f6bd17af191a6f45d123f5ba280c5eaf9e52d0aceb2dbf2234395cf5b. Author78830b89...1f93
+  differs by independent build identity; no deterministic ZIP assertion. Six packaged widgets/
+  console model/icon assets cmp byte-equal. No main dirty-resource build or runner regeneration.
+- **Outcome:** original400×2208/12grids/Unicode OnOff/pushed/click-again None, loaded-peer SPY
+  metadataBitSet, no direct Power. Source SurfaceRadar Gray cdPort +Gray/White capability, White
+  sensor/Black support, old White relay rejection, realC&D power/antenna and None/replacement
+  cleanup fixtures. Existing router/window/security/wire/NBT/registries/lifecycle/assets unchanged.
+- **Evidence limits:** GuiButton/helper closures+source audit, not native screen/input/GL/window/
+  ack timing. Fake installedWorld/resolver, not live Forge scheduling/Anvil saved-world migration.
+  Native appearance/hover/textfit/reopen/save/rejoin/F3T/rotation/multiplayer/dedicated/performance
+  NOT RUN. CD/LINK/ACTS fullpages/business remain unimplemented scope, not fake status.
+- **Status/safety:** ENG075/QA076 QA/PENDING USER RUNTIME. Accepted33/50logical/35stacks/18TESRs
+  unchanged. Old White-only bridge→CD needs user manual Gray/Black rewire, no automatic world edits.
+  Main staged cfg deletion/sounds/mcmod preserved by fast-forward, no stash/reset/resource commit.
+  Archive unchanged, no game/EULA/remote push. Historical admission/resumption records follow.
+
+### Historical admission and source resumption
+
+Quota resumption2026-10-07: initial Sol/high source turn stopped after3production partial paths,
+before tests/build/commit. USER `额度中断 继续` authorizes continuation; scoped Luna/high resumes
+same clean-base9c1b77e source worktree without resetting patch. Only13contract paths max; source
+completion/automated/game acceptance not inferred from partial code. Independent QA after freeze.
 
 USER `确认`2026-10-07 accepts both named changes: original Gray SurfaceRadar relay with paired
 Gray+White Tile capability/manual old White wiring replacement and direct Power removal. ARCH074

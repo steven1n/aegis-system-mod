@@ -167,14 +167,16 @@ GUI/seat/GL or packet-timing proof inferred. Multiplayer/two-rider/late-arrival/
 remain NOT RUN. WCS-only Power link, launch/ACTS/new distant status and broad power-interface
 unification remain excluded. No main dirty-resource build or remote push.
 
-## Testing seams (verification ownership)
+## Original UYK selector/relay slice (ADR012; source integrated, runtime pending)
 
 Current UYK source-fidelity investigation2026-10-07: ARCH072/073 complete22-mode evidence;
 USER `确认`2026-10-07 accepts ARCH074/ADR012 original Gray SurfaceRadar relay/paired Tile
-Gray+White capability/manual old White rewiring and added direct Power removal. Frozen ENG075
-starts, then independent QA076; architecture admission is not source/product acceptance.
-First selectors/SPY BitSet/radar chain only;
+Gray+White capability/manual old White rewiring and added direct Power removal. ENG07592ceec9 and
+independent QA076ac2d73c integrated locally,81focused/289full PASS; native/user runtime pending,
+not full product COMPLETE. First selectors/SPY BitSet/radar chain only;
 full CD/LINK/ACTS business/status needs separate authority/freshness evidence.33/50/35 unchanged.
+
+## Testing seams (verification ownership)
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.
 - Packet registration/security policy manifests are compared in tests.

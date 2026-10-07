@@ -12,9 +12,10 @@ USER requests original Cable/device communication, UYK43/UYK44 GUI and selection
 `继续` authorizes investigation/restoration organization before CIWS. ARCH072/073 COMPLETE reviewed
 evidence for all22 modes. USER `确认`2026-10-07 accepts named ADR012: original Gray relay/paired
 Gray+White Tile info/manual old White wiring replacement and removal of added direct Power button.
-ARCH074 COMPLETE architecture; frozen ENG075 starts in clean source worktree, then independent QA076.
-First slice is original selectors/SPY BitSet and existing radar relay; full CD/LINK/ACTS status/
-business deferred. Admission is not build/product PASS; accepted33/50/35 and old281 baseline retained.
+ARCH074 COMPLETE architecture; ENG07592ceec9 and independent QA076ac2d73c integrated to localmain,
+focused81/full289 PASS. Both QA/PENDING USER RUNTIME, not full product COMPLETE. First slice is
+original selectors/SPY BitSet/existing radar relay; full CD/LINK/ACTS status/business deferred.
+Accepted33/50/35 unchanged; old281 evidence retained, new289 separately measured. No game/push.
 No wholesale Cable rewrite, unsupported mode business, new protocol/NBT/lifecycle or game/push
 admitted by this direction. Preserve ADR002/003/005/006/007/009/011 and user resources/index.
 
@@ -161,15 +162,15 @@ No next source writer until scope/authority/sync/ticket/resource/identity decisi
 
 ## Active dependency flow
 
-Current: ARCH072/073 COMPLETE → ARCH074/ADR012 USER ACCEPT → ENG075 ACTIVE → independent QA076
-(BLOCKED frozen source) → separately authorized game handoff. CIWS deferred.
+Current: ARCH072/073 COMPLETE → ARCH074/ADR012 USER ACCEPT → ENG07592ceec9 → independent QA076
+ac2d73c (81/289 PASS, both integrated) → separately authorized USER runtime handoff. CIWS deferred.
 Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通过`,2026-10-07; COMPLETE).
 
 ## WP-M2-ENG-075 — Original UYK selector and source-correct radar relay
 
-- **Status:** ACTIVE — only named ADR012/ENG075 contract scope, no new product acceptance
-- **Owner role:** Scoped Implementation uyk_implementation; primary review/docs/integration
-- **Model / reasoning:** gpt-6-sol / high
+- **Status:** QA / PENDING USER RUNTIME — integrated92ceec9, independent81/289 PASS; manual pending
+- **Owner role:** Scoped Implementation uyk_implementation_resume; primary review/docs/integration
+- **Model / reasoning:** gpt-6-luna / high continuation; original Sol/high partial turn quota-interrupted
 - **Subsystem:** original UYK43/44 selectors/SPY BitSet and existing SurfaceRadar relay
 - **Dependencies:** COMPLETE ARCH072/073/074, Accepted ADR012
 - **Parallel group:** none; serial source then independent QA
@@ -212,13 +213,14 @@ No report-file edits; freeze source, primary review then distinct QA076. No main
 
 ## WP-M2-QA-076 — Independent original UYK selector/relay verification
 
-- **Status:** BLOCKED — awaits complete frozen ENG075 and primary source review
+- **Status:** QA / PENDING USER RUNTIME — reportac2d73c integrated, automatic81/289 PASS, native NOT RUN
 - **Owner role:** Distinct scoped QA, not source author; primary accepts evidence/integrates
-- **Model / reasoning:** gpt-6-sol / high
+- **Model / reasoning:** gpt-6-luna / high (distinct reviewer; Sol quota interruption recorded above)
 - **Subsystem:** exact original selectors/Gray relay plus existing regression/security
 - **Dependencies:** frozen ENG075, accepted ADR012; no source fixes by QA
 - **Parallel group:** none
-- **File ownership:** ONLY `docs/reports/evidence/WP-M2-QA-076.md` in clean candidate worktree
+- **File ownership:** ONLY `docs/reports/evidence/WP-M2-QA-076.md` in clean
+  `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-076`, codex/wp-m2-qa-076 at92ceec9
 
 ### OBJECTIVE
 

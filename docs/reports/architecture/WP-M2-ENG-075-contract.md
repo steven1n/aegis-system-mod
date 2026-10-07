@@ -3,8 +3,9 @@
 - **Admission:** USER `确认`2026-10-07 accepts named ADR012 after both change consequences.
 - **Baseline:** main0bad1d2/source64ccc40; independent281/0/0/0 automatic and QA071 product acceptance
   inherited. New source base is the primary documentation-admission commit, recorded at dispatch.
-- **Role:** scoped Sol/high Implementation, root Architecture/review/docs/integration; serial source,
-  independent Sol/high QA076 after freeze. No historical peers or child delegation by source author.
+- **Role:** initial scoped Sol/high partial source quota-interrupted; USER authorizes Luna/high
+  resumption in the same worktree. Root Architecture/review/docs/integration; serial source, distinct
+  Sol/high or Luna/high QA076 after freeze (root records actual dispatch). No historical peer work.
 - **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-075`, branch codex/wp-m2-eng-075.
 
 ## READ FIRST / original mapping
@@ -92,6 +93,27 @@ build diagnostics allowed. Extra paths need root review; extra production change
   Matching enabled client/server builds only; no new handshake/nonce or original-world import.
 
 ## DO NOT CHANGE / stop gates
+
+### Primary GUI-adapter precision clarification2026-10-07
+
+Root source review confirms original GuiElement uses CommonVars.unicodeFontRenderer, TextGuiElement
+left drawString is unshadowed and original OnOff centered text shadowed. Read original/current
+`CommonVars.kt`, `toolStruct/UnicodeFontRenderer.kt`, `gui/newGui/{GuiElement,TextGuiElement,
+GuiContainerGuiElement}.kt` and matching notes. Reuse the existing client font readonly through a
+thin private source-backed button/text draw adapter inside owned TileModeSelectionGui if shared
+wrapper cannot select it. No shared widget/font changes/new instance/global owner/cache/thread/
+resource registration or guessed autoscale/wrap. This is original presentation dependency on an
+existing client font primitive, not new entry/lifecycle ownership or a framework port.
+
+Only the two public routed UYK43/44 constructors and ASMGuiHandler instantiate the base in-tree.
+The base's constructor is a presentation adapter, not a supported third-party extension API. Root
+permits an internal base constructor/private helper representation within the owned GUI file to
+avoid exposing internal ModeButtonSpec; routed constructor signatures/classes/GUI IDs must stay
+unchanged. Potential external subclass ABI is not asserted supported or unchanged; no domain/API/
+protocol owner is altered. Publishing the helper as a new API or changing wrappers still stops.
+GUI validates captured player.worldObj identity on action/tick/display; cached-world live Tiles
+alone cannot authorize a new-world player. Scope notices must fit the source panel in short lines,
+not long clipped false status. Every source-backed precision adaptation recorded and QA reviewed.
 
 All other production, resources, archive/decompile_clean, docs, build config, common widgets,
 TileModeContainer/ASMGuiHandler, UYK Tile lifecycle/packets/security/port APIs/shared Cable code,
