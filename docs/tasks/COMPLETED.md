@@ -1,5 +1,15 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-079 / ADR013 — C&D radar-only observation admission
+
+- **Accepted:**2026-10-07 USER `同意 继续` after named radar-only/localUnknown/lastreceived
+  handoff. Originalwarning over supportedlocaldata, partialUI and transientmarker/reset accepted.
+- **Scope:** frozen ENG0804production/6tests max, one100request/existing76, owningclientthread/
+  safe lookup/observationage/currentworld guards. No newbytes/NBT/registries/commonlife/serverside
+  guard/endpoint/poller/globalcache. LastObserved notfresh/correlated/current-generation promise.
+- **Limits:** architecture only, no newbuild/game/product PASS; accepted33/50/35/289 unchanged.
+  CDSPY powerqualifiedreceipt/SPG/USC/VLS/gun/LINK/ACTS business separate. No world edits/push.
+
 ## WP-M2-ARCH-078 — Original C&D six-line data and freshness evidence
 
 - **Completed:**2026-10-07 Luna/high report; primary fullread/source/JDK8 caller/callee checks.

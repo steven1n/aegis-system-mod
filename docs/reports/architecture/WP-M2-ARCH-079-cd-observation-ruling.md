@@ -1,7 +1,7 @@
 # WP-M2-ARCH-079 — Primary C&D observation scope ruling
 
 - **Date:**2026-10-07
-- **Status:** BLOCKED USER — completed evidence synthesis, Proposed ADR013 before source
+- **Status:** COMPLETE architecture — USER accepts ADR013, frozen ENG080 followed by distinct QA081
 - **Owner:** primary Architecture/docs/integration
 - **Input:** ARCH078 read in full plus final SPY-power clarification; accepted source92ceec9,
   independent289 baseline and USER QA077 acceptance. No new implementation worktree/writer.
@@ -25,9 +25,9 @@ initialfalse or currentwindow data. No new data source for SPG/USC42/VLS/naval g
 Originalradargetter Link11/ACTS branches are broader than currentgetThisRadarEnabled; don't
 declare equivalence across contexts or a complete operationalstatus panel.
 
-## Recommended next admitted slice (pending named user decision)
+## Accepted next slice (USER `同意 继续`2026-10-07)
 
-Proposed ADR013: radar-only child, existing100/76 local observation, Unknown until a validreply
+Accepted ADR013: radar-only child, existing100/76 local observation, Unknown until a validreply
 is applied, thereafter explicitLastObserved/client-application age/limits. Original radar warning
 appears only on observedfalse; true hidesit. Actor/world/installedTile re-resolution, receipt-
 to-apply identity guards, transientTile-owned marker and resetdelegateparenthook; no globalcache/
@@ -37,7 +37,12 @@ unclaimed. Ifuserwants guaranteedfresh/correlated status, stopforseparateprotoco
 PartialUI exception is explicit: no fake0/false/empty/unconnected values for SPG/USC/VLS/guns/
 CDSPY. Accepted currentselectors/SPY-mode/Grayrelay/Powerroute retained. Newinternalstatus access/
 clienthandler qualification/reset and presentationrequire namedacceptance; continuationalone
-doesnotadmit thesesurfaces. ENG080/QA081 reserved only, fullsource/test allowlistfrozenlater.
+doesnotadmit thesesurfaces; subsequent named USER `同意 继续` accepts them. ENG080 exact allowlist
+is frozen in its contract, QA081 follows source. No game/push or further status business admitted.
+
+Primary thread precision: capture only receipt-world off-thread; loaded Tile lookup/capture/apply
+belongs to client thread (a World lookup may lazily mutate). Identity only guards since that safe
+capture, never pre-capture generation/correlation. Document rather than invent a stronger promise.
 
 ## Verification / status
 

@@ -22,6 +22,10 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Latest USER `同意 继续`2026-10-07 accepts ADR013 radar-only observation; ENG0804production/
+6test maximum frozen, QA081 aftersource. No current/fresh/correlated guarantee or fullCDSPY/
+SPG/USC/VLS/gun/LINK/ACTS service. Othergates/33/50/35 unchanged; no game/world edits/push.
+
 Current CD continuation: ARCH078 COMPLETE, ARCH079/ADR013 BLOCKED USER for local radar-only
 Unknown/LastObserved receipt/reset and one100 request. No freshnonce/poller/fake SPG/USC/VLS/gun/
 CDSPY. OriginalCDSPY needs received terminalpower; defaultfalse notconfirmedempty. No source writer.

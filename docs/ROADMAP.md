@@ -253,6 +253,10 @@ state guarantee. Allotherstatus/routes and qualifiedSPY power deferred. No sourc
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
+USER `同意 继续`2026-10-07 accepts ADR013 radar-only localUnknown/LastObserved, existing100/76,
+transientreceipt/reset/partialUI. ENG080 exactscope ACTIVE→independentQA081; no new product count/
+game/push or fullsixline/qualifiedCDSPY/status protocol admission. Existing289/userbaseline intact.
+
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
 - Restore associated packet IDs, GUIs, persistence, renderers, and effects with each owning runtime.
 - Validate disputed missile parameters against bytecode evidence before implementation.

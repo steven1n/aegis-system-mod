@@ -15,8 +15,10 @@ Gray+White Tile info/manual old White wiring replacement and removal of added di
 ARCH074 COMPLETE architecture; ENG07592ceec9 and independent QA076ac2d73c integrated,81/289 PASS.
 USER `验收通过 请继续` accepts QA077 handoff overall; ENG075/QA076/QA077 COMPLETE for scoped
 selectors/SPYBitSet/Gray relay. Logs startup/world/save/normalexit, post-exit packaging separately
-attributed, not per-check instrumentation. ARCH078 evidence COMPLETE; ARCH079/ADR013 BLOCKED USER;
-full CD/LINK/ACTS/status/business not admitted.33/50/35 unchanged; no new source/game/push.
+attributed, not per-check instrumentation. ARCH078 evidence COMPLETE; USER `同意 继续` accepts
+ARCH079/ADR013 radar-only localUnknown/LastObserved receipt/reset/partialUI. Frozen ENG080 starts
+then independent QA081. Full CDSPY/SPG/USC/VLS/gun/LINK/ACTS status/business unadmitted;33/50/35
+unchanged, architecture approval not product/game PASS or remote push.
 No wholesale Cable rewrite, unsupported mode business, new protocol/NBT/lifecycle or game/push
 admitted by this direction. Preserve ADR002/003/005/006/007/009/011 and user resources/index.
 
@@ -170,12 +172,100 @@ USER `要`2026-10-07 authorizes clean JDK8 QA077 client handoff after independen
 No next feature/push/world rewiring implied; user controls test/save/exit.
 
 Current: ENG07592ceec9/QA076ac2d73c/QA077 COMPLETE — USER ACCEPT → ARCH078 COMPLETE evidence →
-ARCH079/Proposed ADR013 BLOCKED USER → reserved ENG080/QA081. CIWS deferred; no source writer.
+ARCH079/ADR013 USER ACCEPT → ENG080 ACTIVE → independent QA081 awaitsfreeze. CIWS deferred.
 Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通过`,2026-10-07; COMPLETE).
+
+## WP-M2-ENG-080 — C&D local radar observation child
+
+- **Status:** ACTIVE — exactAcceptedADR013 scope only, no new product acceptance
+- **Owner role:** Scoped Implementation cd_observation_implementation; primary review/docs/integration
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** C&D radar-only child, transientUnknown/LastObserved100/76 data
+- **Dependencies:** COMPLETE ARCH078/079, Accepted ADR013; existing289 baseline
+- **Parallel group:** none; serial source then independent QA
+- **File ownership:** max4production/6test exactpaths in `docs/reports/architecture/WP-M2-ENG-080-contract.md`;
+  clean `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-080`, codex/wp-m2-eng-080
+
+### OBJECTIVE
+
+Truthful source-shaped CD Radar warning over local lastreceived data, unknown before receipt.
+
+### READ FIRST
+
+Entire frozen ENG080 contract and its root/local/spec/ADR/originalsource/notes/JDK8 inputs.
+
+### SCOPE
+
+Only10maximum named Kotlin paths. Root owns docs/evidence; ignored diagnostics and source-only
+localcommit/freeze allowed. No producer extension for missingCDSPY/otherbusiness.
+
+### DO NOT CHANGE
+
+All frozen exclusions includingserver100/guards/bytes/registration/authority/commonlife/resources/
+archive/othercode/docs/worlds. No game/EULA/agents/merge/push. User cfg/sounds/mcmod untouched.
+
+### ACCEPTANCE CRITERIA
+
+Contract7criteria: originalwarning/layout/source vsneeded safetyglue, one100entry/no poll, concrete
+valid76/Unknown/lastreceived/identity/clock/NBT/resetseams, old289 regressions/package/scope/limits.
+
+### VERIFY
+
+ExactAzulJDK8 focused9patterns then clean test assemble; XML/tasks/hash/package/source-note map/
+common-side/diffcheck. World/tile lookups stayclientthread, no unsafeNetty snapshot promise.
+
+### REPORT
+
+Frozencontract summary/files/source/adapters/commands/exits/XML/hash/criteria/risks/SHA/base/worktree.
+No ownedreport edits; primary fullreview then independentQA081, no game/product COMPLETE from tests.
+
+## WP-M2-QA-081 — Independent C&D observation verification
+
+- **Status:** BLOCKED — awaits complete frozen ENG080 and primarysource review
+- **Owner role:** Distinct read-only QA, not source author; primary accepts/integrates
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** radar-only CD marker/UI/76 apply and unchanged100/289 regression
+- **Dependencies:** frozen ENG080, Accepted ADR013
+- **Parallel group:** none
+- **File ownership:** ONLY `docs/reports/evidence/WP-M2-QA-081.md` in clean candidate worktree
+
+### OBJECTIVE
+
+Independent source/fixture/JDK8/package diagnosis, not source repair or nativegame acceptance.
+
+### READ FIRST
+
+Full startup/local/spec/ADR013/ARCH078079/frozenENG080, originalmethods/notes/JAR and exactdiff.
+Understand wire-no-nonce/firstsafeTilecapture/clientage limits and prior289/useracceptance.
+
+### SCOPE
+
+Read-only source/tests/resources/archive; ignoreddiagnostics/build and one report/localreportcommit.
+
+### DO NOT CHANGE
+
+All production/tests/resources/archive/sharedledgers/ADRs/policy/wire/NBT/life. No fixes/refactor,
+game/EULA/world manipulation/agents/merge/push or defaultfalse-as-confirmed state/visual PASS.
+
+### ACCEPTANCE CRITERIA
+
+Contract7criteria independently source/bytecode/actualseam/package audited, allrowsPASS/FAIL/NOTRUN.
+GUIcallback andpacketapplier actuallyinvoke testedseams; markerreset/no-Nettylookups/no poll preserved.
+No fullsixline/qualifiedCDSPY/current/fresh correlated state claim; nativechecks separatepending.
+
+### VERIFY
+
+Repeat exactfocused9patterns/fullclean testassemble underJDK8; XML/tasks/hash/package/ownedsource/
+originalmapping/common-side/policy/scope/diff. Diagnoseproduction failure without correctingit.
+
+### REPORT
+
+One report/frozenSHA/base/worktree/commands/exits/totals/hash/criteria/limits/manualmatrix and owned
+reportcommit. Primaryreviewsbeforeintegration; sourcefailures returntoauthor underseparatescope.
 
 ## WP-M2-ARCH-079 — Primary C&D observation admission proposal
 
-- **Status:** BLOCKED USER — synthesis complete, Proposed ADR013 requires acceptance
+- **Status:** COMPLETE architecture — USER `同意 继续` ADR013; frozen ENG080 then QA081
 - **Owner role:** Primary project owner (Architecture)
 - **Subsystem:** radar-only C&D child and Unknown/LastObserved representation
 - **Dependencies:** COMPLETE ARCH078 and accepted previous UYK slice

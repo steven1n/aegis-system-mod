@@ -1,6 +1,6 @@
 # ADR-013 — C&D local radar observation view with explicit unknown state
 
-- **Status:** Proposed — BLOCKED USER for partial CD presentation/transient receipt scope
+- **Status:** Accepted — USER `同意 继续`2026-10-07 after named radar-only/Unknown/LastObserved handoff
 - **Date:**2026-10-07
 - **Owners:** User / primary Architecture
 - **Affected work:** ARCH078 evidence/ARCH079 synthesis; reserved ENG080/independent QA081
@@ -25,7 +25,7 @@ accepted `getThisRadarEnabled()` local connected Surface/SPY power consumer. Ori
 Link11 aggregate semantics are not claimed equivalent. This proposal explicitly admits only a
 local loaded-source observation, not full original network/operating/weapon status parity.
 
-## Proposed decision
+## Decision
 
 1. Admit **radar-only read-only C&D child**, original200×160 at(170,30). Keep original
    `Please Connect Radar by Cable!!` warning at child(0,60), color16734810, gated by a received
@@ -39,8 +39,10 @@ local loaded-source observation, not full original network/operating/weapon stat
    unbounded retry. Existing server read guard/range/audience and getThisRadarEnabled unchanged.
    Missing/denied response remainsUnknown. Existing change-driven76 observations may update cache.
 4. Packet76 records observation only on the owning client thread for valid loaded NORMAL current
-   CD. Capture receipt-world/Tile identity and reject cross-world or replacement during queued
-   dispatch using existing context conventions. Preserve legacy Boolean/updateLI/markDirty effects
+   CD. Capture only the safe receipt-world reference before queueing; resolve/capture the loaded
+   Tile on the client thread and recheck installed identity before apply. Reject cross-world and
+   post-capture replacement using existing context conventions; no off-thread/lazy Tile lookup.
+   Preserve legacy Boolean/updateLI/markDirty effects
    for valid applies, current bytes/IDs/side/audience. No packet/window/generation nonce added.
 5. Tile-owned primitive observation is transient, excluded from NBT. Clear with constructor/
    readFromNBT/replacement/invalidate/chunk-unload as appropriate; delegate unchanged parent hooks.
@@ -61,7 +63,8 @@ primary rather than hidden inside a status label.
 
 100/76 lacks request ID, window nonce, server sample time and Tile generation. A packet first
 received after reopen or same-coordinate replacement can still carry an older sample; identity
-checks only reject context changes between receipt and apply, not unknown prior sampling history.
+checks only reject world changes since receipt and Tile changes since its first safe client-thread
+capture, not unknown prior sampling history or replacement before that first Tile lookup.
 LastObserved means received/applied in this client context, not proved sampled for this open or
 current generation. Age is client application age, not server sample/network transit age.
 Old observation may remain across reopening only with last-received wording; replacement/unload
@@ -109,3 +112,8 @@ retained; newbuild/game results NOT RUN.33/50/35 unchanged; no remote push or wo
   radar negation57–70; gun predicate153–182 and calleegetTileFCSBase0–14 independently checked.
 - Current RequestRadarEnabledMessage100/RadarEnabledMessage76/TileUYK43_CD getThisRadarEnabled,
   onUpdate fielddefaults/send-on-change and TileModeContainer subscription paths, source92ceec9.
+
+USER `同意 继续`2026-10-07 accepts the named local radar-only/Unknown/last-received limited view.
+ENG080 frozen source contract follows, then distinct QA081. Client-thread capture clarification
+preserves ADR002: World.getTileEntity can lazily create a Tile, so never use it on Netty for a false
+pre-queue identity promise. No new wire/generation/nonce guarantee, product/game acceptance or push.

@@ -177,9 +177,10 @@ independent QA076ac2d73c integrated locally,81focused/289full PASS. USER QA077 `
 normalexit logged, not individually measured UI/GL/rewiring/rotation. Multiplayer/dedicated/timing/
 performance remain unobserved. First selectors/SPY BitSet/radar chain only; full CD/LINK/ACTS
 business/status needs separate authority/freshness evidence. ARCH078 reviewed COMPLETE; ARCH079 /
-Proposed ADR013 BLOCKED USER for local radar-only Unknown/LastObserved marker/reset/partialUI.
-CDSPY originalpower gate needs69/71 qualifiedreceipt, not directSPY-mode reuse. No source/newstatus
-API/wire/phase admission from continuation;33/50/35 unchanged, no resource mixing/remote push.
+USER `同意 继续`2026-10-07 accepts ADR013 local radar-only Unknown/LastObserved marker/reset/
+partialUI. ENG080 frozen source then QA081; architecture notnewtest/game/product acceptance.
+CDSPY originalpower gate needs69/71 qualifiedreceipt, not directSPY-mode reuse. No newwire/NBT/
+serverpolicy/globalowner or fullotherstatus admission;33/50/35 unchanged, no resource mixing/push.
 
 ## Testing seams (verification ownership)
 

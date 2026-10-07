@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## C&D local radar observation — ADR013 ACCEPTED / ENG080 ACTIVE
+
+USER `同意 继续`2026-10-07 accepts radar-only localUnknown/LastObserved marker/reset/partialview,
+no fresh/correlated snapshot guarantee. ARCH079 COMPLETE, max4production/6tests ENG080 frozen,
+Luna/high source in cleanworktree, distinctLuna/high QA081 followsfreeze. Prior289/userQA077 and
+33/50/35 remain accepted; no newbuild/game/product result from admission. Server100/bytes/
+policy/NBT/commonlife/graph/assets unchanged; no globalobserver/poller/fullotherstatus. Receiptworld
+ref onlyoff-thread, Tile lookup onclientthread; pre-capture generation unknowable and not promised.
+Userresources/archive retained, no game/EULA/world edits/remote push.
+
 ## UYK selectors/Gray relay — USER ACCEPT / next CD evidence ACTIVE
 
 2026-10-07 USER `验收通过 请继续` accepts QA077 five-part handoff overall. ENG075/QA076/QA077
