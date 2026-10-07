@@ -1,5 +1,18 @@
 # Build and Runtime Status
 
+## UYQ21 user client handoff — RUNNING / PENDING USER ACCEPTANCE
+
+2026-10-07 USER `要` authorizes QA071 game launch. Clean retained QA054 runner detached4d9446e
+matches verified64ccc40 source, saved New World level.dat pre/postcheckout SHA256 unchanged
+(7105a532...54b6); no save copy/deletion/replacement. Exact Azul1.8.0_502 runClient session51071
+running. Current logs confirm Aegis init/4-Mod load/final atlases at host08:47:48 and user world
+entry/Control injection/protocol2 handshake at08:47:57–58. This is startup/entry evidence only,
+not seat/GUI/remote power/visual/save-rejoin/F3T acceptance. Independent71/281 results inherited;
+QA069 final JAR ff447c3f...4430 preserved. Existing development/scanner/version/sound noise retained.
+User controls game/save/exit; no command completion, final runner release hash, new full test run,
+product COMPLETE, dedicated-world or multiplayer PASS claimed. Main dirty resources untouched,
+no remote push. See `evidence/WP-M2-QA-071-client-handoff.md` for exact preflight/manual matrix.
+
 ## UYQ21 final candidate — INTEGRATED / AUTOMATED PASS / PENDING USER RUNTIME
 
 - **Date:**2026-10-07, architecture ADR011 accepted separately; no new product acceptance yet.

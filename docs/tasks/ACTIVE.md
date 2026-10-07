@@ -148,7 +148,60 @@ No next source writer until scope/authority/sync/ticket/resource/identity decisi
 ## Active dependency flow
 
 Current: ARCH065/066 evidence → ARCH067 / ADR011 (USER ACCEPT2026-10-07) → ENG068 → independent
-QA069 → separately authorized user runtime handoff. CIWS remains a later source/authority gate.
+QA069 → QA071 (USER authorizes launch with `要`,2026-10-07). CIWS remains a later source/authority gate.
+
+## WP-M2-QA-071 — UYQ21 clean client acceptance handoff
+
+- **Status:** ACTIVE — session51071 running, startup/world entry logged; user runtime acceptance pending
+- **Owner role:** Primary project owner (phase: runtime QA / user handoff)
+- **Subsystem:** admitted Control/Seat/ADS→C&D loaded-radar Power slice
+- **Dependencies:** integrated ENG068 source64ccc40 and independent QA069 e23e315; accepted ADR011
+- **Parallel group:** none; no production writer
+- **File ownership:** primary only: ACTIVE.md, BUILD_STATUS.md and
+  `docs/reports/evidence/WP-M2-QA-071-client-handoff.md`; ignored runner build/run outputs
+
+### OBJECTIVE
+
+Launch the verified JDK8 candidate for user acceptance, preserving the existing test world and
+separating automatic evidence, startup observations and user manual results.
+
+### READ FIRST
+
+Startup documents, local GUI/network/model rules and specifications, ADR011, ENG068 contract,
+QA069 final report and previous QA062 runner handoff. Check clean runner/source equality,
+saved-level hash and absence of an existing game before checkout/launch.
+
+### SCOPE
+
+Retained clean QA054 runner moves detached3abcf1a→4d9446e (source identical to64ccc40).
+Keep ignored worlds/config/logs in place. JDK8 runClient; user controls world entry/test/save/exit.
+Named documentation only; independent QA069 release artifact remains untouched.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/IDs/NBT/Packet/ADRs or other worktrees. Preserve main staged cfg
+deletion and sounds/mcmod edits. No save copy/deletion/replacement, EULA consent, game termination,
+source fix/new feature/remote push. Do not claim launch itself proves manual acceptance.
+
+### ACCEPTANCE CRITERIA
+
+Startup reaches Aegis initialization/4-Mod load/atlases, or report exact failure. User verifies
+four facings/two consoles/original flat icons; first-use seating and second-use Entry; Power On→
+Weapon System→Power; actual connected >8-block loaded radar ON/OFF; local back/reopen, cable
+break/reconnect, break while ridden, save/rejoin/F3T and excluded-route notices. Late join/two-rider/
+dedicated/performance checks remain NOT RUN unless explicitly exercised and reported.
+
+### VERIFY
+
+Exact Azul1.8.0_502 JAVA_HOME/PATH `./gradlew runClient --no-daemon`; runner tracked cleanliness,
+source equality to64ccc40, level.dat pre/postcheckout SHA256, session/live startup logs and errors.
+Independent focused71/full281 tests are inherited, not rerun. Development runner JAR is not the
+independent release identity; record any post-exit assembly separately.
+
+### REPORT
+
+Runner/SHA/session/startup versus manual checklist, unresolved risks, protected changes and artifact
+identity. Keep running game under user control; QA pending until user's result.
 
 ## WP-M2-ENG-068 — Original UYQ21 connected Power implementation
 
