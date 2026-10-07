@@ -41,6 +41,37 @@ import kotlin.collections.LinkedHashSet
  */
 class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentification, ICableUpdateTile, ILink11Member {
 
+    /** A client-only receipt fact. Null means that no Packet 76 has been applied to this Tile. */
+    internal data class RadarObservation(val enabled: Boolean, val appliedClientTick: Long)
+    private var radarObservation: RadarObservation? = null
+    internal val lastRadarObservation: RadarObservation? get() = radarObservation
+
+    internal fun recordRadarObservation(enabled: Boolean, appliedClientTick: Long) {
+        if (worldObj?.isRemote == true && !isInvalid && mode == UYK43Type.CD && actsMode == ActsMode.Normal) {
+            radarObservation = RadarObservation(enabled, appliedClientTick)
+        }
+    }
+
+    private fun clearRadarObservation() {
+        radarObservation = null
+    }
+
+    internal fun clearRadarObservationForUnavailableClock() {
+        if (worldObj?.isRemote == true && !isInvalid && mode == UYK43Type.CD && actsMode == ActsMode.Normal) {
+            clearRadarObservation()
+        }
+    }
+
+    override fun invalidate() {
+        clearRadarObservation()
+        super.invalidate()
+    }
+
+    override fun onChunkUnload() {
+        clearRadarObservation()
+        super.onChunkUnload()
+    }
+
     // --- Core state ---
     val listTargetEntity: MutableMap<Int, ServerRadarEntityData> = HashMap(120)
     var link11ChannelNum: Int = 0
@@ -236,6 +267,7 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     }
 
     override fun readFromNBT(compound: NBTTagCompound) {
+        clearRadarObservation()
         super.readFromNBT(compound)
         link11mode = Link11Mode.values().getOrNull(compound.getInteger(NBT_NET_MODE))
             ?: Link11Mode.Single

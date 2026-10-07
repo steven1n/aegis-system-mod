@@ -4,6 +4,8 @@ import cpw.mods.fml.relauncher.Side
 import cpw.mods.fml.relauncher.SideOnly
 import mil.usn.asm.machineI.uyk43.UYK43Type
 import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
+import mil.usn.asm.machineI.uyk43.TileUYK43_CD
+import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.machineI.uyk44.UYK44Type
 import mil.usn.asm.radar.TileSPY1D
 import mil.usn.asm.cable.SlavePort
@@ -15,6 +17,42 @@ import java.util.BitSet
 
 @SideOnly(Side.CLIENT)
 internal data class ModeButtonSpec<M : Enum<M>>(val mode: M, val x: Int, val y: Int, val label: String)
+
+/** Tracks one existing radar read for each entry into an installed CD child. */
+@SideOnly(Side.CLIENT)
+internal class CDRadarEntryRequestTracker {
+    private var enteredTile: TileUYK43_CD? = null
+
+    fun enter(tile: TileUYK43_CD?): Boolean {
+        if (tile == null || tile.isInvalid || tile.mode != UYK43Type.CD || tile.actsMode != ActsMode.Normal) {
+            enteredTile = null
+            return false
+        }
+        if (enteredTile === tile) return false
+        enteredTile = tile
+        return true
+    }
+
+    fun clear() {
+        enteredTile = null
+    }
+}
+
+@SideOnly(Side.CLIENT)
+internal fun dispatchCDRadarReadOnEntry(
+    tile: TileUYK43_CD?,
+    tracker: CDRadarEntryRequestTracker,
+    request: (TileUYK43_CD) -> Unit,
+): Boolean {
+    if (!tracker.enter(tile)) return false
+    request(tile ?: return false)
+    return true
+}
+
+/** Returns no displayable age after a clock reversal or arithmetic overflow. */
+@SideOnly(Side.CLIENT)
+internal fun radarObservationAge(appliedTick: Long, currentTick: Long): Long? =
+    if (currentTick < appliedTick) null else runCatching { Math.subtractExact(currentTick, appliedTick) }.getOrNull()
 
 /** Pure part of the original radio selector and SPY metadata display. */
 @SideOnly(Side.CLIENT)

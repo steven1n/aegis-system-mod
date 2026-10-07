@@ -3,8 +3,10 @@ package mil.usn.asm.gui
 import cpw.mods.fml.relauncher.Side
 import cpw.mods.fml.relauncher.SideOnly
 import mil.usn.asm.CommonVars
+import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.gui.newGui.buttons.NGuiButton
 import mil.usn.asm.machineI.uyk43.TileUYK43
+import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
 import mil.usn.asm.machineI.uyk43.UYK43Type
 import mil.usn.asm.machineI.uyk44.TileUYK44
@@ -12,6 +14,7 @@ import mil.usn.asm.machineI.uyk44.UYK44Type
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.network.tileSync.UYK44ModeSetMessage
 import mil.usn.asm.network.tileSync.UYKModeSetMessage
+import mil.usn.asm.network.tileSync.RequestRadarEnabledMessage
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.client.gui.GuiButton
 import net.minecraft.client.gui.inventory.GuiContainer
@@ -58,6 +61,7 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
     private val noneMode: M,
 ) : GuiContainer(TileModeContainer(world, pos, expectedTileType)) {
     private val buttonSpecs = UYKModeSelectionState.buttonSpecs(modes, label)
+    private val cdRadarEntryRequests = CDRadarEntryRequestTracker()
 
     init {
         xSize = 400
@@ -84,11 +88,21 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
 
     override fun updateScreen() {
         super.updateScreen()
-        if (currentTile() == null) {
+        val tile = currentTile()
+        if (tile == null) {
             mc.thePlayer?.closeScreen()
             return
         }
+        val cdChild = (tile as? TileUYK43_CD)?.takeIf { it.mode == UYK43Type.CD }
+        dispatchCDRadarReadOnEntry(cdChild, cdRadarEntryRequests) {
+            PacketHandlerASM.sendPacketServer(RequestRadarEnabledMessage(it))
+        }
         refreshFromInstalledTile()
+    }
+
+    override fun onGuiClosed() {
+        cdRadarEntryRequests.clear()
+        super.onGuiClosed()
     }
 
     private fun refreshFromInstalledTile() {
@@ -112,10 +126,15 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
             CommonVars.unicodeFontRenderer.drawString("TileUYK_SPY Connected SPY : $facing",
                 170, 30, 0xFFFFFF)
             CommonVars.unicodeFontRenderer.drawString("Loaded peers only", 170, 44, 0xA0A0A0)
+        } else if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD) {
+            drawCDRadarObservation(tile)
         } else if (tile is TileUYK43 && tile.mode in setOf(UYK43Type.CD, UYK43Type.LINK, UYK43Type.ACTS)) {
             CommonVars.unicodeFontRenderer.drawString("Mode page not restored", 170, 30, 0xA0A0A0)
         }
-        CommonVars.unicodeFontRenderer.drawString("Mode selection only", 170, 202, 0xA0A0A0)
+        CommonVars.unicodeFontRenderer.drawString(
+            if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD) "Local status only" else "Mode selection only",
+            170, 202, 0xA0A0A0,
+        )
     }
 
     override fun drawGuiContainerBackgroundLayer(partialTicks: Float, mouseX: Int, mouseY: Int) {
@@ -123,6 +142,34 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
     }
 
     override fun doesGuiPauseGame(): Boolean = false
+
+    private fun drawCDRadarObservation(tile: TileUYK43_CD) {
+        val font = CommonVars.unicodeFontRenderer
+        if (tile.actsMode != ActsMode.Normal) {
+            font.drawString("Normal radar view unavailable", 170, 30, 0xA0A0A0)
+            return
+        }
+        val observation = tile.lastRadarObservation
+        font.drawString("Local radar observation", 170, 30, 0xFFFFFF)
+        if (observation == null) {
+            font.drawString("Unknown: no usable reply", 170, 42, 0xA0A0A0)
+            font.drawString("Not full C&D readiness", 170, 54, 0xA0A0A0)
+            return
+        }
+
+        val age = radarObservationAge(observation.appliedClientTick, world.totalWorldTime)
+        if (age == null) {
+            font.drawString("Unknown: age unavailable", 170, 42, 0xA0A0A0)
+            font.drawString("Not full C&D readiness", 170, 54, 0xA0A0A0)
+            return
+        }
+        font.drawString("Last received: ${if (observation.enabled) "ON" else "OFF"}", 170, 42, 0xFFFFFF)
+        font.drawString("Age: $age client ticks", 170, 54, 0xA0A0A0)
+        font.drawString("Not full C&D readiness", 170, 66, 0xA0A0A0)
+        if (!observation.enabled) {
+            font.drawString("Please Connect Radar by Cable!!", 170, 90, 16734810)
+        }
+    }
 
     private fun currentTile(): TileEntity? {
         return UYKModeSelectionState.resolveInstalledTile(
