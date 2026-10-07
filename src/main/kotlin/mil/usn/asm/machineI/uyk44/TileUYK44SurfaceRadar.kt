@@ -14,10 +14,10 @@ class TileUYK44SurfaceRadar : TileUYK44(UYK44Type.SurfaceRadar) {
     val cdPort = MasterPort<TileUYK44SurfaceRadar, TileUYK43_CD>(
         this,
         listOf(TileUYK43_CD::class.java),
-        SignalKind.White,
+        SignalKind.Gray,
         { it.surfaceRadarPorts.availablePort() },
     )
 
-    override val info = CableConnectableInfo(setOf(SignalKind.White))
+    override val info = CableConnectableInfo(setOf(SignalKind.Gray, SignalKind.White))
     override val portContainer = PortsContainer(this, surfaceRadarPort, cdPort)
 }

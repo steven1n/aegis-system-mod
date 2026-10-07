@@ -1,0 +1,92 @@
+package mil.usn.asm.gui
+
+import cpw.mods.fml.relauncher.Side
+import cpw.mods.fml.relauncher.SideOnly
+import mil.usn.asm.machineI.uyk43.UYK43Type
+import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
+import mil.usn.asm.machineI.uyk44.UYK44Type
+import mil.usn.asm.radar.TileSPY1D
+import mil.usn.asm.cable.SlavePort
+import mil.usn.asm.vector.Vec3I
+import net.minecraft.client.gui.GuiButton
+import net.minecraft.tileentity.TileEntity
+import net.minecraft.world.World
+import java.util.BitSet
+
+@SideOnly(Side.CLIENT)
+internal data class ModeButtonSpec<M : Enum<M>>(val mode: M, val x: Int, val y: Int, val label: String)
+
+/** Pure part of the original radio selector and SPY metadata display. */
+@SideOnly(Side.CLIENT)
+internal object UYKModeSelectionState {
+    val uyk43Buttons = buttonSpecs(UYK43Type.values().drop(1)) {
+        if (it == UYK43Type.SPY1) "SPY-1" else it.viewName
+    }
+    val uyk44Buttons = buttonSpecs(UYK44Type.values().drop(1), UYK44Type::viewName)
+
+    fun <M : Enum<M>> buttonSpecs(modes: List<M>, label: (M) -> String): List<ModeButtonSpec<M>> =
+        modes.mapIndexed { index, mode ->
+            val isUyk43Layout = modes.size == 8
+            val x = if (isUyk43Layout) 20 else 20 + 70 * (index / 4)
+            val y = if (isUyk43Layout) 10 + 25 * index else 10 + 30 * (index % 4)
+            ModeButtonSpec(mode, x, y, label(mode))
+        }
+
+    fun <M : Enum<M>> requestedMode(installed: M, clicked: M, none: M): M =
+        if (installed == clicked) none else clicked
+
+    fun <M : Enum<M>> requestForButton(
+        button: GuiButton,
+        buttons: List<ModeButtonSpec<M>>,
+        installed: M?,
+        none: M,
+    ): M? {
+        if (!button.enabled) return null
+        val clicked = buttons.firstOrNull { it.mode.ordinal == button.id }?.mode ?: return null
+        return if (installed == null) null else requestedMode(installed, clicked, none)
+    }
+
+    fun <M : Enum<M>> dispatchButtonRequest(
+        button: GuiButton,
+        buttons: List<ModeButtonSpec<M>>,
+        installed: M?,
+        none: M,
+        onRequest: (M) -> Unit,
+    ) {
+        requestForButton(button, buttons, installed, none)?.let(onRequest)
+    }
+
+    fun <M : Enum<M>> isSelected(installed: M?, mode: M): Boolean = installed == mode
+
+    fun resolveInstalledTile(
+        playerWorld: World?,
+        expectedWorld: World,
+        currentPlayerMatches: Boolean,
+        position: Vec3I,
+        expectedType: Class<out TileEntity>,
+    ): TileEntity? {
+        if (!currentPlayerMatches || playerWorld !== expectedWorld ||
+            !expectedWorld.blockExists(position.x, position.y, position.z)
+        ) return null
+        val candidate = expectedWorld.getTileEntity(position.x, position.y, position.z) ?: return null
+        return candidate.takeIf {
+            !it.isInvalid && it.worldObj === expectedWorld && expectedType.isInstance(it)
+        }
+    }
+
+    fun facingBits(metadata: Iterable<Int>): BitSet = BitSet().apply {
+        metadata.filter { it in 0..3 }.forEach(::set)
+    }
+
+    fun facingBitsForLoadedPeers(
+        world: World,
+        ports: Iterable<SlavePort<TileUYK43_SPY1D, TileSPY1D>>,
+    ): BitSet = facingBits(ports.mapNotNull { port ->
+        val peer = port.masterTile ?: return@mapNotNull null
+        if (!port.accept || !port.hasConnection || peer.isInvalid || peer.worldObj !== world ||
+            !world.blockExists(peer.xCoord, peer.yCoord, peer.zCoord) ||
+            world.getTileEntity(peer.xCoord, peer.yCoord, peer.zCoord) !== peer
+        ) return@mapNotNull null
+        peer.getBlockMetadata()
+    })
+}

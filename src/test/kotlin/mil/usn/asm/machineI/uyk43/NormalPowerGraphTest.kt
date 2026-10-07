@@ -56,7 +56,32 @@ class NormalPowerGraphTest {
         assertNull(fixture.cd.getNormalPowerTiles())
     }
 
-    @Test fun `installed white surface terminal links only loaded surface radar target`() {
+    @Test fun `installed SPY mode to None clears both old peers and a later replacement reconnects`() {
+        val fixture = Fixture()
+        fixture.reconcile()
+        assertSame(fixture.terminal, fixture.cd.spyPort.connection?.slaveTile)
+        assertSame(fixture.terminal, fixture.array.uykPort.connection?.slaveTile)
+
+        fixture.terminal.mode = UYK43Type.None
+        assertTrue(fixture.terminal.isInvalid)
+        assertEquals(UYK43Type.None, fixture.world.getTileEntity(6, 64, 0)?.let { (it as TileUYK43).mode })
+        fixture.reconcile()
+        assertNull(fixture.cd.spyPort.connection)
+        assertNull(fixture.array.uykPort.connection)
+        assertTrue(fixture.cd.getNormalPowerTiles().orEmpty().isEmpty())
+
+        val replacement = UYK43Type.SPY1.createTE() as TileUYK43_SPY1D
+        fixture.world.install(6, 64, 0, replacement)
+        fixture.parts.unRegisterCableTickUpdate(fixture.terminal)
+        fixture.parts.registerCableTickUpdate(replacement)
+        fixture.reconcile()
+        val installed = fixture.world.getTileEntity(6, 64, 0) as TileUYK43_SPY1D
+        assertSame(installed, fixture.cd.spyPort.connection?.slaveTile)
+        assertSame(installed, fixture.array.uykPort.connection?.slaveTile)
+        assertEquals(listOf(installed, fixture.array), fixture.cd.getNormalPowerTiles())
+    }
+
+    @Test fun `installed gray surface relay and white sensor leg contribute loaded antenna to C and D`() {
         TickEventManager.resetCableTickUpdate(false)
         try {
             val world = UYQTestWorld()
@@ -69,7 +94,7 @@ class NormalPowerGraphTest {
             world.install(4, 64, 0, radar)
             listOf(cd, terminal, radar).forEach(parts::registerCableTickUpdate)
             for (x in listOf(1, 3)) {
-                val cable = TileCable(Vec3I(x, 64, 0), CableKind.White)
+                val cable = TileCable(Vec3I(x, 64, 0), if (x == 1) CableKind.Gray else CableKind.White)
                 world.install(x, 64, 0, cable)
                 parts.registerCable(cable)
             }
@@ -78,6 +103,9 @@ class NormalPowerGraphTest {
             assertSame(cd, terminal.cdPort.connection?.slaveTile)
             assertSame(terminal, radar.uykPort.connection?.slaveTile)
             assertEquals(listOf(radar), cd.getNormalPowerTiles())
+            radar.power = true
+            assertTrue(cd.getThisRadarEnabled())
+            assertEquals(listOf(radar), cd.getRadarSysteminfo().radarAntennas)
         } finally {
             TickEventManager.resetCableTickUpdate(false)
         }
@@ -139,7 +167,7 @@ class NormalPowerGraphTest {
             val radar = TileOPS20()
             world.install(index * 2 - 1, 64, 0, terminal)
             world.installLogical(index * 2, 64, 0, radar)
-            Connection(terminal.cdPort, cd.surfaceRadarPorts.availablePort(), SignalKind.White)
+            Connection(terminal.cdPort, cd.surfaceRadarPorts.availablePort(), terminal.cdPort.signalKind)
             Connection(radar.uykPort, terminal.surfaceRadarPort, SignalKind.White)
             radar
         }
@@ -148,7 +176,7 @@ class NormalPowerGraphTest {
         val excessRadar = TileOPS20()
         world.install(257, 64, 0, excessTerminal)
         world.installLogical(258, 64, 0, excessRadar)
-        Connection(excessTerminal.cdPort, cd.surfaceRadarPorts.availablePort(), SignalKind.White)
+        Connection(excessTerminal.cdPort, cd.surfaceRadarPorts.availablePort(), excessTerminal.cdPort.signalKind)
         Connection(excessRadar.uykPort, excessTerminal.surfaceRadarPort, SignalKind.White)
         assertNull(NormalPowerGraph.collect(cd))
     }
