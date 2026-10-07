@@ -169,6 +169,12 @@ unification remain excluded. No main dirty-resource build or remote push.
 
 ## Testing seams (verification ownership)
 
+Current UYK source-fidelity investigation2026-10-07: ARCH072/073 complete22-mode evidence;
+ARCH074/Proposed ADR012 BLOCKED USER for original Gray SurfaceRadar relay versus accepted White
+and added direct Power removal/retention. Paired Tile capability/old wiring consequences explicit.
+No source/accepted contract silently changed. First selectors/SPY BitSet/radar chain proposed;
+full CD/LINK/ACTS business/status needs separate authority/freshness evidence.33/50/35 unchanged.
+
 - Pure algorithms and codecs are covered under `src/test/kotlin`.
 - Packet registration/security policy manifests are compared in tests.
 - CoreMod tests synthesize/load transformed classes so JVM verification checks bytecode frames.

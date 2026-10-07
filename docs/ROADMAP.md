@@ -219,6 +219,16 @@ bounded CIWS source/authority/sync/ticket/audio admission review before any impl
 acceptance alone does not admit CIWS, launch pages, WCS-only Power or push. Multiplayer/two-rider/
 late-arrival/dedicated/performance remain NOT RUN.
 
+Priority override2026-10-07: USER requests original Cable/device communication, UYK43/UYK44 GUI
+and selection state then `继续`. ARCH072/073 evidence COMPLETE; ARCH074/ADR012 BLOCKED USER
+for original Gray relay/old White wiring and direct Power removal/retention. These take
+precedence over proposed CIWS admission review. First target is existing SPY/SurfaceRadar→C&D→ADS→
+UYQ21 chain plus original radio/deselect/state/layout, not a whole Cable rewrite or all unimplemented
+mode business. Preserve accepted geometry/icons/safety and original source/notes/bytecode mapping.
+Exact source contract follows evidence; new protocol/NBT/API/lifecycle/unsupported actions remain
+gated. Removal versus compatibility retention of the current non-original direct Power button
+requires explicit product choice. Coverage33/50/35/source281-test baseline unchanged; no game/push.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

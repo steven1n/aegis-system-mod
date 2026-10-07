@@ -1,5 +1,20 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-072 / ARCH-073 — Original UYK GUI and communication evidence
+
+- **Completed:**2026-10-07 two disjoint Sol/high reports; primary full-report/source/JDK8 review.
+  Evidence only, not production/native GUI/game/test acceptance. All9 UYK43/13 UYK44 modes mapped.
+- **GUI:** original400×220 grids/pushed/radio/default-mask/click-again→None, mode children/actions,
+  SPY metadata BitSet not count; original UYK44 client mutation not admitted. Draft read-ID71→72
+  and BitSet semantics corrected before freeze. Existing100/76 lacks fresh/unknown receipt marker;
+  complete CD/LINK/ACTS child dependencies remain gated. Direct Power is non-original UI.
+- **Communication:** physical/logical/business separated; original SurfaceRadar→C&D Gray versus
+  current accepted White. Restoring Gray also requires that Tile's original Gray+White info.
+  Radar→bridge White; SPY/CD/ADS/UYQ Gray; Black dual. Old White-only wiring needs user choice.
+- **Disposition:** ARCH074/Proposed ADR012 BLOCKED USER; ENG075/QA076 reserved, not dispatched.
+  No new mode service from enum/port/arm alone; accepted33/50/35 unchanged. Original JAR hash/JDK8
+  bytecode/source checks exit0; no new code/build/tests/game/archive/resource/EULA/remote push.
+
 ## WP-M2-ENG-068 / QA-069 / QA-071 — Original UYQ21 loaded-radar Power slice
 
 - **Accepted:**2026-10-07 USER `通过` after five-part clean client handoff; overall scoped product

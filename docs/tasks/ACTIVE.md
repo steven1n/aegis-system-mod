@@ -6,6 +6,17 @@
 
 ## Current state
 
+### Current restoration priority — 2026-10-07
+
+USER requests original Cable/device communication, UYK43/UYK44 GUI and selection state, then
+`继续` authorizes investigation/restoration organization before CIWS. ARCH072/073 COMPLETE reviewed
+evidence for all22 modes; ARCH074/Proposed ADR012 BLOCKED USER: original Gray SurfaceRadar relay
+versus accepted White/old saved wiring, and non-original direct Power removal/retention. First
+proposed slice is original selectors/SPY BitSet and existing radar relay; full CD/LINK/ACTS status
+and missing business deferred. No source writer; accepted33/50/35 and source281 baseline unchanged.
+No wholesale Cable rewrite, unsupported mode business, new protocol/NBT/lifecycle or game/push
+admitted by this direction. Preserve ADR002/003/005/006/007/009/011 and user resources/index.
+
 ### Latest acceptance — 2026-10-07
 
 USER `通过` after QA071's five-part client checklist accepts the ADR011 ADS-only UYQ21/seat/
@@ -149,8 +160,156 @@ No next source writer until scope/authority/sync/ticket/resource/identity decisi
 
 ## Active dependency flow
 
-Current: ARCH065/066 evidence → ARCH067 / ADR011 (USER ACCEPT2026-10-07) → ENG068 → independent
-QA069 → QA071 (USER `通过`,2026-10-07; scoped COMPLETE). CIWS remains a later source/authority gate.
+Current: ARCH072/073 COMPLETE evidence → ARCH074/ADR012 BLOCKED USER → reserved ENG075 →
+independent QA076 → separately authorized game handoff. CIWS deferred; no source worktree yet.
+Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通过`,2026-10-07; COMPLETE).
+
+## WP-M2-ARCH-072 — Original UYK43/UYK44 GUI and mode-state contract
+
+- **Status:** COMPLETE — original GUI/radio/BitSet/22 modes reviewed, not source/game acceptance
+- **Owner role:** Scoped Architecture/Evidence subagent; primary accepts and integrates
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** original console GUI, radio selection and supported per-mode presentation
+- **Dependencies:** accepted UYQ21 source64ccc40/QA069; current main787d1a6
+- **Parallel group:** uyk-evidence; disjoint from ARCH073 and primary ledgers
+- **File ownership:** ONLY `docs/reports/architecture/WP-M2-ARCH-072-uyk-gui-source-contract.md`
+
+### OBJECTIVE
+
+Recover exact original layouts, radio/default-mask/deselect behavior, mode child pages/actions and
+client/server refresh. Give an executable minimum complete existing-radar GUI slice and explicit gaps.
+
+### READ FIRST
+
+Active startup docs/local GUI/network rules/specs/ADR002/003/011/ARCH070; archive AGENTS/MIGRATION.
+Archive `decompile_clean/asm/gui/{UYK43GUI,UYK44GUI,ContainerASM}.kt`, all associated nested classes,
+`gui/newGui/{RadioButtonController,OnOffButtonBase,NGuiButtonBase,TextGuiElement,SimpleContainerGuiElement}.kt`,
+required buttons/containers, corresponding `reading_material/gui`, `gui__newGui` and nested notes.
+Original `original/ASM.jar`; current TileModeSelectionGui/TileModeContainer/ASMGuiHandler, transplanted
+newGui widgets, UYK43/44 Tiles, mode/power messages/guards and tests. JDK8 bytecode for suspicious calls.
+
+### SCOPE
+
+Named report only; exact class/method/bytecode/asset map, all9/13 modes including None; no semantics
+inferred from labels. Compare with actual runtime support and security; recommend exact source/test
+paths and controls safe now, separately gate missing LINK/ACTS/weapon/PPI/status/Toast dependencies.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/shared docs/ADRs/Gitrefs or other reports.
+No builds/game/EULA/commit/merge/push/agents. Do not silently copy original client authority or
+invent a control/state/status. User cfg staged deletion/sounds/mcmod and previous fixes protected.
+
+### ACCEPTANCE CRITERIA
+
+Original sizes/positions/palette/selected/deselected state, None and click-again contract, original
+UYK43 child controls/actions/current dependencies and UYK44 matrix proven with bytecode where needed.
+Exact confirmation and rejection/refresh/Tile replacement distinction. Small source-backed slice,
+wire/NBT/API/policy compatibility analysis and unresolved questions labeled CONFIRMED/INFERENCE/UNCERTAIN.
+
+### VERIFY
+
+Read-only rg/source/studied notes and exact AzulJDK8 javap-p-c original constructor/masks/callbacks.
+Original JAR hash and owned report diff-check. No native GUI/GL/game or build PASS from source study.
+
+### REPORT
+
+Named report plus concise source map, supported/blocked controls, exact commands/exits, safe scope,
+risks and architecture questions. No commit; primary integrates. Report-only evidence is not QA.
+
+## WP-M2-ARCH-073 — Original UYK/Cable communication and mode lifecycle audit
+
+- **Status:** COMPLETE — 22-mode communication/source/JDK8 signal audit reviewed, no source/game PASS
+- **Owner role:** Scoped Architecture/Evidence subagent; primary accepts and integrates
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** physical signals, logical ports and actual existing radar data/control consumption
+- **Dependencies:** main787d1a6/accepted ADR011; no GUI implementation dependency
+- **Parallel group:** uyk-evidence; disjoint output from ARCH072
+- **File ownership:** ONLY `docs/reports/architecture/WP-M2-ARCH-073-uyk-cable-communication-audit.md`
+
+### OBJECTIVE
+
+Map original/current all UYK modes and identify real communication gaps, especially SPY/SurfaceRadar
+→C&D→ADS→UYQ21. Separate physical shape from logical link and used business data.
+
+### READ FIRST
+
+Active startup/local network rules/specs/ADR002/003/005/006/009/011 and prior Cable/NORA/UYQ reports;
+archive AGENTS/MIGRATION. Exact `decompile_clean/asm/{cable,cable/serializer,machineI/uyk43,machineI/uyk44}`
+inputs and corresponding `reading_material/{cable,cable__serializer,machineI__uyk43,machineI__uyk44}`;
+required endpoint classes only, originalASM.jar. Current matching Cable/ports/TickEventManager/Tiles,
+mode/read/power/96/99 handlers and tests. Investigate original suspicious loops with JDK8 bytecode.
+
+### SCOPE
+
+Named report only. Matrix of original signal colors, direction/type/capacity/acceptance conditions,
+mode changes/old peer cleanup/reconnect/load/save and data actually consumed; current support exact.
+Recommend safe exact-file regression/fix slice, distinguish synthetic coverage from live evidence.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/shared docs/ADRs/Gitrefs or ARCH072 report. No Cable/packet/
+security/NBT/publicAPI/phase modifications, builds/game/EULA/commit/merge/push/agents. No transport
+rewrite or full functional status inferred solely from declared ports. Preserve protected resources.
+
+### ACCEPTANCE CRITERIA
+
+All9 UYK43/13 UYK44 modes accounted by name, source-backed current divergence/path/dependency;
+first radar chain plus blacklist/wrong-kind/mode None/reset/replacement/reconnect/96 order matrix.
+Explicit old accepted fixes versus actual gaps, source and bytecode references, reproducible minimal
+fixture proposal and gated broad changes; uncertainty stays open, no live QA claim.
+
+### VERIFY
+
+Read-only rg/source/notes, originalASM.jar SHA256, AzulJDK8 javap-p-c/-v relevant paths and report
+diff-check. No build/test/game run in this package. Identify exact future focused/full JDK8 commands.
+
+### REPORT
+
+Named report + concise confirmed findings/safe exact scope/dependencies/commands/exits/limits and
+architecture questions. No commit; primary owns acceptance/ledgers/integration, no source writer yet.
+
+## WP-M2-ARCH-074 — Primary synthesis of UYK restoration boundaries
+
+- **Status:** BLOCKED USER — reviewed synthesis complete, Proposed ADR012 named decisions pending
+- **Owner role:** Primary project owner (Architecture)
+- **Subsystem:** existing radar communication plus original console selection/presentation
+- **Dependencies:** ARCH072/073; accepted previous runtime/security fixes
+- **Parallel group:** none
+- **File ownership:** `docs/reports/architecture/WP-M2-ARCH-074-uyk-restoration-ruling.md`,
+  `docs/decisions/ADR-012-original-uyk-radar-communication-and-selectors.md` and shared docs
+
+### OBJECTIVE
+
+Freeze source-faithful minimal complete work packages; approve only existing accepted scope and
+escalate new protocol/save/authority/API/lifecycle/product differences before implementation.
+
+### READ FIRST
+
+All ARCH072/073 inputs/reports, current source/tests, accepted ADRs and user restoration direction.
+
+### SCOPE
+
+Architecture ruling/shared ledgers only; exact source/test allowlist, dependencies/verification and
+future independent QA/manual matrix. No production while unresolved architecture questions remain.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/accepted ADRs silently, user staged cfg/sounds/mcmod, worlds.
+No game/EULA/push/unsupported weapon business or placeholder device controls.
+
+### ACCEPTANCE CRITERIA
+
+Each admitted behavior maps original source/notes/bytecode, every adapter justified, file ownership
+and tests exact. No whole Mod completeness claim; gaps deferred or proposed ADR/user decision.
+
+### VERIFY
+
+Primary read reports/code/targeted JDK8 bytecode, protected Git hashes/status and owned docs diff-check.
+
+### REPORT
+
+Accepted bounded scope versus BLOCKED USER/questions; exact future packages and evidence limits.
 
 ## WP-M2-QA-071 — UYQ21 clean client acceptance handoff
 

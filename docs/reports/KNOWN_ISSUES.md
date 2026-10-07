@@ -321,6 +321,20 @@ detached display shells merely to increase asset coverage.
   server tick dirty notice. No shared Tick/phase/packet/save change. Author repairs within scope,
   then independent QA069 repeats; no product/game PASS from the fixture alone.
 
+### KI-017 — Original UYK communication and selector fidelity differences
+
+- **State:** CONFIRMED source/JDK8 comparison2026-10-07; Proposed ADR012 BLOCKED USER.
+- **Communication:** original SurfaceRadar.cdPort Gray at bytecode29, inherited Gray+White Tile
+  info; current accepted White master/White-only info. Restoring both may disconnect old White-
+  only relay layouts; no measured save failure or automatic Cable metadata migration authorized.
+- **GUI:** current248×210 minimal modes differ from original400×220/widgets/pushed/deselect→None.
+  SPY child is metadata BitSet, not count. Existing added direct Power button lacks original GUI
+  evidence, but removal changes accepted interaction and requires named product choice.
+- **Limits:**22-mode matrix is not22 business runtimes. Full CD status/freshness/getters, LINK
+  actions and ACTS WCS data incomplete. Existing100/76 does not distinguish unknown from false.
+  No unsafe original client mutation/fake status/code/build/test/game admitted this phase.
+- **Next:** named relay/wiring and Power UI decisions → freeze ENG075 → independent QA076.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler

@@ -8,6 +8,7 @@ explicitly marked completed are retained only as historical scope records and ar
 
 | Candidate ID | Outcome | Dependency / architecture gate |
 |---|---|---|
+| BL-P1-UYK-ORIGINAL-COMM-GUI | Restore original UYK43/UYK44 selection/state/layout plus source-backed Cable/device communication, before CIWS | USER priority2026-10-07; ARCH072/073 evidence→ARCH074 exact scope; preserve existing security/geometry/icons, unresolved direct Power UI choice and unsupported-mode/protocol/save/phase gates |
 | BL-P1-CREATIVE-CATALOG | Restore every evidence-confirmed original item/device to the ASM creative inventory in bounded batches before filling remaining business runtimes | Requires complete original/current catalog, exact registration/save compatibility, and user/Architect ruling for placeable-but-not-yet-functional devices; no invented shells |
 | BL-P1-ESSM | Resolve the historical ESSM entry before restoring any current player-selectable path, by implementing it or explicitly accepting unsupported behavior | Requires audit evidence and user product decision |
 | BL-P1-SELECT | Reconcile current player-reachable weapon modes separately from historical UYQ-21 selectable lists and registered runtime support | Requires audit table; protocol changes escalate |
@@ -20,6 +21,11 @@ explicitly marked completed are retained only as historical scope records and ar
 | BL-P1-MATERIAL-MAP (COMPLETE) | BO047/ARCH049/ENG050/QA051 restore12 confirmed original Material values across18 registered Blocks | source1bdd738/reportd88f3b5 integrated; independent230/230 PASS, scoped primary acceptance; actual game impact NOT RUN |
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
+
+Current priority2026-10-07: ARCH072/07322-mode evidence COMPLETE; ARCH074/Proposed ADR012 BLOCKED
+USER for original Gray relay/paired Gray+White Tile info/manual old White rewiring and non-original
+direct Power remove/retain. ENG075/QA076 not dispatched. Original selectors/SPY BitSet/radar chain
+proposed first; full CD freshness/getters, LINK/ACTS/weapon business later gates. No code/game/push.
 
 BO-039/040/041 reviewed by ARCH-042 account for all remaining 18 Tier C Blocks. Coverage remains
 26/46 accepted logical entries (28 stacks), not complete business runtimes. The proposed next

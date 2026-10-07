@@ -1,5 +1,21 @@
 # Build and Runtime Status
 
+## Original UYK communication / GUI — EVIDENCE COMPLETE / BLOCKED USER ADR012
+
+2026-10-07 USER requests original Cable/device communication, UYK43/UYK44 GUI and selection
+state then `继续`. ARCH072/073 Sol/high reports reviewed complete for all22 modes. ARCH074 /
+Proposed ADR012 requires choice before code: original Gray relay with Gray+White Tile capability
+versus accepted White/old wiring; added direct Power removal versus retention. Gray means user
+rewires old White-only relay segment to Gray/Black; no automatic migration or dual-color master.
+First proposed slice is original selectors/SPY BitSet/radar relay, not full CD/LINK/ACTS pages.
+No new build/test/game or source change in this phase;
+accepted33/50logical/35stacks and independent281-test/source64ccc40 baseline remain unchanged.
+Current simplified GUI versus original400×220/radio/deselect/per-mode children is confirmed;
+communication matrices must distinguish real data from mere port declarations. Current added direct
+Power button versus strict original GUI has an explicit user choice pending; no silent removal or
+invention. Unsupported business/wire/NBT/API/lifecycle gates retained. User resources/index intact,
+archive read-only; no game/EULA/remote push. This direction supersedes proposed next CIWS review.
+
 ## UYQ21 user client handoff — COMPLETE / USER ACCEPT2026-10-07
 
 USER `通过` accepts QA071's five-part checklist overall, not separately recorded agent/per-check

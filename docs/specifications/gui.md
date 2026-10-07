@@ -38,6 +38,10 @@ not observe native window/input/GL; those remain user runtime gates before produ
 
 ## Verification (all production screens)
 
+ARCH072/0742026-10-07 proves original UYK400×220 grids/pushed/deselect→None/SPY metadata BitSet.
+Proposed ADR012 awaits named decisions, including added direct Power control; current GUI not
+replaced yet. Complete CD/LINK/ACTS status/actions deferred; existing server/window/IDs remain.
+
 USER `通过`2026-10-07 accepts QA071's bounded Entry/Power runtime handoff overall. This closes
 the product gate, not individually measured native input/window/GL or multiplayer behavior.
 Independent automatic71/281 remains separately attributed; launch/WCS-only/distant-status excluded.
