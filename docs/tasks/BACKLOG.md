@@ -22,6 +22,10 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Latest USER `确认`2026-10-07 accepts ADR012 Gray relay/manual White rewiring and direct Power
+removal. ENG075 frozen selector/SPYBitSet/existing relay scope ACTIVE, QA076 waits source; no new
+catalog/product/test acceptance from approval. Other business/status/API/protocol gates unchanged.
+
 Current priority2026-10-07: ARCH072/07322-mode evidence COMPLETE; ARCH074/Proposed ADR012 BLOCKED
 USER for original Gray relay/paired Gray+White Tile info/manual old White rewiring and non-original
 direct Power remove/retain. ENG075/QA076 not dispatched. Original selectors/SPY BitSet/radar chain

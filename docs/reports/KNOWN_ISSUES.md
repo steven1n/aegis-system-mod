@@ -323,7 +323,7 @@ detached display shells merely to increase asset coverage.
 
 ### KI-017 — Original UYK communication and selector fidelity differences
 
-- **State:** CONFIRMED source/JDK8 comparison2026-10-07; Proposed ADR012 BLOCKED USER.
+- **State:** CONFIRMED comparison; USER `确认` accepts ADR0122026-10-07, ENG075 active. Not yet fixed/QA PASS.
 - **Communication:** original SurfaceRadar.cdPort Gray at bytecode29, inherited Gray+White Tile
   info; current accepted White master/White-only info. Restoring both may disconnect old White-
   only relay layouts; no measured save failure or automatic Cable metadata migration authorized.

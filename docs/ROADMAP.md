@@ -229,6 +229,11 @@ Exact source contract follows evidence; new protocol/NBT/API/lifecycle/unsupport
 gated. Removal versus compatibility retention of the current non-original direct Power button
 requires explicit product choice. Coverage33/50/35/source281-test baseline unchanged; no game/push.
 
+USER `确认`2026-10-07 accepts ADR012's named original Gray relay/manual old White rewire and
+extra direct Power removal. ARCH074 COMPLETE; first frozen ENG0753production/10tests, then QA076.
+Original selectors/None/highlight/SPY BitSet and existing radar-chain fidelity only; remaining
+CD/LINK/ACTS/status/weapon gates unchanged. No product count advance/new build/game/push from approval.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

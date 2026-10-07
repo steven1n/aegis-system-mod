@@ -1,8 +1,8 @@
 # WP-M2-ARCH-074 — Original UYK communication and GUI restoration ruling
 
 - **Date:**2026-10-07
-- **Status:** BLOCKED USER — evidence synthesis complete, Proposed ADR012 needs named disposition
-- **Owner:** primary Architecture/integration; no production writer dispatched
+- **Status:** COMPLETE architecture — USER `确认`2026-10-07 accepts ADR012, frozen ENG075 follows
+- **Owner:** primary Architecture/integration; source writer receives ENG075 contract only
 - **Inputs:** ARCH072 GUI/source report and ARCH073 communication/source report, reviewed in full;
   main787d1a6/source64ccc40, accepted ADR002/003/005/006/007/009/011, startup/local/spec rules.
 
@@ -41,7 +41,7 @@ Primary also corrected its initial count interpretation to BitSet; author verifi
 lambda metadata bootstrap/bit-setting helper. Final reports retain correct semantics. References
 are evidence, never permission to weaken accepted guards or to fabricate missing status/controls.
 
-## Recommended named product decision — Proposed ADR012
+## Accepted named product decision — ADR012
 
 - Restore original Gray SurfaceRadar→C&D and SurfaceRadar Tile Gray+White capability, confined to
   that existing mode. Keep radar→bridge White. Existing White-only inter-terminal Cable needs the
@@ -53,13 +53,13 @@ are evidence, never permission to weaken accepted guards or to fabricate missing
   no new downstream service/control or hidden enum/ordinal changes. LINK/ACTS/CD business pages
   are later evidence-led slices, not working forms in this first delivery.
 
-Until the first two decisions are accepted, source remains untouched. ADR011 historical White
-fixture/user acceptance remains true for its earlier candidate; future correction must not rewrite
-old evidence as if it verified Gray. Neither source fork nor game launch/push is authorized here.
+USER `确认`2026-10-07 accepts the first two decisions: Gray restoration/manual old White rewiring
+and direct Power removal. Frozen ENG075 is the only new source admission. ADR011 historical White
+fixture/user acceptance stays true; do not rewrite it as Gray verification. No game/EULA/push.
 
-## First implementation scope after named admission (reserved ENG075)
+## First implementation scope (ENG075 frozen contract)
 
-Proposed exact production paths, not yet a writer allowlist:
+Exact writer allowlist is now frozen in `WP-M2-ENG-075-contract.md`; production paths:
 
 - `src/main/kotlin/mil/usn/asm/gui/TileModeSelectionGui.kt`: original roots/grid/widgets, installed
   mode highlight, selected click None, update/replace/invalid lifecycle-safe presentation, original

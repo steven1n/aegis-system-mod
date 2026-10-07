@@ -1,6 +1,15 @@
 # Build and Runtime Status
 
-## Original UYK communication / GUI — EVIDENCE COMPLETE / BLOCKED USER ADR012
+## Original UYK communication / GUI — ADR012 ACCEPTED / ENG075 ACTIVE
+
+USER `确认`2026-10-07 accepts both named changes: original Gray SurfaceRadar relay with paired
+Gray+White Tile capability/manual old White wiring replacement and direct Power removal. ARCH074
+COMPLETE, ENG075 frozen3production/10test scope starts in clean worktree, independent QA076 after
+source. Admission only; no new automated/product/game PASS, accepted33/50/35 and prior281 baseline
+retained. No production rewrite outside contract, new business/protocol/save/lifecycle, game/EULA/
+remote push. Protected user resources unchanged. Earlier investigation record follows.
+
+### Historical evidence-stage decision gate
 
 2026-10-07 USER requests original Cable/device communication, UYK43/UYK44 GUI and selection
 state then `继续`. ARCH072/073 Sol/high reports reviewed complete for all22 modes. ARCH074 /

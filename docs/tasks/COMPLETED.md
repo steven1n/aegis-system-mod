@@ -1,5 +1,14 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-074 / ADR012 — Original UYK selector/radar relay admission
+
+- **Accepted:**2026-10-07 USER `确认` after explicit two-item handoff: Gray SurfaceRadar→C&D plus
+  original Gray+White Tile capability, manual old White rewiring, removal of extra direct Power.
+- **Scope:** frozen ENG0753production/10test maximum, original layouts/radio/None/SPY metadataBitSet
+  and current real radar relay; preserve server authority/IDs/bytes/NBT/geometry/icons/rotation.
+- **Limits:** architecture only;33/50/35 remains accepted, no new code/test/game PASS from decision.
+  CD/LINK/ACTS/status/Toast/PPI/weapon gates deferred, no EULA/world manipulation/remote push.
+
 ## WP-M2-ARCH-072 / ARCH-073 — Original UYK GUI and communication evidence
 
 - **Completed:**2026-10-07 two disjoint Sol/high reports; primary full-report/source/JDK8 review.

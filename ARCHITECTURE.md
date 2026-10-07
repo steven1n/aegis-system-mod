@@ -170,9 +170,10 @@ unification remain excluded. No main dirty-resource build or remote push.
 ## Testing seams (verification ownership)
 
 Current UYK source-fidelity investigation2026-10-07: ARCH072/073 complete22-mode evidence;
-ARCH074/Proposed ADR012 BLOCKED USER for original Gray SurfaceRadar relay versus accepted White
-and added direct Power removal/retention. Paired Tile capability/old wiring consequences explicit.
-No source/accepted contract silently changed. First selectors/SPY BitSet/radar chain proposed;
+USER `确认`2026-10-07 accepts ARCH074/ADR012 original Gray SurfaceRadar relay/paired Tile
+Gray+White capability/manual old White rewiring and added direct Power removal. Frozen ENG075
+starts, then independent QA076; architecture admission is not source/product acceptance.
+First selectors/SPY BitSet/radar chain only;
 full CD/LINK/ACTS business/status needs separate authority/freshness evidence.33/50/35 unchanged.
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.

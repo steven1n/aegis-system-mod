@@ -1,5 +1,10 @@
 # ADR-011 — Original UYQ21 console and bounded connected radar power slice
 
+2026-10-07 limited supersession: USER accepts ADR012 Gray SurfaceRadar→C&D relay and paired
+Gray+White Tile capability/manual old White wiring adjustment. This changes the relay behavior
+verified by this ADR's implementation fixtures, not its seat/Power/security/save/window limits.
+Historical White candidate/user acceptance remains attributed; no old results rewritten as Gray.
+
 - **Status:** Accepted — USER `接受`2026-10-07 after the named ADR011 handoff
 - **Date:** 2026-10-06
 - **Owners:** User / primary project owner (Architecture)

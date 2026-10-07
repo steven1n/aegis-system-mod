@@ -10,10 +10,11 @@
 
 USER requests original Cable/device communication, UYK43/UYK44 GUI and selection state, then
 `继续` authorizes investigation/restoration organization before CIWS. ARCH072/073 COMPLETE reviewed
-evidence for all22 modes; ARCH074/Proposed ADR012 BLOCKED USER: original Gray SurfaceRadar relay
-versus accepted White/old saved wiring, and non-original direct Power removal/retention. First
-proposed slice is original selectors/SPY BitSet and existing radar relay; full CD/LINK/ACTS status
-and missing business deferred. No source writer; accepted33/50/35 and source281 baseline unchanged.
+evidence for all22 modes. USER `确认`2026-10-07 accepts named ADR012: original Gray relay/paired
+Gray+White Tile info/manual old White wiring replacement and removal of added direct Power button.
+ARCH074 COMPLETE architecture; frozen ENG075 starts in clean source worktree, then independent QA076.
+First slice is original selectors/SPY BitSet and existing radar relay; full CD/LINK/ACTS status/
+business deferred. Admission is not build/product PASS; accepted33/50/35 and old281 baseline retained.
 No wholesale Cable rewrite, unsupported mode business, new protocol/NBT/lifecycle or game/push
 admitted by this direction. Preserve ADR002/003/005/006/007/009/011 and user resources/index.
 
@@ -160,9 +161,99 @@ No next source writer until scope/authority/sync/ticket/resource/identity decisi
 
 ## Active dependency flow
 
-Current: ARCH072/073 COMPLETE evidence → ARCH074/ADR012 BLOCKED USER → reserved ENG075 →
-independent QA076 → separately authorized game handoff. CIWS deferred; no source worktree yet.
+Current: ARCH072/073 COMPLETE → ARCH074/ADR012 USER ACCEPT → ENG075 ACTIVE → independent QA076
+(BLOCKED frozen source) → separately authorized game handoff. CIWS deferred.
 Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通过`,2026-10-07; COMPLETE).
+
+## WP-M2-ENG-075 — Original UYK selector and source-correct radar relay
+
+- **Status:** ACTIVE — only named ADR012/ENG075 contract scope, no new product acceptance
+- **Owner role:** Scoped Implementation uyk_implementation; primary review/docs/integration
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** original UYK43/44 selectors/SPY BitSet and existing SurfaceRadar relay
+- **Dependencies:** COMPLETE ARCH072/073/074, Accepted ADR012
+- **Parallel group:** none; serial source then independent QA
+- **File ownership:** exact3production/10test paths in `docs/reports/architecture/WP-M2-ENG-075-contract.md`;
+  clean `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-075`, codex/wp-m2-eng-075
+
+### OBJECTIVE
+
+Source-backed GUI selected/None behavior plus real original Gray surface relay; no empty business shell.
+
+### READ FIRST
+
+Complete startup/local/spec/ADR/source/notes/JAR inputs in frozen ENG075 contract and ARCH072/073.
+
+### SCOPE
+
+Only13named Kotlin paths max, required layout/radio/BitSet and paired SurfaceRadar signal surfaces;
+root owns all docs and maps. Generated build diagnostics, source-only local commit/freeze allowed.
+
+### DO NOT CHANGE
+
+Frozen exclusions: all other code/resources/archive/shared docs/ADRs/packets/security/Tile lifecycle/
+worlds. No game/EULA/agents/merge/push. User cfg staged deletion/sounds/mcmod untouched.
+
+### ACCEPTANCE CRITERIA
+
+All8 contract criteria: actual callback/installed state/refresh-no-send/BitSet, Gray vs White/Black
+physical+logical+business fixtures and mode cleanup/NBT/96 shapes, JDK8 XML/package/source audit.
+No new catalog/product/native GUI/GL/world/dedicated/multiplayer PASS from tests.
+
+### VERIFY
+
+Contract exact focused11suite patterns then JDK8 clean test assemble; XML/tasks/hashes/package/
+scope/source-note map/diffcheck. Additional production changes/evidence ambiguity return to root.
+
+### REPORT
+
+Contract source-method/adaptation/criteria/command/exits/XML/hash/risks/SHA/base/worktree only.
+No report-file edits; freeze source, primary review then distinct QA076. No main integration by author.
+
+## WP-M2-QA-076 — Independent original UYK selector/relay verification
+
+- **Status:** BLOCKED — awaits complete frozen ENG075 and primary source review
+- **Owner role:** Distinct scoped QA, not source author; primary accepts evidence/integrates
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** exact original selectors/Gray relay plus existing regression/security
+- **Dependencies:** frozen ENG075, accepted ADR012; no source fixes by QA
+- **Parallel group:** none
+- **File ownership:** ONLY `docs/reports/evidence/WP-M2-QA-076.md` in clean candidate worktree
+
+### OBJECTIVE
+
+Verify frozen source independently, diagnose without production or test fixes.
+
+### READ FIRST
+
+Full startup/local/spec/ADR012/ARCH072/073/074/ENG075 contract, exact source diff and original methods/
+studied notes/JDK8 bytecode. Baseline original281 evidence and actual test seam limitations.
+
+### SCOPE
+
+Read-only source/tests/resources/archive; generated JDK8 diagnostics and one report/local report commit.
+
+### DO NOT CHANGE
+
+All source/tests/resources/archive/ledgers/ADRs/IDs/NBT/policy/lifecycle, game/world/EULA/push/merge/agents.
+No opportunistic fix, old White evidence rewrite, UI/game PASS from classloading/JUnit.
+
+### ACCEPTANCE CRITERIA
+
+Contract8criteria independently reviewed, real input callback/helper and installed graph/business
+seams distinguished from pure layout/connection declarations; source map/White→Gray consequence,
+old guards/codec/assets/regression exact. JDK8 focused/full XML/hash/package PASS or return defect.
+Per-row PASS/FAIL/NOT RUN; native/manual/multiplayer/dedicated/performance remains pending.
+
+### VERIFY
+
+Repeat contract focused11patterns and clean test assemble under exact Azul1.8.0_502; inspect XML/
+paths/assets/source/packaged common-side/SRG/diff/hashes. No game authorized by automatic QA.
+
+### REPORT
+
+Frozen SHA/base/worktree/env/files/commands/exits/XML/tasks/artifact/criteria/risks/manual matrix.
+Report-only local commit; source failures return to primary/author, not fixed inside QA.
 
 ## WP-M2-ARCH-072 — Original UYK43/UYK44 GUI and mode-state contract
 
@@ -271,7 +362,7 @@ architecture questions. No commit; primary owns acceptance/ledgers/integration, 
 
 ## WP-M2-ARCH-074 — Primary synthesis of UYK restoration boundaries
 
-- **Status:** BLOCKED USER — reviewed synthesis complete, Proposed ADR012 named decisions pending
+- **Status:** COMPLETE architecture — USER `确认` ADR012, frozen ENG075 followed by QA076
 - **Owner role:** Primary project owner (Architecture)
 - **Subsystem:** existing radar communication plus original console selection/presentation
 - **Dependencies:** ARCH072/073; accepted previous runtime/security fixes
