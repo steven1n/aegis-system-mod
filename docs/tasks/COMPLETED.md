@@ -1,5 +1,22 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-082 — C&D powered-SPY source and receipt evidence
+
+- **Completed:**2026-10-08 one-shot02:00 Asia/Singapore; primary read-only source/notes/JDK8
+  bytecode and Git/worktree audit. Evidence phase only, no independent implementation QA.
+- **Confirmed:** original C&D power gate28–60/bootstrap19/22; fourport metadataBitSet, not
+  count/ungatedSPY-mode reuse. Current69 noSPYreceipt,71 ordinaryrange8;96 lost/unloaded/null
+  targets do not prove server-empty/complete or correlate to power. No code defect inferred
+  from untested game behavior. Exactsource/study/binary map and scope in ARCH082 report.
+- **Disposition:** ProposedADR014; conditionalENG0834production/5test maximum then QA084,
+  BLOCKED USER. Last-received power/loadedprojection/reset/one71/Unknown limits explicit.
+- **Acceptance attribution:** prior ENG080/QA081 USER `验收完毕` reports overall acceptance;
+  retained runner stillold0ef09f9, latestlog unchanged. No new game/per-check/exactruntime identity
+  fabricated. Historical independent65/305 is inherited, not rerun;33/50/35 unchanged.
+- **Safety:** all45 worktrees checked,080/081 main ancestors, historicaldirty/unmerged refs
+  preserved; archiveclean, usercfg stageddeletion/sounds/mcmod untouched. Docs only, no build/
+  game/EULA/world/production/test/resource/archive changes or remote push.
+
 ## WP-M2-ARCH-079 / ADR013 — C&D radar-only observation admission
 
 - **Accepted:**2026-10-07 USER `同意 继续` after named radar-only/localUnknown/lastreceived

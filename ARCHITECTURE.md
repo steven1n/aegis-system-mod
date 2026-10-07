@@ -184,6 +184,13 @@ unchanged; no current/fresh/generation/correlation guarantee fromlastreceived lo
 CDSPY originalpower gate needs69/71 qualifiedreceipt, not directSPY-mode reuse. No newwire/NBT/
 serverpolicy/globalowner or fullotherstatus admission;33/50/35 unchanged, no resource mixing/push.
 
+2026-10-08 attribution/next gate: USER `验收完毕` supplies prior080/081 overall acceptance
+feedback; exacttestedruntimeidentity not captured and retainedrunner stillprevious0ef09f9,
+not a newprimary game observation. ARCH082 COMPLETE evidence; ProposedADR014 powered-SPY
+receipt/reset/loadedview/one-nearby71 extension awaits USER, no architecture change admitted.
+Current96 cannotprove empty/complete clientgraph or correlate it to69; ordinary71 targetrange8
+and last-received limitation retained. Conditional ENG083/QA084 BLOCKED; no source/build/game/push.
+
 ## Testing seams (verification ownership)
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.

@@ -1,5 +1,24 @@
 # Build and Runtime Status
 
+## 2026-10-08 one-shot C&D powered-SPY audit — EVIDENCE COMPLETE / IMPLEMENTATION BLOCKED USER
+
+- ARCH082 originalsource/studiednotes/exactJAR/JDK8 method/bootstrap checks complete. Original
+  CD terminalpower gate/BitSet confirmed; current69 receipt absent,71 ordinary8-block guard and
+  96 unresolvedgraph/completeness limitation documented. ProposedADR014/ENG083/QA084 notadmitted.
+- Prior USER `验收完毕` reports ENG080/QA081 overall acceptance, not separately observed game/
+  per-check or sourceidentity. Clean retainedrunner still0ef09f9/latestlog2b0d7a...5a155 unchanged;
+  no new ENG080 game launched. Prior independent65/305 inherited, no new Gradle build/test.
+- main baseline870c0c7 production/tests equalef07d48, new080/081 worktree tips fully integrated;
+  all45 worktrees checked,2 historicaldirtytrees/independentbranches preserved. Remote main
+  confirmedd5d5943,53 localcommitsahead atpre-audit. Archivecleanmain5b34b25/remoteequal.
+- Usercfg stageddeletion/sounds/mcmod hashes unchanged; source/tests/resources/archive/worlds/
+  EULA untouched. Docs-only work, no game/server/remote push.33/50/35/18TESRs unchanged.
+- Next gate: USERacceptProposedADR014's last-received power +loadedfacingprojection/Unknown,
+  transientexactSPY marker/reset/qualifiedclient69/one existingnearby71. No freshcomplete/
+  correlated/far-read policy promise or shared96 fix. Native/manual/multiplayer/dedicated NOT RUN.
+
+### Historical ENG080 automatic gate (before overall user feedback)
+
 ## C&D local radar observation — INTEGRATED / AUTOMATED PASS / USER RUNTIME PENDING
 
 - **Date:**2026-10-07; no new game/product result beyond acceptedADR013.

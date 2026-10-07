@@ -6,7 +6,131 @@
 
 ## Current state
 
-### Current restoration priority — 2026-10-07
+### One-shot continuation — 2026-10-08 02:00 Asia/Singapore
+
+USER reported `验收完毕` for ENG080/QA081 overall. Record that feedback separately from
+automated65/305 and agent-observed runtime: no new candidate game launch is recorded in this
+chat, and the retained QA054 runner is still detached0ef09f9 (the previous candidate). Exact
+user-tested runtime identity/per-check measurements remain unverified; no fabricated QA launch.
+The scheduled continuation completed ARCH082 original/JDK8/69/71/96 evidence and proposed
+ADR014. Conditional ENG083/QA084 are BLOCKED USER, not READY/dispatched; no source writer,
+automatic expansion of Accepted ADR013 or new build/game/push.33/50/35 unchanged.
+
+## WP-M2-ARCH-082 — C&D powered-SPY receipt and loaded-peer contract
+
+- **Status:** COMPLETE evidence — Proposed ADR014 requires USER acceptance before implementation
+- **Owner role:** Primary project owner (Architecture / Evidence)
+- **Model / reasoning:** inherited primary runtime; no model override or subagent dispatched
+- **Subsystem:** NORMAL C&D → SPY terminal → loaded SPY-1D facing BitSet and69/71 power receipt
+- **Dependencies:** ARCH078/079 COMPLETE, Accepted ADR002/003/011/012/013; ENG080/QA081 integrated
+- **Parallel group:** none
+- **File ownership:** primary only shared status ledgers and
+  `docs/reports/architecture/WP-M2-ARCH-082-cd-powered-spy-contract.md`; any new ADR is Proposed
+
+### OBJECTIVE
+
+Prove original terminal-power-gated Connected SPY semantics and define a minimum truthful,
+compatible next restoration package without defaultfalse/partialgraph-as-confirmed-empty.
+
+### READ FIRST
+
+Full startup docs, GUI/network local rules/specs, forge-lifecycle, WORK_PACKAGE_TEMPLATE,
+ADR002/003/011/012/013, ARCH078/079. Archive AGENTS/MIGRATION and exact clean inputs:
+`toolStruct/NormalNetworkData.kt`, `machineI/uyk43/TileUYK43_SPY1D.kt`, CD spyPort/getSpy1Dang,
+UYK43GUI.CDElement and its lambda2, network/tileSync PowerMessage/RPowerMessage and shared
+TileEntityMessage; matching reading_material notes and originalASM.jar. Current same owners,
+GUI projection, Packet96 client snapshot resolver, installed Tile/NBT/lifecycle and server guards.
+
+### SCOPE
+
+Read-only active/archive code/tests/notes and JDK8 javap; owned report and shared ledgers only.
+Map69/71 defaults/read/apply/thread/identity/range, loaded graph and metadata, lifecycle resets,
+late-reply limits; propose exact source/test allowlist, independent QA and manual acceptance.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/accepted ADRs, protocol/security/NBT/registry/
+lifecycle owners, user cfg staged deletion/sounds/mcmod, historical worktrees. No build/game/EULA/
+world manipulation/remote push or implementation before required USER architecture acceptance.
+No LINK/USC/SPG/VLS/Gun/weapon expansion, power shortcut, poller or fake status.
+
+### ACCEPTANCE CRITERIA
+
+Original source/note/bytecode power gate and BitSet semantics confirmed; current actual paths and
+unknown versus empty versus unavailable explicit. No off-thread Tile lookup or fresh/generation
+promise from nonce-free69/71/96. Exact reset/read radius/loaded target/correlation constraints and
+ADR013 extension identified; conditional Engineering/QA scope and verification executable.
+
+### VERIFY
+
+Exact Azul1.8.0_502 javap-p-c/-v original methods/bootstrap plus source/note inspections;
+Git branch/remotes/worktree/ancestor/status and protected hashes; owned-doc diffcheck.
+Build/tests/game NOT RUN in this architecture phase; prior305 result remains inherited evidence.
+
+### REPORT
+
+Named report, original/current mapping and evidence confidence, verification commands/exits,
+bounded proposed paths/criteria, risks and precise user decision. No source writer while blocked.
+
+### RESULT
+
+Original28–60/JDK8/bootstrap confirms power gate and metadata BitSet. Current69 has no qualified
+SPY receipt;71 ordinary target read remains8-block bound.96 unresolved targets/initialnull ports
+cannot prove server-empty/complete graph. Proposed view is last-received power plus loaded local
+projection, Unknown when unavailable, not direct ungatedSPY reuse. Exact4production/5test maximum,
+one nearby71 entry evaluation/no poll, reset/clientthread/identity/range/codec/manual criteria in
+ARCH082 and ProposedADR014. All45 active-repo worktrees inspected; new080/081 fully integrated,
+historical unique/dirty work preserved. Original archive clean, protected user resources unchanged.
+Source/tests/build/game/EULA/world/push NOT RUN/unchanged in this phase; inherited305 not rerun.
+
+## WP-M2-ENG-083 / WP-M2-QA-084 — Conditional powered-SPY restoration and verification
+
+- **Status:** BLOCKED USER — Proposed ADR014; no source branch/worktree/agent created
+- **Owner role:** proposed scoped Implementation then distinct read-only QA; primary docs/integration
+- **Model / reasoning:** proposed gpt-6-luna/high source; gpt-6-sol/high QA, not dispatched runtimes
+- **Subsystem:** NORMAL C&D power-qualified loaded-SPY observation
+- **Dependencies:** COMPLETE ARCH082; USER acceptance of Proposed ADR014, then exact source freeze
+- **Parallel group:** none; serial source then independent QA
+- **File ownership:** conditional four production/up to five test paths for ENG083 and ONLY
+  `docs/reports/evidence/WP-M2-QA-084.md` for QA084, as enumerated in ARCH082
+
+### OBJECTIVE
+
+Restore original Connected SPY power gate/BitSet line with truthful last-received/loaded/Unknown
+limits, then independently verify the exact frozen candidate without QA production fixes.
+
+### READ FIRST
+
+All original/current/startup/local/spec/ADR inputs and exact method maps in ARCH082; accepted
+ADR014 only after USER decision. Final bounded contract/source report before source or QA dispatch.
+
+### SCOPE
+
+ARCH082 exact allowlist/truth table/one71/local qualification/reset only, clean independent source
+worktree after admission and separate clean frozen-source QA. Primary alone shared ledgers.
+
+### DO NOT CHANGE
+
+All ARCH082 exclusions: server69/71/96/guards/IDs/bytes/NBT/registries/commonlife/world/context,
+otherpower/ACTS/weapon/UI/model/icon/detection/resource/archive/user changes. No game/push/EULA.
+
+### ACCEPTANCE CRITERIA
+
+ARCH082 original gate versus neededglue, Unknown/OFFempty/ONloaded/unavailable table, actual
+clientapply/GUIrequest seams and loadedreciprocal/live metadata, reset/clock/latepacket limits,
+nearby71 once/no poll/range retained; existing305 and originalassets unchanged. Native/manual separate.
+
+### VERIFY
+
+ARCH082 exact focused11patterns plus JDK8 clean test assemble; XML measured before replay,
+commands/exits/tasks/hashes/source/package/common-side/scope/diff checks. No checks executed yet.
+
+### REPORT
+
+ARCH082 full prescribed SHA/base/worktree/owned paths/source-note/glue/criteria/commands/exits/
+totals/hash/risks/manual matrix. Source freeze then independent diagnosis, no product PASS inferred.
+
+### Historical restoration priority — 2026-10-07
 
 USER requests original Cable/device communication, UYK43/UYK44 GUI and selection state, then
 `继续` authorizes investigation/restoration organization before CIWS. ARCH072/073 COMPLETE reviewed
@@ -179,7 +303,7 @@ Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通�
 
 ## WP-M2-ENG-080 — C&D local radar observation child
 
-- **Status:** QA / PENDING USER RUNTIME — integratedef07d48, independent65/305 PASS
+- **Status:** QA — automatic65/305 PASS; USER overall acceptance reported, runtime identity unverified
 - **Owner role:** Scoped Implementation cd_observation_implementation; primary review/docs/integration
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** C&D radar-only child, transientUnknown/LastObserved100/76 data
@@ -223,7 +347,7 @@ No ownedreport edits; primary fullreview then independentQA081, no game/product 
 
 ## WP-M2-QA-081 — Independent C&D observation verification
 
-- **Status:** QA / PENDING USER RUNTIME — finalreport084aca5 integrated, automatic65/305 PASS
+- **Status:** QA — report084aca5/65/305 integrated; USER overall acceptance reported, no new observed run
 - **Owner role:** Distinct read-only QA, not source author; primary accepts/integrates
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** radar-only CD marker/UI/76 apply and unchanged100/289 regression

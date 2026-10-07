@@ -22,6 +22,13 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Current continuation2026-10-08: ARCH082 read-only evidence COMPLETE; ProposedADR014 requires
+USER acceptance for C&D power-qualified loaded-SPY observation, internal69 receipt/reset and
+one nearby71 read. ENG083/QA084 BLOCKED, not dispatched. Rawfalse/emptyclientgraph is not
+confirmedOFF/server-empty;96 completeness/freshcorrelation andfarreadpolicy remain unexpanded.
+Previous080/081 USER `验收完毕` retained as overall feedback, exactruntimeidentity unverified;
+retainedrunner stillprevious0ef09f9. No newcode/build/game/push;33/50/35 unchanged.
+
 Latest ENG080ef07d48/QA081084aca5 integratedlocalmain, independent65/305 automatic PASS;
 radar-only localobservation child awaitsUSER runtime, notanother sourcewriter. FullCDSPY/other
 status/endpoint andfreshcorrelation gates remain;33/50/35 unchanged, no game/worldedit/push.

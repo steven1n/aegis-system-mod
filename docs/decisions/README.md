@@ -16,4 +16,5 @@ Index:
 - `ADR-006-cable-item-segment-rendering.md` — accepted original small Cable-segment rendering for Cable items only.
 - `ADR-007-staged-original-creative-catalog.md` — accepted staged restoration of evidence-confirmed original creative Items and placeable devices.
 - `ADR-011-uyq21-connected-power-slice.md` — accepted2026-10-07 ADS-side original UYQ21/seat/Power slice, explicit limited presentation and authenticated loaded-target control; ENG068 then independent QA069, not product acceptance.
+- `ADR-014-cd-powered-spy-observation.md` — Proposed2026-10-08 NORMAL C&D powered-SPY loaded projection, exact-SPY receipt/reset and one nearby71 read; extends ADR013 only after user acceptance.
 - `ADR-TEMPLATE.md` — required format for new decisions.

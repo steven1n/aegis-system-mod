@@ -259,6 +259,17 @@ ENG080ef07d48/QA081084aca5 nowintegrated: independentJDK8 focused65/full56suites
 lastreceived localradar child/Unknown/one-read/reset only. Both QA/PENDING USER RUNTIME;
 33/50/35 unchanged, no fullCDSPY/otherbusiness/freshcorrelation/nativegame/push fromgreentests.
 
+### 2026-10-08 one-shot continuation — powered-SPY admission pending
+
+USER `验收完毕` is retained as ENG080/QA081 overall acceptance feedback, not a newly observed
+game run or exact runtimeidentity proof; retainedrunner is stillprevious0ef09f9. ARCH082 complete
+originalsource/studiednotes/JDK8 gate and actual69/71/96 evidence. ProposedADR014 would add only
+NORMAL C&D ConnectedSPY with last-received power gate and client-loaded facingBitSet; defaultfalse,
+absentterminal/unresolvedgraph notfakeOFF/empty, no server-complete/fresh correlated promise.
+Conditional ENG083/QA084 BLOCKED USER, exact4production/5test maximum; no sourcewriter/game/push.
+Existing8-block ordinary71 read and originalassets/security/NBT/graph/life/33/50/35 retained.
+LINK/USC42, SPG/VLS/guns/ACTS/PPI andweapon paths remain separate later admissions.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

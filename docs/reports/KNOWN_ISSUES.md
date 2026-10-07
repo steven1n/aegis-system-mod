@@ -340,6 +340,25 @@ detached display shells merely to increase asset coverage.
 - **Next:** authorized radar-only clienthandoff, thenqualifiedCDSPY69/71/otherdata contracts;
   SPG/USC/VLS/gun unadmitted. No full native/multiplayer/status freshness proof claimed.
 
+### KI-018 — C&D powered-SPY needs receipt qualification and honest graph limits
+
+- **State:** ARCH082 source/contract audit2026-10-08; ProposedADR014 BLOCKED USER, not a
+  reproduced current gameplay defect or rejection of prior USER `验收完毕` feedback.
+- **Confirmed:** originalCD returns emptyBitSet for unpowered/missingterminal, otherwise facing
+  set; currentclientpower defaultfalse/no69 receipt cannotprove OFF. Ordinary71 requires8-block
+  targetreach; CD GUI doesnotgrant ADR011's authenticatedUYQ remote session.96 unresolved/null
+  clientports cannot distinguish server-empty from unloaded/initial data or full/fresh topology.
+- **Proposal:** exactSPY-owned transient69 receipt/reset/loadedidentity qualification and one
+  nearby71 entry evaluation; originalwhiteCD line with last-received power/loadedprojection.
+  Missing/unavailable staysUnknown, receivedfalse maygate{}, truewithnoqualifiedpeer notempty.
+  Never directlyreuse ungatedSPY-mode helper or copy staleTilemetadata over acceptedlive fix.
+- **Limits:** nonce-free69/71 and96 donotprove currentwindow/Tilegeneration/simultaneous sample;
+  powerage isapplicationage. No common96/policy/radius/lifecycle/NBT/registry change admitted.
+  NativeGUI/world/reset/realtransport/multiplayer/dedicated/performance NOT RUN thisaudit.
+- **Owner/next:** primarypresentsADR014 exact scope, conditionalENG083/QA084 remainBLOCKED.
+  USERfeedback for080/081 retained separately from unchangedoldrunner0ef09f9/log; testedidentity
+  unverified, no fabricated newrun. Originalsource/notes/JDK8 mapping inARCH082;305 inherited only.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler
