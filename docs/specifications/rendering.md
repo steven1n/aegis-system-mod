@@ -256,6 +256,10 @@ does not claim a general far-view world fix. Candidate18TESRs is not18 live obse
 
 ## Acceptance matrix (automated versus runtime)
 
+UYQ21 QA071 overall USER `通过`2026-10-07 accepts the bounded model/icon/facing/F3T handoff;
+no individually measured or agent-observed GL/visual results supplied. Initial candidate limitations
+above describe the automatic-only phase; multiplayer/packet timing/performance remain unqualified.
+
 | Area | Automated | Runtime |
 |---|---|---|
 | MQO syntax/geometry/groups | all shipped MQOs parse; expected groups exist | startup emits no parse failure |

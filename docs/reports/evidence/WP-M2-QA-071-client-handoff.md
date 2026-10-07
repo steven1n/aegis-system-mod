@@ -40,4 +40,27 @@ All native/manual checks below remain PENDING USER, not inferred from automatic 
 Example existing signal path: UYQ21—Gray/Black—UYK43(ADS)—Gray/Black—UYK43(C&D), then
 C&D—White/Black—UYK44(SurfaceRadar)—White/Black—OPS28/SPS49. Black can carry both signals.
 Manual late-join/two-rider/dedicated world/full transport timing/performance NOT RUN unless later
-explicitly measured. User controls world entry/testing/save/exit; accepted count stays32/50/34.
+explicitly measured. User controls world entry/testing/save/exit; initial accepted count was32/50/34.
+
+## Final disposition — USER ACCEPT2026-10-07
+
+USER `通过` after the five-part handoff accepts the scoped UYQ21 Power outcome overall. No
+individual measurements or independent QA game observations supplied; initial pending matrix
+above remains historical, not rewritten into individually instrumented PASS results.
+ENG068/QA069/QA071 COMPLETE, accepted33/50logical/35stacks. No weapon/CIWS/WCS-only/new-status
+scope or next implementation/push inferred. Source64ccc40 unchanged.
+
+Primary polled session51071 after user-controlled normal exit:exit0/BUILD SUCCESSFUL,
+16tasks5executed11up-to-date. Log shows existingworld join/protocol2 handshake/Control injection,
+save/unload/normalshutdown at08:49:57–58. Radar:OFF chat at08:49:49 is observed text, not proof
+of a specific UI action or physical rotation. Log SHA256
+13f1016276df5fe41211b742eba57a05e3e1a6497c45ab18e47aca05a4f26905. No new UYQ fatal exception
+found in reviewed end-of-run log; known startup noise retained, no zero-warning claim.
+
+Post-exit primary JDK8 `assemble --no-daemon` exit0,17tasks5executed12up-to-date; package-only,
+not another full test. Final runner release JAR SHA256
+f46210e4cd17b25811d9afe3190ec9113bd2f0612fd22be10f075aefd4549bd7. Independent QA069 pre-client
+release hash retained unchanged; no deterministic equality or assertion that user tested this
+subsequently regenerated packaged hash. Runner tracked tree clean. User resources/archive
+preserved; no EULA/game termination/save copy/delete/replace/push.
+Two-rider/multiplayer/late-arrival/full transport/dedicated/performance remain NOT RUN.

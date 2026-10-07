@@ -1,6 +1,21 @@
 # Build and Runtime Status
 
-## UYQ21 user client handoff — RUNNING / PENDING USER ACCEPTANCE
+## UYQ21 user client handoff — COMPLETE / USER ACCEPT2026-10-07
+
+USER `通过` accepts QA071's five-part checklist overall, not separately recorded agent/per-check
+visual/GUI evidence. ENG068/QA069/QA071 COMPLETE for ADR011's bounded ADS/loaded-radar Power
+slice; accepted33/50logical/35stacks,20registeredBlocks/18TESRs. Source64ccc40 unchanged; inherited
+independent71/281 automatic PASS. Primary session51071 exit0/BUILD SUCCESSFUL,16tasks5executed/
+11up-to-date. Log records startup/worldentry, Radar:OFF text, save/unload/normalshutdown
+at host08:49:57–58; log SHA25613f1016276df5fe41211b742eba57a05e3e1a6497c45ab18e47aca05a4f26905.
+Post-exit JDK8 assembleexit0,17tasks5executed12up-to-date, packaging only not new tests; runner
+JAR SHA256f46210e4cd17b25811d9afe3190ec9113bd2f0612fd22be10f075aefd4549bd7. Independent QA069
+ff447c3f...4430 unchanged in its own worktree. No reproducible-archive/user-tested-regenerated-hash
+claim. Retained world and protected main resources preserved. No gamekill/EULA/push/next feature.
+Multiplayer/two-rider/late-arrival/dedicated/transport timing/performance NOT RUN; launch/CIWS/
+WCS-only Power/new distant-status outside accepted scope. Historical launch record follows.
+
+### Historical initial handoff — running, before user acceptance
 
 2026-10-07 USER `要` authorizes QA071 game launch. Clean retained QA054 runner detached4d9446e
 matches verified64ccc40 source, saved New World level.dat pre/postcheckout SHA256 unchanged
@@ -13,7 +28,7 @@ User controls game/save/exit; no command completion, final runner release hash, 
 product COMPLETE, dedicated-world or multiplayer PASS claimed. Main dirty resources untouched,
 no remote push. See `evidence/WP-M2-QA-071-client-handoff.md` for exact preflight/manual matrix.
 
-## UYQ21 final candidate — INTEGRATED / AUTOMATED PASS / PENDING USER RUNTIME
+## Historical pre-handoff UYQ21 candidate — AUTOMATED PASS / USER RUNTIME WAS PENDING
 
 - **Date:**2026-10-07, architecture ADR011 accepted separately; no new product acceptance yet.
 - **Source:**64ccc406e72d93de0b03f6236f15b6df3480959c, exact39 paths(30production/9tests).

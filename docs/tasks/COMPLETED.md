@@ -1,5 +1,31 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ENG-068 / QA-069 / QA-071 — Original UYQ21 loaded-radar Power slice
+
+- **Accepted:**2026-10-07 USER `通过` after five-part clean client handoff; overall scoped product
+  acceptance, not individually measured/independently observed visual/GUI/transport instrumentation.
+- **Source:**64ccc406e72d93de0b03f6236f15b6df3480959c,39paths(30production/9tests), independent
+  report-only QAe23e315 integrated atfed3411; exact source equality on main and runner4d9446e.
+- **Outcome:** Control/Tile_Fire/Seat4, original model/flat icon and seated two-use Entry;
+  ADS→C&D NORMAL→supported loaded radar Power, required original widgets/explicit omitted routes.
+  ADR011 transient-seat/type/authority adaptations; old guards/IDs/resources/rotation retained.
+- **Automatic evidence:** distinct Sol/high QA JDK8 focused11suites71/full52suites281,0fail/errors/
+  skips, clean test assembleexit0; direct inner96 and symmetric one-shot reconnect fixtures PASS.
+  Self281 separately attributed; no new tests inferred from product acceptance/later packaging.
+- **Client:** primary session51071 exit0/BUILD SUCCESSFUL,16tasks5executed11up-to-date;
+  startup/4Mods/atlases, world Control injection/protocol2 join/save/unload/normalshutdown logged.
+  Radar:OFF chat is observed text, not standalone proof of physical radar spin or a GUI path.
+- **Post-exit package:** JDK8 assembleexit0,17tasks5executed12up-to-date (package-only); JAR SHA256
+  f46210e4cd17b25811d9afe3190ec9113bd2f0612fd22be10f075aefd4549bd7; log SHA256
+  13f1016276df5fe41211b742eba57a05e3e1a6497c45ab18e47aca05a4f26905. QA069 independent release
+  ff447c3f...4430 retained; no reproducible ZIP/user-tested-regenerated-hash claim.
+- **Coverage/limits:** accepted33/50logical/35stacks,20registeredBlocks(include hidden HitBox)/
+  18TESRs. Remaining14devices +LauncherItem/ESSM/SRBOC gated. No launch/CIWS/WCS-only Power/
+  ACTS/distant-status admission; two-rider/multiplayer/late-arrival/dedicated/performance NOT RUN.
+  Historical automatic QA manual NOT RUN rows retained with original attribution.
+- **Safety:** retained world without copy/delete/replace; user cfg staged deletion/sounds/mcmod/
+  archive preserved. No source change/gamekill/EULA/push/next implementation authorized.
+
 ## WP-M2-ARCH-070 — Required original UYQ21 widget source precision
 
 - **Completed:**2026-10-07 Luna/high report-only support, primary full report/source review and

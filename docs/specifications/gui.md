@@ -38,6 +38,10 @@ not observe native window/input/GL; those remain user runtime gates before produ
 
 ## Verification (all production screens)
 
+USER `通过`2026-10-07 accepts QA071's bounded Entry/Power runtime handoff overall. This closes
+the product gate, not individually measured native input/window/GL or multiplayer behavior.
+Independent automatic71/281 remains separately attributed; launch/WCS-only/distant-status excluded.
+
 Each GUI package specifies persistence across reopen where applicable, server rejection cases, screen
 resize/input behavior, and a runtime interaction path. Screenshot appearance alone is not proof that
 the server accepted or persisted an action.

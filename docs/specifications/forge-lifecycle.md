@@ -43,7 +43,9 @@ UYQ chunk unload explicitly retires/clears/disconnects/unregisters because base 
 Its business-phase mode loss preserves immediate mode/S35 state and reissues one device-private
 dirty notice on next installed server onUpdate, clearing it on issue/retirement. No shared phase,
 timer, new thread or saved field. Independent singleton/cleanup fixtures pass at281; real Forge
-world/entity/packet scheduling and dedicated initialization remain NOT RUN pending user handoff.
+world/entity/packet scheduling and dedicated initialization were NOT RUN in automatic QA.
+USER QA071 `通过`2026-10-07 accepts the handoff overall; startup/world/save/normalexit logged,
+not measured Forge scheduling/late-arrival/dedicated proof. Those internal checks remain NOT RUN.
 
 Any new event bus subscription documents bus, side, event phase, owner, cleanup, and test seam. Any new
 global registry documents scope and reset event. Forge startup/runtime smoke testing is required for

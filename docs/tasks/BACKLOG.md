@@ -114,6 +114,12 @@ candidate awaits USER runtime, not another source scope. No additional device ad
 handoff/direction. Source39-path/96/reconnect evidence and logical/performance/native/nonce/71
 limits remain explicit. Accepted32/50/34 unchanged, candidate33/50/35 only; no remote push.
 
+USER `通过` after QA0712026-10-07 accepts only UYQ21 ADS/loaded-radar Power:
+ENG068/QA069/QA071 COMPLETE, accepted33/50logical/35stacks. Remaining14devices and3Items
+(LauncherItem/ESSM/SRBOC) unadmitted. CIWS bounded source/authority/ticket/sync/audio review is
+the proposed next step, not READY implementation. No new weapon/page/protocol/resource/push
+scope; multiplayer/dedicated/performance unmeasured.
+
 ### BL-P1-CABLE-VISUAL-CONTINUITY — completed 2026-09-01
 
 Accepted through `WP-M2-ARCH-010`/`ENG-012`, ADR-005, ADR-006 and the final

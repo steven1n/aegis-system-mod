@@ -210,6 +210,15 @@ reconnect fixtures PASS; initial271/277 phases retained. QA/PENDING USER RUNTIME
 seat/Entry/Power/remote device state/world/rejoin/F3T checks. Candidate33/50/35 versus accepted
 32/50/34, no next weapon/device writer. User resources/index unchanged; no push or game authorized.
 
+USER `要` then `通过`2026-10-07 authorizes QA071 client handoff and accepts the UYQ21 ADS-only
+Power slice overall. ENG068/QA069/QA071 COMPLETE; accepted33/50logical/35stacks,18TESRs. Retained
+clean runner logs startup/oneworldentry/save/normalexit, runClientexit0; post-exit JDK8 assemble
+exit0 is packaging only, not a new281-test run or per-check agent-observed visual/GUI proof.
+Other14devices +LauncherItem/ESSM/SRBOC (17logical entries) remain gated. Next proposed work is
+bounded CIWS source/authority/sync/ticket/audio admission review before any implementation;
+acceptance alone does not admit CIWS, launch pages, WCS-only Power or push. Multiplayer/two-rider/
+late-arrival/dedicated/performance remain NOT RUN.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
