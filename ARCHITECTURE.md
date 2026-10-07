@@ -178,7 +178,9 @@ normalexit logged, not individually measured UI/GL/rewiring/rotation. Multiplaye
 performance remain unobserved. First selectors/SPY BitSet/radar chain only; full CD/LINK/ACTS
 business/status needs separate authority/freshness evidence. ARCH078 reviewed COMPLETE; ARCH079 /
 USER `同意 继续`2026-10-07 accepts ADR013 local radar-only Unknown/LastObserved marker/reset/
-partialUI. ENG080 frozen source then QA081; architecture notnewtest/game/product acceptance.
+partialUI. ENG080ef07d48/QA081084aca5 integratedlocalmain, independent65/305 automatic PASS;
+native/user runtime pending, notfullproduct COMPLETE. Server/bytes/NBT/commonlife/graph/assets
+unchanged; no current/fresh/generation/correlation guarantee fromlastreceived localBool.
 CDSPY originalpower gate needs69/71 qualifiedreceipt, not directSPY-mode reuse. No newwire/NBT/
 serverpolicy/globalowner or fullotherstatus admission;33/50/35 unchanged, no resource mixing/push.
 

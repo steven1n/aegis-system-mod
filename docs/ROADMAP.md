@@ -251,11 +251,15 @@ SPY-mode BitSet reuse. ARCH079/Proposed ADR013 BLOCKED USER for radar-only local
 LastObserved100/76 view; transientreceipt/reset/partialUI acceptance needed, not fresh/correlated
 state guarantee. Allotherstatus/routes and qualifiedSPY power deferred. No source/game/push.
 
-## M3 — Weapon and missile runtime (`FUTURE`)
-
 USER `同意 继续`2026-10-07 accepts ADR013 radar-only localUnknown/LastObserved, existing100/76,
 transientreceipt/reset/partialUI. ENG080 exactscope ACTIVE→independentQA081; no new product count/
 game/push or fullsixline/qualifiedCDSPY/status protocol admission. Existing289/userbaseline intact.
+
+ENG080ef07d48/QA081084aca5 nowintegrated: independentJDK8 focused65/full56suites305 PASS;
+lastreceived localradar child/Unknown/one-read/reset only. Both QA/PENDING USER RUNTIME;
+33/50/35 unchanged, no fullCDSPY/otherbusiness/freshcorrelation/nativegame/push fromgreentests.
+
+## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
 - Restore associated packet IDs, GUIs, persistence, renderers, and effects with each owning runtime.

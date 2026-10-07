@@ -41,7 +41,8 @@ not observe native window/input/GL; those remain user runtime gates before produ
 ADR013 USERaccepted2026-10-07 admits only CD radar localobservation: Unknown before received76,
 explicitLastObserved/applicationage thereafter, originalwarning onobservedfalse and one100entry
 read. No fresh/correlated/current-generation guarantee or unsupportedCDSPY/otherstatus invention.
-ENG080 implements frozen marker/reset/clientthread/UI scope, independentQA081 then userhandoff.
+ENG080ef07d48/QA081084aca5 integratedwithindependent65/305 PASS; frozenmarker/reset/clientthread/
+UI source verified, nativeuserhandoff pending. No allsixline/currentfreshstatus/game claim.
 
 ARCH072/0742026-10-07 proves original UYK400×220 grids/pushed/deselect→None/SPY metadata BitSet.
 USER `确认` accepts ADR012 and removes added direct Power control; integrated ENG07592ceec9 and

@@ -17,8 +17,9 @@ USER `验收通过 请继续` accepts QA077 handoff overall; ENG075/QA076/QA077 
 selectors/SPYBitSet/Gray relay. Logs startup/world/save/normalexit, post-exit packaging separately
 attributed, not per-check instrumentation. ARCH078 evidence COMPLETE; USER `同意 继续` accepts
 ARCH079/ADR013 radar-only localUnknown/LastObserved receipt/reset/partialUI. Frozen ENG080 starts
-then independent QA081. Full CDSPY/SPG/USC/VLS/gun/LINK/ACTS status/business unadmitted;33/50/35
-unchanged, architecture approval not product/game PASS or remote push.
+then independent QA081. Final ef07d48/QA084aca5 now integratedlocalmain, independent65/305 PASS;
+ENG080/QA081 QA/PENDING USER RUNTIME, no product COMPLETE. Full CDSPY/SPG/USC/VLS/gun/LINK/ACTS
+status/business unadmitted;33/50/35 unchanged, no game/remote push.
 No wholesale Cable rewrite, unsupported mode business, new protocol/NBT/lifecycle or game/push
 admitted by this direction. Preserve ADR002/003/005/006/007/009/011 and user resources/index.
 
@@ -172,12 +173,13 @@ USER `要`2026-10-07 authorizes clean JDK8 QA077 client handoff after independen
 No next feature/push/world rewiring implied; user controls test/save/exit.
 
 Current: ENG07592ceec9/QA076ac2d73c/QA077 COMPLETE — USER ACCEPT → ARCH078 COMPLETE evidence →
-ARCH079/ADR013 USER ACCEPT → ENG080 ACTIVE → independent QA081 awaitsfreeze. CIWS deferred.
+ARCH079/ADR013 USER ACCEPT → ENG080ef07d48 / independent QA081084aca5 (65/305 PASS, integrated)
+→ separately authorized user runtime handoff. CIWS deferred.
 Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通过`,2026-10-07; COMPLETE).
 
 ## WP-M2-ENG-080 — C&D local radar observation child
 
-- **Status:** ACTIVE — exactAcceptedADR013 scope only, no new product acceptance
+- **Status:** QA / PENDING USER RUNTIME — integratedef07d48, independent65/305 PASS
 - **Owner role:** Scoped Implementation cd_observation_implementation; primary review/docs/integration
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** C&D radar-only child, transientUnknown/LastObserved100/76 data
@@ -221,13 +223,14 @@ No ownedreport edits; primary fullreview then independentQA081, no game/product 
 
 ## WP-M2-QA-081 — Independent C&D observation verification
 
-- **Status:** BLOCKED — awaits complete frozen ENG080 and primarysource review
+- **Status:** QA / PENDING USER RUNTIME — finalreport084aca5 integrated, automatic65/305 PASS
 - **Owner role:** Distinct read-only QA, not source author; primary accepts/integrates
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** radar-only CD marker/UI/76 apply and unchanged100/289 regression
 - **Dependencies:** frozen ENG080, Accepted ADR013
 - **Parallel group:** none
-- **File ownership:** ONLY `docs/reports/evidence/WP-M2-QA-081.md` in clean candidate worktree
+- **File ownership:** ONLY `docs/reports/evidence/WP-M2-QA-081.md` in clean
+  `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-081`, codex/wp-m2-qa-081 at ef07d48
 
 ### OBJECTIVE
 

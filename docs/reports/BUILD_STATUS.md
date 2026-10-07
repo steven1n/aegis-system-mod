@@ -1,6 +1,31 @@
 # Build and Runtime Status
 
-## C&D local radar observation — ADR013 ACCEPTED / ENG080 ACTIVE
+## C&D local radar observation — INTEGRATED / AUTOMATED PASS / USER RUNTIME PENDING
+
+- **Date:**2026-10-07; no new game/product result beyond acceptedADR013.
+- **Source:**ef07d48132cbb0ff2fc7c779b8ea67ab45d5ada5, base0b554a5,4production/3newtests only.
+  DistinctLuna/high QA081report13d4afa pluschronologyupdate084aca5 fast-forward integrated locally;
+  exactsource equality exit0, source/report/7paths andoriginalmapping reviewed by primary.
+- **Independent gate:** exactAzulJDK8 focused9suites65/0fail/errors/skips, cleanfull56suites305/
+  0/0/0 exit0,20tasks15executed5up-to-date. Author65/305 separate. QA measuredfull XML thenfocused
+  replay overwrotecurrentXML; current9/65 primaryrecounted, full56/305 relies onQA's measured
+  pre-replay record/explicitreportchronology (notmisreportedcurrent fullrecount).
+- **QA artifact:** QA081/build/libs/Aegis-System-Mod-0.0.jar SHA256
+  61f0ea1bb10433e08b0fe1f575eee6418e7dc367066c9b65a90adaf67a04f517; author58a6...9320 separate
+  buildidentity, no deterministicZIP claim.6 packagedGUI/model/icon assets cmp byte-equal.
+- **Outcome:** Unknown beforeusable76; explicitlocalLastReceived/clientapplicationage thereafter,
+  originalwarning onobservedfalse, one100perNORMALCDentry/instance/reopen/noidle poll. Nullable
+  transientTile receipt clearsload/invalidate/chunk/replacement/unstampedNORMALapply; queued
+  client loadedlookup/currentworld/identityguard, ACTSlegacy effects retainedbutnoNORMALmarker.
+  Existingserver100/bytes/side/policy/NBT/registry/commonlife/graph/fonts/assets untouched.
+- **Limits:** actualGUI/GL/input/window/Netty/order/liveworld/Anvilsave/rejoin/multiplayer/dedicated/
+  performance NOT RUN. Wire hasno nonce/generation/sampletime; lastreceived notfresh/correlated.
+  FullCDSPY/SPG/USC/VLS/gun/LINK/ACTS data stillout, no fake0/OFF/defaultfalse status.
+- **Safety/status:** ENG080/QA081 QA/PENDING USER RUNTIME; accepted33/50/35/18TESRs unchanged.
+  Mainstagedcfg deletion/sounds/mcmod preserved byFF, no stash/reset/resource mixing. Archive
+  unchanged, no game/EULA/worldedit/remote push. Historicaladmission record follows.
+
+### Historical ADR013 admission / before verification
 
 USER `同意 继续`2026-10-07 accepts radar-only localUnknown/LastObserved marker/reset/partialview,
 no fresh/correlated snapshot guarantee. ARCH079 COMPLETE, max4production/6tests ENG080 frozen,

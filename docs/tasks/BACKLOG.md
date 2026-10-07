@@ -22,6 +22,10 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Latest ENG080ef07d48/QA081084aca5 integratedlocalmain, independent65/305 automatic PASS;
+radar-only localobservation child awaitsUSER runtime, notanother sourcewriter. FullCDSPY/other
+status/endpoint andfreshcorrelation gates remain;33/50/35 unchanged, no game/worldedit/push.
+
 Latest USER `同意 继续`2026-10-07 accepts ADR013 radar-only observation; ENG0804production/
 6test maximum frozen, QA081 aftersource. No current/fresh/correlated guarantee or fullCDSPY/
 SPG/USC/VLS/gun/LINK/ACTS service. Othergates/33/50/35 unchanged; no game/world edits/push.

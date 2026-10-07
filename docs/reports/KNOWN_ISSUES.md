@@ -334,9 +334,11 @@ detached display shells merely to increase asset coverage.
 - **Limits:**22-mode matrix is not22 business runtimes. Full CD status/freshness/getters, LINK
   actions and ACTS WCS data incomplete. Existing100/76 does not distinguish unknown from false.
   No unsafe original client mutation/fake status/code/build/test/game admitted this phase.
-- **Next:** ARCH078 COMPLETE; ARCH079/Proposed ADR013 asks radar-only localUnknown/LastObserved
-  transientreceipt/context/reset. No newGUI/API/transport source yet. CDSPY needs qualified69/71
-  power receipt; SPG/USC/VLS/gun unadmitted. No full native/multiplayer/status freshness proof claimed.
+- **CD observation update:** USER acceptsADR013; ENG080ef07d48/QA081084aca5 integrated,65/305
+  automatic PASS. NORMALlocalUnknown/LastObserved marker/reset/one100 read nowimplemented,
+  notfresh/correlated/current-generation guarantee. Native/user acceptance pending.
+- **Next:** authorized radar-only clienthandoff, thenqualifiedCDSPY69/71/otherdata contracts;
+  SPG/USC/VLS/gun unadmitted. No full native/multiplayer/status freshness proof claimed.
 
 ## Build-environment constraints
 
