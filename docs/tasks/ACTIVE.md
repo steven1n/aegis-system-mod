@@ -162,9 +162,61 @@ No next source writer until scope/authority/sync/ticket/resource/identity decisi
 
 ## Active dependency flow
 
+USER `要`2026-10-07 authorizes clean JDK8 QA077 client handoff after independent81/289 PASS.
+No next feature/push/world rewiring implied; user controls test/save/exit.
+
 Current: ARCH072/073 COMPLETE → ARCH074/ADR012 USER ACCEPT → ENG07592ceec9 → independent QA076
 ac2d73c (81/289 PASS, both integrated) → separately authorized USER runtime handoff. CIWS deferred.
 Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通过`,2026-10-07; COMPLETE).
+
+## WP-M2-QA-077 — Original UYK selector/Gray relay clean client handoff
+
+- **Status:** ACTIVE — session89798 running, startup/world entry logged; native USER acceptance pending
+- **Owner role:** Primary project owner (runtime QA/user handoff)
+- **Subsystem:** original UYK43/44 selection and existing radar/C&D/UYQ21 communication
+- **Dependencies:** integrated92ceec9/independent QA076ac2d73c81/289 PASS; accepted ADR012
+- **Parallel group:** none; no source writer
+- **File ownership:** primary ACTIVE.md/BUILD_STATUS.md and
+  `docs/reports/evidence/WP-M2-QA-077-client-handoff.md`; ignored QA054 runner build/run data
+
+### OBJECTIVE
+
+Start verified JDK8 client for user runtime acceptance, preserving the existing world and separating
+startup observations from manual results. Never auto-rewire old White Cable.
+
+### READ FIRST
+
+Startup/local GUI/network rules/specs/ADR012/ENG075 evidence and QA076, previous QA071 handoff;
+runner cleanliness/source identity/saved-level hash and no existing game before checkout/launch.
+
+### SCOPE
+
+Retained QA054 runner detached4d9446e→0ef09f9 (source identical92ceec9), ignored New World/
+config/logs retained. ExactJDK8 runClient; user controls world entry/rewiring/test/save/exit.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/ADRs/world contents or other worktrees. Protect main staged cfg
+deletion/sounds/mcmod. No save copy/delete/replacement, EULA consent/gamekill/push/source fix/next
+feature. Independent QA076 artifact stays untouched; no visual PASS inferred from JUnit/startup.
+
+### ACCEPTANCE CRITERIA
+
+Aegis/4Mods/atlases startup or exact failure diagnosis. User tests original GUI/labels/hover/selected
+highlight/click-again None/reopen; SPY loaded facing set/disconnect; White sensor +Gray/Black relay
+and UYQ actual remote ON/OFF; mode/peer cleanup/reconnect/save/rejoin/F3T/icons/smooth rotation.
+CD/LINK/ACTS fullpages outside scope. Multiplayer/dedicated/performance NOT RUN unless exercised.
+
+### VERIFY
+
+Exact Azul1.8.0_502 JAVA_HOME/PATH `./gradlew runClient --no-daemon`; tracked clean/source equality,
+level.dat pre/postcheckout SHA256/session/current logs/errors. Inherited81/289 not rerun. Runner
+development JAR regeneration is not independent QA release identity or a finished-command claim.
+
+### REPORT
+
+Runner/SHA/session/startup versus user checklist, saved-world preservation/protected changes,
+artifact limits and pending acceptance. Leave game running under user control.
 
 ## WP-M2-ENG-075 — Original UYK selector and source-correct radar relay
 

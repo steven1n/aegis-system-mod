@@ -1,5 +1,18 @@
 # Build and Runtime Status
 
+## UYK selector/Gray relay client handoff — RUNNING / PENDING USER ACCEPTANCE
+
+USER `要`2026-10-07 authorizes QA077 launch. Clean retained QA054 runner detached0ef09f9 has
+source equal92ceec9; old New World retained, pre/postcheckout level.dat SHA256 unchanged
+(0d826c986aec4d47ec862f40717ae803567571c51e1d26544b95a7ceccaca61e), no copy/delete/replace/
+rewire. ExactAzulJDK8 session89798 running; log confirms Aegis/4Mods/atlases at host21:46:59 and
+worldentry/protocol2/player join21:47:05–06. C&D/ADS/WCS connection chat warnings observed,
+not diagnosed as source defect or acceptance; user verifies modes/Gray relay wiring. Startup is not
+GUI/input/GL/actual power/mode/peer/save-rejoin/F3T PASS. Independent81/289 inherited, QA076 JAR
+unchanged in its own worktree. No new fulltests/final runner release hash/command completion yet.
+User controls game/save/rewiring/exit; no production/resource/EULA/gamekill/push/next feature.
+See `evidence/WP-M2-QA-077-client-handoff.md` for actual preflight and pending manual matrix.
+
 ## Original UYK selector / Gray relay — INTEGRATED / AUTOMATED PASS / USER RUNTIME PENDING
 
 - **Date:**2026-10-07, architecture ADR012 accepted separately; no new product/game result.
