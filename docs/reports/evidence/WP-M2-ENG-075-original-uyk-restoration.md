@@ -1,5 +1,12 @@
 # WP-M2-ENG-075 — Original UYK selectors and Gray surface relay candidate
 
+## Current acceptance update — 2026-10-07
+
+USER QA077 `验收通过 请继续` accepts scoped handoff overall; ENG075/QA076/QA077 COMPLETE.
+Source92ceec9/independent81/289 unchanged; startup/save/normalexit/post-exit package separately
+recorded inQA077, not per-check visual/GL/rewiring observations.33/50/35 unchanged, no push.
+Earlier candidate record and automatic/runtime limits below remain historical.
+
 ## Frozen candidate / provenance
 
 - **Date:**2026-10-07; USER `确认` accepts ADR012 architecture, not new product/runtime results.

@@ -22,6 +22,14 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Current CD continuation: ARCH078 COMPLETE, ARCH079/ADR013 BLOCKED USER for local radar-only
+Unknown/LastObserved receipt/reset and one100 request. No freshnonce/poller/fake SPG/USC/VLS/gun/
+CDSPY. OriginalCDSPY needs received terminalpower; defaultfalse notconfirmedempty. No source writer.
+
+USER QA077 `验收通过 请继续`2026-10-07 closes ENG075/QA076/QA077 scope overall.33/50/35
+unchanged; next ARCH078 original CD data/getter/freshness read-only, not ready status/API/protocol
+implementation. Full CD/LINK/ACTS/weapon routes and actual multiplayer/dedicated remain gated.
+
 Latest ENG07592ceec9/QA076ac2d73c integrated localmain with81/289 automatic PASS; source original
 selector/SPYBitSet/Gray relay now pending USER runtime, not another source writer. Full CD status
 (100/76 unknown/freshness), LINK/ACTS/weapon endpoints remain separate gates.33/50/35 unchanged;

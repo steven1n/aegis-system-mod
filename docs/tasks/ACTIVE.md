@@ -12,10 +12,11 @@ USER requests original Cable/device communication, UYK43/UYK44 GUI and selection
 `继续` authorizes investigation/restoration organization before CIWS. ARCH072/073 COMPLETE reviewed
 evidence for all22 modes. USER `确认`2026-10-07 accepts named ADR012: original Gray relay/paired
 Gray+White Tile info/manual old White wiring replacement and removal of added direct Power button.
-ARCH074 COMPLETE architecture; ENG07592ceec9 and independent QA076ac2d73c integrated to localmain,
-focused81/full289 PASS. Both QA/PENDING USER RUNTIME, not full product COMPLETE. First slice is
-original selectors/SPY BitSet/existing radar relay; full CD/LINK/ACTS status/business deferred.
-Accepted33/50/35 unchanged; old281 evidence retained, new289 separately measured. No game/push.
+ARCH074 COMPLETE architecture; ENG07592ceec9 and independent QA076ac2d73c integrated,81/289 PASS.
+USER `验收通过 请继续` accepts QA077 handoff overall; ENG075/QA076/QA077 COMPLETE for scoped
+selectors/SPYBitSet/Gray relay. Logs startup/world/save/normalexit, post-exit packaging separately
+attributed, not per-check instrumentation. ARCH078 evidence COMPLETE; ARCH079/ADR013 BLOCKED USER;
+full CD/LINK/ACTS/status/business not admitted.33/50/35 unchanged; no new source/game/push.
 No wholesale Cable rewrite, unsupported mode business, new protocol/NBT/lifecycle or game/push
 admitted by this direction. Preserve ADR002/003/005/006/007/009/011 and user resources/index.
 
@@ -162,16 +163,117 @@ No next source writer until scope/authority/sync/ticket/resource/identity decisi
 
 ## Active dependency flow
 
+USER `验收通过 请继续`2026-10-07 closes ENG075/QA076/QA077 scoped runtime handoff overall.
+Next ARCH078 audits original C&D status data/freshness; no new source/API/wire/lifecycle admission.
+
 USER `要`2026-10-07 authorizes clean JDK8 QA077 client handoff after independent81/289 PASS.
 No next feature/push/world rewiring implied; user controls test/save/exit.
 
-Current: ARCH072/073 COMPLETE → ARCH074/ADR012 USER ACCEPT → ENG07592ceec9 → independent QA076
-ac2d73c (81/289 PASS, both integrated) → separately authorized USER runtime handoff. CIWS deferred.
+Current: ENG07592ceec9/QA076ac2d73c/QA077 COMPLETE — USER ACCEPT → ARCH078 COMPLETE evidence →
+ARCH079/Proposed ADR013 BLOCKED USER → reserved ENG080/QA081. CIWS deferred; no source writer.
 Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通过`,2026-10-07; COMPLETE).
+
+## WP-M2-ARCH-079 — Primary C&D observation admission proposal
+
+- **Status:** BLOCKED USER — synthesis complete, Proposed ADR013 requires acceptance
+- **Owner role:** Primary project owner (Architecture)
+- **Subsystem:** radar-only C&D child and Unknown/LastObserved representation
+- **Dependencies:** COMPLETE ARCH078 and accepted previous UYK slice
+- **Parallel group:** none
+- **File ownership:** `docs/reports/architecture/WP-M2-ARCH-079-cd-observation-ruling.md`,
+  `docs/decisions/ADR-013-cd-local-radar-observation-view.md` and shared ledgers
+
+### OBJECTIVE
+
+Define smallest useful original warning/local radar observation without false/OFF/zero placeholders.
+
+### READ FIRST
+
+Startup/local/spec/accepted ADRs, ARCH078 full report/final SPY-power clarification and original/
+current getter/10076 sources. Verify important caller/callee/powered-SPY bytecode.
+
+### SCOPE
+
+Proposed decision only: existing100/76 local read, transientTile receipt/context/reset, one child-
+entry request and explicit partialUI/correlation limits. Exact writer scope frozen only after acceptance.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/acceptedcontracts/packet/policy/lifecycle silently. No newnonce/
+poller/globalcache/fake unsupported status, game/EULA/world/push or implementation before decision.
+
+### ACCEPTANCE CRITERIA
+
+Unknown/defaultfalse/stalepacket/receiptage versus fresh/correlated guarantee explicit. Newinternal
+receipt access/client qualification/reset/partial UI named; fullotherdata/SPY power separately gated.
+
+### VERIFY
+
+Primary full source/report/JDK8 bytecode and protected Git/hash/owned docs checks; no new build/game.
+
+### REPORT
+
+ProposedADR013/supported scope/limits/user question; reserved ENG080/QA081 not dispatched.
+
+## WP-M2-ARCH-078 — Original C&D status child/data and client freshness contract
+
+- **Status:** COMPLETE evidence — sixlines/10076/powered-SPY/JDK8 reviewed, no source admission
+- **Owner role:** Scoped Architecture/Evidence subagent; primary adjudicates/docs/integrates
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** UYK43 C&D original read-only child, live supported radar data and status provenance
+- **Dependencies:** accepted ENG075/QA076/QA077, ARCH072/073 source matrix, ADR002/003/011/012
+- **Parallel group:** none; no implementation writer
+- **File ownership:** ONLY `docs/reports/architecture/WP-M2-ARCH-078-cd-status-source-contract.md`
+
+### OBJECTIVE
+
+Recover exact original CD text/getter/consumer paths, separate available live data from absent
+business and choose smallest useful complete status slice without treating unknown client state as OFF.
+
+### READ FIRST
+
+Startup/local GUI/network rules/specs/accepted ADRs and ARCH072/073/074/ENG075/QA076. Archive
+AGENTS/MIGRATION; exact `decompile_clean/asm/gui/UYK43GUI.kt` CDElement and its two lambda files,
+`machineI/uyk43/TileUYK43_CD.kt`, `toolStruct/{IASMNetworkData,NormalNetworkData}.kt`, required
+SPY/Surface/USC/WCS/FCS endpoint getter paths, corresponding reading_material and originalASM.jar.
+Current CD/GUI/helper/TileModeContainer, normal graph/current endpoint classes and100/76
+messages/registration/guards/context helpers/tests. JDK8 bytecode resolves damaged methods/loops.
+
+### SCOPE
+
+Named report only, exact original texts/positions/predicates/getter paths and current capability
+matrix; normal loaded SPY BitSet/real radar status versus SPG/USC42/VLS/Gun unavailable. Existing
+100→76 Boolean read/reply/default/queued/receipt/replacement/world/reopen semantics; recommend
+precise transient unknown/known representation and safe exact-file scope/verification or ADR gate.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/shared docs/ADRs/public APIs/Git refs or previous acceptedsource.
+No builds/game/EULA/commit/merge/push/agents. No fake0/OFF/all-green statuses, missing endpoints/
+ports/lifecycle/protocol implementation or invented original behavior from labels.
+
+### ACCEPTANCE CRITERIA
+
+All original six CD lines/predicates mapped with source/notes/JDK8 offsets where needed. Supported
+normal-route data proven from actual consumers, not declaration alone; unsupported/unknown distinct.
+Current100/76 availability is not proof of freshness. Exact read/receipt identity limits and minimal
+representation/owner/cleanup proposal, including absent wire nonce. Any new publicAPI/packet/security/
+NBT/dependency/lifecycle/user product exception explicitly escalated before code; no unbounded observer.
+
+### VERIFY
+
+Read-only rg/source/notes, originalASM.jar SHA256, exactAzulJDK8 javap-p-c/-v critical getter/
+lambda/callback/bounds; source usage/registration/asset/scope and owned report diff-check. No new
+build/game or current visual/server synchronization PASS from decompilation/static evidence.
+
+### REPORT
+
+Named report + concise actual data path map/status support/source/bytecode commands/exits, exact
+safe allowlist/tests/manual matrix/risks/required decisions. No commit; primary accepts and integrates.
 
 ## WP-M2-QA-077 — Original UYK selector/Gray relay clean client handoff
 
-- **Status:** ACTIVE — session89798 running, startup/world entry logged; native USER acceptance pending
+- **Status:** COMPLETE — USER `验收通过 请继续`, session89798 exit0/save/normal shutdown logged
 - **Owner role:** Primary project owner (runtime QA/user handoff)
 - **Subsystem:** original UYK43/44 selection and existing radar/C&D/UYQ21 communication
 - **Dependencies:** integrated92ceec9/independent QA076ac2d73c81/289 PASS; accepted ADR012
@@ -220,7 +322,7 @@ artifact limits and pending acceptance. Leave game running under user control.
 
 ## WP-M2-ENG-075 — Original UYK selector and source-correct radar relay
 
-- **Status:** QA / PENDING USER RUNTIME — integrated92ceec9, independent81/289 PASS; manual pending
+- **Status:** COMPLETE — USER QA077 overall acceptance; independent81/289 and source92ceec9 unchanged
 - **Owner role:** Scoped Implementation uyk_implementation_resume; primary review/docs/integration
 - **Model / reasoning:** gpt-6-luna / high continuation; original Sol/high partial turn quota-interrupted
 - **Subsystem:** original UYK43/44 selectors/SPY BitSet and existing SurfaceRadar relay
@@ -265,7 +367,7 @@ No report-file edits; freeze source, primary review then distinct QA076. No main
 
 ## WP-M2-QA-076 — Independent original UYK selector/relay verification
 
-- **Status:** QA / PENDING USER RUNTIME — reportac2d73c integrated, automatic81/289 PASS, native NOT RUN
+- **Status:** COMPLETE — automatic reportac2d73c plus separately attributed USER QA077 acceptance
 - **Owner role:** Distinct scoped QA, not source author; primary accepts evidence/integrates
 - **Model / reasoning:** gpt-6-luna / high (distinct reviewer; Sol quota interruption recorded above)
 - **Subsystem:** exact original selectors/Gray relay plus existing regression/security

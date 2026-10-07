@@ -167,14 +167,19 @@ GUI/seat/GL or packet-timing proof inferred. Multiplayer/two-rider/late-arrival/
 remain NOT RUN. WCS-only Power link, launch/ACTS/new distant status and broad power-interface
 unification remain excluded. No main dirty-resource build or remote push.
 
-## Original UYK selector/relay slice (ADR012; source integrated, runtime pending)
+## Original UYK selector/relay slice (ADR012; integrated, USER product ACCEPT)
 
 Current UYK source-fidelity investigation2026-10-07: ARCH072/073 complete22-mode evidence;
 USER `确认`2026-10-07 accepts ARCH074/ADR012 original Gray SurfaceRadar relay/paired Tile
 Gray+White capability/manual old White rewiring and added direct Power removal. ENG07592ceec9 and
-independent QA076ac2d73c integrated locally,81focused/289full PASS; native/user runtime pending,
-not full product COMPLETE. First selectors/SPY BitSet/radar chain only;
-full CD/LINK/ACTS business/status needs separate authority/freshness evidence.33/50/35 unchanged.
+independent QA076ac2d73c integrated locally,81focused/289full PASS. USER QA077 `验收通过 请继续`
+2026-10-07 accepts the scoped handoff overall; ENG075/QA076/QA077 COMPLETE. Startup/world/save/
+normalexit logged, not individually measured UI/GL/rewiring/rotation. Multiplayer/dedicated/timing/
+performance remain unobserved. First selectors/SPY BitSet/radar chain only; full CD/LINK/ACTS
+business/status needs separate authority/freshness evidence. ARCH078 reviewed COMPLETE; ARCH079 /
+Proposed ADR013 BLOCKED USER for local radar-only Unknown/LastObserved marker/reset/partialUI.
+CDSPY originalpower gate needs69/71 qualifiedreceipt, not directSPY-mode reuse. No source/newstatus
+API/wire/phase admission from continuation;33/50/35 unchanged, no resource mixing/remote push.
 
 ## Testing seams (verification ownership)
 

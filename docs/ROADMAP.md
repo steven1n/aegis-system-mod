@@ -240,6 +240,17 @@ ENG075/QA076 QA/PENDING USER RUNTIME,33/50/35 unchanged. Real GUI/input/window/G
 multiplayer/dedicated/performance not measured. Old White-only relay must be manually rewired
 Gray/Black by user; no world migration or push. Other pages/devices/weapon gates unchanged.
 
+USER `验收通过 请继续`2026-10-07 accepts QA077 original-selector/Gray-relay handoff overall;
+ENG075/QA076/QA077 COMPLETE,33/50/35 unchanged. Logs entry/save/normalexit and package-only
+post-exit JDK8 assembly, not independently observed per-check UI/GL/rewiring. Next ARCH078 reads
+original CD six-line status/getters and current100/76 freshness, no next source admission. CD/LINK/
+ACTS fullpages/business, missing weapons and server/multiplayer/performance qualification gated.
+
+ARCH078 evidence COMPLETE: six CD lines mapped, original powered-SPY gate prevents unqualified
+SPY-mode BitSet reuse. ARCH079/Proposed ADR013 BLOCKED USER for radar-only localUnknown/
+LastObserved100/76 view; transientreceipt/reset/partialUI acceptance needed, not fresh/correlated
+state guarantee. Allotherstatus/routes and qualifiedSPY power deferred. No source/game/push.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

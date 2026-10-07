@@ -41,8 +41,10 @@ not observe native window/input/GL; those remain user runtime gates before produ
 ARCH072/0742026-10-07 proves original UYK400×220 grids/pushed/deselect→None/SPY metadata BitSet.
 USER `确认` accepts ADR012 and removes added direct Power control; integrated ENG07592ceec9 and
 QA076ac2d73c supply source/automatic81/289 PASS. Complete CD/LINK/ACTS status/actions deferred;
-existing server/window/IDs remain. Native GUI/window/input/GL/game acceptance still pending;
-source-shaped Unicode widgets/metadataBitSet/None is not all22 business or server-fresh status.
+existing server/window/IDs remain. USER QA077 `验收通过 请继续`2026-10-07 accepts the handoff
+overall, not per-check native/GL/packet instrumentation. Source-shaped Unicode widgets/metadata
+BitSet/None is not all22 business or server-fresh status. Next CD data/freshness evidence ARCH078
+does not admit a new Boolean default-as-OFF display, status API/protocol or unsupported mode action.
 
 USER `通过`2026-10-07 accepts QA071's bounded Entry/Power runtime handoff overall. This closes
 the product gate, not individually measured native input/window/GL or multiplayer behavior.

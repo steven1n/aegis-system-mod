@@ -1,6 +1,23 @@
 # Build and Runtime Status
 
-## UYK selector/Gray relay client handoff — RUNNING / PENDING USER ACCEPTANCE
+## UYK selectors/Gray relay — USER ACCEPT / next CD evidence ACTIVE
+
+2026-10-07 USER `验收通过 请继续` accepts QA077 five-part handoff overall. ENG075/QA076/QA077
+COMPLETE scoped selectors/SPYBitSet/Gray relay, source92ceec9 and inherited independent81/289
+unchanged;33/50/35/18TESRs unchanged. Primary session89798 exit0,16tasks4executed12up-to-date;
+startup/worldentry, route warning/Radar:OFF text, save/unload/normalexit at host21:48:47 logged.
+No separately supplied native GUI/GL/rotation/actual rewiring measurements inferred. Final log
+SHA2562b0d7a6587a5c355743a61c1a0bc3778f15fb2c1b70b00b97808681adb35a155.
+Post-exit JDK8 assembleexit0,17tasks5executed12up-to-date, packaging-only; runner JAR SHA256
+fca91dd16ce6dff6cfd6a502a6c29f73f71c33105986af814ba98ad24da1b9e5. QA076 independentartifact
+unchanged, no user-tested-regenerated-hash or deterministic ZIP claim. Savedworld/mainresources/
+archive preserved; no automatic rewire/EULA/gamekill/push. Multiplayer/dedicated/timing/performance
+NOT RUN. ARCH078 Luna/high evidence COMPLETE; primary ARCH079/Proposed ADR013 BLOCKED USER
+for radar-only localUnknown/LastObserved receipt/reset/partial UI. Full SPG/USC/VLS/gun and CDSPY
+unavailable; SPY originalpower gate needs qualified69/71 receipt. No new source/API/wire/phase
+admission. Historical launch record follows.
+
+### Historical initial client handoff — running, before user result
 
 USER `要`2026-10-07 authorizes QA077 launch. Clean retained QA054 runner detached0ef09f9 has
 source equal92ceec9; old New World retained, pre/postcheckout level.dat SHA256 unchanged

@@ -41,3 +41,25 @@ Native checks remain PENDING USER:
 Startup alone proves none of these manual outcomes. Multiplayer/two-rider/late-arrival/packet
 timing/dedicated/performance NOT RUN. Accepted33/50/35 unchanged until separately attributed result.
 Runner development JAR may regenerate; no QA release hash equality/user-tested rebuilt hash claim.
+
+## Final disposition — USER ACCEPT2026-10-07
+
+USER `验收通过 请继续` accepts the five-part scoped handoff overall. No separate per-check
+measurements or independent agent GUI/visual observations supplied; initial pending rows above
+remain historical, not converted to individually instrumented PASS. ENG075/QA076/QA077 COMPLETE
+for original selectors/Gray relay slice; accepted catalog remains33/50logical/35stacks/18TESRs.
+Full CD/LINK/ACTS/status/weapon business, multiplayer/dedicated/performance gates unchanged.
+
+Primary polled session89798 after user-controlled normal exit:exit0/BUILD SUCCESSFUL,
+16tasks4executed12up-to-date. Logs show startup/one existingworld join/protocol2, initial route
+warning texts, later Radar:OFF chat at21:48:39, save/unload/normalshutdown at21:48:47. Text alone
+does not prove how user rewired or native GUI/rotation results. Final log SHA256
+2b0d7a6587a5c355743a61c1a0bc3778f15fb2c1b70b00b97808681adb35a155.
+
+Post-exit primary JDK8 `assemble --no-daemon` exit0,17tasks5executed12up-to-date; packaging only,
+not new fulltests. Runner release JAR SHA256
+fca91dd16ce6dff6cfd6a502a6c29f73f71c33105986af814ba98ad24da1b9e5. Source equality to92ceec9
+and clean runner tracked tree verified. Independent QA076 artifact remains separate/unchanged;
+no deterministic equality or claim user tested the subsequently regenerated release hash.
+Protected main cfg/sounds/mcmod/archive preserved; no EULA/gamekill/automatic rewire/push.
+USER continuation admits next bounded CD evidence work, not new protocol/API/business surfaces.

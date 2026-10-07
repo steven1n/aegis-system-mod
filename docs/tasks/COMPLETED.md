@@ -1,5 +1,43 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-078 — Original C&D six-line data and freshness evidence
+
+- **Completed:**2026-10-07 Luna/high report; primary fullread/source/JDK8 caller/callee checks.
+  Evidence only, no new code/test/game. Sixoriginaltexts/positions/NormalNetworkData paths mapped.
+- **Confirmed:** gun warning any(!isConectedGunFCS), emptyfalse; calleegetTileFCSBase!=null.
+  CD spy1DAng needs poweredterminal, unlike accepted SPY-mode child. Currentpower defaultfalse/
+  no69/71 receipt cannot prove OFF/empty. Initial reuse/polarity proposals corrected before acceptance.
+- **Current:**100/76 localBoolean/defaultfalse/send-on-change lacks receipt/session/sample marker.
+  SPG/USC42/VLS/navalgun data unadmitted. No fake0/OFF/all-green; fullCD page not ready.
+- **Disposition:** ARCH079/Proposed ADR013 BLOCKED USER: radar-only Unknown/LastObserved with
+  Tile-local transient receipt/context/reset and explicit not-fresh/not-correlated limitation.
+  Newinternalaccess/partialUI/reset acceptance needed before ENG080/QA081.33/50/35 unchanged.
+- **Safety:** child owns only ARCH078 report; immutablearchive/source/resources unchanged; no
+  build/test/EULA/world/push. QA077 post-exit packaging belongs to previous accepted slice.
+
+## WP-M2-ENG-075 / QA-076 / QA-077 — Original UYK selectors and Gray relay
+
+- **Accepted:**2026-10-07 USER `验收通过 请继续` after five-part handoff; scoped overall product
+  acceptance, not separately recorded/agent-observed visual/input/wiring/GL measurements.
+- **Source:**92ceec9c4c45ab271530694b11537543de5d15fe,3production/3tests, independent QA report
+  ac2d73cdf896295681a1e6727910b79168d4c363 integrated. Original Sol partial turn quota-interrupted,
+  Luna/high resumed same source; distinct Luna/high QA focused81/full53suites289/0/0/0 exit0.
+- **Outcome:** original400×2208/12 grids/Unicode/pushed/click-again None, loaded SPY metadataBitSet,
+  direct Power removed; SurfaceRadar original Gray master/Gray+White info, White sensor/Black relay.
+  Old White-only relay rejection and actual C&D antenna/power/None cleanup fixtures verified.
+  No new protocol/registry/NBT/domain APIs/phase/models/icons or all22-mode business admission.
+- **Runtime evidence:** session89798 exit0,16tasks4executed12up-to-date; Aegis/4Mods/atlases/
+  world/protocol2 entry, route warning texts/Radar:OFF text/save/unload/normalexit logged. Text is
+  not instrumentation of source route/actual UI/rotation. Initial automatic/manual NOT RUN limits
+  preserved; multiplayer/dedicated/packet timing/performance not measured by overall acceptance.
+- **Post-exit package:** JDK8 assembleexit0,17tasks5executed12up-to-date, package-only not new tests;
+  JAR SHA256fca91dd16ce6dff6cfd6a502a6c29f73f71c33105986af814ba98ad24da1b9e5; log SHA256
+  2b0d7a6587a5c355743a61c1a0bc3778f15fb2c1b70b00b97808681adb35a155. Independent QA076
+  f39d9d0f...cf5b retained; no reproducible archive/user-tested post-exit hash claim.
+- **Scope/safety:**33/50logical/35stacks/18TESRs unchanged; full CD/LINK/ACTS/status/weapon business
+  deferred. User owns rewiring/save/exit; no automatic saved Cable edit/EULA/gamekill/push. Main
+  staged cfg deletion/sounds/mcmod/archive preserved. Next ARCH078 CD data/freshness evidence only.
+
 ## WP-M2-ARCH-074 / ADR012 — Original UYK selector/radar relay admission
 
 - **Accepted:**2026-10-07 USER `确认` after explicit two-item handoff: Gray SurfaceRadar→C&D plus
