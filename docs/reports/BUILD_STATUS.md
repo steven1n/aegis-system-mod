@@ -1,5 +1,19 @@
 # Build and Runtime Status
 
+## USC layout R2 frozen — SELF PASS / independent repeat ACTIVE
+
+7dfa8ed0c315cfb2aacb1d0bd72df0a11e932275 follows rejected4b19536, exactly two GUI/source-test
+paths. Renderer-used internal row/wrap seam: added sample-limit note110, SPY power160/age170;
+protected SPY40/USC50/radar warning90 unchanged. Bundled glyph regression reproduces209px old
+radar wrap130/140, verifies SPY wrap170/180, <=200px widths and final glyph bottom189<=190.
+Author initial focused edit failed two inherited source-string tests; restored the checked actual
+font expression without editing those tests, final JDK8 focused19/108 and full65/341 PASS.
+Primary current full XML65/341/hash/diff reviewed, author JAR
+21c135ab0813596320df3c7b0ffb902a30ba17303e565c8b68584d5bf8537663.
+Independent QA-090-R1 requested Luna/high starts fresh clean7dfa8ed; initial5266a596/038b14
+report/artifact untouched. Final independent gate/integration/native product still pending.
+No gameplay/protocol/resource/contract change or game/push; existing native/headless limits retained.
+
 ## USC initial independent QA — AUTOMATED PASS / SOURCE REJECT / author R2 ACTIVE
 
 Distinct requested Luna/high QA-090 on frozen4b19536 reports107 focused / full65 suites340,

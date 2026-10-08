@@ -27,6 +27,11 @@ green: exact bundled Unicode width209 for valid Long.MAX radar-age causes a y140
 This is static source layout, not observed native graphics. Author ENG-089-R2 is ACTIVE only on
 TileModeSelectionGui.kt + USC42ObservationGuiTest.kt; failed QA worktree/artifact retained.
 Fresh independent repeat follows repaired SHA. No source integration or product acceptance yet.
+Author R2 final7dfa8ed0c315cfb2aacb1d0bd72df0a11e932275 changes exactly two authorized paths.
+Self108 focused/full65 suites341 PASS; primary directly recounted final XML/hash and reviewed
+the renderer-used row/wrap seam. Fresh QA-090-R1 is ACTIVE in
+`/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-090-r1` at7dfa8ed; initial5266a596/
+038b14 artifact preserved. Independent final result pending; source still not main-integrated.
 Only the implementation agent owns the named source/test paths; primary owns shared documents.
 Wireless 80–83/track sharing and other devices remain excluded. Prior 319 tests and USER PASS
 are inherited; no new build/game/product acceptance, resource mixing or push at admission.
@@ -197,7 +202,7 @@ stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
 
 ## WP-M2-ENG-089 / WP-M2-QA-090 — Conditional USC localconnected/power/status slice
 
-- **Status:** ENG-089-R2 ACTIVE (two-file support-layout repair); QA-090 initial FAIL, repeat BLOCKED SOURCE
+- **Status:** ENG-089 QA (R2 final7dfa8ed frozen); QA-090-R1 ACTIVE, initial FAIL retained
 - **Owner role:** proposedscopedImplementation then distinctread-onlyQA; primarydocs/integration
 - **Model / reasoning:** proposedgpt-6-sol/high source, gpt-6-luna/high QA (not dispatched)
 - **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview
