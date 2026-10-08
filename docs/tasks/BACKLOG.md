@@ -22,6 +22,11 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+ARCH-091/092/093 now COMPLETE evidence. Proposed ADR-016 recommends next NORMAL sameWorld
+public radio-only channel/shared-radar slice, with noWCS/weapon refs, original80 wire adapter/
+unchangedcurrentNBT, dedicated authority and bounded cleanup. ENG-094/QA-095 BLOCKED USER.
+No new catalog/device/PPI/recording/weapon scope or source change; accepted34/50/36/19 unchanged.
+
 Latest USER `验收通过 继续还原`2026-10-08 closes USC local handoff,34/50/36/19 accepted.
 Next bounded read-only Link11 ARCH-091 runtime/track ownership and ARCH-092 GUI/wire/security
 audits precede primary ARCH-093. Wireless80–83/channel/track/global lifecycle/save/policy/GUI

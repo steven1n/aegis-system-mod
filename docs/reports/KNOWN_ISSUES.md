@@ -411,6 +411,20 @@ detached display shells merely to increase asset coverage.
 - **Owner/next:** primary obtainsADR015 decision then freezesENG089/QA090; no source/game/build
   thisaudit, inherited319 notnewproof. Native/internalwireless/rotation/GUI/transport/perf NOTRUN.
 
+### KI-020 — Link11 channel/wire/track ownership is not admitted by local USC acceptance
+
+- **State:** original/current source findings, ARCH-091/092/093 COMPLETE, Proposed ADR-016
+  BLOCKED USER; not a reproduced failure in an accepted wireless feature (none admitted).
+- **Evidence:** original80 Open0/Join1/Single2 differs from current enum/NBT0/1/2 meaning;
+  generic LINK window cannot authorize an addressed CD; global overwrite/duplicate/waiting/
+  access lifetime can leave crossWorld/ghost references. Original Open aggregate differs from
+  current local radar gate; existing autoWCS/launch items can retain old track refs after swap.
+- **Proposal:** explicit originalwire adapter/currentNBT preserved, sameWorld public bounded
+  quiescent radio-only pool, exact access subscription/retirement and dedicated server capability.
+  Original unsafe behavior changes require user decision; no eager fixes/new packet activation.
+- **Limits/owner:** primary presents ADR-016, conditional ENG-094/QA-095 blocked; no new341/
+  native/Netty/Anvil/dedicated/performance/recording/PPI proof, source/assets/worlds untouched.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler

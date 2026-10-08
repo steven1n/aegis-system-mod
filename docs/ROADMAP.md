@@ -309,6 +309,11 @@ separate evidence; no new candidate game log invented. Next ARCH-091/092 investi
 wireless Link11 channel/track ownership and GUI/wire authority, then primary ARCH-093 proposal.
 No new protocol/policy/save/lifecycle/track identity/wireless implementation is pre-admitted.
 
+ARCH-091/092/093 review COMPLETE: proposed radio-only two-C&D shared-radar/one-producer outcome,
+original80 mapping/currentsave compatibility, quiescence and LINK capability/lifecycle gates in
+Proposed ADR-016. ENG-094/QA-095 BLOCKED USER; no wireless build/source/game/product result.
+Current34/50/36/19 unchanged. Full weapons/PPI/recording/crossdimension/ACTS remain separate.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

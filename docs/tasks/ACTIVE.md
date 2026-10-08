@@ -6,6 +6,17 @@
 
 ## Current state
 
+### Link11 evidence complete — Proposed ADR-016 / BLOCKED USER
+
+ARCH-091/092 reports fully reviewed; primary ARCH-093 includes original/JDK8/current counterchecks
+and reachability precision. Proposed next outcome: NORMAL sameWorld public radio-only two-C&D
+Open/Join/Single +real shared radar pool/client cache, no weapons/PPI/recording/ACTS/crossdimension.
+Original80 wire0/1/2 differs from current enum/NBT0/1/2 meaning; explicit adapter preserves saves.
+WCS/launch-target references and dynamic subscriptions make access swaps noncosmetic; first slice
+proposes weapon quiescence, exact binding/cleanup, bounds, atomic operations and new LINK authority.
+USER must approve ADR-016, then an actual frozen source contract. ENG-094/QA-095 BLOCKED USER;
+no production writer/branch/worktree, new build/game or push. Accepted34/50/36/19 unchanged.
+
 ### USER acceptance / next evidence phase — 2026-10-08
 
 USER `验收通过 继续还原` accepts the presented ENG-089/QA-090 local USC slice overall.
@@ -20,7 +31,7 @@ channel/track/lifecycle/policy/NBT implementation beyond Accepted ADR-015. No so
 
 ## WP-M2-ARCH-091 — Link11 original channel/track ownership and lifecycle audit
 
-- **Status:** ACTIVE evidence only — link11_runtime_audit owns its report
+- **Status:** COMPLETE evidence — primary reviewed report and read-only precision answer
 - **OWNER ROLE:** scoped Architecture/Evidence; primary decides/integrates
 - **Model / reasoning:** requested gpt-6-sol/high; runtime identity not independently exposed
 - **SUBSYSTEM:** NORMAL Link11 channel membership, CD radar-access sharing and cleanup/save
@@ -75,7 +86,7 @@ allowlist/QA/manual criteria and required decisions. No commit; primary reviews 
 
 ## WP-M2-ARCH-092 — Link11 original GUI/wire/authentication admission audit
 
-- **Status:** ACTIVE evidence only — link11_authority_audit owns its report
+- **Status:** COMPLETE evidence — primary full report/source/schema review
 - **OWNER ROLE:** scoped Architecture/Evidence; primary decides/integrates
 - **Model / reasoning:** requested gpt-6-luna/high; runtime identity not independently exposed
 - **SUBSYSTEM:** LINK GUI commands,80–83 framing, server capability/receipt and client observation
@@ -132,7 +143,7 @@ paths/tests and concrete user decisions. No commit; primary ARCH-093 review befo
 
 ## WP-M2-ARCH-093 — Primary Link11 minimum-complete restoration ruling
 
-- **Status:** BLOCKED EVIDENCE — ARCH-091/092 reports and primary original/current review
+- **Status:** COMPLETE synthesis — Proposed ADR-016 BLOCKED USER; no source admission
 - **OWNER ROLE:** Primary Architecture/integration
 - **SUBSYSTEM:** next wireless channel/shared-radar contract and user decision
 - **File ownership:** shared ledgers plus `docs/reports/architecture/WP-M2-ARCH-093-link11-restoration-ruling.md`; proposed ADR only after evidence
@@ -170,6 +181,54 @@ No implementation gate is waived by read-only findings or previous341 tests.
 
 Architecture disposition and proposed conditional packages; stop production for any new major
 surface pending user approval. Complete evidence phase only, no broad restoration authorization.
+
+## WP-M2-ENG-094 / WP-M2-QA-095 — Conditional NORMAL radio-only Link11 slice
+
+- **Status:** BLOCKED USER — Proposed ADR-016; no source owner/worktree created
+- **OWNER ROLE:** proposed scoped Implementation then distinct read-only QA; primary integration
+- **Model / reasoning:** requested Sol/high implementation, Luna/high QA; not dispatched
+- **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings
+- **Dependencies:** COMPLETE ARCH-091/092/093; USER ADR-016 decision then exact frozen contract
+- **File ownership:** conditional inventory in ARCH-093 only; actual allowlist freezes after approval;
+  QA writes ONLY docs/reports/evidence/WP-M2-QA-095.md in new clean frozen-source worktree
+
+### OBJECTIVE
+
+One real two-C&D Open/Join/Single shared-radar outcome with quiescent weapons and exact cleanup,
+not labels, PPI/recording or fabricated targets.
+
+### READ FIRST
+
+Full ARCH-093 and its original/studied/JDK8 maps in ARCH-091/092; root/startup/local/specs and
+accepted decisions. ADR-016 ONLY after user approval. Current user-accepted local USC base remains.
+
+### SCOPE
+
+Conditional complete radio/required GUI/wire/session/ownership/restore/lifetime fixture slice
+described in ARCH-093. No writer authority from this placeholder or audit evidence.
+
+### DO NOT CHANGE
+
+ARCH-093 exclusions, current enum/NBT representation/69–71/96/local sensor physics/resources/
+archive/worlds and all unsupported products. No game/EULA/push/merge/extra source writer.
+
+### ACCEPTANCE CRITERIA
+
+All ARCH-093 rows: true installed routes and shared pool/one producer/viewer identity; exact wire
+mapping/current saves; bounded authenticated window/graph/power/edit/range/session/replace policies;
+atomic collision/failure/cleanup/wait/restore and weapon quiescence; no false confirmed status.
+
+### VERIFY
+
+Frozen exactJDK8 focused/full after admission, actual XML/tasks/exits/JAR/source/bytecode/package/
+scope checks, independent repeat; manual/Netty/Anvil/dedicated/performance separately NOT RUN.
+
+### REPORT
+
+Full candidate/report fields in ARCH-093; source-only/report-only commits and primary review.
+Major additional scope/unknown original behavior stops for architecture/user decision.
+
+## Historical USC admission and integration evidence
 
 ### USC local slice integrated — QA / PENDING USER RUNTIME, 2026-10-08
 

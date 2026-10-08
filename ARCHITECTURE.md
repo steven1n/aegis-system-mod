@@ -225,6 +225,11 @@ implemented result or new tests/product acceptance; prior 319/33-of-50/35/18 bas
 
 ## Testing seams (verification ownership)
 
+Next Link11 ARCH-091/092/093 evidence complete2026-10-08. Proposed ADR-016 requires new user
+authority for sameWorld radio-only shared pool, explicit80 wire/currentsave adapter, dedicated
+LINK→CD capability, quiescence and access/lifecycle/bounds/UI rules. No wireless source admission
+or new tests/product count from audit. Current accepted localUSC source7dfa8ed remains unchanged.
+
 USER `验收通过 继续还原`2026-10-08 accepts ADR-015's implemented local USC slice overall;
 ENG-089/QA-090 COMPLETE, accepted34/50/36/19. Previous automatic108/341 is retained separately.
 No new candidate game was launched in this chat; exact user-tested runtime identity and per-check

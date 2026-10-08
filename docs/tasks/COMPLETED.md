@@ -1,5 +1,20 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-091 / ARCH-092 / ARCH-093 — Original Link11 next-slice evidence
+
+- **Complete:**2026-10-08, independent disjoint report scopes requested Sol/high and Luna/high;
+  primary full report/source/JDK8 enum/schema/current consumer review and supplemental precision.
+- **Confirmed:** source wire80 Open0/Join1/Single2 versus current enum/NBT Single0/Open1/Join2;
+  separate originaldebug IDs, originalchannel global overwrite/duplicates/unsafe transition,
+  one Open producer/shared access, strict squared range and missing current remote-only gate.
+  Current CD viewers/client50/51 are real consumers; LSD is unregistered/dormant, autoWCS and
+  launch items can retain track objects. No pointer-only or fake UI completion inferred.
+- **Disposition:** Proposed ADR-016 sameWorld public radio-only/quiescent channel slice, explicit
+  wire adapter/currentsave compatibility and named authority/ownership/lifetime/UI safety rules.
+  ENG-094/QA-095 BLOCKED USER, not implementation COMPLETE or wireless product acceptance.
+- **Limits:** original source/JDK8/current Git only; prior341 inherited, no new code/build/game/
+  world/EULA/push or native transport/performance evidence. Protected resources/archive preserved.
+
 ## WP-M2-ENG-089 / QA-090 — Original USC local connection/power/status slice
 
 - **Accepted:** USER `验收通过 继续还原`,2026-10-08, overall presented-slice acceptance.
