@@ -373,6 +373,13 @@ detached display shells merely to increase asset coverage.
 
 ### KI-019 — USC/LINK route and original state/UI semantics need admission
 
+- **Current scoped disposition:** ADR-015 implemented at7dfa8ed, final distinctQA6a79772
+  independent108/341 PASS and locally integrated. Source-layout defect fixed with two-file author
+  R2, actual shared glyph/wrap regression; initial5266a596/340-green rejection preserved.
+  This closes the scoped source/automatic finding, not user product/native gates. Normal DataLINK
+  Forge init/global publish and native GUI/GL/Netty/Anvil/rejoin/dedicated/performance NOT RUN.
+  ENG-089/QA-090 pending user; wireless/runtime compatibility limits remain, no false full readiness.
+
 - **QA candidate finding:** independent QA-090 on4b19536 (107/340 green) rejects criterion6.
   A valid Long.MAX radar age is209px in bundled Unicode font, wraps at200px from y130 to140
   and collides with added SPY support at140. Static source/glyph proof, not a native visual run.

@@ -38,6 +38,13 @@ not observe native window/input/GL; those remain user runtime gates before produ
 
 ## Verification (all production screens)
 
+ADR-015 implementation7dfa8ed/final QA6a79772 independently passes108/341. Initial340-green
+source was rejected for valid long-age wrap overlap. Renderer-used internal support layout now
+reserves radar130/140, SPY power160/age170/180 and sample note110, protecting40/50/90 anchors;
+bundled Unicode glyph/row fixtures fit child end190. These are CPU/source checks, not native
+font/scale/language/window/GL/input acceptance. Current USC views/unknown-control/entry read and
+existing radar/SPY regressions are source-qualified only pending user runtime; no wireless actions.
+
 Accepted ADR-015 (2026-10-08) adds only C&D/LINK local USC presence/last-received power view,
 using reciprocal installed loaded identity and qualified NORMAL69. Missing graph/power receipt
 stays Unknown/unavailable, not confirmed OFF/disconnection. One nearby71 entry evaluation per

@@ -6,6 +6,20 @@
 
 ## Current state
 
+### USC local slice integrated — QA / PENDING USER RUNTIME, 2026-10-08
+
+Source7dfa8ed0c315cfb2aacb1d0bd72df0a11e932275 and independent report6a79772435398bc1c68959276ba78d4c4d03d715
+are locally integrated at90f9f4c. Primary reviewed all changed paths, full final QA report,
+actual XML65/341, hashes, source equality and original/glyph bytecode evidence. Distinct QA
+focused19/108 and full65/341 PASS; first4b19536/340-green layout rejection remains retained
+in old QA report5266a596/worktree/artifact, not merged over final report.
+ENG-089/QA-090 remain QA/PENDING USER RUNTIME, not product COMPLETE. Candidate34/50 logical
+entries/36 stacks/19 TESR versus accepted33/50/35/18. Next safe step is separately authorized
+clean client handoff; no new feature writer, wireless services, game/server/EULA/world or push.
+Mandatory native gate includes normal DataLINK11 Forge initialization/single registration/global
+phase publication, actual cable/GUI/power/save/rejoin/icons/F3T and old radar/rotation regression.
+Real Netty/Anvil/multiplayer/dedicated/performance are NOT RUN. User resources remain protected.
+
 ### ADR-015 accepted — 2026-10-08
 
 USER `同意` accepts the named local USC-42 connection/power/observed-status boundary.
@@ -200,11 +214,11 @@ worktree/mainancestor/remote/hash/owneddocs diffchecks. Build/test/nativeNOTRUN 
 Architecture report, scopedconditionalpackages/dependencies/verification andpreciseUSERdecision;
 stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
 
-## WP-M2-ENG-089 / WP-M2-QA-090 — Conditional USC localconnected/power/status slice
+## WP-M2-ENG-089 / WP-M2-QA-090 — USC local connection/power/status runtime candidate
 
-- **Status:** ENG-089 QA (R2 final7dfa8ed frozen); QA-090-R1 ACTIVE, initial FAIL retained
-- **Owner role:** proposedscopedImplementation then distinctread-onlyQA; primarydocs/integration
-- **Model / reasoning:** proposedgpt-6-sol/high source, gpt-6-luna/high QA (not dispatched)
+- **Status:** ENG-089 / QA-090 QA-PENDING USER RUNTIME; final7dfa8ed/report6a79772 integrated, initial FAIL retained
+- **Owner role:** scoped Implementation usc_implementation; distinct read-only QA usc_qa; primary docs/integration
+- **Model / reasoning:** requested gpt-6-sol/high source, gpt-6-luna/high QA; runtime identity not independently exposed
 - **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview
 - **Dependencies:** COMPLETE ARCH086087088; Accepted ADR-015 and frozen ENG-089 contract; QA awaits source SHA
 - **Parallel group:** none; onecoupledsourcecandidate, independentQA afterward

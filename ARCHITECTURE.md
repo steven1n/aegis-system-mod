@@ -225,6 +225,16 @@ implemented result or new tests/product acceptance; prior 319/33-of-50/35/18 bas
 
 ## Testing seams (verification ownership)
 
+ADR-015 source7dfa8ed and final distinct QA6a79772 are locally integrated (90f9f4c).
+Device-local raw state plus unchanged RotateModelTileBase, exact three-leg local ports and current
+authorized UYQ whitelist/qualified view implement the admitted boundary. Independent108/341 PASS,
+not native/product acceptance. Canonical asm:USC-42/TileUSC42 and new CLIENT64/finite LINK record
+require matching new builds; no enforcement/old-build guarantee. Added support layout repaired
+after initial independent340-green source rejection, with glyph/row regression and history retained.
+Accepted product33/50/35/18 unchanged, candidate34/50/36/19 pending user. Normal Forge DataLINK
+startup/global publication and native GUI/Netty/Anvil/dedicated/performance remain NOT RUN.
+No shared lifecycle/codec/69–71 policy/radius/assets/other device changes or wireless restoration.
+
 - Pure algorithms and codecs are covered under `src/test/kotlin`.
 - Packet registration/security policy manifests are compared in tests.
 - CoreMod tests synthesize/load transformed classes so JVM verification checks bytecode frames.

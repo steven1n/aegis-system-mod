@@ -1,5 +1,33 @@
 # Build and Runtime Status
 
+## USC local slice — INTEGRATED / INDEPENDENT PASS / USER RUNTIME PENDING
+
+- **Source:**7dfa8ed0c315cfb2aacb1d0bd72df0a11e932275 from211deec via5181cc1, Black test4b19536,
+  two-file layout R2. Final report-only6a79772435398bc1c68959276ba78d4c4d03d715 integrated locally
+  at90f9f4c; clean integration source/test/resources equal frozen QA candidate (exit0).
+- **Independent gate:** distinct requested Luna/high QA-090-R1 JDK8 focused19 suites108 / full65
+  suites341,0 failures/errors/skips; clean test/assemble exit0,20 tasks15 executed5 up-to-date.
+  Primary directly recounted current final XML65/341 and hash, read full report and source delta.
+  Requested Sol/high author108/341 is separate; actual runtime model identity not independently
+  exposed. Main's dirty-resource checkout was never built.
+- **QA artifact:** ed5b20f28eec7d6f16864be4bef366ddcb2d99765a65634475e4b99ac342dc1f.
+  Author artifact21c135...7663 separate build identity, no deterministic ZIP claim. Original USC
+  model/icon/wgb hashes unchanged; frozen contract34c207...7a7b retained.
+- **History:** initial independent4b19536 focused107/full340 green but source criterion6 FAIL
+  from209px bundled-font long-age overlap. Report5266a596 and JAR038b14...2765 retained untouched.
+  Author only two GUI/source-test paths repaired; initial author source-string test failures
+  before final correction remain attributed, not relabeled as independent observations.
+- **Outcome:** canonical real USC endpoint/static original world model/flat icon/raw5-key state,
+  original NBT quirk/ANDsync/CLIENT64; White/Gray/Black local route, existing authorized UYQ power
+  target, Unknown/qualified last-received local C&D/LINK views. No wireless channel/track sharing.
+- **Native limits:** normal DataLINK11 Forge init/single registration/global publish not exercised
+  by headless manual registration; actual pending replacement and LINK/USC initialization plus
+  side-local production phases are tested. Native GUI/GL/realNetty/Anvil/TileTicks/save/rejoin/
+  multiplayer/dedicated/performance NOT RUN. Source/automatic acceptance does not imply these.
+- **Status/safety:** ENG-089/QA-090 QA/PENDING USER RUNTIME. Candidate34/50/36/19 versus accepted
+ 33/50/35/18. Protected cfg staged deletion/sounds/mcmod and archive/history retained. No new
+ game/server/EULA/world operations or remote push; next step needs explicit client launch request.
+
 ## USC layout R2 frozen — SELF PASS / independent repeat ACTIVE
 
 7dfa8ed0c315cfb2aacb1d0bd72df0a11e932275 follows rejected4b19536, exactly two GUI/source-test

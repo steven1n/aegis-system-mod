@@ -297,6 +297,12 @@ installed/connected/power/status outcome. Frozen ENG-089 is READY; independent Q
 for source freeze. Wireless services and other Tier C/weapon entries remain later decisions.
 Current accepted coverage remains 33/50 / 35 stacks / 18 TESR; no new runtime acceptance or push.
 
+ADR-015 source7dfa8ed/final QA6a79772 integrated locally at90f9f4c: independent108 focused/
+341 full PASS; initial340-green layout rejection retained, author two-file repair independently
+repeated. USC local endpoint/power/status only. ENG-089/QA-090 QA/PENDING USER RUNTIME,
+candidate34/50/36/19 versus accepted33/50/35/18. Next is authorized clean client handoff, not
+automatic wireless/weapon/next-device work, game/world operations or push.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

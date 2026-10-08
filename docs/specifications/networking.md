@@ -50,6 +50,12 @@ codec fixture passes independently, live delivery/ordering/mixed-build behavior 
 
 ## Work-package requirements (future messages)
 
+ADR-015 implementation7dfa8ed and distinct finalQA6a79772 have independent108/341 automated/
+source/package PASS. Exact USC64 CLIENT decoding/queued helper and qualified69/authorized UYQ
+USC eligibility/96 finite content fixtures are verified; actual Netty/watchers/normal DataLINK
+startup/global publication/mixed-build runtime/dedicated remain NOT RUN. IDs/69–71 policy and
+wire/radius/codec unchanged. No stronger nonce/fresh/complete/correlated-state claim is admitted.
+
 Accepted ADR-015 (2026-10-08) admits reserved64 CLIENT only for exact USC-42. Original Tile
 header + pitch/yaw Doubles (NORMAL29/ACTS41), finite/trailing validation and queued loaded identity
 apply; ACTS apply withheld. No SERVER64/70/80–83 or new angle producer. Existing69/71 bytes/

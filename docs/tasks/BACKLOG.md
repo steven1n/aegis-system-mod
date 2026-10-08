@@ -22,6 +22,12 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Current USC7dfa8ed/final independent QA6a79772 integrated locally,108/341 automatic PASS.
+ENG-089/QA-090 pending user native runtime, accepted33/50/35/18 unchanged, candidate34/50/36/19.
+Normal DataLINK Forge startup/global publish, native cable/GUI/power/save/rejoin/F3T still NOT RUN.
+Do not start full wireless Link11/next Tier C/weapon before this handoff or new user direction.
+Initial source-layout rejection remains historical; no resource mixing/world operations/push.
+
 2026-10-08 USER `同意` accepts ADR-015's named USC local connection/power/status slice.
 ENG-089 is promoted under the frozen contract, then independent QA-090. Full wireless Link11,
 channel/track ownership, other Tier C and missing icons stay deferred. Admission is not product PASS.
