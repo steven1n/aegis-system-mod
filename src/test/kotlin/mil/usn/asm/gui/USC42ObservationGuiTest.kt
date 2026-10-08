@@ -80,4 +80,47 @@ class USC42ObservationGuiTest {
         f.world.installLogical(3, 64, 0, TileUSC42())
         assertFalse(dispatchQualifiedPowerToggle(f.world, f.usc, { sends.add(it) }), "replaced target cannot dispatch")
     }
+
+    @Test fun `bundled Unicode glyph widths keep maximum radar and SPY ages in separate child rows`() {
+        val glyphs = requireNotNull(javaClass.classLoader.getResourceAsStream("assets/minecraft/font/glyph_sizes.bin")) {
+            "the bundled Minecraft Unicode glyph metrics must be on the test classpath"
+        }.use { it.readBytes() }
+        assertEquals(65536, glyphs.size)
+        val unicodeWidth: (String) -> Int = { text ->
+            text.fold(0) { width, char ->
+                val charWidth = if (char == ' ') 4 else {
+                    val glyph = glyphs[char.code].toInt() and 0xff
+                    if (glyph == 0) 0 else {
+                        var left = glyph ushr 4
+                        var right = glyph and 15
+                        if (right > 7) { left = 0; right = 15 }
+                        (right + 1 - left) / 2 + 1
+                    }
+                }
+                width + charWidth
+            }
+        }
+
+        val age = requireNotNull(radarObservationAge(0, Long.MAX_VALUE))
+        assertEquals(Long.MAX_VALUE, age)
+        val radarText = CDObservationSupportLayout.radarAgeText(age)
+        val spyText = CDObservationSupportLayout.spyAgeText(age)
+        assertEquals(209, unicodeWidth(radarText), "Forge Unicode getStringWidth/getCharWidth fixture")
+        val exceedsChildWidth: (String) -> Boolean = { unicodeWidth(it) > CDObservationSupportLayout.childWidth }
+        val radar = CDObservationSupportLayout.wrapped(radarText, CDObservationSupportLayout.radarAgeY, exceedsChildWidth)
+        val spy = CDObservationSupportLayout.wrapped(spyText, CDObservationSupportLayout.spyAgeY, exceedsChildWidth)
+        assertEquals(listOf(130, 140), radar.map { it.y }, "old SPY power y=140 collided here")
+        assertEquals(listOf(170, 180), spy.map { it.y })
+        assertTrue(radar.last().y + 9 < CDObservationSupportLayout.spyPowerY)
+        assertTrue(spy.all { it.y >= CDObservationSupportLayout.spyAgeY })
+        assertTrue((radar + spy).all { unicodeWidth(it.text) <= CDObservationSupportLayout.childWidth })
+
+        val occupiedRows = listOf(30, 40, 50, 60, 70, 80, 90, 100,
+            CDObservationSupportLayout.sampleLimitY, 120) + radar.map { it.y } +
+            CDObservationSupportLayout.spyPowerY + spy.map { it.y }
+        val sortedRows = occupiedRows.sorted()
+        assertTrue(sortedRows.zipWithNext().all { (a, b) -> b - a >= CDObservationSupportLayout.lineStep })
+        assertTrue(sortedRows.last() + 9 <= 190, "last glyph row must fit the original child")
+        assertTrue(unicodeWidth("Loaded-only; no sample correlation") <= CDObservationSupportLayout.childWidth)
+    }
 }
