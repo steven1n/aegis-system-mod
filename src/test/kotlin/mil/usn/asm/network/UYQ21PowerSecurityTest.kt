@@ -15,6 +15,9 @@ import mil.usn.asm.gui.GuiId
 import mil.usn.asm.machineI.uyk43.TileUYK43_ADS
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
+import mil.usn.asm.machineI.uyk43.TileUYK43_LINK
+import mil.usn.asm.machineI.uyk44.TileUYK44DataLINK11
+import mil.usn.asm.machineO.usc42.TileUSC42
 import mil.usn.asm.machineI.uyq21.TileUYQ21
 import mil.usn.asm.machineI.uyq21.UYQ21Mode
 import mil.usn.asm.machineI.uyq21.UYQTestWorld
@@ -40,6 +43,49 @@ import java.util.UUID
 import sun.misc.Unsafe
 
 class UYQ21PowerSecurityTest {
+    @Test fun `installed seated ADS CD LINK USC route admits exact USC and denies uncaptured replacement`() {
+        TickEventManager.resetCableTickUpdate(false)
+        try {
+            val world = UYQTestWorld()
+            val parts = TickEventManager.SidedParts(Side.SERVER)
+            val console = TileUYQ21().also { it.seatSync = { _, _ -> } }
+            val ads = TileUYK43_ADS()
+            val cd = TileUYK43_CD()
+            val link = TileUYK43_LINK()
+            val bridge = TileUYK44DataLINK11()
+            val usc = TileUSC42()
+            val devices: List<mil.usn.asm.cable.CableDevice> = listOf(console, ads, cd, link, bridge, usc)
+            devices.forEachIndexed { index, tile ->
+                world.install(index * 2, 64, 0, tile as net.minecraft.tileentity.TileEntity)
+                parts.registerCableTickUpdate(tile)
+            }
+            for (x in listOf(1, 3, 5, 7, 9)) {
+                val cable = TileCable(Vec3I(x, 64, 0), if (x == 9) CableKind.White else CableKind.Gray)
+                world.install(x, 64, 0, cable)
+                parts.registerCable(cable)
+            }
+            console.mode = UYQ21Mode.Missile
+            parts.updateCable()
+            TickEventManager.resetCableTickUpdate(false)
+            assertEquals(listOf(usc), cd.getNormalPowerTiles())
+            val player = serverPlayer(world, console)
+            val session = UYQ21PowerContainer.open(player, console)!!
+            player.openContainer = session
+            console.power = true
+            session.detectAndSendChanges()
+            assertTrue(session.allowRemote(player, usc, false), "read admitted by exact target and captured graph")
+            assertTrue(session.allowRemote(player, usc, true), "one authenticated mutation admitted")
+            assertFalse(session.allowRemote(player, usc, true), "mutation budget remains one")
+            val replacement = TileUSC42()
+            world.install(10, 64, 0, replacement)
+            assertFalse(session.allowRemote(player, usc, false), "old identity no longer installed")
+            assertFalse(session.allowRemote(player, replacement, false), "new identity was not captured")
+            session.onContainerClosed(player)
+        } finally {
+            TickEventManager.resetCableTickUpdate(false)
+        }
+    }
+
     @Test fun `real MP session requires stable capture and permits distant installed target only`() {
         TickEventManager.resetCableTickUpdate(false)
         try {

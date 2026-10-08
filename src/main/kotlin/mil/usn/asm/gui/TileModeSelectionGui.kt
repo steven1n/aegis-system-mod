@@ -8,6 +8,7 @@ import mil.usn.asm.gui.newGui.buttons.NGuiButton
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
+import mil.usn.asm.machineI.uyk43.TileUYK43_LINK
 import mil.usn.asm.machineI.uyk43.UYK43Type
 import mil.usn.asm.machineI.uyk44.TileUYK44
 import mil.usn.asm.machineI.uyk44.UYK44Type
@@ -65,6 +66,7 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
     private val buttonSpecs = UYKModeSelectionState.buttonSpecs(modes, label)
     private val cdRadarEntryRequests = CDRadarEntryRequestTracker()
     private val cdSpyPowerRequests = CDSpyPowerRequestTracker()
+    private val usc42PowerRequests = USC42EntryRequestTracker()
 
     init {
         xSize = 400
@@ -103,12 +105,23 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
         dispatchCDRadarReadOnEntry(cdChild, cdRadarEntryRequests) {
             PacketHandlerASM.sendPacketServer(RequestRadarEnabledMessage(it))
         }
+        val linkChild = (tile as? TileUYK43_LINK)?.takeIf { it.mode == UYK43Type.LINK }
+        val panel = cdChild ?: linkChild
+        val usc = when {
+            cdChild != null -> resolveLoadedCDUSC(world, cdChild)
+            linkChild != null -> resolveLoadedLINKUSC(world, linkChild)
+            else -> null
+        }
+        usc42PowerRequests.evaluate(panel, usc, player.posX, player.posY, player.posZ) {
+            PacketHandlerASM.sendPacketServer(RPowerMessage(it))
+        }
         refreshFromInstalledTile()
     }
 
     override fun onGuiClosed() {
         cdRadarEntryRequests.clear()
         cdSpyPowerRequests.clear()
+        usc42PowerRequests.clear()
         super.onGuiClosed()
     }
 
@@ -135,11 +148,14 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
             CommonVars.unicodeFontRenderer.drawString("Loaded peers only", 170, 44, 0xA0A0A0)
         } else if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD) {
             drawCDObservations(tile)
+        } else if (tile is TileUYK43_LINK && tile.mode == UYK43Type.LINK) {
+            drawLINKObservation(tile)
         } else if (tile is TileUYK43 && tile.mode in setOf(UYK43Type.CD, UYK43Type.LINK, UYK43Type.ACTS)) {
             CommonVars.unicodeFontRenderer.drawString("Mode page not restored", 170, 30, 0xA0A0A0)
         }
         CommonVars.unicodeFontRenderer.drawString(
-            if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD) "Local status only" else "Mode selection only",
+            if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD ||
+                tile is TileUYK43_LINK && tile.mode == UYK43Type.LINK) "Local status only" else "Mode selection only",
             170, 202, 0xA0A0A0,
         )
     }
@@ -162,13 +178,16 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
         val spyView = cdSpyObservationView(world, tile, { world.totalWorldTime })
         if (spyView == null) {
             font.drawString("Connected SPY : Unknown", 170, 40, 0xFFFFFF)
-            font.drawString("SPY power: Unknown", 170, 50, 0xA0A0A0)
-            font.drawString("Receipt, age, or peers unavailable", 170, 60, 0xA0A0A0)
+            font.drawString("SPY power: Unknown", 170, 140, 0xA0A0A0)
+            font.drawString("Receipt, age, or peers unavailable", 170, 150, 0xA0A0A0)
         } else {
             font.drawString("Connected SPY : ${spyView.facingBits}", 170, 40, 0xFFFFFF)
-            font.drawString("SPY power last received: ${if (spyView.power) "ON" else "OFF"}", 170, 50, 0xA0A0A0)
-            drawCDTextWithinChild(font, "Client application age: ${spyView.age} ticks", 170, 60, 0xA0A0A0)
+            font.drawString("SPY power last received: ${if (spyView.power) "ON" else "OFF"}", 170, 140, 0xA0A0A0)
+            drawCDTextWithinChild(font, "SPY client application age: ${spyView.age} ticks", 170, 150, 0xA0A0A0)
         }
+
+        drawUSC42Observation(usc42ObservationView(resolveLoadedCDUSC(world, tile)) { world.totalWorldTime })
+        font.drawString("Loaded-only; no sample correlation", 170, 170, 0xA0A0A0)
 
         val observation = tile.lastRadarObservation
         val age = observation?.let { radarObservationAge(it.appliedClientTick, world.totalWorldTime) }
@@ -190,6 +209,22 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
         if (observation != null && age != null && !observation.enabled) {
             font.drawString("Please Connect Radar by Cable!!", 170, 90, 16734810)
         }
+    }
+
+    private fun drawLINKObservation(tile: TileUYK43_LINK) {
+        val font = CommonVars.unicodeFontRenderer
+        font.drawString("Local LINK / USC-42", 170, 30, 0xFFFFFF)
+        drawUSC42Observation(usc42ObservationView(resolveLoadedLINKUSC(world, tile)) { world.totalWorldTime })
+        font.drawString("Loaded-only; no sample correlation", 170, 90, 0xA0A0A0)
+        font.drawString("Wireless channel actions unavailable", 170, 100, 0xA0A0A0)
+    }
+
+    private fun drawUSC42Observation(view: USC42ObservationView?) {
+        val font = CommonVars.unicodeFontRenderer
+        font.drawString("USC42 Connect State :", 170, 50, 0xFFFFFF)
+        font.drawString(if (view == null) "Unknown / unavailable" else "Loaded local route", 170, 60, 0xA0A0A0)
+        font.drawString("Power last received: ${when (view?.power) { true -> "ON"; false -> "OFF"; null -> "Unknown" }}", 170, 70, 0xA0A0A0)
+        font.drawString(if (view?.age == null) "Client age unavailable" else "Client age: ${view.age} ticks", 170, 80, 0xA0A0A0)
     }
 
     /** Wrap added CD support text to the original child width using the existing Unicode font. */

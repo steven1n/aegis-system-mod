@@ -48,6 +48,7 @@ object PacketHandlerASM {
         register(mil.usn.asm.network.tileSync.LSDGuiOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDGuiOperationMessage::class.java, PacketId.LSD_GUI_OPERATION, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.LSDOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDOperationMessage::class.java, PacketId.LSD_OPERATION, Side.SERVER)
         register(mil.usn.asm.network.tileSync.MSetSeat.Companion, mil.usn.asm.network.tileSync.MSetSeat::class.java, PacketId.M_SET_SEAT, Side.CLIENT)
+        register(mil.usn.asm.network.tileSync.AngPitchYawMessage.Companion, mil.usn.asm.network.tileSync.AngPitchYawMessage::class.java, PacketId.ANG_PITCH_YAW, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.PowerMessage.Companion, mil.usn.asm.network.tileSync.PowerMessage::class.java, PacketId.POWER, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.PowerMessage.Companion, mil.usn.asm.network.tileSync.PowerMessage::class.java, PacketId.POWER, Side.SERVER)
         register(mil.usn.asm.network.tileSync.RPowerMessage.Companion, mil.usn.asm.network.tileSync.RPowerMessage::class.java, PacketId.R_POWER, Side.SERVER)

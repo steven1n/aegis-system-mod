@@ -5,6 +5,9 @@ import cpw.mods.fml.relauncher.SideOnly
 import mil.usn.asm.machineI.uyk43.UYK43Type
 import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
+import mil.usn.asm.machineI.uyk43.TileUYK43_LINK
+import mil.usn.asm.machineI.uyk44.TileUYK44DataLINK11
+import mil.usn.asm.machineO.usc42.TileUSC42
 import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.machineI.uyk44.UYK44Type
 import mil.usn.asm.radar.TileSPY1D
@@ -90,6 +93,103 @@ internal class CDSpyPowerRequestTracker {
         enteredCD = null
         evaluatedTerminals.clear()
     }
+}
+
+@SideOnly(Side.CLIENT)
+internal class USC42EntryRequestTracker {
+    private var enteredPanel: TileEntity? = null
+    private val evaluated = WeakHashMap<TileUSC42, Boolean>()
+
+    fun evaluate(panel: TileEntity?, usc: TileUSC42?, playerX: Double, playerY: Double, playerZ: Double,
+                 request: (TileUSC42) -> Unit): Boolean {
+        if (panel == null || panel.isInvalid) {
+            clear()
+            return false
+        }
+        if (enteredPanel !== panel) {
+            enteredPanel = panel
+            evaluated.clear()
+        }
+        usc ?: return false
+        if (evaluated.put(usc, true) != null) return false
+        val dx = playerX - (usc.xCoord + 0.5)
+        val dy = playerY - (usc.yCoord + 0.5)
+        val dz = playerZ - (usc.zCoord + 0.5)
+        if (!(dx * dx + dy * dy + dz * dz <= 64.0)) return false
+        request(usc)
+        return true
+    }
+
+    fun clear() {
+        enteredPanel = null
+        evaluated.clear()
+    }
+}
+
+@SideOnly(Side.CLIENT)
+internal data class USC42ObservationView(val power: Boolean?, val age: Long?)
+
+/** A null result means the client has no complete loaded reciprocal local route. */
+@SideOnly(Side.CLIENT)
+internal fun resolveLoadedLINKUSC(
+    world: World,
+    linkTile: TileUYK43_LINK,
+    resolveTile: (World, Int, Int, Int) -> TileEntity? = { target, x, y, z -> target.getTileEntity(x, y, z) },
+): TileUSC42? = runCatching {
+    fun live(tile: TileEntity): Boolean = !tile.isInvalid && tile.worldObj === world &&
+        world.blockExists(tile.xCoord, tile.yCoord, tile.zCoord) &&
+        resolveTile(world, tile.xCoord, tile.yCoord, tile.zCoord) === tile
+
+    if (!world.isRemote || linkTile.mode != UYK43Type.LINK || !live(linkTile)) return null
+    val cdConnection = linkTile.cdPort.connection ?: return null
+    if (!linkTile.cdPort.accept || cdConnection.to !== linkTile.cdPort ||
+        cdConnection.from.connection !== cdConnection || cdConnection.signalKind != SignalKind.Gray ||
+        !cdConnection.from.accept) return null
+    val cd = cdConnection.from.owner
+    if (cd.mode != UYK43Type.CD || cd.actsMode != ActsMode.Normal || cd.linkPort.connection !== cdConnection ||
+        !live(cd)) return null
+
+    val bridgeConnection = linkTile.uyk44Port.connection ?: return null
+    if (!linkTile.uyk44Port.accept || bridgeConnection.to !== linkTile.uyk44Port ||
+        bridgeConnection.from.connection !== bridgeConnection || bridgeConnection.signalKind != SignalKind.Gray ||
+        !bridgeConnection.from.accept) return null
+    val bridge: TileUYK44DataLINK11 = bridgeConnection.from.owner
+    if (bridge.mode != UYK44Type.DataLINK11 || bridge.uyk43Port.connection !== bridgeConnection || !live(bridge)) return null
+
+    val whiteConnection = bridge.usc42Port.connection ?: return null
+    if (!bridge.usc42Port.accept || whiteConnection.to !== bridge.usc42Port ||
+        whiteConnection.from.connection !== whiteConnection || whiteConnection.signalKind != SignalKind.White ||
+        !whiteConnection.from.accept) return null
+    val usc: TileUSC42 = whiteConnection.from.owner
+    if (usc.uykPort.connection !== whiteConnection || !live(usc)) return null
+    usc
+}.getOrNull()
+
+@SideOnly(Side.CLIENT)
+internal fun resolveLoadedCDUSC(
+    world: World,
+    cd: TileUYK43_CD,
+    resolveTile: (World, Int, Int, Int) -> TileEntity? = { target, x, y, z -> target.getTileEntity(x, y, z) },
+): TileUSC42? = runCatching {
+    if (!world.isRemote || cd.mode != UYK43Type.CD || cd.actsMode != ActsMode.Normal ||
+        cd.isInvalid || cd.worldObj !== world || !world.blockExists(cd.xCoord, cd.yCoord, cd.zCoord) ||
+        resolveTile(world, cd.xCoord, cd.yCoord, cd.zCoord) !== cd) return null
+    val connection = cd.linkPort.connection ?: return null
+    if (!cd.linkPort.accept || connection.from !== cd.linkPort ||
+        connection.to.connection !== connection || connection.signalKind != SignalKind.Gray ||
+        !connection.to.accept) return null
+    val link = connection.to.owner
+    if (link.cdPort.connection !== connection) return null
+    resolveLoadedLINKUSC(world, link, resolveTile)
+}.getOrNull()
+
+@SideOnly(Side.CLIENT)
+internal fun usc42ObservationView(usc: TileUSC42?, currentTick: () -> Long): USC42ObservationView? {
+    usc ?: return null
+    val receipt = usc.lastPowerObservation ?: return USC42ObservationView(null, null)
+    val age = runCatching { radarObservationAge(receipt.appliedClientTick, currentTick()) }.getOrNull()
+        ?: return USC42ObservationView(null, null)
+    return USC42ObservationView(receipt.value, age)
 }
 
 @SideOnly(Side.CLIENT)
