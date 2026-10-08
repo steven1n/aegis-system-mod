@@ -32,6 +32,7 @@ enum class ServerTileAction {
     POWER_CHANGE,
     RADAR_CLEAR,
     LSD_OPERATION,
+    LINK11_CHANGE,
 }
 
 enum class ServerPacketAccess {
@@ -85,6 +86,9 @@ object ServerPacketPolicies {
         ),
         ServerPacketPolicy(PacketId.REQUEST_CABLE_CONNECTION_DATA, ServerPacketAccess.GLOBAL_READ, 0),
         ServerPacketPolicy(PacketId.REQUEST_RADAR_ENABLED, ServerPacketAccess.TILE_READ, 25),
+        ServerPacketPolicy(PacketId.SET_LINK11_SETTING, ServerPacketAccess.TILE_MUTATION, 33,
+            ServerTileAction.LINK11_CHANGE),
+        ServerPacketPolicy(PacketId.REQUEST_LINK11_SETTING, ServerPacketAccess.TILE_READ, 25),
     )
 
     init {

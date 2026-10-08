@@ -14,6 +14,7 @@ import mil.usn.asm.cable.serializer.CableConnectionSyncClient
 import mil.usn.asm.hooks.PlayerLoadChunkEvent
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage
+import mil.usn.asm.datalink.Link11
 import net.minecraft.tileentity.TileEntity
 import net.minecraft.world.World
 import net.minecraftforge.event.world.WorldEvent
@@ -114,6 +115,7 @@ object TickEventManager {
             CableConnectionSyncClient.reset()
             AegisSystemMod.proxy.onWorldUnload(event.world)
         } else {
+            Link11.clearWorld(event.world)
             CableConnectionSyncServer.onWorldUnload(event.world)
         }
     }

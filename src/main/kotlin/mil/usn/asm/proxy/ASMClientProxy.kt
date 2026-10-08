@@ -49,6 +49,8 @@ import mil.usn.asm.toolStruct.capability.IParallelModelLoad
 import net.minecraft.world.World
 import net.minecraftforge.common.MinecraftForge
 import cpw.mods.fml.common.FMLCommonHandler
+import net.minecraft.client.Minecraft
+import mil.usn.asm.gui.UYK43ModeSelectionGui
 
 class ASMClientProxy : ASMProxy() {
     val radarData = ClientEntityRadarAccess()
@@ -116,5 +118,11 @@ class ASMClientProxy : ASMProxy() {
             radarData.reset()
             SeatClientSync.reset()
         }
+    }
+
+    override fun showLink11PageNotice(world: World, text: String) {
+        val mc = Minecraft.getMinecraft()
+        if (mc.theWorld !== world) return
+        (mc.currentScreen as? UYK43ModeSelectionGui)?.showLink11Notice(text)
     }
 }

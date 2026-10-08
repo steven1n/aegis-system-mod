@@ -24,9 +24,16 @@ import net.minecraft.world.WorldServer
 object PacketHandlerASM {
 
     /** Channel name must match the original for protocol compatibility. */
-    private val channel: SimpleNetworkWrapper =
+    // The single SimpleImpl channel is created when the normal preInit call to
+    // init() registers messages. Keeping its construction lazy also lets
+    // headless tests exercise the production send seam without bootstrapping
+    // Forge's LaunchClassLoader.
+    private val channel: SimpleNetworkWrapper by lazy(LazyThreadSafetyMode.NONE) {
         NetworkRegistry.INSTANCE.newSimpleChannel("AegisSystemMod")
+    }
     private val registeredKeys = linkedSetOf<Pair<Side, Int>>()
+    /** Headless transport seam; production always delegates to SimpleImpl. */
+    internal var sendToPlayerForTests: ((IMessage, EntityPlayerMP) -> Unit)? = null
 
     /**
      * Registers every message type currently owned by a migrated module.
@@ -45,6 +52,11 @@ object PacketHandlerASM {
         register(mil.usn.asm.network.radar.ClearRadarDataMessage.Companion, mil.usn.asm.network.radar.ClearRadarDataMessage::class.java, PacketId.CLEAR_RADAR_DATA, Side.SERVER)
         register(mil.usn.asm.network.radar.RadarDataNewMessage.Companion, mil.usn.asm.network.radar.RadarDataNewMessage::class.java, PacketId.RADAR_DATA_NEW, Side.CLIENT)
         register(mil.usn.asm.network.radar.RadarDataUpdateMessage.Companion, mil.usn.asm.network.radar.RadarDataUpdateMessage::class.java, PacketId.RADAR_DATA_UPDATE, Side.CLIENT)
+        register(mil.usn.asm.network.link11.SetLink11SettingMessage.Companion, mil.usn.asm.network.link11.SetLink11SettingMessage::class.java, PacketId.SET_LINK11_SETTING, Side.SERVER)
+        register(mil.usn.asm.network.link11.SetLink11SettingMessage.Companion, mil.usn.asm.network.link11.SetLink11SettingMessage::class.java, PacketId.SET_LINK11_SETTING, Side.CLIENT)
+        register(mil.usn.asm.network.link11.RequestLink11Setting.Companion, mil.usn.asm.network.link11.RequestLink11Setting::class.java, PacketId.REQUEST_LINK11_SETTING, Side.SERVER)
+        register(mil.usn.asm.network.link11.ShowToastLink11ChannelNothing.Companion, mil.usn.asm.network.link11.ShowToastLink11ChannelNothing::class.java, PacketId.SHOW_TOAST_LINK11_CHANNEL_NOTHING, Side.CLIENT)
+        register(mil.usn.asm.network.link11.ShowToastLink11ChannelTooFar.Companion, mil.usn.asm.network.link11.ShowToastLink11ChannelTooFar::class.java, PacketId.SHOW_TOAST_LINK11_CHANNEL_TOO_FAR, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.LSDGuiOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDGuiOperationMessage::class.java, PacketId.LSD_GUI_OPERATION, Side.CLIENT)
         register(mil.usn.asm.network.tileSync.LSDOperationMessage.Companion, mil.usn.asm.network.tileSync.LSDOperationMessage::class.java, PacketId.LSD_OPERATION, Side.SERVER)
         register(mil.usn.asm.network.tileSync.MSetSeat.Companion, mil.usn.asm.network.tileSync.MSetSeat::class.java, PacketId.M_SET_SEAT, Side.CLIENT)
@@ -94,7 +106,18 @@ object PacketHandlerASM {
     }
 
     fun sendPacketEPM(message: IMessage, player: EntityPlayerMP) {
-        channel.sendTo(message, player)
+        val fixture = sendToPlayerForTests
+        if (fixture != null) fixture(message, player) else channel.sendTo(message, player)
+    }
+
+    /** An 80 mutation refreshes watchers and the requester exactly once each. */
+    internal fun sendLink11State(message: IMessage, world: World, x: Int, z: Int,
+                                 requester: EntityPlayerMP) {
+        val watchers = (world as? WorldServer)?.playerManager?.getLoadingPlayersAt(x shr 4, z shr 4)
+        val recipients = LinkedHashSet<EntityPlayerMP>()
+        if (watchers != null) recipients.addAll(watchers)
+        recipients.add(requester)
+        recipients.forEach { sendPacketEPM(message, it) }
     }
 
     fun sendPacketAround(message: IMessage, dimension: Int, x: Double, y: Double, z: Double, range: Double) {

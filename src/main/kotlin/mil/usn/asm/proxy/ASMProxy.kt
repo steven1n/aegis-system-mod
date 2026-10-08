@@ -11,4 +11,5 @@ abstract class ASMProxy {
     abstract fun callRegisterRenderer()
 
     open fun onWorldUnload(world: World) = Unit
+    open fun showLink11PageNotice(world: World, text: String) = Unit
 }
