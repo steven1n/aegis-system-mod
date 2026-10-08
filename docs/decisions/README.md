@@ -17,4 +17,5 @@ Index:
 - `ADR-007-staged-original-creative-catalog.md` — accepted staged restoration of evidence-confirmed original creative Items and placeable devices.
 - `ADR-011-uyq21-connected-power-slice.md` — accepted2026-10-07 ADS-side original UYQ21/seat/Power slice, explicit limited presentation and authenticated loaded-target control; ENG068 then independent QA069, not product acceptance.
 - `ADR-014-cd-powered-spy-observation.md` — Accepted2026-10-08 NORMAL C&D powered-SPY loaded projection, exact-SPY receipt/reset and one nearby71 read; scoped extension of ADR013, ENG083 then independent QA084.
+- `ADR-015-usc42-connected-power-observation.md` — Proposed2026-10-08 originalUSC localconnected/power/status first, newidentity/state/64/96record/whitelist/lifetime/qualifiedview; conditionalENG089/QA090 BLOCKED USER, wirelessLink11 deferred.
 - `ADR-TEMPLATE.md` — required format for new decisions.

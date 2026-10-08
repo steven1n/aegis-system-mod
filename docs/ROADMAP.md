@@ -286,6 +286,12 @@ Source52f31b1/independent67/319 andcliententry/save/normalexit separatefromunmea
 33/50/35 unchanged. Nextone-shot11:10 auditpreferentially investigatesoriginalLINK→USC42/CD
 connected/powerstate minimumroute, notalreadyadmittedregistry/NBT/Packet/Link11/GUI implementation.
 
+11:10source-firstARCH086/087/088 reviewedCOMPLETE2026-10-08. ProposedADR015 recommendsUSC
+originallocalstate/placeable/fullWhite→GrayCD path/authenticatedpower/qualifiedlocalstatus
+beforefullwirelessLink11. Newidentity/NBT/64/96finitecontent/whitelist/lifetime/view gate remains
+BLOCKED USER; conditionalENG089/QA090 notREADY. Originalstaticmodel/knownnumericquirk retained,
+no guessedanimation orfakeDisable. No currentcode/newbuild/game/push;33/50/35 unchanged.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

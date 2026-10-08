@@ -215,6 +215,12 @@ No individuallymeasured nativeGUI/GL/transport/Anvil/S35/multiplayer/dedicated/p
 inferred; independentNOTRUN historyretained. No newarchitecture/protocol/registry/business
 fromPASS; next evidence-first minimumrouteaudit scheduledonce11:10, no automaticpush/game.
 
+Nextproposedboundary2026-10-08: ARCH086087088 source/JDK8/route auditsCOMPLETE;
+ProposedADR015 USC localinstalled/power/relay/qualifiedview beforewireless requiresUSER.
+No canonicalUSC/state/64/96finiteport/security/lifetime/view change admitted orimplemented.
+Originalmodelstatic/knownNBTquirk/ANDsync/statictext clarified;319/currentacceptedruntime retained.
+ConditionalENG089/QA090 BLOCKED; no newarchitecture acceptance/sourcecount/game/push.
+
 ## Testing seams (verification ownership)
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.

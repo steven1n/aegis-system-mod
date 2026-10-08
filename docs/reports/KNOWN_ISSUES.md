@@ -371,6 +371,23 @@ detached display shells merely to increase asset coverage.
   USERfeedback for080/081 retained separately from unchangedoldrunner0ef09f9/log; testedidentity
   unverified, no fabricated newrun. Originalsource/notes/JDK8 mapping inARCH082;305 inherited only.
 
+### KI-019 — USC/LINK route and original state/UI semantics need admission
+
+- **State:** source/evidence finding, ARCH086087088 COMPLETE2026-10-08, ProposedADR015
+  BLOCKED USER; not a reproducedfailure in an acceptedUSC (none registered).
+- **Currentgap:** emptyunregisteredUSC/noPower, DataLINK11 noinstalledcontainer/capability,
+  LINKsecondrelaySlave missing, noqualifiedCDUSC consumer. CurrentUYQ whitelistradars only.
+- **Originalfacts:** staticmetadata-facingusc_42/wgb modelneveruseslocalyaw/pitch; base9f/true
+  versusmissingNBT0/false, Rotate2read assignsangPitchtwice/angYawunchanged; tick64sync needs
+  bothaxisdeltas. C&D Enabled/Disable captionconstructedonce, visibilityupdates separately.
+  These actualbehaviors areconfirmed, intentofquirks notassumed. No silentfix/spin introduced.
+- **Proposal:** realUSClocalconnectedpower/status first, fullwireless80–83 deferred; newasm:
+  USC-42/TileUSC42/state5keys/64CLIENT/finite96LINKslot/whitelist/oneparentlife/Unknown/privateview
+  anddynamicobservedcaptionexception requireUSER. Oldknownone-slotLINK parsercouldmisreadnew
+  extraslave; matchingnewbuildsonly, no guessedhandshakedisconnect or mixed-build compatibility.
+- **Owner/next:** primary obtainsADR015 decision then freezesENG089/QA090; no source/game/build
+  thisaudit, inherited319 notnewproof. Native/internalwireless/rotation/GUI/transport/perf NOTRUN.
+
 ## Build-environment constraints
 
 ### KI-ENV-001 — JDK 25 is incompatible with this Kotlin compiler

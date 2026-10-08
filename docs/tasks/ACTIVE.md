@@ -6,6 +6,217 @@
 
 ## Current state
 
+### One-shot continuation — 2026-10-08 11:10 Asia/Singapore
+
+Baseline main5ad9a85/accepted52f31b1+QA09c8798+USER QA085 PASS,33/50logical/35stacks/18TESRs.
+Only source/architecture evidence now: USC42 is unregistered emptyTile, LINK lacks relay slave,
+DataLINK11 lacks installedportcontainer/capability andCD lacks an admittedUSCstatus consumer.
+ARCH086/087 independentreport audits andprimaryARCH088 source/bytecode review areCOMPLETE.
+ProposedADR015 presents localconnected/power/status first versus deferredfullwireless; new
+registry/NBT/64/96record/whitelist/lifecycle/qualifiedview require USER. ENG089/QA090 BLOCKED.
+No productionwriter, build/game/server/EULA/world/push. Newregistry/NBT/64/power/graph/status/
+Link11 authority must be explicitly ruled before implementation;319 result remains inherited.
+
+## WP-M2-ARCH-086 — USC-42 original device/local runtime admission audit
+
+- **Status:** COMPLETE evidence — source/JDK8/notes/quirk/ANDsync/validate precision reviewed
+- **Owner role:** Scoped Architecture/Evidence usc_device_audit; primary decisions/integration
+- **Model / reasoning:** gpt-6-luna / high
+- **Subsystem:** USC42 Block/Tile/model/renderer/rotation/NBT/power/identity lifecycle
+- **Dependencies:** BO040/ARCH042, AcceptedADR002/003/007/008/011/014 and latestacceptedbaseline
+- **Parallel group:** LINK-USC-EVIDENCE-20261008, distinct output from ARCH087
+- **File ownership:** ONLY `docs/reports/architecture/WP-M2-ARCH-086-usc42-device-source-contract.md`
+
+### OBJECTIVE
+
+Prove exact original device behavior and all restoration gates; no renderer-only catalog shell.
+
+### READ FIRST
+
+Rootstartup/localmodel-network rules/specs/ADRs/WORK_PACKAGE_TEMPLATE, BO040/ARCH042;
+archiveAGENTS/MIGRATION. Exact clean inputs `machineO/usc42/{BlockUSC42,TileUSC42,USC42Model,
+USC42Renderer}.kt`, `$uykPort$1` callback, `roateModelBase/RotateModelTile2.kt` and inherited
+bases, `network/tileSync/{AngPitchYawMessage,PowerMessage,RPowerMessage}.kt`, ModAegisSystem/
+ASMClientProxy registration and direct dependencies; matching USC/network reading_material notes.
+OriginalASM.jar, current USCstub/rotatebases/registry/proxy/Power69/71/policy and applicabletests.
+
+### SCOPE
+
+Read-only sources/notes/JDK8 bytecode/assets, one report. Exactconstructor/placement/activation/
+break/icon/physicalsignal/port/localtick/init/cleanup/NBT64/power/default/rotation-render usage.
+Name conditionalproduction/testpaths, necessaryglue andcompleteverticaloutcome prerequisites.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/decompile_clean/shareddocs/acceptedADRs/Gitrefs. No build/game/server/
+EULA/world/push/merge/commit/agents, detachedrender shell, guessedspin/material/defaults.
+No sharedOPS28SPS49 rotationchange, protocol/save/registration decisions orprotectedresource mixing.
+
+### ACCEPTANCE CRITERIA
+
+Exact methods/notes/JARbootstrap map andconfidence; suspiciousmethod/default masks resolved or
+explicitUNCERTAIN. State whether modelconsumes yaw/pitch; count64callers/sides/defaults and
+currentabsence, source-ownedvscommonlife. Actualbusiness versusphysical/declaredports distinct.
+Newidentity/NBT/API/tick/packet/lifecycle gates explicit, no codeadmission fromevidence.
+
+### VERIFY
+
+Read-onlyrg/source/study, exactAzul1.8.0_502 javap-p-c/-v criticalconstructor/getter/init/NBT/
+message/bootstrap andoriginalJAR/asset hashes; ownedreportdiffcheck. No freshbuild/runtimePASS.
+
+### REPORT
+
+Namedreport plus source/map/exits/confidence/currentgaps/conditionalexactpaths/QA/manualcriteria/
+requireduserchoices; no commit. Primaryreviewsbeforeanysource contract.
+
+## WP-M2-ARCH-087 — LINK/USC/CD business, GUI and authority route audit
+
+- **Status:** COMPLETE evidence — route/UI/channel/authority/JDK8/squaredrange precision reviewed
+- **Owner role:** Scoped Architecture/Evidence link_route_audit; primary decisions/integration
+- **Model / reasoning:** gpt-6-sol / high
+- **Subsystem:** USC→UYK44DataLINK11→UYK43LINK→CD/NORMAL and Link11/GUI consumers
+- **Dependencies:** currentacceptedbaseline/ARCH072073078082, AcceptedADR002/003/007/009/011–014
+- **Parallel group:** LINK-USC-EVIDENCE-20261008, independentof ARCH086 output
+- **File ownership:** ONLY `docs/reports/architecture/WP-M2-ARCH-087-link-usc-cd-route-contract.md`
+
+### OBJECTIVE
+
+Prove original connected/power status versus real wirelessLink11 business and currentmissing owners;
+recommend smallestcomplete source-backed nextslice without fakeconnected/false/zero values.
+
+### READ FIRST
+
+Rootstartup/localGUI-network-model rules/specs/ADRs, archiveAGENTS/MIGRATION. Exact original
+`machineI/uyk43/TileUYK43_LINK.kt`, `machineI/uyk44/TileUYK44DataLINK11.kt`/portcallback,
+CD relevantLINK/getUSC/getRadar/linkmode methods, `toolStruct/NormalNetworkData.kt`,
+`gui/UYK43GUI.kt` LINK/CDElement+associatedcallbacks, `datalink/{Link11,Link11Channel,ILink11Member}.kt`,
+`network/link11/{RequestLink11Setting,SetLink11SettingMessage}.kt`, associatedtoastclasses/notes,
+Power69/71 and exactJAR. Current equivalentstubs/graph/snapshot/NormalPowerGraph/UYQsession/
+GUI/clientreceipt/registry/policy/messages/Link11cleanup/tests; BO040/ARCH042/ARCH078.
+
+### SCOPE
+
+One report, read-onlyroute/source/notes/JDK8. Exactsignals/portshape/order/reset/connect/business/
+actualpresence/power/consumer/UIvisibility/actions/channelmembership/range/ACL/threads/cleanup;
+wire/IDs/currentunused handlers. Unknown/fresh/loaded/absent distinction andminimalnext scope.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/shareddocs/ADRs/Gitrefs orARCH086report. No commits/build/game/server/
+EULA/push/merge/agents; no packetactivation/security/readradius/globalgraph/channel/UI invention.
+Preserve old fixes/userresources; no fullLink11 readiness from assets/type/declaredport alone.
+
+### ACCEPTANCE CRITERIA
+
+Actualoriginalcaller→handler→port→consumer paths confirmed, suspiciousUI/default/loops bytecode
+checked; currentmissingcapability versusavailablecode differentiated. Minimumphysicalpresence/
+power GUI versuswirelesschannel/remote track sharing scope honest. Authentication/session/power
+whitelist, Packet96 newrecord content, registry/NBT/64/lifecycle/newgetter/status gates explicit.
+Exactconditionalowner/test/manualmatrix; no sourcewriter ormajor decision assumed.
+
+### VERIFY
+
+Read-onlysource/study/originalJDK8 javap-p-c/-v registeredIDs/sides/masks/loops/bootstrap,
+source/policy/port/caller inventory andownedreportdiffcheck. No new319-test/game qualification.
+
+### REPORT
+
+Namedreport+actualgraph/maps/confidence/exits/fields/proposedboundaries/risks/userdecision. No
+commit; primaryreviews source/JAR andsynthesizesARCH088 beforeadmission.
+
+## WP-M2-ARCH-088 — Primary LINK/USC next-slice architecture synthesis
+
+- **Status:** COMPLETE synthesis — ProposedADR015 BLOCKED USER, no sourceadmission
+- **Owner role:** Primary Architecture/integration; inheritedruntime not claimed switchable
+- **Subsystem:** nextoriginalUSC connected/power/CD outcome andarchitecture/user gate
+- **Dependencies:** fullreviewARCH086/087, accepted319/userbaseline, source/bytecode counterchecks
+- **Parallel group:** sameevidencephase, primarywritesonlysharedledgers/ownoutputs
+- **File ownership:** primarysharedtasks/status/roadmap, `docs/reports/architecture/WP-M2-ARCH-088-link-usc-restoration-ruling.md`,
+  ProposedADR onlywhen exactscope sufficientlyevidenced
+
+### OBJECTIVE
+
+Choose source-faithful smallestcomplete verticalslice, freezeconditionalEngineering/independentQA
+paths and present requiredmajoruserdecisions without registering/rendering a stub.
+
+### READ FIRST
+
+Allstartup/local/spec/acceptedADR inputs above; fullyread bothreports andcountercheckoriginal/
+currentcriticalmethods/JAR, including powerconsumer/rotation andstatusnotcachedfalse.
+
+### SCOPE
+
+Read-onlysrc/evidence/Git; ownedarchitectureproposal/shareddocs only. Majornewidentity/NBT/API/
+packet/security/phase/presentation contracts stopdependentimplementation untiluserapproval.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/acceptedADRs/Gitrefs/worlds. No freshbuild/game/server/EULA/push,
+historicalbranch cleanup/rejectedreportmerge/peerdispatch or unsupportedfullbusiness claim.
+
+### ACCEPTANCE CRITERIA
+
+Two reports reviewed, exactsource/confidence/availability map; minimalcompleteproposal versus
+deferreddependencies/decisions; explicitreadonly/current319vsfreshverification/USERPASS limits.
+Git source/reportintegration andprotectedresources verified; no scopegate bypass.
+
+### VERIFY
+
+JDK8 originalmethod/bootstrap counterchecks andsource/port/message/asset inventories, liveGit/
+worktree/mainancestor/remote/hash/owneddocs diffchecks. Build/test/nativeNOTRUN for thisphase.
+
+### REPORT
+
+Architecture report, scopedconditionalpackages/dependencies/verification andpreciseUSERdecision;
+stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
+
+## WP-M2-ENG-089 / WP-M2-QA-090 — Conditional USC localconnected/power/status slice
+
+- **Status:** BLOCKED USER — ProposedADR015; no codebranch/worktree/agent created
+- **Owner role:** proposedscopedImplementation then distinctread-onlyQA; primarydocs/integration
+- **Model / reasoning:** proposedgpt-6-sol/high source, gpt-6-luna/high QA (not dispatched)
+- **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview
+- **Dependencies:** COMPLETE ARCH086087088; USER acceptanceADR015 then actualsourcefreeze
+- **Parallel group:** none; onecoupledsourcecandidate, independentQA afterward
+- **File ownership:** conditional16production/14test(max30paths) inARCH088, sourceindependent
+  worktreeafteradmission; QA ONLY docs/reports/evidence/WP-M2-QA-090.md in cleanfrozenworktree
+
+### OBJECTIVE
+
+OriginalfunctionalUSC endpoint/route/power/status, not catalogrenderer shell orfullwirelessLink11.
+
+### READ FIRST
+
+ARCH088 complete conditional contract, original/source/notes/JDK8 references inARCH086087,
+root/local/spec/acceptedADR002003007011–014 andADR015 ONLY afterUSER decision.
+
+### SCOPE
+
+ExactARCH088 source/testallowlist, sourcebody/numericdefaults/knownNBTquirk/64/portcategories/
+qualified69/USConlyPowerGUI/readonlyC&D-LINK scope; frozenlifecycle order afteracceptance.
+
+### DO NOT CHANGE
+
+ARCH088 exclusions, commonrotation/OPS28SPS49/CDwirelessstate/80–83/70/96codec/resources/
+archive/decompile_clean/protecteduserfiles/worlds. No game/server/EULA/sourcepush/extraagents.
+
+### ACCEPTANCE CRITERIA
+
+ARCH088 fullsource-map/realphysical+logical+power+status outcome, defaultUnknown/notfalse,
+new64CLIENTonly/96finiteorder/samebuild, oldguardlimits/callbackbeforereceipt/lifecycle/scope/
+regressions. Native/manual/dedicated/performance separate, no counts/newQA fromcurrent319.
+
+### VERIFY
+
+ARCH088 exactproposedJDK8 focused then clean testassemble, XML/tasks/exits/hash/source/package/
+common-side/SRG/assets/guard/reciprocalgraph/oldshape/lifetime checks; independentrepeatafterfreeze.
+NONE executed for thisconditionalpackage, no implementationadmission.
+
+### REPORT
+
+ARCH088 allreportfields/SHA/worktree/originalmethods/glue/criteria/manualrisks; sourceonlycommit/
+QA reportonlycommit, primaryreviews/integrates, sourcefaultreturns toauthornotQAfixes.
+
 ### Latest acceptance / scheduled continuation — 2026-10-08
 
 USER `通过` after QA085 runtimehandoff accepts ENG083/QA084/QA085 overall. Source52f31b1 /

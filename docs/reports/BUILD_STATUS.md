@@ -1,5 +1,21 @@
 # Build and Runtime Status
 
+## 11:10 USC/LINK continuation — EVIDENCE COMPLETE / SOURCE BLOCKED USER
+
+- **Date:**2026-10-08, baseline5ad9a85 committedsrc52f31b1; prior67/319/USERPASS inherited.
+- **Work:** report-onlyARCH086Luna/high device/ARCH087Sol/high route plus primaryARCH088 full
+  review/originalsource/JDK8bootstrap/default/NBT/getter/UI/packet/Forge mapping counterchecks.
+- **Findings:** realUSCendpoint/relay/power absentcurrent; rawrotationunusedbymodel, original
+  yawNBTquirk/ANDtick-sync, staticUSCGUIpowercaption, original47ksquaredJoinrange distinctfrom
+  8-block71. ProposalADR015 exactnewregistry/state/64/finite96/whitelist/lifetime/observedview;
+  localconnectedpower first/fullwireless deferred. ENG089/QA090 BLOCKED USER, no sourcewriter.
+- **Git:** main5ad9a85→origin/main d5d5943,62localcommitsaheadpre-audit; livearchive/remote
+  5b34b25 clean. All48worktrees inspected, finalsource+QA mainancestors; rejected4822362 unique
+  report and2historicaldirtytrees kept. Usercfg stageddeletion/sounds/mcmod hashes unchanged.
+- **Limits:** no freshbuild/test/game/server/EULA/transport/Anvil/visualsave/dedicated/perf,
+  no production/test/resource/archive changes orremote push;33/50/35/18TESRs unchanged.
+  Allnewbehavior remains Proposed untilUSER accepts named surfaces and frozen contract.
+
 ## Powered-SPY handoff — COMPLETE / USER ACCEPT2026-10-08
 
 USER `通过` accepts QA085 handoffoverall; ENG083/QA084/QA085 COMPLETE forscopeADR014.

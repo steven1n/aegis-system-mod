@@ -1,5 +1,24 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-086 / ARCH-087 / ARCH-088 — USC/LINK next-route evidence and proposal
+
+- **Completed:**2026-10-08 one-shot11:10source-first continuation. TwoindependentLuna/high
+  deviceandSol/high route reports, primaryfullread/source/JDK8 counterchecks/synthesis. Evidence
+  only, not implementationQA or acceptedADR015/new creativeentry/business/game qualification.
+- **Confirmed:** WhiteUSC→DataLINK11, Graybridge→LINK secondslave, GrayCD→LINKCDslave,
+  actualNORMALpeer/power consumers; currentstubs/containers/USCregistration/power absent.
+  Modeldoesnotconsume yaw/pitch; inherited9f/true/newvsNBT0/false, readNBTassignsangPitchtwice
+  leavingangYawunchanged, tick64requiresbothaxisdeltas; validate mappingprecision. C&D USCtext
+  constructorstatic/stale versusvisibility; originalJoin47k-squaredrange/coordinateoffset,
+  80twoInts/83read/64CLIENT andcurrentinactive registrations. These are notlive radio tests.
+- **Disposition:** ProposedADR015 localpoweredconnected/state slice first, notfullwireless/
+  TierCprop. Exactconditionalmax30paths ENG089 then independentQA090 BLOCKED USER; registry/
+  NBT/64/96record/security/lifecycle/internalprojection/Unknown/statictextexception needdecision.
+- **Safety/verification:** all48 active-repo worktrees/remote/srcintegration/protectedhashes
+  inspected, historicaldirty/unique/failedQA preserved; archiveclean. OriginalJAR/Forgebinary
+  hashes/JDK8 method/bootstrap checks andowned-doc whitespace. No fresh319 Gradlerun, game/
+  server/EULA/world/save/source/test/resource/archivewrite orpush.33/50/35/18TESRs unchanged.
+
 ## WP-M2-ENG-083 / QA-084 / QA-085 — C&D powered-SPY local observation
 
 - **Accepted:**2026-10-08 USER `通过` after QA085 handoff; overallproductacceptance, not
