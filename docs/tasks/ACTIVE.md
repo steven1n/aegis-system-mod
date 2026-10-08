@@ -15,6 +15,10 @@ quiescence, oneproducer/access subscriptions and cleanup. ENG-094 ACTIVE; distin
 frozen source SHA. One independent source worktree, no peers/concurrent source writers.
 Source owner `link11_implementation`, requested Sol/high, branch `codex/wp-m2-eng-094`,
 `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-094`, admission322eb62.
+Quota handoff: original Sol/high owner errored (usage limit) before source freeze/full gate;
+owned drafts preserved. Sole resumed owner `link11_implementation_resume` requested Luna/high
+now continues the SAME dirty source worktree/allowlist, no reset or parallel writer. Early compile
+and partial packet/security tests are not final341+/independent QA evidence. QA-095 still blocked.
 No new build/game/product acceptance at admission; accepted34/50/36/19 and prior341 retained.
 No PPI/recording/weapon/ACTS/crossdimension/assets/world/push authorization.
 
@@ -196,7 +200,7 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Conditional NORMAL radio-only Link11 slice
 
-- **Status:** ENG-094 ACTIVE (link11_implementation, admission322eb62); QA-095 BLOCKED SOURCE
+- **Status:** ENG-094 ACTIVE (Luna resume after Sol quota error, admission322eb62); QA-095 BLOCKED SOURCE
 - **OWNER ROLE:** proposed scoped Implementation then distinct read-only QA; primary integration
 - **Model / reasoning:** requested Sol/high implementation, Luna/high QA; not dispatched
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings

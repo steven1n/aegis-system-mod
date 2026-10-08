@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## ENG-094 quota handoff — UNFROZEN SOURCE / verification incomplete
+
+Original requested Sol/high author reached usage limit after owned drafts/compile and partial
+tests; no final focused/full/JAR/candidateSHA/independent result. Its turn is errored, not writing.
+Primary transfers sole source ownership to requested Luna/high `link11_implementation_resume`
+in the existing ENG094 dirty worktree, immutable957847...ba7d contract preserved. No reset,
+resource/oldtree cleanup, model misreport, quota purchase/reset or concurrent source writer.
+Restore/topology uncertainty/notification and full producer/viewer evidence remain to complete;
+prior341 and accepted34/50/36/19 unchanged. No game/server/EULA/world/push.
+
 ## ADR-016 admitted — source ACTIVE / independent QA blocked source
 
 USER `同意`2026-10-08 accepts named radio-only outcome and adapters/guards/ownership.
