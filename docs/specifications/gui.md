@@ -38,6 +38,14 @@ not observe native window/input/GL; those remain user runtime gates before produ
 
 ## Verification (all production screens)
 
+Accepted ADR-015 (2026-10-08) adds only C&D/LINK local USC presence/last-received power view,
+using reciprocal installed loaded identity and qualified NORMAL69. Missing graph/power receipt
+stays Unknown/unavailable, not confirmed OFF/disconnection. One nearby71 entry evaluation per
+loaded USC identity, no added timer/retry; old UYQ bounded reads stay. USC Power row disables
+action until qualified; old radar rows unchanged. Deliberate exception to original constructor-only
+USC caption uses last-received/client-application-age/loaded-only wording. Preserve SPY/radar
+anchors; no wireless channel controls. Native checks await implemented frozen ENG-089/QA-090.
+
 Accepted ADR0142026-10-08 admits only NORMAL CD powered-SPY row with qualified69 last-received
 terminalpower and live-metadata loaded reciprocal facingBitSet. Unknown beforeusablepower/peer
 data, observedOFF gates{} but doesnotprove arrayabsence; ONwithnolocalpeer unavailable, not{}.

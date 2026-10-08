@@ -22,6 +22,10 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+2026-10-08 USER `同意` accepts ADR-015's named USC local connection/power/status slice.
+ENG-089 is promoted under the frozen contract, then independent QA-090. Full wireless Link11,
+channel/track ownership, other Tier C and missing icons stay deferred. Admission is not product PASS.
+
 11:10one-shotARCH086/087/088 COMPLETE evidence2026-10-08. ProposedADR015 localUSC placeable/
 White→Gray relay/poweredendpoint/qualifiedCD-LINK view first; fullwirelesschannel/tracksharing
 deferred. ENG089/QA090 BLOCKED USER forcanonicalUSC-42/TileUSC42, fiveNBTkeys/localrawstate,

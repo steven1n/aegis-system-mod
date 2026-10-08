@@ -215,11 +215,13 @@ No individuallymeasured nativeGUI/GL/transport/Anvil/S35/multiplayer/dedicated/p
 inferred; independentNOTRUN historyretained. No newarchitecture/protocol/registry/business
 fromPASS; next evidence-first minimumrouteaudit scheduledonce11:10, no automaticpush/game.
 
-Nextproposedboundary2026-10-08: ARCH086087088 source/JDK8/route auditsCOMPLETE;
-ProposedADR015 USC localinstalled/power/relay/qualifiedview beforewireless requiresUSER.
-No canonicalUSC/state/64/96finiteport/security/lifetime/view change admitted orimplemented.
-Originalmodelstatic/knownNBTquirk/ANDsync/statictext clarified;319/currentacceptedruntime retained.
-ConditionalENG089/QA090 BLOCKED; no newarchitecture acceptance/sourcecount/game/push.
+ADR-015 accepted on 2026-10-08 by USER `同意`: admit only USC-42 installed local state,
+White→DataLINK11→Gray LINK→Gray C&D routing, existing authenticated UYQ power control and
+qualified local observation. Named identity/NBT/64 CLIENT/96 finite LINK record/whitelist/
+device-local lifecycle and Unknown/static-text adaptation are scoped by the frozen ENG-089 contract.
+Original static world model, confirmed NBT quirk and AND tick sync stay source-faithful.
+Wireless 80–83/channel/track sharing remain excluded. This is architecture admission, not an
+implemented result or new tests/product acceptance; prior 319/33-of-50/35/18 baseline remains.
 
 ## Testing seams (verification ownership)
 

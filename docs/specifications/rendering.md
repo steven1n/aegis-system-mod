@@ -27,6 +27,12 @@ does not authorize item-render changes for other blocks.
 
 ## Thread and GL rules
 
+Accepted ADR-015 (2026-10-08) restores USC-42 presentation only with its functional local
+endpoint/relay/power/status slice. Existing usc_42.mqo/wgb.png renderAll uses metadata facing,
+not the device's raw yaw/pitch/power. Original flat asm:usc_42 icon, unit collision/drop and
+render-only AABB (-.5,0,-.5)→(1.5,2,1.5); no animation/emission/item3D/assets/common loader change.
+Registry preInit/client init boundaries stay unchanged. Implementation/QA/native evidence pending.
+
 - Parsing may be CPU work, but no background thread calls OpenGL.
 - Renderer methods push/pop matrix and relevant attribute state even when rendering throws.
 - Do not leave color, texture, culling, blend, lighting, matrix, or display-list state leaking to other

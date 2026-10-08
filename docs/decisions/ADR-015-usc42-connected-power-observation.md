@@ -1,9 +1,9 @@
 # ADR-015 — 先还原 USC-42 的本地连接、电源与状态观察
 
-- **Status:** Proposed / BLOCKED USER；尚未授权实现
+- **Status:** Accepted — 用户于 2026-10-08 回复「同意」，批准上一条完整 ADR-015 范围
 - **Date:** 2026-10-08
 - **Owners:** 用户最终裁决；主负责人负责架构与集成
-- **Packages:** ARCH-086、ARCH-087（原版审计），ARCH-088（方案）；ENG-089、QA-090（待批准）
+- **Packages:** ARCH-086、ARCH-087（原版审计），ARCH-088（方案）；ENG-089（实现）、QA-090（独立验证）
 
 ## 背景
 
@@ -146,4 +146,11 @@ JDK 8 已复核构造、初始化、Rotate NBT/tick、CDElement、端口及回�
 
 用户 cfg 暂存删除、sounds.json、mcmod.info 不覆盖、不混入提交。
 历史 dirty/unmerged worktree 保留；ASM-Recovere 只读，decompile_clean 不改，
-不替换 ESSM/SRBOC 缺失图标。该 ADR 尚未接受，批准前实现保持 BLOCKED USER。
+不替换 ESSM/SRBOC 缺失图标。
+
+## 接受记录
+
+2026-10-08 用户在本 ADR 的命名范围、重大兼容面及 ENG-089 → 独立 QA 提案之后回复「同意」。
+只批准上述本地闭环及明确的必要适配，不包括无线服务、其他设备、游戏启动或远程推送。
+冻结实现合同为 `docs/reports/architecture/WP-M2-ENG-089-contract.md`。
+批准不是源码、构建或产品验收；当前 33/50、35 栈、18 TESR 的用户已验收基线不变。

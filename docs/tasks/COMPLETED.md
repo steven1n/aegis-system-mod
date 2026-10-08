@@ -1,5 +1,14 @@
 # Accepted Milestones and Work Packages
 
+## ADR-015 — USC local connection/power/status architecture admission
+
+- **Accepted:** USER `同意`, 2026-10-08, after the named ADR-015 and ENG-089/QA handoff.
+- **Scope:** exact USC identity/five raw NBT keys/CLIENT64/finite96 port content/whitelist/
+  device-local lifecycle/qualified observation and deliberate static-text adaptation. Wireless
+  80–83/channel/track sharing excluded. Frozen ENG-089 then distinct QA-090, not source acceptance.
+- **Limits:** previous 319 and USER PASS inherited; no new tests/game/product counts or remote
+  push. User resources and archive stay untouched. No implementation package is COMPLETE yet.
+
 ## WP-M2-ARCH-086 / ARCH-087 / ARCH-088 — USC/LINK next-route evidence and proposal
 
 - **Completed:**2026-10-08 one-shot11:10source-first continuation. TwoindependentLuna/high

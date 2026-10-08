@@ -37,6 +37,13 @@ gate because registry timing, resource manager availability, and dedicated-serve
 
 ## Change acceptance
 
+Accepted ADR-015 (2026-10-08) admits USC-42 and its DataLINK11/LINK route only. ENG-089 freezes
+constructor-only state, base-owned single initial Cable registration, USC dirty→client71→validate,
+child-before-parent DataLINK11 initialization and delegated mode replacement. Owned disconnect/
+receipt clear, parent invalidate and exact-instance chunk unregister are device-local adaptations;
+no shared phase/event/tick owner changes. Original local rotation tick remains USC-owned.
+Implementation, independent fixtures and native lifecycle evidence are separate gates.
+
 ADR011 UYQ candidate64ccc40 uses only common Forge StartTracking/world unload plus client FML END/
 Forge unload owners for existing68. Base deferred Tile install remains sole initial Cable owner;
 UYQ chunk unload explicitly retires/clears/disconnects/unregisters because base lacks that hook.

@@ -50,6 +50,16 @@ codec fixture passes independently, live delivery/ordering/mixed-build behavior 
 
 ## Work-package requirements (future messages)
 
+Accepted ADR-015 (2026-10-08) admits reserved64 CLIENT only for exact USC-42. Original Tile
+header + pitch/yaw Doubles (NORMAL29/ACTS41), finite/trailing validation and queued loaded identity
+apply; ACTS apply withheld. No SERVER64/70/80–83 or new angle producer. Existing69/71 bytes/
+sides/audiences/8-block ordinary radius remain. Exact USC joins the authenticated existing UYQ
+target whitelist with all captured-target/seat/edit/graph/rate guards unchanged. NORMAL69 USC
+receipt is transient and qualified only after setter→dirty/block-update; invalid context stays
+Unknown. Packet96 finite LINK adds its second slave, order cd then uyk44; common codec unchanged,
+matching new builds only, no asserted enforcement/mixed-build guarantee. Frozen ENG-089 and
+independent QA-090 are required; this admission is not network/runtime PASS.
+
 A new message package names its reserved ID and side, payload schema, maximum sizes, validation policy,
 thread handoff, audience, compatibility evidence, unit tests, and runtime handshake test. Protocol
 changes are never hidden inside a GUI or device feature package.

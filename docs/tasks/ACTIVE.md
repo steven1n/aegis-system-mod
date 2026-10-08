@@ -6,6 +6,15 @@
 
 ## Current state
 
+### ADR-015 accepted — 2026-10-08
+
+USER `同意` accepts the named local USC-42 connection/power/observed-status boundary.
+ENG-089 is READY under the immutable `docs/reports/architecture/WP-M2-ENG-089-contract.md`,
+then one source worktree and distinct QA-090 after a frozen source SHA. QA-090 is BLOCKED SOURCE.
+Only the implementation agent owns the named source/test paths; primary owns shared documents.
+Wireless 80–83/track sharing and other devices remain excluded. Prior 319 tests and USER PASS
+are inherited; no new build/game/product acceptance, resource mixing or push at admission.
+
 ### One-shot continuation — 2026-10-08 11:10 Asia/Singapore
 
 Baseline main5ad9a85/accepted52f31b1+QA09c8798+USER QA085 PASS,33/50logical/35stacks/18TESRs.
@@ -172,11 +181,11 @@ stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
 
 ## WP-M2-ENG-089 / WP-M2-QA-090 — Conditional USC localconnected/power/status slice
 
-- **Status:** BLOCKED USER — ProposedADR015; no codebranch/worktree/agent created
+- **Status:** ENG-089 READY (ADR-015 accepted); QA-090 BLOCKED SOURCE — frozen contract governs
 - **Owner role:** proposedscopedImplementation then distinctread-onlyQA; primarydocs/integration
 - **Model / reasoning:** proposedgpt-6-sol/high source, gpt-6-luna/high QA (not dispatched)
 - **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview
-- **Dependencies:** COMPLETE ARCH086087088; USER acceptanceADR015 then actualsourcefreeze
+- **Dependencies:** COMPLETE ARCH086087088; Accepted ADR-015 and frozen ENG-089 contract; QA awaits source SHA
 - **Parallel group:** none; onecoupledsourcecandidate, independentQA afterward
 - **File ownership:** conditional16production/14test(max30paths) inARCH088, sourceindependent
   worktreeafteradmission; QA ONLY docs/reports/evidence/WP-M2-QA-090.md in cleanfrozenworktree

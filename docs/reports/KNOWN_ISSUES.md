@@ -373,6 +373,10 @@ detached display shells merely to increase asset coverage.
 
 ### KI-019 — USC/LINK route and original state/UI semantics need admission
 
+- **Admission update:** USER `同意`, 2026-10-08, accepts named ADR-015; ENG-089 is READY under
+  its frozen contract, QA-090 awaits source. The architecture gate is cleared only for that local
+  route; no implementation/test/native result yet. Historical audit findings below remain evidence.
+
 - **State:** source/evidence finding, ARCH086087088 COMPLETE2026-10-08, ProposedADR015
   BLOCKED USER; not a reproducedfailure in an acceptedUSC (none registered).
 - **Currentgap:** emptyunregisteredUSC/noPower, DataLINK11 noinstalledcontainer/capability,

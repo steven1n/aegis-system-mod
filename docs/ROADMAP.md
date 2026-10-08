@@ -292,6 +292,11 @@ beforefullwirelessLink11. Newidentity/NBT/64/96finitecontent/whitelist/lifetime/
 BLOCKED USER; conditionalENG089/QA090 notREADY. Originalstaticmodel/knownnumericquirk retained,
 no guessedanimation orfakeDisable. No currentcode/newbuild/game/push;33/50/35 unchanged.
 
+ADR-015 admission update (2026-10-08): USER `同意` approves only the named local USC-42
+installed/connected/power/status outcome. Frozen ENG-089 is READY; independent QA-090 waits
+for source freeze. Wireless services and other Tier C/weapon entries remain later decisions.
+Current accepted coverage remains 33/50 / 35 stacks / 18 TESR; no new runtime acceptance or push.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
