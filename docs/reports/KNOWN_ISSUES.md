@@ -244,6 +244,13 @@ detached display shells merely to increase asset coverage.
 
 ### KI-013 — Original CIWS projectile/source/authority/sync/ticket gaps prevent admission
 
+- **Oct9 scopedre-audit:** ARCH096 evidence complete, source stillBLOCKEDUSER forserver-owned
+  damage/explosion/finite ticket/identity/NBT/sync/effect/audio admission. ReadableARCH063scratch
+  isno longeravailableforhash/source review; originalJAR/cleanfileunchanged, no newcompile/game.
+  CurrentAmmo alreadyaccepted, Seat4/USConly64 active; do notcopyARCH056'soldregistryabsence.
+  Userdirtysounds filefixesnamespacesbutisnot anauthorizedsource resourcecommit; nine assets
+  matchoriginal. NoCIWSruntimefailureorPASS inferred, exactnextpackages inARCH096.
+
 - **State:** ARCH056/058 bounded evidence complete, no current registered CIWS platform regression.
 - **Confirmed:** autonomous original firing does not require Cable/WCS; malformed clean projectile/
   invalid CFR onUpdate, missing effect-side guard, asymmetric yaw spread, empty internal loadedChunks
@@ -269,6 +276,12 @@ detached display shells merely to increase asset coverage.
   Existing warnings remain, no zero-warning claim or rejection of the user's acceptance.
 
 ### KI-014 — Original CIWS player power entry and GUI-ID compatibility remain unadmitted
+
+- **Oct9 precision:** existingADS-onlyUYQ21PowerContainer can reachC&D's downstreamWCSbranch;
+  its ownconsoleWCSportremainsdisconnected. NormalPowerGraph traversesCD.wcsPort, so noGunpage/
+  modeguardrelaxationneeded. CurrenttypedCIWSplatform/bridgecontainer/WCSciwsPorts/whitelist
+  missing; arbitrary IPower permission remainsforbidden. Exact newtarget/ports/Sync admission
+  needsUSER, not automaticallyclearedbyADR011/015/016. Detailedsource andJDK8 mapARCH096.
 
 - **Current disposition2026-10-07:** USER QA071 `通过` accepts integrated64ccc40/e23e315
   ADS/loaded-radar Power slice overall, accepted33/50/35. This does not resolve original CIWS

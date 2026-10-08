@@ -6,6 +6,28 @@
 
 ## Current state
 
+### Oct9 07:00 continuation COMPLETE evidence — CIWS implementation BLOCKED USER
+
+ARCH096 source/notes/originalJDK8/currentgraph review COMPLETE; primary report and Sol/high
+zero-write counterreview distinguish ADS-onlyconsole from downstreamWCS branch. ExistingPower
+page can be reused, buttypedports/container/preciseCIWSwhitelist/platform/bullet/sync/effects absent.
+RecommendedlocalSingleCIWS completeammo/control/autonomousfire/impact/cleanup/presentation;
+originalnoCable/aimreadygate, possibleattackableneutral/friendlytargets andsourcequirks explicit.
+New identities/NBT/entity/64extend/67/75/3/70side/sync/authority/ticket/audio needUSERruling.
+ARCH097 exactsource recovery/contract, thenENG098/QA099 conditional only; noneREADY/dispatched.
+ARCH063 scratchmissing limitsfreshartifactverification, notrevocationofhistoricalsourceevidence.
+Main362fbf1src9f3315f andold375 unchanged;56trees/remote/protectedhashes checked, archiveclean.
+No new source/tests/build/game/server/EULA/world/push.34/50/36/19 unchanged; one-shot7-00-aegis
+ends after this decision handoff and is deleted, not daily resumed. DetailedARCH096report owns evidence.
+
+### Oct9 07:00 one-shot continuation — ARCH096 ACTIVE, no source admission
+
+Startup/rules/ADRs/evidence and56worktrees rechecked; main362fbf1 committedsrc equal9f3315f,
+finalQA095-R1 integrated, rejectedoldreport/tree retained. Primary owns ARCH096 report/ledgers;
+optional Sol/high ciws_runtime_review is zero-write original runtime/ticket/effect counterreview.
+No historicalpeers/newsource/game/server/push. UsercfgstagedD/sounds/mcmod hashes unchanged;
+archiveclean5b34b25. Prior132/375 andUSERPASS inherited only,34/50/36/19 unchanged.
+
 ### USER Link11 acceptance / next scheduled evidence phase — 2026-10-08
 
 USER `通过验收` accepts ENG094/QA095-R1 radio-only Link11 overall. Both COMPLETE; final9f3315f/
@@ -111,11 +133,16 @@ channel/track/lifecycle/policy/NBT implementation beyond Accepted ADR-015. No so
 
 ## WP-M2-ARCH-096 — Next original CIWS communication/control/runtime admission review
 
-- **Status:** READY evidence only; one-shot2026-10-09 07:00 Asia/Singapore
+- **Status:** COMPLETE evidence — 2026-10-09; next CIWS contract/implementation BLOCKED USER
 - **OWNER ROLE:** primary project owner, Architecture phase; no source writer/historical peers
 - **Model / reasoning:** optional scoped subagents only Sol or Luna, explicit effort if dispatched
 - **SUBSYSTEM:** C&D→WCS→UYK44 CIWS→CIWS plus original UYQ21 Power/projectile closure
 - **Dependencies:** USER ENG094 acceptance; ARCH042/056/058/063/064; accepted ADR002/003/007/010–016
+
+Result: `docs/reports/architecture/WP-M2-ARCH-096-ciws-restoration-admission.md` recordsexact
+method/studied/bytecode/current maps, nine assetbytecmp, freshJDK8/56worktree checks, honest
+scratch availability and all USERgates. ProposedARCH097/ENG098/QA099 full10-field packages
+are NOT READY source; no newacceptedADR exists. Sharedsource/asset/userwork preserved.
 
 ### OBJECTIVE
 

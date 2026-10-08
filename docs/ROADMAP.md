@@ -329,6 +329,12 @@ Anvil/normalFML/globalphase/multiplayer/dedicated/performance NOT RUN, no invent
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
+Oct9 07:00 ARCH096 evidence completed: smallestproposednextfullCIWS route uses existingADS-only
+Powerwindow anddownstreamCD/WCS/typedCIWS, noGunpage orradio weaponexpansion. Originalautonomous
+fire/neutral-target/sourcequirks plusnewregistry/NBT/entity/sync/serverauthority/ticket/audio gates
+explicit; ARCH097/ENG098/QA099 conditional pendingUSER. NoCIWS code/build/productcount advance;
+old375/34/50/36/19 retained, one-shot ends afterdecisionhandoff, notdaily work.
+
 USER `通过验收`2026-10-08 closes radio-only ENG094/QA095-R1 at9f3315f/mainbb5a9c1 overall;
 132/375 and nativeNOTRUN retained,34/50/36/19 unchanged. One-shotOct9 07:00 continues ARCH096
 originalCIWS communication/control/fullruntime admission review, not broad M3 source approval.

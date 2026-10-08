@@ -1,5 +1,23 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-096 — Original CIWS complete-route admission evidence
+
+- **Completed:**2026-10-09 one-shot07:00 Asia/Singapore; evidence only, not CIWS production/product acceptance.
+- **Owners:** primary fullstartup/ADR/reports/currentPower/originalsource/study/JDK8 review and
+  onlyreport/sharedledgers writer; scoped Sol/high zero-write originalruntime/ticket/effect counterreview.
+- **Confirmed:** existingADS-onlyUYQ Power window can reach downstreamCD/WCS/CIWS onceoriginaltyped
+  ports/nullcontainer/whitelist areadmitted, withoutGunpage ormodeguardchange. Originalpower+≥3,
+  threebullets/firstUpdate3/2/1/noCable-or-aim gate; OFF mayenable rotation, categoryWeaponMissile;
+  olddamage/explode sideguard/ticketbookkeeping/sourcequirks require explicit safeadmission.
+- **Current/source:** AmmoItem/Seat4/USConly64 alreadyexist; CIWSplatform/bullet/ports/sync/effects not
+  usable. ARCH063 scratchabsent, oldstructuralreadability evidence retained butnotfreshreproduced.
+  Nineassets cmporiginal0; protectedSoundJSONcannotbeabsorbed. DetailsinARCH096report.
+- **Disposition:** complete localSingleCIWS proposed; ARCH097 exactcontract/source recovery and
+  ENG098/QA099 conditional BLOCKEDUSER/ARCH/SOURCE. New identity/save/protocol/safety/life/audio
+  approvals needed; noAcceptedADR/newwriter/build/game/375rerun orcatalogadvance34/50/36/19.
+- **Safety:**56activeworktrees/integration/remotes checked, originalarchiveclean5b34b25; cfgstagedD,
+  sounds/mcmod hashes preserved. No push/world/EULA/oldtree cleanup. Once-onlyautomation ends/deletes.
+
 ## WP-M2-ENG-094 / QA-095-R1 — NORMAL radio-only Link11 restoration
 
 - **Accepted:** USER `通过验收`,2026-10-08, overall presented-slice acceptance.
