@@ -373,6 +373,12 @@ detached display shells merely to increase asset coverage.
 
 ### KI-019 — USC/LINK route and original state/UI semantics need admission
 
+- **USER disposition2026-10-08:** overall `验收通过 继续还原` closes ENG-089/QA-090 local
+  product handoff at7dfa8ed/6a79772. New candidate was not launched by this chat; aggregate
+  feedback is not per-check/native/normal-init single-register/global-phase instrumentation or
+  exact user-runtime identity proof. Existing NOT RUN limits and initial rejected report retained.
+  Link11 wireless channel/track ownership remains excluded pending new audited admission.
+
 - **Current scoped disposition:** ADR-015 implemented at7dfa8ed, final distinctQA6a79772
   independent108/341 PASS and locally integrated. Source-layout defect fixed with two-file author
   R2, actual shared glyph/wrap regression; initial5266a596/340-green rejection preserved.

@@ -20,7 +20,7 @@ channel/track/lifecycle/policy/NBT implementation beyond Accepted ADR-015. No so
 
 ## WP-M2-ARCH-091 — Link11 original channel/track ownership and lifecycle audit
 
-- **Status:** READY evidence only
+- **Status:** ACTIVE evidence only — link11_runtime_audit owns its report
 - **OWNER ROLE:** scoped Architecture/Evidence; primary decides/integrates
 - **Model / reasoning:** requested gpt-6-sol/high; runtime identity not independently exposed
 - **SUBSYSTEM:** NORMAL Link11 channel membership, CD radar-access sharing and cleanup/save
@@ -75,7 +75,7 @@ allowlist/QA/manual criteria and required decisions. No commit; primary reviews 
 
 ## WP-M2-ARCH-092 — Link11 original GUI/wire/authentication admission audit
 
-- **Status:** READY evidence only
+- **Status:** ACTIVE evidence only — link11_authority_audit owns its report
 - **OWNER ROLE:** scoped Architecture/Evidence; primary decides/integrates
 - **Model / reasoning:** requested gpt-6-luna/high; runtime identity not independently exposed
 - **SUBSYSTEM:** LINK GUI commands,80–83 framing, server capability/receipt and client observation

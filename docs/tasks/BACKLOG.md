@@ -22,6 +22,12 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Latest USER `验收通过 继续还原`2026-10-08 closes USC local handoff,34/50/36/19 accepted.
+Next bounded read-only Link11 ARCH-091 runtime/track ownership and ARCH-092 GUI/wire/security
+audits precede primary ARCH-093. Wireless80–83/channel/track/global lifecycle/save/policy/GUI
+scope still requires new named approval, not automatic continuation into production code.
+Other13 devices and3 Items remain separately gated; no fake SPG/VLS/gun status or missing icon substitution.
+
 Current USC7dfa8ed/final independent QA6a79772 integrated locally,108/341 automatic PASS.
 ENG-089/QA-090 pending user native runtime, accepted33/50/35/18 unchanged, candidate34/50/36/19.
 Normal DataLINK Forge startup/global publish, native cable/GUI/power/save/rejoin/F3T still NOT RUN.

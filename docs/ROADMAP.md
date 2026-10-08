@@ -303,6 +303,12 @@ repeated. USC local endpoint/power/status only. ENG-089/QA-090 QA/PENDING USER R
 candidate34/50/36/19 versus accepted33/50/35/18. Next is authorized clean client handoff, not
 automatic wireless/weapon/next-device work, game/world operations or push.
 
+USER `验收通过 继续还原`2026-10-08 accepts USC local slice overall; ENG-089/QA-090 COMPLETE,
+accepted34/50/36 stacks/19 TESR. Automatic108/341 and unmeasured native/runtime identity remain
+separate evidence; no new candidate game log invented. Next ARCH-091/092 investigate original
+wireless Link11 channel/track ownership and GUI/wire authority, then primary ARCH-093 proposal.
+No new protocol/policy/save/lifecycle/track identity/wireless implementation is pre-admitted.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
