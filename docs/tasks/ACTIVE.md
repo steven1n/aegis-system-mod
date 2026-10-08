@@ -6,6 +6,16 @@
 
 ## Current state
 
+### Latest acceptance / scheduled continuation — 2026-10-08
+
+USER `通过` after QA085 runtimehandoff accepts ENG083/QA084/QA085 overall. Source52f31b1 /
+independentQA09c8798 alreadyintegrated; independent67/319 and loggedcliententry/save/normalexit
+separatelyattributed. No individuallymeasured/agentobserved nativeGUI/Netty/Anvil/S35/performance
+proof from aggregatePASS.33/50/35 unchanged; currentacceptedview stayslocal/lastreceived/loadedonly.
+One-shot heartbeat11-10-aegis set for2026-10-08 11:10 Asia/Singapore inthischat, notdaily;
+next smallestoriginalroute audit (LINK→USC42/CD status suggested), no newsourcecontractadmission.
+Userresources/index preserved; no game/server/push ornew feature implementation thiscloseout.
+
 ### Authorized client handoff — 2026-10-08
 
 USER `要` authorizes QA085 launch of verified52f31b1 source, not push/newfeature/world edits.
@@ -14,7 +24,7 @@ artifacts in their own worktrees remain untouched. User controls world entry/tes
 
 ## WP-M2-QA-085 — Powered-SPY clean client runtime handoff
 
-- **Status:** QA / PENDING USER — session29595 exit0/save/normalshutdown; acceptance not supplied
+- **Status:** COMPLETE — USER `通过`2026-10-08 overall; session29595 exit0/save/normalshutdown
 - **Owner role:** Primary project owner (runtime QA / user handoff), no subagent
 - **Subsystem:** integrated C&D radar +qualifiedpowered-SPY local view/GUI/runtime regression
 - **Dependencies:** source52f31b1 / independent QA084-R1 09c8798,67/319 PASS, Accepted ADR014
@@ -161,7 +171,7 @@ Source/tests/build/game/EULA/world/push NOT RUN/unchanged in this phase; inherit
 
 ## WP-M2-ENG-083 / WP-M2-QA-084 — Conditional powered-SPY restoration and verification
 
-- **Status:** QA / PENDING USER RUNTIME — integrated52f31b1/finalQA09c8798, independent67/319 PASS
+- **Status:** COMPLETE — USER QA085 overallACCEPT2026-10-08, independent67/319/source52f31b1
 - **Owner role:** scoped Implementation then distinct read-only QA; primary docs/integration
 - **Model / reasoning:** selected gpt-6-luna/high source; gpt-6-sol/high QA after source freeze
 - **Subsystem:** NORMAL C&D power-qualified loaded-SPY observation
@@ -184,6 +194,10 @@ fixexacttwo paths, self67/319; primaryreadtwofilediff/directfullXML/hash. Initia
 artifact/report retained. Finalindependent67/319/bytecode865→910 callbackorder PASS, report09c8798
 integratedwithsource52f31b1. Primaryexactsrc equality/finalXML/JAR/sixassets checked. No gameFAIL/
 newarchitecturechoice inferred; pendinguser/nativehandoff, no finalproductacceptance orpush.
+
+Subsequent USER `通过` after QA085 handoff closes thisscope overall2026-10-08. InitialQA
+failure/oldindependentNOTRUN matrix remainhistorical; internalinstrumentation isnot suppliedby
+productPASS. Scheduled11:10 continuation beginswithnext sourceevidence/architecture audit only.
 
 ### OBJECTIVE
 
@@ -395,7 +409,7 @@ Prior: ARCH065/066 → ARCH067/ADR011 → ENG068 → QA069 → QA071 (USER `通�
 
 ## WP-M2-ENG-080 — C&D local radar observation child
 
-- **Status:** QA — automatic65/305 PASS; USER overall acceptance reported, runtime identity unverified
+- **Status:** COMPLETE — USER overall feedback then QA085 currentintegratedCD regression acceptance
 - **Owner role:** Scoped Implementation cd_observation_implementation; primary review/docs/integration
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** C&D radar-only child, transientUnknown/LastObserved100/76 data
@@ -439,7 +453,7 @@ No ownedreport edits; primary fullreview then independentQA081, no game/product 
 
 ## WP-M2-QA-081 — Independent C&D observation verification
 
-- **Status:** QA — report084aca5/65/305 integrated; USER overall acceptance reported, no new observed run
+- **Status:** COMPLETE — independent65/305 retained; laterQA085 currentintegratedCD scope USER ACCEPT
 - **Owner role:** Distinct read-only QA, not source author; primary accepts/integrates
 - **Model / reasoning:** gpt-6-luna / high
 - **Subsystem:** radar-only CD marker/UI/76 apply and unchanged100/289 regression

@@ -1,5 +1,18 @@
 # Build and Runtime Status
 
+## Powered-SPY handoff — COMPLETE / USER ACCEPT2026-10-08
+
+USER `通过` accepts QA085 handoffoverall; ENG083/QA084/QA085 COMPLETE forscopeADR014.
+Source52f31b1/finalQA09c8798 integrated, independent67/319 unchanged. Session29595 realentry/
+save/normalexit exit0/16tasks4executed12up-to-date logged, notseparatelymeasured nativeGUI/
+packet/worldstatus. FinalclientlogSHA256fe56bd80e3b9cc7a088704c95f87d78e3790059126cf3fa15c1505af7eb9e1ca.
+IndependentQA release e26468...42f retained; no postexitassemble/finalrunnerhash/user-tested
+repackagedidentity ornewtests. Initial318/orderREJECT historypreserved. Current33/50/35 stable,
+strongerfresh/complete/nonce/farread/otherbusiness gates andunobservedmultiplayer/dedicated/
+performance/internaltransport remain. Userresources/index/archive untouched, no push.
+One-shot11-10-aegis scheduledtoday11:10 Asia/Singapore fornext evidence-first routeaudit;
+no implementation/game/remote authority beyondexistingaccepted scope is inferred.
+
 ## Powered-SPY client run — EXIT0 / USER RESULT PENDING
 
 QA085 session29595 completednormally: runClientexit0/BUILD SUCCESSFUL,16tasks4executed/

@@ -281,6 +281,11 @@ one-nearby71/reset only; QA/PENDING USER RUNTIME for nativeGUI/world/transport/r
 No game/push/fullCD/otherbusiness orcatalogadvance;33/50/35 unchanged. Nextstep authorizedclean
 candidate gamehandoff, not new LINK/USC/weapon sourcewriter before userdirection.
 
+USER `通过` afterQA0852026-10-08 accepts poweredSPY localviewoverall, closingENG083/QA084/QA085.
+Source52f31b1/independent67/319 andcliententry/save/normalexit separatefromunmeasuredinternals;
+33/50/35 unchanged. Nextone-shot11:10 auditpreferentially investigatesoriginalLINK→USC42/CD
+connected/powerstate minimumroute, notalreadyadmittedregistry/NBT/Packet/Link11/GUI implementation.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

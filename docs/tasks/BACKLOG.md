@@ -22,6 +22,11 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+USER QA085 `通过`2026-10-08 closes poweredSPY52f31b1/QA09c8798 overall, independent67/319 and
+runtimeentry/save/normalexit retainedwithlimits. Next11:10singlecontinuation investigates
+minimumoriginalLINK/USC42/CD route as nextcandidate, notREADY source. No fakepresence/power/
+count or unadmitted newregistry/packet/NBT/phase;33/50/35 unchanged, no game/push fromschedule.
+
 Final poweredSPY52f31b1/QA084-R1 09c8798 integrated2026-10-08, independent67/319 PASS;
 initialQA318green/orderREJECT historyretained, authorR1 scopedtwofiles. Both QA/PENDING USER
 RUNTIME, notanother sourcewriter. ActualGUI/world/save/rejoin/network/dedicated/performance

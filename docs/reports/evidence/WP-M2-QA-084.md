@@ -42,3 +42,13 @@ Final JAR inventory contains the changed GUI state/tracker, SPY observation, Pow
 | 7. Regression/scope | **PASS for automated/source/package evidence; runtime NOT RUN.** Four production/five test paths total, two R1 paths, 319/319 full tests, unchanged resources/server 69/71/bytes/policy, packaged common-side classes; no catalog or product-completion inference. |
 
 No further source defect was established within this repeat. Manual **NOT RUN** matrix remains: native initially Unknown; actual OFF→`{}` and ON→loaded facings/duplicates; disconnect/reconnect/None/replacement/peer unload/reload, reopen, near/far/no-reply, save/rejoin; radar warning/selector/SPY-mode, icons/OPS28/SPS49/F3+T, text fit/window/input/GL. Real Cable/Forge tick/world/S35/Anvil, transport ordering, multiplayer, dedicated server and performance are unobserved. Old 69 replies first resolved after replacement can still appear as LastReceived, power and 96 topology are not simultaneous, and application age is not server/transit age. No game, EULA, save/world, merge or push operation occurred in QA.
+
+## Primary-attributed subsequent user acceptance (not independent QA measurements)
+
+USER QA085 `通过`2026-10-08 accepts boundedC&D radar/poweredSPY handoffoverall. Primaryclean
+runner7f7c3de/source52f31b1 logs startup/4Mods/existingworld/protocol2/save/normalexit,
+session29595exit0. No individually supplied orindependentQA-observednative/transport/Anvil/S35/
+multiplayer/dedicated/performance results areinferred. OriginalNOTRUN matrix andinitial4822362
+FAIL retained;67/319 remain actualindependentautomaticruns, not newtests fromproductPASS.
+Primaryadded thisacceptance attributiononlytomaincopy; frozenQA084-R1 worktree/reportcommit09c8798
+andindependentrelease e26468...42f remainunchanged. No sourcefix/resource/push byQA.

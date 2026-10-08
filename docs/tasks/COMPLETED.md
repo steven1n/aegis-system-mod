@@ -1,5 +1,41 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ENG-083 / QA-084 / QA-085 — C&D powered-SPY local observation
+
+- **Accepted:**2026-10-08 USER `通过` after QA085 handoff; overallproductacceptance, not
+  individuallyreported oragent-measured GUI/graph/transport/GL/textfit/Anvil/S35 results.
+- **Source/integration:**52f31b1cfa74f2928c4300a2724f652e97273b29,4production/5testpaths,
+  independentreport09c879857036daefb2c3ade0a9285c111c490c5d integratedlocalmain. Primitive69
+  receipt/reset, originalpowergate/BitSet row170,40, loaded-only/Unknown/lastreceived age and
+  one ordinarynearby71; radar100/76/warning170,90, oldselectors/SPY-mode/resources preserved.
+- **Evidence:** distinctLuna/high authorandSol/highQA focused67/full59suites319/0/0/0;
+  finalQAJAR e26468f737f72b75cd6a8e0a935f595d3135a4e4560787118cd09dd3e5afe42f. PrimarycurrentXML/
+  hash/source/sixassets checked. Initial6c3349c318green/criterion3REJECT/4822362/oldQAartifact
+  preserved; authortwofileR1 repairedcallbackbefore receipt, independentbytecode865→910 and
+  failingnotification regressionPASS. Greeninitialtests didnot erasefailure.
+- **Runtime:** cleanretainedrunner7f7c3de/source52f31b1, session29595 JDK8runClientexit0,
+  16tasks4executed12up-to-date. Host09:42Aegis/4Mods/atlases/existingworld/protocol2 join and
+  09:44:25save/unload/normalexit logged. Chatpower/ratelimit texts arenot individualGUI proof.
+  Pre/postcheckoutlevel.dat hash0374d06a...c29c preserved; usercontrolsnormal worldinteractions.
+- **Limits/safety:** no newtest/releaseassembly/runnerfinalpackagedhash fromclientrun orPASS;
+  independentrelease remainsintact. Multiplayer/dedicated/performance/realNetty/Anvil/S35 and
+  per-checkvisualinstrumentation NOTRUN. No fresh/servercomplete/generation/power96correlation
+  promise.33/50logical/35stacks/18TESRs unchanged; no fullCD/LINK/USC/weaponadmission/push.
+  Usercfg stageddeletion/sounds/mcmod/archive preserved. Next11:10singlecontinuation audits
+  smallestnext originalcommunication route; majornew surfaces require USER decision.
+
+## WP-M2-ENG-080 / QA-081 — C&D radar local observation, current integrated acceptance
+
+- **Accepted:** earlierUSER `验收完毕` overallfeedback, followed by USER QA085 `通过`2026-10-08
+  forcurrentintegratedC&D radar/poweredSPY handoff/regression. Completes thisscope withoutclaiming
+  a standaloneef07d48 game run or retroactively resolving its earlier unknownruntimeidentity.
+- **Evidence:** originalef07d48/QA084aca5 independent65/305 retained; current52f31b1/QA09c8798
+  independent67/319 pluscleanrunner7f7c3de entry/save/normalexit andoverallUSER acceptance.
+  These differentcandidate/automated/runtime records remain distinct, no per-check measurement.
+- **Limits:** lastreceivedlocalradar/Unknown/one100/existing76 only, no freshcorrelation/fullCD
+  parity. IndependentnativeNOTRUN history andrealtransport/multiplayer/dedicated/performance
+  limits retained; no protocol/NBT/resource/push scope ornew catalog entry fromacceptance.
+
 ## ADR014 — NORMAL C&D powered-SPY bounded admission
 
 - **Accepted:**2026-10-08 USER `继续` directlyafter named ADR014/scope handoff. Architecture

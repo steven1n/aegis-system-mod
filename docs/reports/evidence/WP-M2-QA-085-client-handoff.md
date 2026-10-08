@@ -2,7 +2,7 @@
 
 - **Date:**2026-10-08, user/client Asia/Singapore context; logtimes retained verbatim as hosttimes.
 - **Authority:** USER `要` authorizes offeredgame launch, not sourcechange/push/worldrewiring.
-- **Status:** command EXIT0 / startup/world/save/normalshutdown observed; USER acceptance PENDING.
+- **Status:** COMPLETE — USER `通过`2026-10-08 overall; commandEXIT0/save/normalshutdown logged.
 - **Owner:** primary runtimeQA, no independent nativeGUI/visual check claimed.
 
 ## Preflight / source and world preservation
@@ -77,3 +77,13 @@ packet-status results or independently diagnosed sourcefailure. USER resultstill
 Historical RUNNING paragraphs above are startup chronology, not currentcommandstatus.
 No post-exitassemble/finalrunnerreleasehash/new319-testresult inferred; independentQArelease
 remainsintact andrunnerdevelopmentpackage isnot a released/independently qualifiedartifact.
+
+## USER acceptance — 2026-10-08
+
+USER `通过` following the handoff accepts integratedC&D radar/poweredSPY sliceoverall, not
+individualnativeGUI/clock/Power/peer/GL/transport/Anvil/S35 measurements. ENG083/QA084/QA085
+COMPLETE forboundedADR014 outcome; earlierpending/NOTRUN rows retained ashistoricalindependent
+evidence. Inherited67/319 unaffected; no newtest/postexitassembly/runnerreleasehash inferred.
+FinalrunlogSHA256fe56bd80e3b9cc7a088704c95f87d78e3790059126cf3fa15c1505af7eb9e1ca.
+Nextsingleheartbeat11-10-aegis setfor2026-10-08 11:10 Asia/Singapore, currentchat/evidencefirst.
+No push/newsource/game/EULA/worldmigration fromthisacceptance/schedule; userresourcespreserved.

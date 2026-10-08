@@ -1,8 +1,8 @@
 # WP-M2-ENG-083 — Powered-SPY local observation implementation
 
 - **Date:**2026-10-08; Accepted ADR014 by USER `继续` after named scope handoff.
-- **Status:** repairedsource52f31b1 +finalQA09c8798 INTEGRATED / independent319PASS;
-  initial6c3349cQA REJECT retained. Native/user runtime pending, not product COMPLETE.
+- **Status:** COMPLETE — USER QA085 `通过`2026-10-08 overall; source52f31b1/QA09c8798/319PASS.
+  Initial6c3349cQA REJECT andunmeasuredinternals retained, not individuallyproved nativechecks.
 - **Author:** scoped `cd_spy_implementation`, gpt-6-luna/high; primary owns this report/integration.
 - **Initial source:**`6c3349c0c01b89e50925ad4e40f9ed3af2333d19`, base
   `0c74565b35018fd358ce34a45102dc1734de82e5`, clean codex/wp-m2-eng-083 at
@@ -141,3 +141,11 @@ onlycleanworktree, oldrunner/saves/artifacts untouched. No game/EULA/worldcopy/t
 IndependentQA084 initiallyrejected6c3349c; authorrepairedonlytwofiles, distinctQA084-R1 accepted
 52f31b1 automatic/source evidence. Finalreport09c8798/main sourceequality checked; initialhistory
 preserved. Any future gamefailure getsa boundedrepair, never opportunisticQA fixes.
+
+## Subsequent USER product acceptance
+
+QA085 handoffUSER `通过`2026-10-08 accepts thissliceoverall. Realcleanrunner7f7c3de/source52
+startup/4Mods/existingworld/protocol2/save/normalexit, session29595exit0 separatelylogged. User
+didnot supplyindividualGUI/face/nearfar/transport/GL/Anvil measurements. OldNOTRUN evidence
+remainsattributed; productPASS not retroactiveinstrumentation.319 independenttests inherited,
+notrerunbyuserfeedback.33/50/35 stable; protectedresources/archive preserved, no push.

@@ -51,6 +51,10 @@ existingchild. Nativefontfit/input/resize/GL/world/transport are NOTRUN, userhan
 Initialnotification-before-receipt requirementfailedsource6c3349c (318green), repairedR1 then
 independent319 rerun. No productCOMPLETE/fullCD/readradius/nonce/otherpages fromautomaticPASS.
 
+Subsequent USER QA085 `通过`2026-10-08 supplies overallscopedproductacceptance. InitialQA
+nativeNOTRUN remainshistorical; startup/world/save/normalexit arelogged, notper-check native/
+transport/GL evidence. No fullCD/LINK/ACTS/USC/weapon ornewstatus protocol bythisacceptance.
+
 ADR013 USERaccepted2026-10-07 admits only CD radar localobservation: Unknown before received76,
 explicitLastObserved/applicationage thereafter, originalwarning onobservedfalse and one100entry
 read. No fresh/correlated/current-generation guarantee or unsupportedCDSPY/otherstatus invention.
