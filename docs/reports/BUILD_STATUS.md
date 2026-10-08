@@ -1,5 +1,17 @@
 # Build and Runtime Status
 
+## USC source frozen — SELF PASS / independent QA-090 ACTIVE
+
+Final4b195365355453b28bfff3980cc5176720b7ae69 from admission211deec via source5181cc1 and
+test-only Black follow-up. Exactly16 production/10 test paths, no resource/common-codec change.
+Author JDK8 focused19/107 then full65/340 (0 fail/error/skip),20 tasks15 executed5 up-to-date.
+Primary direct final XML recount65/340 and release hash e316e8c406336a92acc5d97129f674dd70ed528af112e2db4bb688b1878cce91,
+source path/whitespace/resource/contract checks. Independent `usc_qa` requested Luna/high now
+runs frozen candidate in its separate clean worktree; no independent result/integration yet.
+Source/studied mapping and headless DataLINK limits remain. Native/game/server/Netty/Anvil/
+dedicated/performance NOT RUN. Candidate34/50/36 stacks/19 TESRs is NOT user acceptance;
+current accepted33/50/35/18 remains, no game/push/protected user resource mixing.
+
 ## ADR-015 admission — SOURCE ACTIVE / independent QA awaits source
 
 USER `同意` on 2026-10-08 accepts the presented local USC-42 contract. ENG-089 frozen at

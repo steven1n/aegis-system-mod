@@ -15,6 +15,11 @@ Admission commit211deec; source branch `codex/wp-m2-eng-089`, worktree
 GPT-6 Sol/high. Distinct QA-090 follows frozen source SHA and is currently BLOCKED SOURCE.
 Primary reviewed initial source5181cc1 (16 production/10 tests; self106 focused/339 full).
 ENG-089-R1 completes only USC-specific Black fixture before independent QA; no production fix.
+Final candidate4b195365355453b28bfff3980cc5176720b7ae69 (source5181cc1 + one test-only commit)
+is frozen/clean; primary independently recounted author XML65/340 and release hash. Distinct
+`usc_qa` requested GPT-6 Luna/high is ACTIVE in
+`/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-090` at that exact SHA. Independent results
+not yet available. ENG-089 is QA, not product COMPLETE; accepted33/50/35/18 unchanged.
 Normal DataLINK11 Forge init remains a mandatory manual gate: automatic evidence is source/static
 plus actual pending-mode replacement, not normal startup observed through headless manual registration.
 Only the implementation agent owns the named source/test paths; primary owns shared documents.
@@ -187,7 +192,7 @@ stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
 
 ## WP-M2-ENG-089 / WP-M2-QA-090 — Conditional USC localconnected/power/status slice
 
-- **Status:** ENG-089 ACTIVE (ADR-015 accepted, source owner usc_implementation); QA-090 BLOCKED SOURCE
+- **Status:** ENG-089 QA (final4b19536 frozen); QA-090 ACTIVE (usc_qa, distinct read-only owner)
 - **Owner role:** proposedscopedImplementation then distinctread-onlyQA; primarydocs/integration
 - **Model / reasoning:** proposedgpt-6-sol/high source, gpt-6-luna/high QA (not dispatched)
 - **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview
