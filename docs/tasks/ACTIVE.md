@@ -6,6 +6,64 @@
 
 ## Current state
 
+### Authorized client handoff — 2026-10-08
+
+USER `要` authorizes QA085 launch of verified52f31b1 source, not push/newfeature/world edits.
+Primary reuses clean QA054 runner, preserving existing New World/config; source/QA release
+artifacts in their own worktrees remain untouched. User controls world entry/test/save/exit.
+
+## WP-M2-QA-085 — Powered-SPY clean client runtime handoff
+
+- **Status:** QA / PENDING USER — session29595 RUNNING; startup/existingworld/protocol2 observed
+- **Owner role:** Primary project owner (runtime QA / user handoff), no subagent
+- **Subsystem:** integrated C&D radar +qualifiedpowered-SPY local view/GUI/runtime regression
+- **Dependencies:** source52f31b1 / independent QA084-R1 09c8798,67/319 PASS, Accepted ADR014
+- **Parallel group:** none
+- **File ownership:** primary ACTIVE/BUILD_STATUS and
+  `docs/reports/evidence/WP-M2-QA-085-client-handoff.md`; ignoredrunner build/log outputs only
+
+### OBJECTIVE
+
+Launch verified JDK8 candidate for user acceptance with existing world preserved; do not confuse
+startup/logs with measured native GUI/transport/world/visual acceptance.
+
+### READ FIRST
+
+Root/startup/current GUI/network/model/lifecycle rules/specs/ADR014/frozenENG083/finalQA084
+and primaryENG083 evidence; priorQA077 runner handoff and savedworld/clean/source/process checks.
+
+### SCOPE
+
+Clean retained `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-054` detached0ef09f9→
+detached7f7c3de (sourceequal52f31b1), preserveignored New World/config/logs. JDK8 runClient;
+user controls all world interactions and save/exit. Three named primary documentation paths only.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/ADRs/NBT/IDs/otherworktrees/mainprotectedcfg/sounds/mcmod.
+No worldcopy/delete/replace/migrate/rewire, EULA acceptance, gamekill, newsource/server/push.
+IndependentQA084-R1 JAR e26468...42f remains frozen; runnerdevelopmentJAR mayregenerate.
+
+### ACCEPTANCE CRITERIA
+
+Aegis initialization/4-Mod/atlases startup or precisefailure. User verifies nativeCD Unknown/
+actualOFFempty/ONfaces/duplicates/powerage/textfit, near/far/read/noidle/reopen/replacement/
+Cableloss/reconnect/None/save-rejoin/F3T, oldradarwarning/selector/SPY-mode/icons/smoothrotation.
+No fresh/servercomplete promise; transporttiming/multiplayer/dedicated/performance NOTRUN unless
+observed. Package staysQA pendinguserresult, not COMPLETE from startup.
+
+### VERIFY
+
+ExactAzul1.8.0_502 JAVA_HOME/bin-firstPATH `./gradlew runClient --no-daemon`; cleanrunner/source
+equal52f31b1, pre/postcheckout savedlevelSHA256, command/session/currentlogs/errors andreal
+startup/world/save/exit onlyifobserved. Inherited67/319 not rerun; no finalreleasehash equality
+or commandcompletion claimed whilegame isrunning.
+
+### REPORT
+
+Runner/SHA/session/startup versus pendingmanualmatrix, world/protectedchanges preservation,
+artifactlimits and risks. Leave runninggame underusercontrol; no remoteoperation.
+
 ### Latest candidate — 2026-10-08
 
 ENG083 repairedsource52f31b1 and finalreport-only QA084-R1 09c8798 are fast-forward integrated

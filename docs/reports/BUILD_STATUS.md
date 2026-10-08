@@ -1,5 +1,18 @@
 # Build and Runtime Status
 
+## Powered-SPY client handoff — RUNNING / USER ACCEPTANCE PENDING, 2026-10-08
+
+USER `要` authorizes QA085 launch. CleanretainedQA054 runner detached7f7c3de sourceequal52f31b1,
+NewWorld/config preservedinplace. Pre/postcheckoutlevel.dat SHA2560374d06a7197515988bd896a626c7af2bca46608113635d828639ec16257c29c
+unchanged, noagentworldcopy/delete/rewire. ExactJDK8runClient session29595 RUNNING; hostlog
+09:42:00 Aegis/4Mods/atlases,09:42:03integratedexistingworldstart/09:42:04protocol2/playerjoin.
+ObservedrouteguardchatrequestsCD/ADS/WCS cableconnection; not a provedsourcefailure, userchecks
+modes/GrayBlackwiring. Startup/worldentry notnativeGUI/loadedstatus/Power/GL/save-rejoin PASS.
+Inheritedindependent67/319 unchanged, nofulltestrerun; QA084-R1 release e26468...42f untouched.
+RunnerdevelopmentJAR regenerates, nofinalreleasehash/commandcompletion whilegameactive.
+Usercontrolstest/save/exit. Native/manual/multiplayer/dedicated/performance pending; source/
+resources/index/archive unchanged, noEULA/gamekill/remote push/newfeature. QA085report hasmatrix.
+
 ## Powered-SPY observation — INTEGRATED / INDEPENDENT PASS / USER RUNTIME PENDING
 
 - **Date/source:**2026-10-08; AcceptedADR014, finalsource52f31b1cfa74f2928c4300a2724f652e97273b29
