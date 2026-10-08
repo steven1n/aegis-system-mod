@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## USC local slice — COMPLETE / USER OVERALL ACCEPT2026-10-08
+
+USER `验收通过 继续还原` accepts ENG-089/QA-090 handoff overall. Source7dfa8ed/report6a79772
+already in main41aab22; inherited independent108/341 unchanged, no new build/game. Accepted
+catalog34/50/36 stacks/19 TESR. This chat did not start this candidate; current main log is Aug30
+and retained QA054 log Oct8 09:44 from earlier52f31b1. No new candidate-run identity/log/per-check
+observation or normal DataLINK single-register/global phase/Netty/Anvil/dedicated/perf proof claimed.
+Original QA NOT RUN history and initial layout rejection retained. Resources/index/archive/worlds
+preserved, no push or game authority. Next scoped Link11 evidence audits do not admit wireless code.
+
 ## USC local slice — INTEGRATED / INDEPENDENT PASS / USER RUNTIME PENDING
 
 - **Source:**7dfa8ed0c315cfb2aacb1d0bd72df0a11e932275 from211deec via5181cc1, Black test4b19536,

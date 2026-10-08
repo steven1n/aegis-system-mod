@@ -95,3 +95,13 @@ No old/original-world import, automatic rewiring/migration, wireless Link11 or m
 The next step is an explicitly authorized clean client handoff, not new device/weapon implementation.
 User cfg staged deletion/sounds.json/mcmod.info and historical dirty/unique worktrees remain protected;
 archive is read-only. No remote push authorized or performed.
+
+## USER acceptance addendum — 2026-10-08
+
+USER `验收通过 继续还原` accepts the presented local slice overall; ENG-089/QA-090 COMPLETE,
+accepted34/50 /36 stacks/19 TESR. The initial automated report/native NOT RUN matrix above is
+historical, not rewritten as separately measured PASS. This chat did not start the new USC
+candidate; known logs are older and exact user-tested runtime identity is not independently
+captured. Normal DataLINK init/single-register/global publish and actual Netty/Anvil/GUI/internal
+measurements are not fabricated from aggregate feedback. No code/build/game/push from this addendum.
+Next work is read-only Link11 original-runtime/security audit; new major surfaces still need approval.

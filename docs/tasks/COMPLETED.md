@@ -1,5 +1,23 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ENG-089 / QA-090 — Original USC local connection/power/status slice
+
+- **Accepted:** USER `验收通过 继续还原`,2026-10-08, overall presented-slice acceptance.
+- **Source/evidence:** final7dfa8ed/report6a79772 in localmain41aab22; separate requested Sol/high
+  author and Luna/high QA108 focused/full65 suites341,0 fail/error/skip. Initial340-green
+  criterion6 source-layout rejection/report5266a596/artifact retained; two-file author R2 independently passed.
+- **Outcome:** canonical USC original model/icon/facing/state, exact White/Gray/Black local route,
+  existing authenticated UYQ ON/OFF and qualified C&D/LINK local observations. No wireless service.
+  Accepted catalog34/50 logical entries/36 stacks/19 TESR, not that many complete business systems.
+- **Attribution:** feedback closes overall product handoff. This chat did not launch the new
+  candidate; known main/retained runner logs predate USC. User-tested runtime identity is not
+  independently captured. Do not invent per-item GUI/GL/network/save or normal DataLINK init/
+  single-registration/global phase measurements from the aggregate feedback.
+- **Limits:** prior QA native/headless NOT RUN history and real Netty/Anvil/TileTicks/multiplayer/
+  dedicated/performance gaps remain. Resources/index/archive/worlds untouched, no push authority.
+- **Next:** ARCH-091/092 read-only Link11 runtime and GUI/wire audits then primary ARCH-093;
+  new policy/track ownership/lifecycle/protocol/save scope needs a named decision before source.
+
 ## ADR-015 — USC local connection/power/status architecture admission
 
 - **Accepted:** USER `同意`, 2026-10-08, after the named ADR-015 and ENG-089/QA handoff.

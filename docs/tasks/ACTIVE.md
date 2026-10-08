@@ -6,6 +6,171 @@
 
 ## Current state
 
+### USER acceptance / next evidence phase — 2026-10-08
+
+USER `验收通过 继续还原` accepts the presented ENG-089/QA-090 local USC slice overall.
+Both packages COMPLETE; accepted catalog34/50 logical entries,36 stacks,19 TESR. Source7dfa8ed /
+independent report6a79772 already integrated in main41aab22,108/341 automatic evidence unchanged.
+This chat did not launch the new candidate. Known main/retained-runner logs are older; exact
+user-tested runtime identity, per-check visuals, normal DataLINK11 single-registration/global
+publication, real Netty/Anvil/multiplayer/dedicated/performance are not newly observed or invented.
+Next: report-only ARCH-091 runtime/track ownership and ARCH-092 GUI/protocol/security audits,
+then primary ARCH-093 synthesis. This continuation authorizes evidence work, NOT wireless80–83/
+channel/track/lifecycle/policy/NBT implementation beyond Accepted ADR-015. No source writer.
+
+## WP-M2-ARCH-091 — Link11 original channel/track ownership and lifecycle audit
+
+- **Status:** READY evidence only
+- **OWNER ROLE:** scoped Architecture/Evidence; primary decides/integrates
+- **Model / reasoning:** requested gpt-6-sol/high; runtime identity not independently exposed
+- **SUBSYSTEM:** NORMAL Link11 channel membership, CD radar-access sharing and cleanup/save
+- **Dependencies:** USER USC acceptance; Accepted ADR-002/003/011–015, ARCH-087/088
+- **Parallel group:** LINK11-EVIDENCE-20261008; independent output from ARCH-092
+- **File ownership:** ONLY `docs/reports/architecture/WP-M2-ARCH-091-link11-runtime-ownership.md`
+
+### OBJECTIVE
+
+Prove the smallest complete original wireless radar-sharing outcome and exact runtime/identity/
+cleanup/save gates; never treat current dormant maps or channel captions as restored behavior.
+
+### READ FIRST
+
+Startup board/reports/root AGENTS; radar/network local rules and radar/network/lifecycle specs,
+accepted ADRs above; ARCH-087/088 and original archive rules/MIGRATION.
+Exact archive `decompile_clean/asm/datalink/{Link11,Link11Channel,ILink11Member}.kt`,
+`machineI/uyk43/TileUYK43_CD.kt`, `TileUYK43_LINK.kt`, `toolStruct/NormalNetworkData.kt`,
+`toolStruct/Link11Mode.kt`, exact called radarEntity/EntityRadar classes and matching
+`reading_material/{datalink,machineI__uyk43,toolStruct,radarEntity*}` notes. Original ASM.jar.
+Current same subsystem classes, `ServerEntityRadarAccess`, `EntityRadar`, CD ticks/Power getters,
+TickEventManager phases and world/server cleanup. Trace dependencies only as needed.
+
+### SCOPE
+
+Read-only source/study/JDK8 bytecode. One report: Open/Join/Single, waiting/collision/duplicate/
+world/dimension/power/peer-loss/unload/replacement/rejoin semantics, squared range, NBT restore,
+shared versus local access/track/viewer subscriptions and consumers, current gaps and minimum slice.
+
+### DO NOT CHANGE
+
+Production/tests/resources/archive/decompile_clean/shared docs/ADRs/Git refs/worlds. No builds,
+game/server/EULA/push/merge/commits/agents, invented fixes/channel service/track API or policy.
+
+### ACCEPTANCE CRITERIA
+
+Exact caller→state→consumer maps and CONFIRMED/INFERENCE/UNCERTAIN; suspicious loops/defaults
+checked against original JAR. Identify real track-sharing consumer, duplicate production/update
+hazards and all cleanup references, not mere pointer assignment. Original unsafe/uncertain behavior
+and proposed necessary adapters distinguished. Preserve current accepted radar/receipt/port behavior.
+Named conditional implementation/test ownership, compatibility and user decisions; no admission.
+
+### VERIFY
+
+Azul JDK8 javap -p -c/-v against exact original ASM.jar; source/note inventories, SHA256 and
+read-only current dependency/cleanup/consumer checks. Owned report whitespace only; no new341 QA.
+
+### REPORT
+
+One report, exact sources/methods/notes/hash/commands/exits/confidence/gaps, bounded recommendation,
+allowlist/QA/manual criteria and required decisions. No commit; primary reviews original evidence.
+
+## WP-M2-ARCH-092 — Link11 original GUI/wire/authentication admission audit
+
+- **Status:** READY evidence only
+- **OWNER ROLE:** scoped Architecture/Evidence; primary decides/integrates
+- **Model / reasoning:** requested gpt-6-luna/high; runtime identity not independently exposed
+- **SUBSYSTEM:** LINK GUI commands,80–83 framing, server capability/receipt and client observation
+- **Dependencies:** same accepted USC baseline and ADRs; ARCH-087/088
+- **Parallel group:** LINK11-EVIDENCE-20261008; no shared output with ARCH-091
+- **File ownership:** ONLY `docs/reports/architecture/WP-M2-ARCH-092-link11-gui-wire-authority.md`
+
+### OBJECTIVE
+
+Prove original player command/read/reply path and smallest usable channel GUI with fail-closed
+server authority; never reuse mode/Power capability as unapproved radio control.
+
+### READ FIRST
+
+Root/startup/network/gui AGENTS, networking/gui/lifecycle specs; Accepted ADR-002/003/011–015;
+ARCH-087/088. Archive exact `gui/UYK43GUI.kt` LINK nested/callbacks and required existing widgets,
+`machineI/uyk43/TileUYK43_LINK.kt`, CD channel setters, `network/link11/{SetLink11SettingMessage,
+RequestLink11Setting,ShowToastLink11ChannelNothing,ShowToastLink11ChannelTooFar}.kt`, original
+PacketHandlerASM, TileEntityMessage, Link11Mode, matching reading_material notes and ASM.jar.
+Current TileModeSelectionGui/TileModeContainer/ServerPacketSecurity/PacketHandler/Tile messages,
+CD/LINK/USC receipt and original toast/notification dependencies. Missing notes must be studied,
+not invented or written into the immutable archive.
+
+### SCOPE
+
+Read-only player flow, UI rows/widgets/input/random/keypad/failure messaging; exact packet IDs/
+sides/schema/ACTS/dummy/size/bounds/audience; capability tied to LINK versus addressed CD,
+loaded reciprocal targets/power/permission/range/window/world/queue/rate/reset/freshness gaps.
+One report, conditional smallest full source-backed contract and clear required choices.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/other reports/shared docs/ADRs/Git refs. No enabling80–83/toast,
+new protocol/policy/nonce/poller/API/GUI IDs, builds/game/server/EULA/world/push/merge/commit/agents.
+
+### ACCEPTANCE CRITERIA
+
+Exact source+note+JDK8 mapping for every action, loop/default artifact resolved, original Client
+side mutation distinguished from authoritative current requirements. Original fixed fields versus
+new security/qualification choices separated. No fake current Open/Join state from default Single,
+unreceived receipt or partial graph. Name complete minimum outcome, missing widget/toast owners,
+new public/policy/packet/NBT/lifecycle gates and focused/manual/security negative matrix.
+
+### VERIFY
+
+Exact Azul1.8.0_502 javap-p-c/-v GUI callbacks/default masks,80 serialization/sides and handler/
+83 request/81–82 schema, current policy/container/loaded checks and source hashes. Report diff check.
+No new build/native341 result; prior independent108/341 remains inherited.
+
+### REPORT
+
+One owned report with source map, commands/exits/confidence/schema/guards/UI/limits/conditional
+paths/tests and concrete user decisions. No commit; primary ARCH-093 review before source admission.
+
+## WP-M2-ARCH-093 — Primary Link11 minimum-complete restoration ruling
+
+- **Status:** BLOCKED EVIDENCE — ARCH-091/092 reports and primary original/current review
+- **OWNER ROLE:** Primary Architecture/integration
+- **SUBSYSTEM:** next wireless channel/shared-radar contract and user decision
+- **File ownership:** shared ledgers plus `docs/reports/architecture/WP-M2-ARCH-093-link11-restoration-ruling.md`; proposed ADR only after evidence
+
+### OBJECTIVE
+
+Choose minimum complete original channel/track outcome and freeze conditional Engineering/QA,
+presenting major policy/API/lifecycle/save/protocol decisions rather than writing source implicitly.
+
+### READ FIRST
+
+All startup/local/spec/ADR sources above; complete ARCH-091/092 and critical original/current methods.
+
+### SCOPE
+
+Primary read-only evidence/Git checks; own synthesis/Proposed ADR/shared docs. User acceptance of
+USC does not supersede ADR-015's wireless exclusion without a new named decision.
+
+### DO NOT CHANGE
+
+Code/tests/resources/archive/accepted contracts/worlds; no game/server/EULA/push/branch cleanup.
+
+### ACCEPTANCE CRITERIA
+
+Reviewed evidence, exact complete business minimum, confidence/risks/current availability,
+bounded ownership/dependencies/verification and named user approval gate. No fake Open/Join/track
+sharing readiness or fabricated runtime proof. Preserve protected resource and historical QA state.
+
+### VERIFY
+
+Original JDK8 source/method/hash checks, live Git/integration/user changes, documentation whitespace.
+No implementation gate is waived by read-only findings or previous341 tests.
+
+### REPORT
+
+Architecture disposition and proposed conditional packages; stop production for any new major
+surface pending user approval. Complete evidence phase only, no broad restoration authorization.
+
 ### USC local slice integrated — QA / PENDING USER RUNTIME, 2026-10-08
 
 Source7dfa8ed0c315cfb2aacb1d0bd72df0a11e932275 and independent report6a79772435398bc1c68959276ba78d4c4d03d715
@@ -216,7 +381,7 @@ stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
 
 ## WP-M2-ENG-089 / WP-M2-QA-090 — USC local connection/power/status runtime candidate
 
-- **Status:** ENG-089 / QA-090 QA-PENDING USER RUNTIME; final7dfa8ed/report6a79772 integrated, initial FAIL retained
+- **Status:** COMPLETE — USER overall acceptance2026-10-08; final7dfa8ed/report6a79772 integrated, evidence limits retained
 - **Owner role:** scoped Implementation usc_implementation; distinct read-only QA usc_qa; primary docs/integration
 - **Model / reasoning:** requested gpt-6-sol/high source, gpt-6-luna/high QA; runtime identity not independently exposed
 - **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview

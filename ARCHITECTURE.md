@@ -225,6 +225,13 @@ implemented result or new tests/product acceptance; prior 319/33-of-50/35/18 bas
 
 ## Testing seams (verification ownership)
 
+USER `验收通过 继续还原`2026-10-08 accepts ADR-015's implemented local USC slice overall;
+ENG-089/QA-090 COMPLETE, accepted34/50/36/19. Previous automatic108/341 is retained separately.
+No new candidate game was launched in this chat; exact user-tested runtime identity and per-check
+native/internal measurements are not captured. Historical NOT RUN instrumentation remains.
+This continuation starts read-only Link11 channel/track/GUI/protocol audit, not implementation:
+ADR-015's wireless exclusion, new policy/API/lifecycle/NBT/protocol gates still require a new decision.
+
 ADR-015 source7dfa8ed and final distinct QA6a79772 are locally integrated (90f9f4c).
 Device-local raw state plus unchanged RotateModelTileBase, exact three-leg local ports and current
 authorized UYQ whitelist/qualified view implement the admitted boundary. Independent108/341 PASS,
