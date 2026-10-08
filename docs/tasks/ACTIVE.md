@@ -14,7 +14,7 @@ artifacts in their own worktrees remain untouched. User controls world entry/tes
 
 ## WP-M2-QA-085 — Powered-SPY clean client runtime handoff
 
-- **Status:** QA / PENDING USER — session29595 RUNNING; startup/existingworld/protocol2 observed
+- **Status:** QA / PENDING USER — session29595 exit0/save/normalshutdown; acceptance not supplied
 - **Owner role:** Primary project owner (runtime QA / user handoff), no subagent
 - **Subsystem:** integrated C&D radar +qualifiedpowered-SPY local view/GUI/runtime regression
 - **Dependencies:** source52f31b1 / independent QA084-R1 09c8798,67/319 PASS, Accepted ADR014

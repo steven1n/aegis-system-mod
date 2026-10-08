@@ -1,5 +1,14 @@
 # Build and Runtime Status
 
+## Powered-SPY client run — EXIT0 / USER RESULT PENDING
+
+QA085 session29595 completednormally: runClientexit0/BUILD SUCCESSFUL,16tasks4executed/
+12up-to-date. Host09:44:25 logs world/player/chunksave/unload/normalshutdown; primarydidnot
+terminategame. Earlierexistingworldentry/protocol2 observed. Chat Radar:ON/SPY-1D Radar:ON/OFF
+and Powerstatusratelimit are loggedtext, not standalone proof of CDGUI/graph/status or a source
+failure. USER acceptance notyetprovided, packagesremainQA. No additionaltests/releaseassembly
+or runnerfinalreleasehash claimed; QA084-R1 artifact e26468...42f staysindependent. No push.
+
 ## Powered-SPY client handoff — RUNNING / USER ACCEPTANCE PENDING, 2026-10-08
 
 USER `要` authorizes QA085 launch. CleanretainedQA054 runner detached7f7c3de sourceequal52f31b1,

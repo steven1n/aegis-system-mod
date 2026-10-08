@@ -2,7 +2,7 @@
 
 - **Date:**2026-10-08, user/client Asia/Singapore context; logtimes retained verbatim as hosttimes.
 - **Authority:** USER `要` authorizes offeredgame launch, not sourcechange/push/worldrewiring.
-- **Status:** RUNNING / startup and world entry observed; user/manual acceptance PENDING.
+- **Status:** command EXIT0 / startup/world/save/normalshutdown observed; USER acceptance PENDING.
 - **Owner:** primary runtimeQA, no independent nativeGUI/visual check claimed.
 
 ## Preflight / source and world preservation
@@ -66,3 +66,14 @@ multiplayer/dedicated/performance remain NOTRUN byagents unless observed separat
 will be attributedoverall orper-check exactlyasprovided, not inferredfromstartup orprior319tests.
 ENG083/QA084/QA085 stayQA/PENDING USER;33/50logical/35stacks/18TESRs unchanged.
 No gamekill/EULA/remote push/newfeature or nextbusiness scope from thislaunch request.
+
+## Subsequent normal exit (before user acceptance result)
+
+Primarypoll ofsession29595 returnedexit0/BUILD SUCCESSFUL;16tasks4executed12up-to-date,
+duration3m1s. Host09:44:25Stopping/player-world-chunksave/unload/normalshutdown logged. User
+controlsexit; no primarytermination. Chat Radar:ON09:42:43 andSPY-1D Radar:ON/OFF09:43:37
+plusPowerstatusratelimit09:44:02 are observedtext, not individually provedGUI/graph/rotation/
+packet-status results or independently diagnosed sourcefailure. USER resultstillpending.
+Historical RUNNING paragraphs above are startup chronology, not currentcommandstatus.
+No post-exitassemble/finalrunnerreleasehash/new319-testresult inferred; independentQArelease
+remainsintact andrunnerdevelopmentpackage isnot a released/independently qualifiedartifact.
