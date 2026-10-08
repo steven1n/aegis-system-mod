@@ -373,6 +373,12 @@ detached display shells merely to increase asset coverage.
 
 ### KI-019 — USC/LINK route and original state/UI semantics need admission
 
+- **QA candidate finding:** independent QA-090 on4b19536 (107/340 green) rejects criterion6.
+  A valid Long.MAX radar age is209px in bundled Unicode font, wraps at200px from y130 to140
+  and collides with added SPY support at140. Static source/glyph proof, not a native visual run.
+  Author two-file R2 moves only support annotations and adds long-age regression; fresh independent
+  repeat required. Original state rows/assets/protocol remain protected; initial report5266a596 retained.
+
 - **Admission update:** USER `同意`, 2026-10-08, accepts named ADR-015; ENG-089 is READY under
   its frozen contract, QA-090 awaits source. The architecture gate is cleared only for that local
   route; no implementation/test/native result yet. Historical audit findings below remain evidence.

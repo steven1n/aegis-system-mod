@@ -1,5 +1,19 @@
 # Build and Runtime Status
 
+## USC initial independent QA — AUTOMATED PASS / SOURCE REJECT / author R2 ACTIVE
+
+Distinct requested Luna/high QA-090 on frozen4b19536 reports107 focused / full65 suites340,
+0 fail/error/skip, JDK8 clean test/assemble exit0,20 tasks15 executed5 up-to-date.
+Report-only5266a596b6019daf71c12283b64ab2db383fab5a and artifact
+038b141b736918d829586bf212536bee8bcbb8fd4b51f9e4933fd2c3164a2765 preserved in initial QA worktree.
+Primary fully read report and directly recounted current full XML65/340/hash.
+Criterion6 FAIL: valid Long.MAX client radar age width209 in bundled Unicode font wraps from130
+to140, into new fixed SPY support140. Exact source/font-metric defect, not native GUI observation.
+ENG-089-R2 is limited to added support layout + regression in two existing owned paths; original
+SPY40/USC50/radar warning90 stay. Independent repeat will use a new clean frozen-source worktree.
+Source is not accepted/integrated despite green tests. Normal DataLINK Forge init, native/real
+network/Anvil/multiplayer/dedicated/performance remain NOT RUN; no game/push/resource mixing.
+
 ## USC source frozen — SELF PASS / independent QA-090 ACTIVE
 
 Final4b195365355453b28bfff3980cc5176720b7ae69 from admission211deec via source5181cc1 and

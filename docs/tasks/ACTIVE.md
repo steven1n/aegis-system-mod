@@ -22,6 +22,11 @@ is frozen/clean; primary independently recounted author XML65/340 and release ha
 not yet available. ENG-089 is QA, not product COMPLETE; accepted33/50/35/18 unchanged.
 Normal DataLINK11 Forge init remains a mandatory manual gate: automatic evidence is source/static
 plus actual pending-mode replacement, not normal startup observed through headless manual registration.
+Initial independent QA-090 report5266a596 rejects criterion6 on frozen4b19536 despite107/340
+green: exact bundled Unicode width209 for valid Long.MAX radar-age causes a y140 wrap collision.
+This is static source layout, not observed native graphics. Author ENG-089-R2 is ACTIVE only on
+TileModeSelectionGui.kt + USC42ObservationGuiTest.kt; failed QA worktree/artifact retained.
+Fresh independent repeat follows repaired SHA. No source integration or product acceptance yet.
 Only the implementation agent owns the named source/test paths; primary owns shared documents.
 Wireless 80–83/track sharing and other devices remain excluded. Prior 319 tests and USER PASS
 are inherited; no new build/game/product acceptance, resource mixing or push at admission.
@@ -192,7 +197,7 @@ stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
 
 ## WP-M2-ENG-089 / WP-M2-QA-090 — Conditional USC localconnected/power/status slice
 
-- **Status:** ENG-089 QA (final4b19536 frozen); QA-090 ACTIVE (usc_qa, distinct read-only owner)
+- **Status:** ENG-089-R2 ACTIVE (two-file support-layout repair); QA-090 initial FAIL, repeat BLOCKED SOURCE
 - **Owner role:** proposedscopedImplementation then distinctread-onlyQA; primarydocs/integration
 - **Model / reasoning:** proposedgpt-6-sol/high source, gpt-6-luna/high QA (not dispatched)
 - **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview
