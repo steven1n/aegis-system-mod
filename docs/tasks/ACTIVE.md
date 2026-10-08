@@ -21,8 +21,10 @@ now continues the SAME dirty source worktree/allowlist, no reset or parallel wri
 and partial packet/security tests are not final341+/independent QA evidence. QA-095 still blocked.
 Turn-interruption resume: previous agents no longer live and no Gradleworker found; sole owner
 `link11_finish` requested Luna/high continues the same dirty worktree (no reset/duplicate writer).
-New producer/subscriber tests exist but current partial XML23/116 has2failures. No final freeze,
-full acceptance or independent result; all eight criteria remain required before QA-095.
+The two partial producer/subscriber failures are repaired and both tests now pass; installed CD
+onUpdate is exercised with a narrow headless visibility seam. Earlier23/116/2fail history is
+retained, not relabeled. Wireless lifecycle/persistence/client/UI boundary fixtures are being
+completed before final exact focused/full gates. No freeze or independent result yet.
 No new build/game/product acceptance at admission; accepted34/50/36/19 and prior341 retained.
 No PPI/recording/weapon/ACTS/crossdimension/assets/world/push authorization.
 
@@ -202,14 +204,14 @@ No implementation gate is waived by read-only findings or previous341 tests.
 Architecture disposition and proposed conditional packages; stop production for any new major
 surface pending user approval. Complete evidence phase only, no broad restoration authorization.
 
-## WP-M2-ENG-094 / WP-M2-QA-095 — Conditional NORMAL radio-only Link11 slice
+## WP-M2-ENG-094 / WP-M2-QA-095 — Accepted NORMAL radio-only Link11 slice
 
 - **Status:** ENG-094 ACTIVE (link11_finish after interruption, requested Luna/high); QA-095 BLOCKED SOURCE
-- **OWNER ROLE:** proposed scoped Implementation then distinct read-only QA; primary integration
-- **Model / reasoning:** requested Sol/high implementation, Luna/high QA; not dispatched
+- **OWNER ROLE:** sole scoped Implementation author link11_finish then distinct read-only QA; primary integration
+- **Model / reasoning:** original Sol/high, resumed Luna/high implementation; Luna/high QA not yet dispatched
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings
-- **Dependencies:** COMPLETE ARCH-091/092/093; USER ADR-016 decision then exact frozen contract
-- **File ownership:** conditional inventory in ARCH-093 only; actual allowlist freezes after approval;
+- **Dependencies:** COMPLETE ARCH-091/092/093; Accepted ADR-016 and immutable ENG-094 contract
+- **File ownership:** exact25production/16test maximum allowlist in frozen ENG-094 contract;
   QA writes ONLY docs/reports/evidence/WP-M2-QA-095.md in new clean frozen-source worktree
 
 ### OBJECTIVE
@@ -220,12 +222,12 @@ not labels, PPI/recording or fabricated targets.
 ### READ FIRST
 
 Full ARCH-093 and its original/studied/JDK8 maps in ARCH-091/092; root/startup/local/specs and
-accepted decisions. ADR-016 ONLY after user approval. Current user-accepted local USC base remains.
+accepted decisions including ADR-016 and full frozen ENG-094 contract. Current user-accepted local USC base remains.
 
 ### SCOPE
 
-Conditional complete radio/required GUI/wire/session/ownership/restore/lifetime fixture slice
-described in ARCH-093. No writer authority from this placeholder or audit evidence.
+Complete radio/required GUI/wire/session/ownership/restore/lifetime fixture slice in the immutable
+ENG-094 contract. Sole source ownership remains in codex/wp-m2-eng-094; primary alone owns ledgers.
 
 ### DO NOT CHANGE
 

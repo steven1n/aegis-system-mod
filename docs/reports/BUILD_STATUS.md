@@ -1,5 +1,18 @@
 # Build and Runtime Status
 
+## ENG-094 continuation — producer/viewer blockers repaired, final gate pending
+
+Sole requested Luna/high author link11_finish continues the same dirty ENG-094 worktree. Two
+previous failing tests now pass: installed C&D onUpdate produces one shared radar pool/delta while
+the master local receiver is OFF, and two containers rebind/unsubscribe their exact access handles.
+Visibility/transport/headless World seams are explicit; no native scan or Netty proof is inferred.
+Primary review additionally found stale nonquiet pending-Join references and unloaded container
+lookup; author repaired both and is adding direct wireless lifecycle/persistence/client/UI fixtures.
+Earlier23/116/2fail and later partial green runs remain interim self evidence. Final focused/full,
+source commit/freeze and distinct QA-095 are still pending; no main production integration or build.
+Immutable contract957847...ba7d, accepted34/50/36/19, protected user resources/index and all native
+NOT RUN boundaries remain. No game/server/EULA/world/remote operation.
+
 ## ENG-094 turn-interruption continuation — candidate still unfrozen
 
 Current source remains dirty at base322eb62. Previous agents are not live; no Gradleworker found.
