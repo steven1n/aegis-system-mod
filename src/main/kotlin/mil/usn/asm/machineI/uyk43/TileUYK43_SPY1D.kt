@@ -21,6 +21,10 @@ import kotlin.math.sqrt
 
 class TileUYK43_SPY1D : TileUYK43(UYK43Type.SPY1), CableDevice, mil.usn.asm.radar.IRadarAntenna,
     IPowerControlledByUser {
+    internal data class PowerObservation(val value: Boolean, val appliedClientTick: Long)
+    private var powerObservation: PowerObservation? = null
+    internal val lastPowerObservation: PowerObservation? get() = powerObservation
+
     override fun canSeeEntityAt(pos: Vec3D, entity: Entity): Boolean =
         canSeeEntityAt(pos, entity, DEFAULT_MAX_RANGE)
 
@@ -48,6 +52,7 @@ class TileUYK43_SPY1D : TileUYK43(UYK43Type.SPY1), CableDevice, mil.usn.asm.rada
 
     override var power: Boolean = false
         set(value) {
+            powerObservation = null
             field = value
             connectedRadars.forEach { it.power = value }
         }
@@ -59,6 +64,26 @@ class TileUYK43_SPY1D : TileUYK43(UYK43Type.SPY1), CableDevice, mil.usn.asm.rada
 
     fun availableRadarPort(): SlavePort<TileUYK43_SPY1D, TileSPY1D> =
         spy1dPorts.firstOrNull { !it.hasConnection } ?: spy1dPorts.first()
+
+    internal fun recordPowerObservation(value: Boolean, appliedClientTick: Long) {
+        if (worldObj?.isRemote == true && !isInvalid && mode == UYK43Type.SPY1) {
+            powerObservation = PowerObservation(value, appliedClientTick)
+        }
+    }
+
+    private fun clearPowerObservation() {
+        powerObservation = null
+    }
+
+    override fun invalidate() {
+        clearPowerObservation()
+        super.invalidate()
+    }
+
+    override fun onChunkUnload() {
+        clearPowerObservation()
+        super.onChunkUnload()
+    }
 
     override val info = CableConnectableInfo(setOf(SignalKind.Gray, SignalKind.White))
     override val portContainer = PortsContainer(this, cdPort, *spy1dPorts.toTypedArray())

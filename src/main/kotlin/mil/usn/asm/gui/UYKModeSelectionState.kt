@@ -9,11 +9,14 @@ import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.machineI.uyk44.UYK44Type
 import mil.usn.asm.radar.TileSPY1D
 import mil.usn.asm.cable.SlavePort
+import mil.usn.asm.cable.SignalKind
+import mil.usn.asm.cable.Connection
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.client.gui.GuiButton
 import net.minecraft.tileentity.TileEntity
 import net.minecraft.world.World
 import java.util.BitSet
+import java.util.WeakHashMap
 
 @SideOnly(Side.CLIENT)
 internal data class ModeButtonSpec<M : Enum<M>>(val mode: M, val x: Int, val y: Int, val label: String)
@@ -53,6 +56,117 @@ internal fun dispatchCDRadarReadOnEntry(
 @SideOnly(Side.CLIENT)
 internal fun radarObservationAge(appliedTick: Long, currentTick: Long): Long? =
     if (currentTick < appliedTick) null else runCatching { Math.subtractExact(currentTick, appliedTick) }.getOrNull()
+
+/** Per-open GUI context; terminal identities, including out-of-range evaluations, are consumed once. */
+@SideOnly(Side.CLIENT)
+internal class CDSpyPowerRequestTracker {
+    private var enteredCD: TileUYK43_CD? = null
+    // TileEntity uses identity equality; weak keys retain an active connected terminal through the
+    // graph, but do not keep a sequence of replaced terminals alive for the lifetime of the GUI.
+    private val evaluatedTerminals = WeakHashMap<TileUYK43_SPY1D, Boolean>()
+
+    fun evaluate(cd: TileUYK43_CD?, terminal: TileUYK43_SPY1D?, playerX: Double, playerY: Double, playerZ: Double,
+                 request: (TileUYK43_SPY1D) -> Unit): Boolean {
+        if (cd == null || cd.isInvalid || cd.mode != UYK43Type.CD || cd.actsMode != ActsMode.Normal) {
+            clear()
+            return false
+        }
+        if (enteredCD !== cd) {
+            enteredCD = cd
+            evaluatedTerminals.clear()
+        }
+        terminal ?: return false
+        if (evaluatedTerminals.containsKey(terminal)) return false
+        evaluatedTerminals[terminal] = true
+        val dx = playerX - (terminal.xCoord + 0.5)
+        val dy = playerY - (terminal.yCoord + 0.5)
+        val dz = playerZ - (terminal.zCoord + 0.5)
+        if (!(dx * dx + dy * dy + dz * dz <= 64.0)) return false
+        request(terminal)
+        return true
+    }
+
+    fun clear() {
+        enteredCD = null
+        evaluatedTerminals.clear()
+    }
+}
+
+@SideOnly(Side.CLIENT)
+internal data class CDSpyObservationView(val facingBits: BitSet, val power: Boolean, val age: Long)
+
+/** Resolve the exact live NORMAL reciprocal terminal pair without following physical Cable arms. */
+@SideOnly(Side.CLIENT)
+internal fun resolveCDSpyTerminal(
+    world: World,
+    cd: TileUYK43_CD,
+    resolveTile: (World, Int, Int, Int) -> TileEntity? = { target, x, y, z -> target.getTileEntity(x, y, z) },
+): TileUYK43_SPY1D? = runCatching {
+    if (world.isRemote.not() || cd.isInvalid || cd.mode != UYK43Type.CD || cd.actsMode != ActsMode.Normal ||
+        cd.worldObj !== world || !cd.spyPort.accept || !world.blockExists(cd.xCoord, cd.yCoord, cd.zCoord) ||
+        resolveTile(world, cd.xCoord, cd.yCoord, cd.zCoord) !== cd
+    ) return null
+    val link = cd.spyPort.connection ?: return null
+    if (link.from !== cd.spyPort || link.signalKind != SignalKind.Gray || !link.to.accept ||
+        link.to.connection !== link
+    ) return null
+    val terminal = link.to.owner
+    if (terminal.mode != UYK43Type.SPY1 || terminal.cdPort.connection !== link || !terminal.cdPort.accept ||
+        terminal.isInvalid || terminal.worldObj !== world || !world.blockExists(terminal.xCoord, terminal.yCoord, terminal.zCoord) ||
+        resolveTile(world, terminal.xCoord, terminal.yCoord, terminal.zCoord) !== terminal
+    ) return null
+    terminal
+}.getOrNull()
+
+/** Source-shaped NORMAL CD BitSet, fail-closed when receipt or loaded graph evidence is incomplete. */
+@SideOnly(Side.CLIENT)
+internal fun cdSpyObservationView(
+    world: World,
+    cd: TileUYK43_CD,
+    currentTick: () -> Long,
+    resolveTile: (World, Int, Int, Int) -> TileEntity? = { target, x, y, z -> target.getTileEntity(x, y, z) },
+): CDSpyObservationView? = runCatching {
+    val terminal = resolveCDSpyTerminal(world, cd, resolveTile) ?: return null
+    val receipt = terminal.lastPowerObservation ?: return null
+    val age = radarObservationAge(receipt.appliedClientTick, currentTick()) ?: return null
+    if (!receipt.value) return CDSpyObservationView(BitSet(), false, age)
+
+    val bits = BitSet()
+    var connected = 0
+    for (port in terminal.spy1dPorts) {
+        val link = port.connection ?: continue
+        if (!port.accept || link.to !== port || link.signalKind != SignalKind.Gray || !link.from.accept ||
+            link.from.connection !== link
+        ) return null
+        val peer = link.from.owner
+        if (peer.uykPort.connection !== link || peer.isInvalid || peer.worldObj !== world ||
+            !world.blockExists(peer.xCoord, peer.yCoord, peer.zCoord) ||
+            resolveTile(world, peer.xCoord, peer.yCoord, peer.zCoord) !== peer
+        ) return null
+        val metadata = world.getBlockMetadata(peer.xCoord, peer.yCoord, peer.zCoord)
+        if (metadata !in 0..3) return null
+        bits.set(metadata)
+        connected++
+    }
+    if (connected == 0) return null
+    CDSpyObservationView(bits, true, age)
+}.getOrNull()
+
+@SideOnly(Side.CLIENT)
+internal fun dispatchCDSpyPowerReadOnEntry(
+    world: World,
+    cd: TileUYK43_CD?,
+    playerX: Double,
+    playerY: Double,
+    playerZ: Double,
+    tracker: CDSpyPowerRequestTracker,
+    resolveTile: (World, Int, Int, Int) -> TileEntity? = { target, x, y, z -> target.getTileEntity(x, y, z) },
+    request: (TileUYK43_SPY1D) -> Unit,
+): Boolean {
+    if (cd == null) return tracker.evaluate(null, null, playerX, playerY, playerZ, request)
+    val terminal = resolveCDSpyTerminal(world, cd, resolveTile)
+    return tracker.evaluate(cd, terminal, playerX, playerY, playerZ, request)
+}
 
 /** Pure part of the original radio selector and SPY metadata display. */
 @SideOnly(Side.CLIENT)

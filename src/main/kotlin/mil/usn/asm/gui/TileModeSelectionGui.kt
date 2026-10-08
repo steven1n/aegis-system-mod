@@ -15,8 +15,10 @@ import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.network.tileSync.UYK44ModeSetMessage
 import mil.usn.asm.network.tileSync.UYKModeSetMessage
 import mil.usn.asm.network.tileSync.RequestRadarEnabledMessage
+import mil.usn.asm.network.tileSync.RPowerMessage
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.client.gui.GuiButton
+import net.minecraft.client.gui.FontRenderer
 import net.minecraft.client.gui.inventory.GuiContainer
 import net.minecraft.client.Minecraft
 import net.minecraft.entity.player.EntityPlayer
@@ -62,6 +64,7 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
 ) : GuiContainer(TileModeContainer(world, pos, expectedTileType)) {
     private val buttonSpecs = UYKModeSelectionState.buttonSpecs(modes, label)
     private val cdRadarEntryRequests = CDRadarEntryRequestTracker()
+    private val cdSpyPowerRequests = CDSpyPowerRequestTracker()
 
     init {
         xSize = 400
@@ -94,6 +97,9 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
             return
         }
         val cdChild = (tile as? TileUYK43_CD)?.takeIf { it.mode == UYK43Type.CD }
+        dispatchCDSpyPowerReadOnEntry(
+            world, cdChild, player.posX, player.posY, player.posZ, cdSpyPowerRequests,
+        ) { terminal -> PacketHandlerASM.sendPacketServer(RPowerMessage(terminal)) }
         dispatchCDRadarReadOnEntry(cdChild, cdRadarEntryRequests) {
             PacketHandlerASM.sendPacketServer(RequestRadarEnabledMessage(it))
         }
@@ -102,6 +108,7 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
 
     override fun onGuiClosed() {
         cdRadarEntryRequests.clear()
+        cdSpyPowerRequests.clear()
         super.onGuiClosed()
     }
 
@@ -127,7 +134,7 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
                 170, 30, 0xFFFFFF)
             CommonVars.unicodeFontRenderer.drawString("Loaded peers only", 170, 44, 0xA0A0A0)
         } else if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD) {
-            drawCDRadarObservation(tile)
+            drawCDObservations(tile)
         } else if (tile is TileUYK43 && tile.mode in setOf(UYK43Type.CD, UYK43Type.LINK, UYK43Type.ACTS)) {
             CommonVars.unicodeFontRenderer.drawString("Mode page not restored", 170, 30, 0xA0A0A0)
         }
@@ -143,32 +150,63 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
 
     override fun doesGuiPauseGame(): Boolean = false
 
-    private fun drawCDRadarObservation(tile: TileUYK43_CD) {
+    private fun drawCDObservations(tile: TileUYK43_CD) {
         val font = CommonVars.unicodeFontRenderer
         if (tile.actsMode != ActsMode.Normal) {
-            font.drawString("Normal radar view unavailable", 170, 30, 0xA0A0A0)
+            font.drawString("Connected SPY : Unknown", 170, 40, 0xFFFFFF)
+            font.drawString("Normal SPY view unavailable", 170, 50, 0xA0A0A0)
+            font.drawString("Normal radar view unavailable", 170, 70, 0xA0A0A0)
             return
         }
-        val observation = tile.lastRadarObservation
-        font.drawString("Local radar observation", 170, 30, 0xFFFFFF)
-        if (observation == null) {
-            font.drawString("Unknown: no usable reply", 170, 42, 0xA0A0A0)
-            font.drawString("Not full C&D readiness", 170, 54, 0xA0A0A0)
-            return
+        font.drawString("Local view; not full readiness", 170, 30, 0xFFFFFF)
+        val spyView = cdSpyObservationView(world, tile, { world.totalWorldTime })
+        if (spyView == null) {
+            font.drawString("Connected SPY : Unknown", 170, 40, 0xFFFFFF)
+            font.drawString("SPY power: Unknown", 170, 50, 0xA0A0A0)
+            font.drawString("Receipt, age, or peers unavailable", 170, 60, 0xA0A0A0)
+        } else {
+            font.drawString("Connected SPY : ${spyView.facingBits}", 170, 40, 0xFFFFFF)
+            font.drawString("SPY power last received: ${if (spyView.power) "ON" else "OFF"}", 170, 50, 0xA0A0A0)
+            drawCDTextWithinChild(font, "Client application age: ${spyView.age} ticks", 170, 60, 0xA0A0A0)
         }
 
-        val age = radarObservationAge(observation.appliedClientTick, world.totalWorldTime)
-        if (age == null) {
-            font.drawString("Unknown: age unavailable", 170, 42, 0xA0A0A0)
-            font.drawString("Not full C&D readiness", 170, 54, 0xA0A0A0)
-            return
+        val observation = tile.lastRadarObservation
+        val age = observation?.let { radarObservationAge(it.appliedClientTick, world.totalWorldTime) }
+        if (observation == null || age == null) {
+            font.drawString("Radar: Unknown; no usable reply", 170, 120, 0xA0A0A0)
+            font.drawString("Radar age unavailable", 170, 130, 0xA0A0A0)
+        } else {
+            font.drawString("Radar last received: ${if (observation.enabled) "ON" else "OFF"}", 170, 120, 0xFFFFFF)
+            drawCDTextWithinChild(font, "Radar client application age: $age ticks", 170, 130, 0xA0A0A0)
         }
-        font.drawString("Last received: ${if (observation.enabled) "ON" else "OFF"}", 170, 42, 0xFFFFFF)
-        font.drawString("Age: $age client ticks", 170, 54, 0xA0A0A0)
-        font.drawString("Not full C&D readiness", 170, 66, 0xA0A0A0)
-        if (!observation.enabled) {
+        font.drawString(
+            when {
+                spyView == null -> "Loaded peer projection unavailable"
+                spyView.power -> "Loaded-local projection only"
+                else -> "OFF gate; arrays not evaluated"
+            },
+            170, 100, 0xA0A0A0,
+        )
+        if (observation != null && age != null && !observation.enabled) {
             font.drawString("Please Connect Radar by Cable!!", 170, 90, 16734810)
         }
+    }
+
+    /** Wrap added CD support text to the original child width using the existing Unicode font. */
+    private fun drawCDTextWithinChild(font: FontRenderer, text: String, x: Int, y: Int, color: Int) {
+        val lines = mutableListOf<String>()
+        var line = ""
+        for (word in text.split(' ')) {
+            val candidate = if (line.isEmpty()) word else "$line $word"
+            if (line.isNotEmpty() && font.getStringWidth(candidate) > 200) {
+                lines += line
+                line = word
+            } else {
+                line = candidate
+            }
+        }
+        if (line.isNotEmpty()) lines += line
+        lines.forEachIndexed { index, value -> font.drawString(value, x, y + index * 10, color) }
     }
 
     private fun currentTile(): TileEntity? {

@@ -14,6 +14,8 @@ import mil.usn.asm.network.ServerTileAction
 import mil.usn.asm.network.UYQ21PowerSession
 import mil.usn.asm.network.TileEntityMessage
 import mil.usn.asm.machineI.uyq21.TileUYQ21
+import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
+import mil.usn.asm.machineI.uyk43.UYK43Type
 import mil.usn.asm.toolStruct.power.IPower
 import mil.usn.asm.toolStruct.power.IPowerControlledByUser
 import net.minecraft.entity.player.EntityPlayerMP
@@ -98,19 +100,36 @@ class PowerMessage : TileEntityMessage {
                     }
                 }
                 Side.CLIENT -> {
-                    val receiptWorld = ctx.currentWorld
-                    TickEventManager.onClientTick {
-                    val tile = message.getTileEntity(ctx)
-                    when (tile) {
-                        is TileUYQ21 -> {
-                            if (ctx.currentWorld !== receiptWorld || tile.worldObj !== receiptWorld) return@onClientTick
-                            tile.power = message.power
+                    if (message.actsPos != null) {
+                        // Preserve the legacy ACTS resolver/apply path; it never creates a NORMAL receipt.
+                        val receiptWorld = ctx.currentWorld
+                        TickEventManager.onClientTick {
+                            applyLegacyClientReceipt(
+                                receiptWorld, { ctx.currentWorld }, message.power,
+                                { message.getTileEntity(ctx) },
+                            ) { tile ->
+                                tile.markDirty()
+                                tile.worldObj?.markBlockForUpdate(tile.xCoord, tile.yCoord, tile.zCoord)
+                            }
                         }
-                        is IPower -> tile.power = message.power
-                        else -> return@onClientTick
-                    }
-                    tile.markDirty()
-                    tile.worldObj?.markBlockForUpdate(tile.xCoord, tile.yCoord, tile.zCoord)
+                    } else {
+                        // Only capture the nullable world reference off-thread. The production seam
+                        // checks loaded state before its first Tile lookup on the client thread.
+                        val receiptWorld = safeClientWorld { ctx.currentWorld } ?: return null
+                        TickEventManager.onClientTick {
+                            applyQueuedNormalClientReceipt(
+                                receiptWorld = receiptWorld,
+                                currentWorld = { safeClientWorld { ctx.currentWorld } },
+                                position = message.pos,
+                                power = message.power,
+                                resolve = { resolveLoadedClientPowerTile(receiptWorld, message.pos) },
+                                clientTick = { receiptWorld.totalWorldTime },
+                                markChanged = { tile ->
+                                    tile.markDirty()
+                                    tile.worldObj?.markBlockForUpdate(tile.xCoord, tile.yCoord, tile.zCoord)
+                                },
+                            )
+                        }
                     }
                 }
                 else -> Unit
@@ -126,6 +145,78 @@ class PowerMessage : TileEntityMessage {
                 tile.xCoord,
                 tile.zCoord,
             )
+        }
+
+        private fun safeClientWorld(resolve: () -> World?): World? = runCatching(resolve).getOrNull()
+
+        private fun resolveLoadedClientPowerTile(world: World, pos: mil.usn.asm.vector.Vec3I): TileEntity? {
+            if (!world.isRemote || !runCatching { world.blockExists(pos.x, pos.y, pos.z) }.getOrDefault(false)) return null
+            return runCatching { world.getTileEntity(pos.x, pos.y, pos.z) }.getOrNull()
+        }
+
+        /** Existing ACTS/legacy Power69 apply, intentionally without NORMAL observation qualification. */
+        internal fun applyLegacyClientReceipt(
+            receiptWorld: World,
+            currentWorld: () -> World?,
+            power: Boolean,
+            resolve: () -> TileEntity?,
+            markChanged: (TileEntity) -> Unit,
+        ): Boolean {
+            val tile = runCatching(resolve).getOrNull() ?: return false
+            val applyPower = when (tile) {
+                is TileUYQ21 -> {
+                    if (runCatching(currentWorld).getOrNull() !== receiptWorld || tile.worldObj !== receiptWorld) return false
+                    { tile.power = power }
+                }
+                is IPower -> ({ tile.power = power })
+                else -> return false
+            }
+            if (!runCatching(applyPower).isSuccess) return false
+            markChanged(tile)
+            return true
+        }
+
+        /** Production dispatch seam for NORMAL 69; called from the queued client-thread action. */
+        internal fun applyQueuedNormalClientReceipt(
+            receiptWorld: World,
+            currentWorld: () -> World?,
+            position: mil.usn.asm.vector.Vec3I,
+            power: Boolean,
+            resolve: () -> TileEntity?,
+            clientTick: () -> Long,
+            markChanged: (TileEntity) -> Unit,
+        ): Boolean {
+            if (!receiptWorld.isRemote || safeClientWorld(currentWorld) !== receiptWorld ||
+                !runCatching { receiptWorld.blockExists(position.x, position.y, position.z) }.getOrDefault(false)
+            ) return false
+            val first = runCatching(resolve).getOrNull() ?: return false
+            val targetWorld = first.worldObj ?: return false
+            if (first.isInvalid || targetWorld !== receiptWorld ||
+                !runCatching { targetWorld.blockExists(first.xCoord, first.yCoord, first.zCoord) }.getOrDefault(false) ||
+                first.xCoord != position.x || first.yCoord != position.y || first.zCoord != position.z ||
+                runCatching { targetWorld.getTileEntity(first.xCoord, first.yCoord, first.zCoord) }.getOrNull() !== first ||
+                safeClientWorld(currentWorld) !== receiptWorld || runCatching(resolve).getOrNull() !== first ||
+                first.isInvalid || first.worldObj !== targetWorld
+            ) return false
+            if (first is TileUYK43_SPY1D && first.mode != UYK43Type.SPY1) return false
+            val powerTile = when (first) {
+                is TileUYQ21 -> first
+                is IPower -> first
+                else -> return false
+            }
+            val tick = if (first is TileUYK43_SPY1D && first.mode == UYK43Type.SPY1)
+                runCatching(clientTick).getOrNull() else null
+            val applied = when (powerTile) {
+                is TileUYQ21 -> runCatching { powerTile.power = power }.isSuccess
+                is IPower -> runCatching { powerTile.power = power }.isSuccess
+                else -> false
+            }
+            if (!applied) return false
+            if (first is TileUYK43_SPY1D && first.mode == UYK43Type.SPY1) {
+                if (tick != null) first.recordPowerObservation(power, tick)
+            }
+            markChanged(first)
+            return true
         }
     }
 }

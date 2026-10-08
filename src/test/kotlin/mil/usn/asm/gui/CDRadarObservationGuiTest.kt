@@ -53,12 +53,13 @@ class CDRadarObservationGuiTest {
     @Test
     fun `panel uses last received and application age and gates original warning on observed false`() {
         val source = java.io.File("src/main/kotlin/mil/usn/asm/gui/TileModeSelectionGui.kt").readText()
-        assertTrue(source.contains("Last received:"))
-        assertTrue(source.contains("Age: "))
-        assertTrue(source.contains("client ticks"))
-        assertTrue(source.contains("if (!observation.enabled)"))
+        assertTrue(source.contains("last received:"))
+        assertTrue(source.contains("client application age:"))
+        assertTrue(source.contains("font.getStringWidth(candidate) > 200"))
+        assertTrue(source.contains("observation != null && age != null && !observation.enabled"))
         assertTrue(source.contains("Please Connect Radar by Cable!!"))
         assertTrue(source.contains("170, 90, 16734810"))
         assertTrue(source.contains("tile.actsMode != ActsMode.Normal"))
+        assertTrue(source.contains("Radar last received:"))
     }
 }
