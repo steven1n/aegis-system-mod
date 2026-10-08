@@ -9,8 +9,10 @@
 ### ADR-015 accepted — 2026-10-08
 
 USER `同意` accepts the named local USC-42 connection/power/observed-status boundary.
-ENG-089 is READY under the immutable `docs/reports/architecture/WP-M2-ENG-089-contract.md`,
-then one source worktree and distinct QA-090 after a frozen source SHA. QA-090 is BLOCKED SOURCE.
+ENG-089 is ACTIVE under the immutable `docs/reports/architecture/WP-M2-ENG-089-contract.md`.
+Admission commit211deec; source branch `codex/wp-m2-eng-089`, worktree
+`/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-089`, scoped `usc_implementation`
+GPT-6 Sol/high. Distinct QA-090 follows frozen source SHA and is currently BLOCKED SOURCE.
 Only the implementation agent owns the named source/test paths; primary owns shared documents.
 Wireless 80–83/track sharing and other devices remain excluded. Prior 319 tests and USER PASS
 are inherited; no new build/game/product acceptance, resource mixing or push at admission.
@@ -181,7 +183,7 @@ stopthissinglecontinuation afterreporting ifimplementation needsnewauthority.
 
 ## WP-M2-ENG-089 / WP-M2-QA-090 — Conditional USC localconnected/power/status slice
 
-- **Status:** ENG-089 READY (ADR-015 accepted); QA-090 BLOCKED SOURCE — frozen contract governs
+- **Status:** ENG-089 ACTIVE (ADR-015 accepted, source owner usc_implementation); QA-090 BLOCKED SOURCE
 - **Owner role:** proposedscopedImplementation then distinctread-onlyQA; primarydocs/integration
 - **Model / reasoning:** proposedgpt-6-sol/high source, gpt-6-luna/high QA (not dispatched)
 - **Subsystem:** USC localstate→DataLINK11→LINK→CD/UYQ controlledpower +qualifiedlocalview

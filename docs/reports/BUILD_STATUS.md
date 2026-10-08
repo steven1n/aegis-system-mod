@@ -1,10 +1,12 @@
 # Build and Runtime Status
 
-## ADR-015 admission — SOURCE READY / independent QA awaits source
+## ADR-015 admission — SOURCE ACTIVE / independent QA awaits source
 
 USER `同意` on 2026-10-08 accepts the presented local USC-42 contract. ENG-089 frozen at
 `docs/reports/architecture/WP-M2-ENG-089-contract.md`; one independent source worktree, then
 distinct QA-090. Admission baseline ec116f6 has committed source equal52f31b1 / prior319 tests.
+Frozen admission commit211deec now has one source owner `usc_implementation` (GPT-6 Sol/high)
+in `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-089`; QA has not started.
 No fresh build/test/native result at this point. Accepted product 33/50 / 35 / 18 unchanged.
 No wireless expansion, resource mixing, game/server/EULA/world operations or remote push.
 
