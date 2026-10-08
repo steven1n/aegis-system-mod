@@ -13,6 +13,10 @@ ENG-089 is ACTIVE under the immutable `docs/reports/architecture/WP-M2-ENG-089-c
 Admission commit211deec; source branch `codex/wp-m2-eng-089`, worktree
 `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-089`, scoped `usc_implementation`
 GPT-6 Sol/high. Distinct QA-090 follows frozen source SHA and is currently BLOCKED SOURCE.
+Primary reviewed initial source5181cc1 (16 production/10 tests; self106 focused/339 full).
+ENG-089-R1 completes only USC-specific Black fixture before independent QA; no production fix.
+Normal DataLINK11 Forge init remains a mandatory manual gate: automatic evidence is source/static
+plus actual pending-mode replacement, not normal startup observed through headless manual registration.
 Only the implementation agent owns the named source/test paths; primary owns shared documents.
 Wireless 80–83/track sharing and other devices remain excluded. Prior 319 tests and USER PASS
 are inherited; no new build/game/product acceptance, resource mixing or push at admission.

@@ -7,6 +7,13 @@ USER `同意` on 2026-10-08 accepts the presented local USC-42 contract. ENG-089
 distinct QA-090. Admission baseline ec116f6 has committed source equal52f31b1 / prior319 tests.
 Frozen admission commit211deec now has one source owner `usc_implementation` (GPT-6 Sol/high)
 in `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-089`; QA has not started.
+Initial author5181cc1 passes focused19/106 and full65/339, JDK8 clean test/assemble exit0.
+Pre-QA primary review requests test-only R1 USC-specific Black route coverage; not a QA rejection.
+Headless route fixture uses real side-local resolver/reset/connect/business but manually registers
+DataLINK11 because normal parent mode send/global96 publish require Forge LaunchClassLoader.
+Actual pending-mode replacement and initialized LINK/USC retirement are exercised separately.
+Normal DataLINK11 Forge startup/single registration remains NOT RUN/native gate; no out-of-scope
+Forge fixture or fake normal-startup PASS is admitted. Independent QA will examine these limits.
 No fresh build/test/native result at this point. Accepted product 33/50 / 35 / 18 unchanged.
 No wireless expansion, resource mixing, game/server/EULA/world operations or remote push.
 
