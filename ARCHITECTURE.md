@@ -5,6 +5,30 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
+## Current NORMAL radio-only Link11 candidate (ADR-016)
+
+Final source9f3315f and independent QA095-R1 report179fd6d/factual-coordinate clarificationfba459b
+are locally integrated atfbf862b. Distinct QA23/132 focused and71/375 full JDK8/source/package PASS;
+native/user runtime remains pending. Earlier684adc/371green candidate was rejected for originalGUI
+shape; oldreport65bba7f/artifact retained, three-file authorR1 independently repeated. Current
+accepted34/50 logical/36stacks/19TESR unchanged; this slice adds no devices/PPI/weapon business.
+
+Internal World-identity Link11 owns bounded public channels/loaded waiting and effective membership;
+current0/1/2 NBT keeps private restore intent until installed reconciliation. Exact enrolledLINK
+window→CD/DataLINK11/USC capability controls original80/83, with80 explicit wire mapping and81/82
+page-local notices. Open gathers qualified member sensors into one unchanged radar access/producer;
+Join never scans the shared picture. CD owns access-change listeners and each mode container owns
+its exact subscriber handle. Quiescence and existing CD/World/server owners retire sharing without
+retargeting weapons/resetting globaltrackcounter; dirty topology defers/suppresses, not fake loss.
+Original WCSB/NGuiButton geometry restored with only necessary hosted status-row accommodation.
+No69–71/96/50–51 wire, registry, sensor algorithms, resources or shared Forge-phase changes.
+
+Normal DataLINK11 FML/global initialization, native GUI/font/GL/input/resize, real Netty/Anvil/S35/
+save/rejoin/TileTicks/multiplayer/dedicated/performance NOT RUN. Source/headless tests and static
+common-side packaging are not native behavior or packet/window/Tile-generation freshness proof.
+No nonce/correlation claim, PPI/recording/ACTS/crossdimension/weapon expansion or remote push.
+Historical admission/acceptance notes below retain their original evidence context.
+
 ## Runtime shape
 
 ```text

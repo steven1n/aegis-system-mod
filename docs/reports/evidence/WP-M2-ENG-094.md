@@ -1,8 +1,8 @@
 # WP-M2-ENG-094 — Frozen NORMAL Link11 candidate
 
-- **Status:** source frozen; independent QA-095 ACTIVE, native/user runtime PENDING.
+- **Status:** final9f3315f locally integrated; independent QA095-R1 source/automatic PASS; native/user runtime PENDING.
 - **Date:** 2026-10-08.
-- **Source:** `684adc29144ea290add78412d11a6ab99818325d`; admission parent
+- **Initial source (rejected GUIshape):** `684adc29144ea290add78412d11a6ab99818325d`; admission parent
   `322eb62012cd2f488abbf4f63dc1f51f1b11e180`; prior accepted source `7dfa8ed`.
 - **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-094`,
   branch `codex/wp-m2-eng-094`, clean after author commit.
@@ -14,6 +14,17 @@
   not independently exposed as actual runtime identity; primary runtime cannot be changed here.
 
 ## R1 freeze — original controls repaired; independent repeat pending
+
+Final independent disposition supersedes the pending dispatch notes below: all8source/automatic
+rows PASS, exactfocused23/132/full71/375 with0fail/error/skip. Report179fd6d thenreport-only
+coordinateclarificationfba459b, sourceunchanged. Primary readboth fullQA reports and R1source,
+directlyrecountedfinalXML/hash2919e22ca8270faaf9fc87caf3f8d478e9ef0fa933aa74664f2dceaeffcb2129.
+Clean INT094 locally merged atfbf862b; src/tests/resources equal final9f3315f (exit0), no extra
+build or dirtymain resource inclusion. Native/user pending, not COMPLETE; count34/50/36/19 remains.
+Protectedresourcehashes beforeintegration: sounds608899f0ac6bf34474245886a4b18067664cf307fc08e30ab0fc8c89ff84845c,
+mcmoda4d128a0e1976e6851864284780c37c8fda8002e78c12ad6e3aac5e49041c1ef; stagedcfgD excluded.
+Both live remote main refs rechecked read-only: active d5d5943, archive5b34b25, no push/fetch.
+Olddirtytrees and allfailedQA artifacts retained. Next separately authorizedgamehandoff only.
 
 Source `9f3315fb8284f323bb7267fca1434626c88d210e`, parent684adc29, clean ENG094 worktree.
 Exactly3paths changed: Link11ModePanel.kt, TileModeSelectionGui.kt and Link11GuiTest.kt.

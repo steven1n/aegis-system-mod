@@ -6,7 +6,20 @@
 
 ## Current state
 
-### ADR-016 R1 frozen — independent QA-095-R1 ACTIVE, 2026-10-08
+### ADR-016 radio-only Link11 integrated — QA / PENDING USER RUNTIME, 2026-10-08
+
+Source9f3315fb8284f323bb7267fca1434626c88d210e and distinct independentQA095-R1 report179fd6d/
+coordinateprecisionfba459b are locally integrated atfbf862b via cleanINT094. All8source/automatic
+rows PASS; focused23/132 andfull71/375 JDK8,0fail/error/skip,20tasks15executed5up-to-date. Primary
+readfullreports/source delta, directlyrecountedXML375/JAR2919e22...cb2129 andcheckedsource/test/
+resource/immutablecontract equality. Main dirty resources were not built or merged into commits.
+Initial684adc/371greenFAIL7 report65bba7f/oldQAartifact preserved; onlythreeGUI paths repaired.
+ENG094/QA095-R1 QA/PENDING USER RUNTIME, not COMPLETE/product acceptance. Authors/QA stopped,
+no next feature writer.34/50/36stacks/19TESR unchanged; next separately authorizedgamehandoff.
+NativeGUI/font/GL/input/resize, realNetty/Anvil/S35/save/rejoin/TileTicks/normalFML/globalphase/
+multiplayer/dedicated/performance NOT RUN. No game/server/EULA/world/remote operation inferred.
+
+### Historical R1 freeze / independent repeat dispatch
 
 Source9f3315fb8284f323bb7267fca1434626c88d210e (parent684adc29) is clean/frozen. Exact3GUI paths,
 originalcontrolkinds/dimensions/keypad/defaultmask and necessaryhostposition adaptation; source
@@ -241,8 +254,8 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Accepted NORMAL radio-only Link11 slice
 
-- **Status:** ENG-094-R1 QA (frozen9f3315f); QA-095 REJECTED criterion7; QA-095-R1 ACTIVE
-- **OWNER ROLE:** R1 author stopped; independent QA095 agent fresh R1 checkout; primary integration
+- **Status:** ENG-094-R1 / QA-095-R1 QA/PENDING USER RUNTIME; initial QA-095 REJECTED criterion7 retained
+- **OWNER ROLE:** authors/independent QA stopped; primary accepted source/automatic evidence and integrated
 - **Model / reasoning:** original Sol/high, resumed Luna/high implementation; distinct QA requested Luna/high
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings
 - **Dependencies:** COMPLETE ARCH-091/092/093; Accepted ADR-016 and immutable ENG-094 contract

@@ -1,5 +1,29 @@
 # Build and Runtime Status
 
+## NORMAL Link11 radio-only9f3315f — INTEGRATED / INDEPENDENT PASS / USER RUNTIME PENDING
+
+- Finalsource9f3315fb8284f323bb7267fca1434626c88d210e; QA095-R1 report179fd6d and report-only
+  source-coordinate clarificationfba459b integrated via cleanINT094 mergefbf862b. No rebuild for
+  prosecorrection: source/tests/resources unchanged. Main dirty checkout was not built.
+- Distinct requestedLuna/high QA exactJDK8 focused23suites132/full71suites375,0fail/error/skip,
+  commands exit0; full1m16s/20tasks15executed5up-to-date, focused12tasks11executed1up-to-date.
+  Actualmodel/runtime identity not independently exposed. Author self132/375 separate evidence.
+- QA JAR2919e22ca8270faaf9fc87caf3f8d478e9ef0fa933aa74664f2dceaeffcb2129;
+  dev64b03b1c0ff4c3700b607105c2469ea79463e6891aa9a9af202064011e3c76ce. Primary directly
+  recounted71/375,readfullreports/changedsource andchecked source/test/resources equal9f3315f,
+  immutablecontract957847...ba7d unchanged and gitdiffcheck. No reproducible-ZIP assumption.
+- Scope21production/7tests, radio-only actualsharedpool/producer/exactsubscribers/restore/guards
+  andoriginalcontrols. Existing341tests retained; no newdevice count beyondaccepted34/50/36/19.
+- History initial684adc QA23/128/71/371 green butFAIL7; originalQAreport65bba7f andJAR
+  e2c339d44197fd14d0c3682cc5de15c677aa721ae3fe26060f27a4c7725fdd27 retained. AuthoronlythreeGUI
+  paths corrected, newcleanindependentrepeat. Partialauthor failures and two report-prose corrections
+  remain recorded, not promoted into runtime/production failures or false independent reruns.
+- NativeGUI/font/GL/input/resize/normalFMLDataLINK11/globalphase/realNetty/Anvil/S35/save/rejoin/
+  TileTicks/multiplayer/dedicated/performance NOT RUN. Concretefactory/cable/visibility seams and
+  ID-listreinit model distinguished. All8source/automaticrows PASS, not userproductCOMPLETE.
+- User cfgstagedD/sounds/mcmod remainexcluded, archiveclean/readonly, olddirtytreesretained.
+  No game/server/EULA/save operation/nextsourcewriter/push; next is authorizedruntimehandoff.
+
 ## ENG094-R1 frozen9f3315f — new independent QA095-R1 ACTIVE
 
 Three GUI paths restore originalcontrolshape; unchangedradio/core/resources/957847...ba7dcontract.

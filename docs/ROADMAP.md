@@ -318,6 +318,15 @@ USER `同意`2026-10-08 accepts ADR-016 radio-only scope. ENG-094 frozen25source
 paths READY then independent QA-095; not permission to port full weapons/PPI/recording/ACTS.
 Prior341/user34/50/36/19 remains, no new build/game/push/product acceptance from this decision.
 
+ENG094 final9f3315f / independentQA095-R1 finalreportfba459b locally integrated atfbf862b:
+distinct JDK8 focused23/132/full71/375 and8source/automaticrows PASS. Earlier684adc/371green
+GUIshape rejection preserved and three-fileR1 independently repeated. SameWorld radio-only
+Open/Join/Single/sharedradar/exactviewers/restore/cleanup and minimumoriginalGUI are implemented,
+not PPI/recording/ACTS/crossdimension/weapons/newdevice coverage. ENG094/QA095-R1 QA/PENDING
+USER RUNTIME;34/50/36/19 unchanged. Next is separately authorized clean game handoff for two
+USC chains/channel/retirement/restore, not another feature writer or remote push. NativeGUI/Netty/
+Anvil/normalFML/globalphase/multiplayer/dedicated/performance NOT RUN, no invented game log.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
