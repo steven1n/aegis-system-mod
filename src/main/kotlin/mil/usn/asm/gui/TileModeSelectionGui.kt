@@ -57,6 +57,19 @@ internal class UYKModeButton(id: Int, x: Int, y: Int, label: String) : NGuiButto
     }
 }
 
+/** The renderer's sole LINK control factory; the panel layout is also consumed directly by tests. */
+@SideOnly(Side.CLIENT)
+internal fun createLink11Button(spec: Link11ButtonLayout, x: Int, y: Int): GuiButton {
+    val button = when (spec.kind) {
+        Link11ButtonKind.WCSB -> NCustomGuiButtonWCSB(
+            spec.id, x, y, spec.width, spec.label,
+        ).also { it.pushed = spec.pushed }
+        Link11ButtonKind.STANDARD -> NGuiButton(spec.id, x, y, spec.width, spec.label)
+    }
+    button.height = spec.height
+    return button
+}
+
 /** Added C&D support rows in the original 200x160 child; the renderer and tests share this layout. */
 internal object CDObservationSupportLayout {
     const val childWidth = 200
@@ -121,6 +134,8 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
     override fun initGui() {
         super.initGui()
         buttonList.clear()
+        shownLink = null
+        shownLinkForm = null
         buttonSpecs.forEach { spec ->
             buttonList.add(UYKModeButton(spec.mode.ordinal, guiLeft + spec.x,
                 guiTop + spec.y, spec.label))
@@ -130,7 +145,7 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
     }
 
     override fun actionPerformed(button: GuiButton) {
-        if (button.id >= LINK_ACTION_START) {
+        if (Link11ButtonIds.owns(button.id)) {
             performLinkAction(button)
             return
         }
@@ -284,16 +299,17 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
         if (!button.enabled || currentTile() !== link11Panel.currentLink()) return
         val cd = link11Panel.currentCD() ?: return
         when (button.id) {
-            LINK_OPEN -> link11Panel.choose(Link11ModePanel.Form.OPENING)
-            LINK_JOIN -> link11Panel.choose(Link11ModePanel.Form.JOINING)
-            LINK_CLOSE, LINK_DEFECT -> PacketHandlerASM.sendPacketServer(
+            Link11ButtonIds.OPEN -> link11Panel.choose(Link11ModePanel.Form.OPENING)
+            Link11ButtonIds.JOIN -> link11Panel.choose(Link11ModePanel.Form.JOINING)
+            Link11ButtonIds.CLOSE, Link11ButtonIds.DEFECT -> PacketHandlerASM.sendPacketServer(
                 SetLink11SettingMessage(cd, Link11Mode.Single, 0))
-            LINK_GENERATE -> PacketHandlerASM.sendPacketServer(
+            Link11ButtonIds.GENERATE -> PacketHandlerASM.sendPacketServer(
                 SetLink11SettingMessage(cd, Link11Mode.Open, Random.nextInt(1, 1_000_000)))
-            LINK_ENTER -> PacketHandlerASM.sendPacketServer(
+            Link11ButtonIds.ENTER -> PacketHandlerASM.sendPacketServer(
                 SetLink11SettingMessage(cd, Link11Mode.Join, link11Panel.keypad.value))
-            in LINK_DIGIT_BASE..LINK_DIGIT_BASE + 9 -> link11Panel.keypad.number(button.id - LINK_DIGIT_BASE)
-            LINK_CLEAR -> link11Panel.keypad.clear()
+            in Link11ButtonIds.DIGIT_BASE..Link11ButtonIds.DIGIT_BASE + 9 ->
+                link11Panel.keypad.number(button.id - Link11ButtonIds.DIGIT_BASE)
+            Link11ButtonIds.CLEAR -> link11Panel.keypad.clear()
         }
         refreshLinkButtons()
     }
@@ -304,53 +320,26 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
         val form = if (link === link11Panel.currentLink() && cd != null) link11Panel.form() else null
         if (shownLink === link && shownLinkForm == form) {
             val powered = link?.let { resolveLoadedLINKUSC(world, it)?.lastPowerObservation?.value == true } == true
-            buttonList.filterIsInstance<NCustomGuiButtonWCSB>().forEach { button ->
-                button.enabled = cd != null && (button.id !in setOf(LINK_OPEN, LINK_JOIN, LINK_GENERATE, LINK_ENTER) || powered)
+            buttonList.filterIsInstance<GuiButton>().filter { Link11ButtonIds.owns(it.id) }.forEach { button ->
+                button.enabled = cd != null && (button.id !in setOf(
+                    Link11ButtonIds.OPEN, Link11ButtonIds.JOIN,
+                    Link11ButtonIds.GENERATE, Link11ButtonIds.ENTER,
+                ) || powered)
             }
             return
         }
-        buttonList.removeAll { it is NCustomGuiButtonWCSB }
+        // Own only LINK controls; UYK mode selectors share this GuiContainer button list.
+        buttonList.filterIsInstance<GuiButton>().filter { Link11ButtonIds.owns(it.id) }
+            .forEach { buttonList.remove(it) }
         shownLink = link
         shownLinkForm = form
         if (form == null) return
-        fun add(id: Int, x: Int, y: Int, width: Int, text: String, pushed: Boolean = false) {
-            buttonList.add(NCustomGuiButtonWCSB(id, guiLeft + x, guiTop + y, width, text).also { it.pushed = pushed })
-        }
-        when (form) {
-            Link11ModePanel.Form.START -> {
-                add(LINK_OPEN, 180, 110, 80, "Channel Open")
-                add(LINK_JOIN, 280, 110, 80, "Join Channel")
-            }
-            Link11ModePanel.Form.OPENING -> {
-                add(LINK_CLOSE, 180, 110, 80, "Channel Close", true)
-                add(LINK_JOIN, 280, 110, 80, "Join Channel")
-                add(LINK_GENERATE, 220, 150, 100, "Generate & Open")
-            }
-            Link11ModePanel.Form.JOINING -> {
-                add(LINK_OPEN, 180, 100, 80, "Channel Open")
-                add(LINK_DEFECT, 180, 125, 80, "Defect Channel", true)
-                add(LINK_ENTER, 180, 160, 80, "Enter")
-                listOf(7, 8, 9, 4, 5, 6, 1, 2, 3, 0).forEachIndexed { index, digit ->
-                    val x = if (index == 9) 280 else 280 + (index % 3) * 20
-                    val y = if (index == 9) 160 else 100 + (index / 3) * 20
-                    add(LINK_DIGIT_BASE + digit, x, y, 20, "$digit")
-                }
-                add(LINK_CLEAR, 320, 160, 20, "C")
-            }
+        Link11GuiLayout.buttons(form).forEach { spec ->
+            val x = guiLeft + Link11GuiLayout.hostX(spec.x)
+            val y = guiTop + Link11GuiLayout.hostY(spec.y)
+            buttonList.add(createLink11Button(spec, x, y))
         }
         refreshLinkButtons()
-    }
-
-    private companion object {
-        const val LINK_ACTION_START = 1000
-        const val LINK_OPEN = 1000
-        const val LINK_JOIN = 1001
-        const val LINK_CLOSE = 1002
-        const val LINK_DEFECT = 1003
-        const val LINK_GENERATE = 1004
-        const val LINK_ENTER = 1005
-        const val LINK_DIGIT_BASE = 1010
-        const val LINK_CLEAR = 1020
     }
 
     private fun drawUSC42Observation(view: USC42ObservationView?) {
