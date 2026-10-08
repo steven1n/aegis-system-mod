@@ -172,6 +172,30 @@ class SPYPowerObservationMessageTest {
     }
 
     @Test
+    fun `normal receipt records only after changed notification succeeds`() {
+        val world = UYQTestWorld(remote = true)
+        val terminal = TileUYK43_SPY1D()
+        world.install(4, 65, 9, terminal)
+        terminal.power = false
+        terminal.recordPowerObservation(false, 19)
+
+        val failure = assertThrows(IllegalStateException::class.java) {
+            PowerMessage.applyQueuedNormalClientReceipt(
+                world, { world }, Vec3I(4, 65, 9), true,
+                { terminal }, { 20L },
+                {
+                    assertNull(terminal.lastPowerObservation, "the setter clears the prior marker")
+                    throw IllegalStateException("notification failed")
+                },
+            )
+        }
+
+        assertEquals("notification failed", failure.message)
+        assertTrue(terminal.power, "legacy power application precedes its notification")
+        assertNull(terminal.lastPowerObservation, "failed notification must not qualify a receipt")
+    }
+
+    @Test
     fun `69 and 71 retain existing normal framing`() {
         val tile = TileUYK43_SPY1D().apply { xCoord = 4; yCoord = 65; zCoord = 9 }
         val power = Unpooled.buffer()

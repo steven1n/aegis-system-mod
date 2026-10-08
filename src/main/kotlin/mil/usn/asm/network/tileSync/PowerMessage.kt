@@ -212,10 +212,10 @@ class PowerMessage : TileEntityMessage {
                 else -> false
             }
             if (!applied) return false
+            markChanged(first)
             if (first is TileUYK43_SPY1D && first.mode == UYK43Type.SPY1) {
                 if (tick != null) first.recordPowerObservation(power, tick)
             }
-            markChanged(first)
             return true
         }
     }
