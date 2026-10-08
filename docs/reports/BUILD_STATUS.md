@@ -1,9 +1,11 @@
 # Build and Runtime Status
 
-## ADR-016 admitted — source READY / independent QA blocked source
+## ADR-016 admitted — source ACTIVE / independent QA blocked source
 
 USER `同意`2026-10-08 accepts named radio-only outcome and adapters/guards/ownership.
 ENG-094 contract frozen from1b52384 (production7dfa8ed) before a source worktree. Current
+admission322eb62 has one source owner `link11_implementation` requested Sol/high in the clean
+`/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-094`; independent QA not started.
 accepted34/50/36/19 and prior independent341 are inherited; no new build/native/source result.
 Dedicated session/rawintent-vs-effective membership/bounded restores/accessbindings/required
 GUI paths are specified; no resource mixing/game/EULA/world/push or unadmitted other business.
