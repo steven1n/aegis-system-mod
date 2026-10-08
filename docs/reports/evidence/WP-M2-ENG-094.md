@@ -1,0 +1,97 @@
+# WP-M2-ENG-094 — Frozen NORMAL Link11 candidate
+
+- **Status:** source frozen; independent QA-095 ACTIVE, native/user runtime PENDING.
+- **Date:** 2026-10-08.
+- **Source:** `684adc29144ea290add78412d11a6ab99818325d`; admission parent
+  `322eb62012cd2f488abbf4f63dc1f51f1b11e180`; prior accepted source `7dfa8ed`.
+- **Worktree:** `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-094`,
+  branch `codex/wp-m2-eng-094`, clean after author commit.
+- **Contract:** `WP-M2-ENG-094-contract.md`, unchanged SHA256
+  `9578472e0fb3989127c4ad1ed78ced128dac23d96c25d7f05126e8c6cbe0ba7d`.
+- **Ownership:** original Sol/high author hit quota; resumed Luna/high authors retained the same
+  dirty drafts, serialized. Final sole author `link11_finish`; primary reviewed source without
+  writing production. Independent QA is a distinct requested Luna/high agent. Requested model is
+  not independently exposed as actual runtime identity; primary runtime cannot be changed here.
+
+## Outcome and exclusions
+
+Accepted ADR-016 admits only same-World public numeric radio channels, two installed USC/DataLINK11/
+LINK/C&D routes, Open/Join/Single, shared server radar access/track identities and exact viewer
+rebinding. Master-local OFF/member-local ON can produce tracks; Join never produces the shared
+picture independently, and a private channel claim suppresses repeated scans at the same total tick.
+Window authority, atomic bounds, quiescence, restore intent and retirement are required adaptations.
+Existing local observation does not become group/fresh state. No new device/catalog count.
+
+No PPI/recording UI, weapons, ACTS, cross-dimension business, global toast, resource/registry changes,
+game/server/EULA/save operations or remote push. Main dirty resources were not built or committed.
+
+## Original method / studied evidence / transplant map
+
+All original paths below are relative to `ASM-Recovere/decompile_clean/asm`; notes are relative to
+`ASM-Recovere/reading_material`. ARCH-091/092 contain the complete source and original-JAR bytecode
+maps; ARCH-093 and Accepted ADR-016 distinguish confirmed facts from intentional safety choices.
+Original JAR SHA256 `66f2b77214b94259a0245f7c4d145b3261caff31e741d1018a9563cd8bf30bd8`.
+
+| Restored behavior | Exact original method / study | Current destination and necessary adaptation |
+|---|---|---|
+| Channel open/join/leave and shared pointer | `datalink/Link11.addChannel/addJoinWaiting/removeChannel`; `Link11Channel.joinChannel/withdrawalChannel/withdrawlAll`; `TileUYK43_CD.setLink11SettingWithChannelProcess`; notes `datalink/Link11.md`, `Link11Channel.md`, `machineI__uyk43/TileUYK43_CD.md`; ARCH-091 rows 1–3 | Internal `Link11.process/retire/promoteWaiting`, CD `changeLink11Access/resetLink11Membership`; same-World identity, 128/64/256 limits, exact duplicate/collision/range checks and atomic validation replace unsafe global overwrite/withdraw-first behavior under ADR-016. |
+| Actual aggregate radar producer | Original CD `getRadarEnabled/getThisRadarEnabled/getRadarSysteminfo/onUpdate`; `radar/EntityRadar.updateRadar`; `ServerEntityRadarAccess` track/delta methods; notes `radar/EntityRadar.md`, `radarEntity__server/ServerEntityRadarAccess.md`, `datalink/RadarSystemInfo.md`; ARCH-091 radar rows | CD `onUpdate` gathers qualified members via `participantsForProducer`, gates on any local-enabled member and invokes unchanged `EntityRadar.updateRadar`. Private `claimProducerTick` is an ADR-016 one-scan guard; no detection/formation/allocation or ten-tick delta algorithm change. |
+| Save and retirement | CD original NBT methods, `setLink11SettingForcibly`, `func_145843_s`; original `Link11.init`; notes CD/Link11 above; ARCH-091 lifecycle/restore rows | Current enum and `NetMode/NetChannelNum` stay 0/1/2 Single/Open/Join. CD caches private intent without World membership; installed reconciliation/wait promotion checks route/power/quiescence. Malformed Single/channel pairs normalize to Single/0. CD/LINK invalidation/chunk and existing World/stop owners retire exact objects; no new saved keys/thread/barrier. |
+| LINK actions and wire | LINK `setLink11Setting/getLink11Mode/getLink11Channel`, `ILink11Member.DefaultImpls.setLink11SettingWithChannelProcess`; four original `network/link11` read/write/onMessage methods and `TileEntityMessage`; notes LINK/ILink11Member and ARCH-092 packet tables | Four same-named messages, explicit original80 Open0/Join1/Single2 adapter (not current ordinal), strict bytes/sides, ACTS apply withheld. Dedicated `Link11ServerSession/Receipt` and container enrollment add approved exact-window/World/installed route/edit/distance/rate authority, not generic mode/Power elevation. |
+| Snapshots, deltas and subscribers | `ServerEntityRadarAccess.radarDataRequestShare/radarDataUnRequest/sendRadarDataNewMessageTo`, original `EntityRadar` player delta dispatch; notes access/radar above; ARCH-091 actual-consumer review | CD owns access listeners, each existing mode container owns exact subscribed access. Migration unsubscribes old and sends existing50 snapshot on new; close releases captured handle. 50/51 edits only qualify queued receipt World; payloads/rates unchanged. Never reset global track counter to retire a channel. |
+| Required controls and input | `gui/UYK43GUI.LINKElement.Start.goOpening/goJoining`, `Opening.generateRandomNum/buttonClose/goJoining`, `Joining.goOpening/buttonDefect/buttonEnter`; `NumericKeypadGuiElement` digit/clear; `NCustomGuiButtonWCSB` five-state palette; ARCH-092 GUI/source/bytecode study | Current hosted LINK child adds minimum original actions, random1..999999 and keypad0..999999, original palette/Unicode labels. Form editing is not membership; only qualified80 establishes transient LastReceived. One83 binding-entry evaluation, no poller, optimistic map or channel listing. Layout adapts to existing hosted screen; native fit remains unobserved. |
+| Failure notices | Original81/82 empty read/write/onMessage and original text; ARCH-092 notice templates | Common messages dispatch a narrow sided proxy hook to current LINK page/receipt World. Bounded page-local notice is the explicit ADR-016 alternative to global Toast/HUD; no request correlation or state mutation. |
+
+Quiescence is explicit ADR-016 glue grounded in ARCH-091's retained WCS/launch-target/in-flight/
+recorder consumers: deny before join, withdraw before producer/local workflow, never retarget tracks,
+destroy missiles or silently migrate recorders. A nonquiet waiting member is precisely removed;
+retiring a pending-only intent preserves its existing local access/recorder ownership. Dirty topology
+is uncertainty: suppress mutation/producer and defer restore, not automatically retire an unrelated
+channel. Exact waiting intent must still exist at promotion.
+
+## Changed files and test seams
+
+Commit changes exactly **21 production +7 test paths**, all inside the frozen maximum25/16 allowlist.
+The complete manifest is `git diff --name-status 322eb62 684adc29`; docs/resources are byte-identical.
+Production families: TickEventManager, Link11, CD/LINK, dedicated session/4 messages/packet policies,
+existing mode container/GUI plus minimal panel/keypad/button, sided proxy and 50/51 World guards.
+Tests: Link11StateTest, Link11GuiTest, Link11SubscriberBindingTest, Link11RadarSharingTest,
+Link11PacketTest, Link11SecurityTest and the two-entry extension of NetworkSecurityTest's manifest.
+
+Headless seams are named rather than implied runtime proof: per-CD markDirty and radar visibility
+adapter, send-to-player interception, explicit authorization clock, and Unsafe player identity
+fixtures. SimpleImpl channel construction is lazy but still occurs at the normal preInit init/register
+call; no different Forge phase is authorized or claimed. DataLINK11 is manually registered in the
+physical SidedParts fixture; normal LaunchClassLoader/global publication is NOT RUN. Real production
+reset/connect/business, CD update, allocation, ten-tick delta, subscriber and retirement paths run.
+Final sharing test advances actual `WorldInfo.totalTime` using bytecode-verified
+`incrementTotalWorldTime(10)`, checks total tick, moves a target and observes the next delta.
+
+## Self verification — not independent or native acceptance
+
+Exact Azul JDK8 `/Users/akiyama/Library/Java/JavaVirtualMachines/azul-1.8.0_502/Contents/Home`.
+Exact focused/full commands are frozen in the contract; source author reports exit0 for both.
+
+| Gate | Suites / tests | Fail / error / skip | Tasks |
+|---|---|---|---|
+| Final exact focused, before full overwrote XML | 23 /128 | 0/0/0 | 12:2 executed,10 up-to-date |
+| Final `clean test assemble --no-daemon` | 71 /371 | 0/0/0 | 20:15 executed,5 up-to-date |
+
+Primary independently recounted source-worktree final XML71/371, checked source scope/resources/
+contract equality and whitespace, and read the changed source/tests. This is primary review, not
+independent QA. Prior341 tests retained plus30 new. No tests skipped.
+Self JAR SHA256 `e344648b75e4552beef853ba9d59e82bd471c6a34ea5348a49af5d13c658cb41`;
+dev JAR `a774dca700d306843957b41033f47caad2c8d92dc5d620b6f438ebed15ce30a9`.
+No reproducible-ZIP identity assumption for a later independent build.
+
+All eight contract rows pass the author's source/headless self gates. Independent QA-095 must
+recheck these rows, packet/package/common-side and evidence completeness before local integration.
+Any QA rejection is preserved and repaired only by the implementation owner, then independently
+repeated. Green self tests alone do not close the package or increase34/50/36 stacks/19 TESR.
+
+Interim failures remain attributed: early XML23/116/2fail (dirty topology/LaunchClassLoader),
+126/1fail next-tick delta, and128-run fixture total-time/ten-tick boundary errors. They were repaired
+and final exact commands repeated; neither an old partial green run nor a test clock false positive
+is acceptance. Native Forge initialization/delivery/real Tile ticks, GUI/font/GL, Netty/Anvil/S35/
+save/rejoin/multiplayer/dedicated/performance remain **NOT RUN**. No game log or user acceptance
+for this new candidate is invented.

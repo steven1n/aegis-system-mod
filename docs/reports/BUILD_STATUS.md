@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## ENG-094 source frozen — independent QA-095 ACTIVE
+
+Candidate684adc29144ea290add78412d11a6ab99818325d is clean; self focused23/128 and full71/371
+JDK8 PASS (0fail/error/skip; full20tasks15executed5up-to-date). Primary directly recounted fullXML
+and self artifact e344648b75e4552beef853ba9d59e82bd471c6a34ea5348a49af5d13c658cb41, reviewedsource/
+tests and confirmed21production/7test paths with untouched docs/resources/immutablecontract.
+Distinct Luna/high QA095 starts from clean frozenSHA, report-only ownership; no independent result
+yet. Main source stillprior7dfa8ed; user34/50/36/19 unchanged. Native/runtime/user gate NOT RUN,
+no game/EULA/world/push. ENG-094 report preserves clock/dispatch/partial failures and headless seams.
+
 ## ENG-094 continuation — producer/viewer blockers repaired, final gate pending
 
 Sole requested Luna/high author link11_finish continues the same dirty ENG-094 worktree. Two

@@ -6,7 +6,17 @@
 
 ## Current state
 
-### ADR-016 accepted — source ACTIVE / QA blocked source, 2026-10-08
+### ADR-016 candidate frozen — independent QA-095 ACTIVE, 2026-10-08
+
+Final source684adc29144ea290add78412d11a6ab99818325d is clean/frozen in ENG-094; exact21production/
+7test paths, no resources/docs/contract edits. Author self23/128 focused and71/371 full JDK8 PASS,
+primary directly recounted fullXML/hash and reviewedsource. Prior341 retained; native/user pending.
+Distinct requested Luna/high agent link11_qa095 verifies clean codex/wp-m2-qa-095 from that SHA,
+ONLY writes docs/reports/evidence/WP-M2-QA-095.md. No source writer remains active. Source report
+WP-M2-ENG-094.md records exact method/study/ADR glue, seams and interim failures. Main production
+not yet integrated; no game/remote push or catalog advance. Historical handoffs below retained.
+
+### ADR-016 accepted — historical implementation admission
 
 USER `同意` accepts the named NORMAL sameWorld public radio-only channel/sharing boundary.
 Frozen `docs/reports/architecture/WP-M2-ENG-094-contract.md` governs25 production/16 test
@@ -206,9 +216,9 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Accepted NORMAL radio-only Link11 slice
 
-- **Status:** ENG-094 ACTIVE (link11_finish after interruption, requested Luna/high); QA-095 BLOCKED SOURCE
-- **OWNER ROLE:** sole scoped Implementation author link11_finish then distinct read-only QA; primary integration
-- **Model / reasoning:** original Sol/high, resumed Luna/high implementation; Luna/high QA not yet dispatched
+- **Status:** ENG-094 QA (frozen684adc29); independent QA-095 ACTIVE
+- **OWNER ROLE:** author link11_finish stopped; distinct read-only QA link11_qa095; primary integration
+- **Model / reasoning:** original Sol/high, resumed Luna/high implementation; distinct QA requested Luna/high
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings
 - **Dependencies:** COMPLETE ARCH-091/092/093; Accepted ADR-016 and immutable ENG-094 contract
 - **File ownership:** exact25production/16test maximum allowlist in frozen ENG-094 contract;
