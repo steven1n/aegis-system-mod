@@ -15,6 +15,22 @@
 
 ## Outcome and exclusions
 
+Independent QA review has identified **criterion7 FAIL** in684adc29: action buttons80/Generate100
+and Enter80 diverge from original60/60/40 without a text-fit need. Primary agrees after original
+LINK constructor/glyph review; this candidate must not integrate just because371 tests are green.
+QA will retain its exact frozen report/build and complete other rows before author correction.
+
+Primary R1 architecture disposition (same accepted scope, not a new protocol/product decision):
+restore original action widths and keypad's NGUiButton kind,20px digits/40px no-plusMinus Clear at
+the second bottom column. Reuse existing NGUiButton without modifying its accepted base. Position
+adaptation is allowed only to preserve current USC50/60/70/80/90 observation rows, existing400x220
+host and200x160 child; record exact original local coordinates versus necessary hosted positions.
+No cosmetic enlargement or new controls/framework. An internal renderer-used layout description
+inside an already allowlisted panel file may support real dimension/overlap/glyph tests; it adds no
+public API, cross-module direction or saved state. Expected R1 scope: TileModeSelectionGui.kt,
+Link11ModePanel.kt, Link11GuiTest.kt only, followed by exactfocused/full and distinct clean QA-R1.
+Do not dispatch repair before QA stops; source684adc29 and QA's initial artifact remain immutable.
+
 Accepted ADR-016 admits only same-World public numeric radio channels, two installed USC/DataLINK11/
 LINK/C&D routes, Open/Join/Single, shared server radar access/track identities and exact viewer
 rebinding. Master-local OFF/member-local ON can produce tracks; Join never produces the shared

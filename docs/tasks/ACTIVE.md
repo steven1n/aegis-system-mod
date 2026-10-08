@@ -15,6 +15,9 @@ Distinct requested Luna/high agent link11_qa095 verifies clean codex/wp-m2-qa-09
 ONLY writes docs/reports/evidence/WP-M2-QA-095.md. No source writer remains active. Source report
 WP-M2-ENG-094.md records exact method/study/ADR glue, seams and interim failures. Main production
 not yet integrated; no game/remote push or catalog advance. Historical handoffs below retained.
+Independent review identifies criterion7 FAIL for unsupported button/keypad shape deviations;
+primary accepted the finding and documented a bounded original-control R1 disposition in ENG-094.
+QA finishes and preserves frozen evidence first; author repair/new independent repeat then required.
 
 ### ADR-016 accepted — historical implementation admission
 

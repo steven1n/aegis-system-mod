@@ -2,6 +2,11 @@
 
 ## ENG-094 source frozen — independent QA-095 ACTIVE
 
+Independent source review already rejects criterion7: unsupported80/100px action buttons versus
+original60px, Enter80 versus40, and keypad's original control kind/dimensions need precise review.
+Primary records same-scope three-file R1 disposition in ENG-094; no repair yet. Frozen QA report/
+artifact will be preserved before source repair and new independent repeat.371 green is not PASS.
+
 Candidate684adc29144ea290add78412d11a6ab99818325d is clean; self focused23/128 and full71/371
 JDK8 PASS (0fail/error/skip; full20tasks15executed5up-to-date). Primary directly recounted fullXML
 and self artifact e344648b75e4552beef853ba9d59e82bd471c6a34ea5348a49af5d13c658cb41, reviewedsource/
