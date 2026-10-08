@@ -8,6 +8,7 @@ import cpw.mods.fml.common.network.simpleimpl.MessageContext
 import cpw.mods.fml.relauncher.Side
 import io.netty.buffer.ByteBuf
 import mil.usn.asm.TickEventManager
+import mil.usn.asm.currentWorld
 import mil.usn.asm.network.NetworkPayloadLimits
 import mil.usn.asm.network.checkedNetworkCount
 import mil.usn.asm.network.readBoundedGzip
@@ -19,6 +20,7 @@ import mil.usn.asm.radarEntity.server.ServerRadarEntityData
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.util.zip.GZIPOutputStream
+import net.minecraft.world.World
 
 class RadarDataUpdateMessage : IMessage {
     var addEntityList: List<ClientRadarEntityData> = emptyList()
@@ -107,27 +109,36 @@ class RadarDataUpdateMessage : IMessage {
     companion object : IMessageHandler<RadarDataUpdateMessage, IMessage> {
         override fun onMessage(message: RadarDataUpdateMessage, ctx: MessageContext): IMessage? {
             if (ctx.side != Side.CLIENT) return null
+            val receiptWorld = runCatching { ctx.currentWorld }.getOrNull() ?: return null
             TickEventManager.onClientTick {
-                val proxy = AegisSystemMod.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return@onClientTick
-                val radarData = proxy.radarData
+                applyQueuedForWorld(receiptWorld, { runCatching { ctx.currentWorld }.getOrNull() }) {
+                    val proxy = AegisSystemMod.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return@applyQueuedForWorld
+                    val radarData = proxy.radarData
 
-                message.addEntityList.forEach {
-                    it.erAccess = radarData
-                    radarData.addRadarEntity(it)
-                }
+                    message.addEntityList.forEach {
+                        it.erAccess = radarData
+                        radarData.addRadarEntity(it)
+                    }
 
-                message.upEntityList.forEach {
-                    radarData.getEntityDataFromTrack(it.trNo)?.update(it)
-                }
+                    message.upEntityList.forEach {
+                        radarData.getEntityDataFromTrack(it.trNo)?.update(it)
+                    }
 
-                message.delEntityList.forEach { radarData.lostRadarEntityByTrack(it) }
+                    message.delEntityList.forEach { radarData.lostRadarEntityByTrack(it) }
 
-                for ((k, v) in message.updateMap) {
-                    if (v == null) radarData.removeDebugPoint(k)
-                    else radarData.setDebugPoint(k, v.pos, v.name)
+                    for ((k, v) in message.updateMap) {
+                        if (v == null) radarData.removeDebugPoint(k)
+                        else radarData.setDebugPoint(k, v.pos, v.name)
+                    }
                 }
             }
             return null
+        }
+
+        internal fun applyQueuedForWorld(receiptWorld: World, currentWorld: () -> World?, apply: () -> Unit): Boolean {
+            if (!receiptWorld.isRemote || runCatching(currentWorld).getOrNull() !== receiptWorld) return false
+            apply()
+            return true
         }
     }
 }

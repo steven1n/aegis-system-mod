@@ -6,7 +6,9 @@ import mil.usn.asm.machineO.nora1.TileNORA
 
 import mil.usn.asm.cable.*
 import mil.usn.asm.datalink.ILink11Member
+import mil.usn.asm.datalink.Link11
 import mil.usn.asm.datalink.Link11Mode
+import mil.usn.asm.datalink.installed
 import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.enums.MissileLaunchSyncAuto
 import mil.usn.asm.network.PacketHandlerASM
@@ -64,11 +66,17 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
 
     override fun invalidate() {
         clearRadarObservation()
+        clearLink11Observation()
+        if (worldObj?.isRemote == false) Link11.retire(this)
+        releaseLink11Subscribers()
         super.invalidate()
     }
 
     override fun onChunkUnload() {
         clearRadarObservation()
+        clearLink11Observation()
+        if (worldObj?.isRemote == false) Link11.retire(this)
+        releaseLink11Subscribers()
         super.onChunkUnload()
     }
 
@@ -77,6 +85,54 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     var link11ChannelNum: Int = 0
     var link11mode: Link11Mode = Link11Mode.Single
     var actsMode: ActsMode = ActsMode.Normal
+    internal var pendingLink11Restore: Pair<Link11Mode, Int>? = null
+        private set
+    /** Headless World fixtures lack a Chunk; normal gameplay delegates to TileEntity.markDirty. */
+    internal var markLink11Dirty: () -> Unit = { markDirty() }
+    /** Headless seam; normal runtime always uses the source-backed radar projection unchanged. */
+    internal var link11RadarInfoTestAdapter: ((mil.usn.asm.datalink.RadarSystemInfo) -> mil.usn.asm.datalink.RadarSystemInfo)? = null
+    internal data class Link11Observation(val mode: Link11Mode, val channel: Int, val appliedClientTick: Long)
+    private var link11Observation: Link11Observation? = null
+    internal val lastLink11Observation: Link11Observation? get() = link11Observation
+    private val accessListeners = LinkedHashSet<(ServerEntityRadarAccess?, ServerEntityRadarAccess?) -> Unit>()
+
+    internal fun recordLink11Observation(mode: Link11Mode, channel: Int, appliedClientTick: Long) {
+        if (worldObj?.isRemote == true && !isInvalid && this.mode == UYK43Type.CD && actsMode == ActsMode.Normal) {
+            link11Observation = Link11Observation(mode, channel, appliedClientTick)
+        }
+    }
+
+    internal fun clearLink11Observation() { link11Observation = null }
+    internal fun discardLink11Restore() { pendingLink11Restore = null }
+
+    /** The Tile owns notifications; each container owns its exact subscribed access handle. */
+    internal fun subscribeLink11Access(listener: (ServerEntityRadarAccess?, ServerEntityRadarAccess?) -> Unit) {
+        accessListeners.add(listener)
+    }
+
+    internal fun unsubscribeLink11Access(listener: (ServerEntityRadarAccess?, ServerEntityRadarAccess?) -> Unit) {
+        accessListeners.remove(listener)
+    }
+
+    private fun releaseLink11Subscribers() {
+        accessListeners.toList().forEach { it(erAccess, null) }
+        accessListeners.clear()
+    }
+
+    internal fun changeLink11Access(next: ServerEntityRadarAccess) {
+        val previous = erAccess
+        if (previous === next) return
+        erAccess = next
+        accessListeners.toList().forEach { it(previous, next) }
+    }
+
+    internal fun resetLink11Membership() {
+        if (worldObj?.isRemote == false && !isInvalid) changeLink11Access(ServerEntityRadarAccess(this))
+        setLink11SettingForcibly(Link11Mode.Single, 0)
+    }
+
+    internal fun isLink11Quiescent(): Boolean = !wcsPort.hasConnection && listMissiles.isEmpty() &&
+        liContainer.listLaunchingItem.none { it.target is MissileTargetEntity } && erAccess.recorders.isEmpty()
 
     // --- Network & Requests ---
     val upRequestList = ArrayList<MissileUpdateItem>()
@@ -175,7 +231,7 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     override fun initEntity() {
         // Coordinates are not reliable during construction. Bind the radar
         // access on first world tick, after Forge has installed this tile.
-        erAccess = ServerEntityRadarAccess(this)
+        changeLink11Access(ServerEntityRadarAccess(this))
         super.initEntity()
     }
 
@@ -183,13 +239,16 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         // A CD cannot remain on a Link11 channel after its link terminal is
         // physically disconnected. The original performs this check in the
         // cable business phase, after reset/connect have reached a stable state.
-        if (!linkPort.hasConnection && link11mode != Link11Mode.Single) {
-            setLink11SettingForcibly(Link11Mode.Single, 0)
-        }
+        if (!linkPort.hasConnection && worldObj?.isRemote != true &&
+            (Link11.effective(this).first != Link11Mode.Single ||
+                link11mode != Link11Mode.Single && pendingLink11Restore == null)) Link11.retire(this)
     }
 
     override fun onUpdate() {
         super.onUpdate()
+        val world = worldObj ?: return
+        if (!installed(world, this)) return
+        if (!world.isRemote) Link11.reconcile(this)
         
         if (!worldObj.isRemote && radarEnabledBuff != getThisRadarEnabled()) {
             radarEnabledBuff = getThisRadarEnabled()
@@ -204,17 +263,17 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         // Cable connectivity check is handled by TickEventManager for CableDevice natively.
 
         // Radar + Link11 fusion
-        if (!worldObj.isRemote && getThisRadarEnabled() && link11mode != mil.usn.asm.datalink.Link11Mode.Join) {
+        val effectiveLink = if (world.isRemote) Link11Mode.Single else Link11.effective(this).first
+        val members = if (effectiveLink == Link11Mode.Open) Link11.participantsForProducer(this) else null
+        val producerEnabled = if (effectiveLink == Link11Mode.Open)
+            members?.any { it.getThisRadarEnabled() } == true
+        else getThisRadarEnabled()
+        if (!world.isRemote && effectiveLink != Link11Mode.Join &&
+            (effectiveLink != Link11Mode.Open || members != null) && producerEnabled &&
+            (effectiveLink != Link11Mode.Open || Link11.claimProducerTick(this, world.totalWorldTime))) {
             val radarInfos = mutableListOf<mil.usn.asm.datalink.RadarSystemInfo>()
-            radarInfos.add(getRadarSysteminfo())
-            
-            if (link11mode == mil.usn.asm.datalink.Link11Mode.Open) {
-                mil.usn.asm.datalink.Link11.getChannel(link11ChannelNum)?.participated?.forEach { member ->
-                    if (member !== this) {
-                        radarInfos.add(member.getRadarSysteminfo())
-                    }
-                }
-            }
+            if (effectiveLink == Link11Mode.Open) members?.forEach { radarInfos.add(it.radarSystemInfoForUpdate()) }
+            else radarInfos.add(radarSystemInfoForUpdate())
             mil.usn.asm.radar.EntityRadar.updateRadar(erAccess, radarInfos.toTypedArray(), worldObj.totalWorldTime, worldObj)
         }
 
@@ -258,9 +317,10 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
     }
 
     override fun setLink11SettingForcibly(mode: mil.usn.asm.datalink.Link11Mode, channel: Int) {
+        clearLink11Observation()
         link11mode = mode
         link11ChannelNum = channel
-        markDirty()
+        markLink11Dirty()
         // sync to client
         // val msg = LSDOperationMessage(...)
         // // ... send ...
@@ -268,10 +328,13 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
 
     override fun readFromNBT(compound: NBTTagCompound) {
         clearRadarObservation()
+        clearLink11Observation()
         super.readFromNBT(compound)
         link11mode = Link11Mode.values().getOrNull(compound.getInteger(NBT_NET_MODE))
             ?: Link11Mode.Single
-        link11ChannelNum = compound.getInteger(NBT_NET_CHANNEL).coerceAtLeast(0)
+        link11ChannelNum = if (link11mode == Link11Mode.Single) 0
+            else compound.getInteger(NBT_NET_CHANNEL).coerceAtLeast(0)
+        pendingLink11Restore = if (link11mode != Link11Mode.Single) link11mode to link11ChannelNum else null
         operatingMode = if (compound.hasKey(NBT_OPERATING_MODE)) {
             OperatingMode.values()
                 .firstOrNull { it.memberID == compound.getInteger(NBT_OPERATING_MODE) }
@@ -308,6 +371,11 @@ class TileUYK43_CD : TileUYK43(UYK43Type.CD), IEntityRadarAccess, IFriendIdentif
         r.radarAntennas = antennas
         r.searchLength = 48
         return r
+    }
+
+    private fun radarSystemInfoForUpdate(): mil.usn.asm.datalink.RadarSystemInfo {
+        val source = getRadarSysteminfo()
+        return link11RadarInfoTestAdapter?.invoke(source) ?: source
     }
 
     /**

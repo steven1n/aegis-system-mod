@@ -5,6 +5,10 @@ import cpw.mods.fml.relauncher.SideOnly
 import mil.usn.asm.CommonVars
 import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.gui.newGui.buttons.NGuiButton
+import mil.usn.asm.gui.newGui.buttons.NCustomGuiButtonWCSB
+import mil.usn.asm.datalink.Link11Mode
+import mil.usn.asm.network.link11.RequestLink11Setting
+import mil.usn.asm.network.link11.SetLink11SettingMessage
 import mil.usn.asm.machineI.uyk43.TileUYK43
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
@@ -27,6 +31,7 @@ import net.minecraft.tileentity.TileEntity
 import net.minecraft.util.ResourceLocation
 import net.minecraft.world.World
 import org.lwjgl.opengl.GL11
+import kotlin.random.Random
 
 /** GUI-local original OnOff palette with the original Unicode font; input stays Forge GuiButton. */
 @SideOnly(Side.CLIENT)
@@ -98,6 +103,15 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
     private val cdRadarEntryRequests = CDRadarEntryRequestTracker()
     private val cdSpyPowerRequests = CDSpyPowerRequestTracker()
     private val usc42PowerRequests = USC42EntryRequestTracker()
+    private val link11Panel = Link11ModePanel()
+    private var shownLinkForm: Link11ModePanel.Form? = null
+    private var shownLink: TileUYK43_LINK? = null
+
+    protected fun showLinkNotice(text: String) {
+        if (currentTile() === link11Panel.currentLink() && link11Panel.currentCD() != null) {
+            link11Panel.showNotice(text, world.totalWorldTime)
+        }
+    }
 
     init {
         xSize = 400
@@ -112,9 +126,14 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
                 guiTop + spec.y, spec.label))
         }
         refreshFromInstalledTile()
+        refreshLinkButtons()
     }
 
     override fun actionPerformed(button: GuiButton) {
+        if (button.id >= LINK_ACTION_START) {
+            performLinkAction(button)
+            return
+        }
         val tile = currentTile() ?: return
         val installed = modeOf(tile) ?: return
         UYKModeSelectionState.dispatchButtonRequest(button, buttonSpecs, installed, noneMode) { requested ->
@@ -137,6 +156,10 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
             PacketHandlerASM.sendPacketServer(RequestRadarEnabledMessage(it))
         }
         val linkChild = (tile as? TileUYK43_LINK)?.takeIf { it.mode == UYK43Type.LINK }
+        val linkedCD = linkChild?.let { resolveLoadedLINKCD(world, it) }
+        if (link11Panel.enter(linkChild, linkedCD)) {
+            linkedCD?.let { PacketHandlerASM.sendPacketServer(RequestLink11Setting(it)) }
+        }
         val panel = cdChild ?: linkChild
         val usc = when {
             cdChild != null -> resolveLoadedCDUSC(world, cdChild)
@@ -147,12 +170,14 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
             PacketHandlerASM.sendPacketServer(RPowerMessage(it))
         }
         refreshFromInstalledTile()
+        refreshLinkButtons()
     }
 
     override fun onGuiClosed() {
         cdRadarEntryRequests.clear()
         cdSpyPowerRequests.clear()
         usc42PowerRequests.clear()
+        link11Panel.clear()
         super.onGuiClosed()
     }
 
@@ -184,11 +209,13 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
         } else if (tile is TileUYK43 && tile.mode in setOf(UYK43Type.CD, UYK43Type.LINK, UYK43Type.ACTS)) {
             CommonVars.unicodeFontRenderer.drawString("Mode page not restored", 170, 30, 0xA0A0A0)
         }
-        CommonVars.unicodeFontRenderer.drawString(
-            if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD ||
-                tile is TileUYK43_LINK && tile.mode == UYK43Type.LINK) "Local status only" else "Mode selection only",
-            170, 202, 0xA0A0A0,
-        )
+        if (tile is TileUYK43_LINK && tile.mode == UYK43Type.LINK) {
+            link11Panel.visibleNotice(world.totalWorldTime)?.split('\n')?.take(2)?.forEachIndexed { index, text ->
+                CommonVars.unicodeFontRenderer.drawString(text, 170, 195 + index * 10, 0xFFA84A)
+            }
+        } else CommonVars.unicodeFontRenderer.drawString(
+            if (tile is TileUYK43_CD && tile.mode == UYK43Type.CD) "Local status only" else "Mode selection only",
+            170, 202, 0xA0A0A0)
     }
 
     override fun drawGuiContainerBackgroundLayer(partialTicks: Float, mouseX: Int, mouseY: Int) {
@@ -244,10 +271,86 @@ abstract class TileModeSelectionGui<M : Enum<M>>(
 
     private fun drawLINKObservation(tile: TileUYK43_LINK) {
         val font = CommonVars.unicodeFontRenderer
-        font.drawString("Local LINK / USC-42", 170, 30, 0xFFFFFF)
+        font.drawString("LINK / USC-42", 170, 10, 0xFFFFFF)
+        drawCDTextWithinChild(font, link11Panel.observed(world.totalWorldTime), 170, 20, 0xFFFFFF)
         drawUSC42Observation(usc42ObservationView(resolveLoadedLINKUSC(world, tile)) { world.totalWorldTime })
-        font.drawString("Loaded-only; no sample correlation", 170, 90, 0xA0A0A0)
-        font.drawString("Wireless channel actions unavailable", 170, 100, 0xA0A0A0)
+        font.drawString("Loaded-only; last received", 170, 90, 0xA0A0A0)
+        if (link11Panel.form() == Link11ModePanel.Form.JOINING) {
+            font.drawString("Channel: ${link11Panel.keypad.value}", 180, 150, 0xFFFFFF)
+        }
+    }
+
+    private fun performLinkAction(button: GuiButton) {
+        if (!button.enabled || currentTile() !== link11Panel.currentLink()) return
+        val cd = link11Panel.currentCD() ?: return
+        when (button.id) {
+            LINK_OPEN -> link11Panel.choose(Link11ModePanel.Form.OPENING)
+            LINK_JOIN -> link11Panel.choose(Link11ModePanel.Form.JOINING)
+            LINK_CLOSE, LINK_DEFECT -> PacketHandlerASM.sendPacketServer(
+                SetLink11SettingMessage(cd, Link11Mode.Single, 0))
+            LINK_GENERATE -> PacketHandlerASM.sendPacketServer(
+                SetLink11SettingMessage(cd, Link11Mode.Open, Random.nextInt(1, 1_000_000)))
+            LINK_ENTER -> PacketHandlerASM.sendPacketServer(
+                SetLink11SettingMessage(cd, Link11Mode.Join, link11Panel.keypad.value))
+            in LINK_DIGIT_BASE..LINK_DIGIT_BASE + 9 -> link11Panel.keypad.number(button.id - LINK_DIGIT_BASE)
+            LINK_CLEAR -> link11Panel.keypad.clear()
+        }
+        refreshLinkButtons()
+    }
+
+    private fun refreshLinkButtons() {
+        val link = currentTile() as? TileUYK43_LINK
+        val cd = link11Panel.currentCD()
+        val form = if (link === link11Panel.currentLink() && cd != null) link11Panel.form() else null
+        if (shownLink === link && shownLinkForm == form) {
+            val powered = link?.let { resolveLoadedLINKUSC(world, it)?.lastPowerObservation?.value == true } == true
+            buttonList.filterIsInstance<NCustomGuiButtonWCSB>().forEach { button ->
+                button.enabled = cd != null && (button.id !in setOf(LINK_OPEN, LINK_JOIN, LINK_GENERATE, LINK_ENTER) || powered)
+            }
+            return
+        }
+        buttonList.removeAll { it is NCustomGuiButtonWCSB }
+        shownLink = link
+        shownLinkForm = form
+        if (form == null) return
+        fun add(id: Int, x: Int, y: Int, width: Int, text: String, pushed: Boolean = false) {
+            buttonList.add(NCustomGuiButtonWCSB(id, guiLeft + x, guiTop + y, width, text).also { it.pushed = pushed })
+        }
+        when (form) {
+            Link11ModePanel.Form.START -> {
+                add(LINK_OPEN, 180, 110, 80, "Channel Open")
+                add(LINK_JOIN, 280, 110, 80, "Join Channel")
+            }
+            Link11ModePanel.Form.OPENING -> {
+                add(LINK_CLOSE, 180, 110, 80, "Channel Close", true)
+                add(LINK_JOIN, 280, 110, 80, "Join Channel")
+                add(LINK_GENERATE, 220, 150, 100, "Generate & Open")
+            }
+            Link11ModePanel.Form.JOINING -> {
+                add(LINK_OPEN, 180, 100, 80, "Channel Open")
+                add(LINK_DEFECT, 180, 125, 80, "Defect Channel", true)
+                add(LINK_ENTER, 180, 160, 80, "Enter")
+                listOf(7, 8, 9, 4, 5, 6, 1, 2, 3, 0).forEachIndexed { index, digit ->
+                    val x = if (index == 9) 280 else 280 + (index % 3) * 20
+                    val y = if (index == 9) 160 else 100 + (index / 3) * 20
+                    add(LINK_DIGIT_BASE + digit, x, y, 20, "$digit")
+                }
+                add(LINK_CLEAR, 320, 160, 20, "C")
+            }
+        }
+        refreshLinkButtons()
+    }
+
+    private companion object {
+        const val LINK_ACTION_START = 1000
+        const val LINK_OPEN = 1000
+        const val LINK_JOIN = 1001
+        const val LINK_CLOSE = 1002
+        const val LINK_DEFECT = 1003
+        const val LINK_GENERATE = 1004
+        const val LINK_ENTER = 1005
+        const val LINK_DIGIT_BASE = 1010
+        const val LINK_CLEAR = 1020
     }
 
     private fun drawUSC42Observation(view: USC42ObservationView?) {
@@ -277,6 +380,7 @@ class UYK43ModeSelectionGui(player: EntityPlayer, world: World, tile: TileUYK43)
     TileModeSelectionGui<UYK43Type>(world, Vec3I(tile.xCoord, tile.yCoord, tile.zCoord), player,
         TileUYK43::class.java, UYK43Type.values().drop(1),
         { if (it == UYK43Type.SPY1) "SPY-1" else it.viewName }, UYK43Type.None) {
+    fun showLink11Notice(text: String) = showLinkNotice(text)
     override fun modeOf(tile: TileEntity): UYK43Type? = (tile as? TileUYK43)?.mode
     override fun sendMode(tile: TileEntity, mode: UYK43Type) {
         if (tile is TileUYK43) PacketHandlerASM.sendPacketServer(UYKModeSetMessage(tile, mode))

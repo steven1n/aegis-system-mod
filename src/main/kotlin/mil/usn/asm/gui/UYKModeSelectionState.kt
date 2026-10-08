@@ -165,6 +165,22 @@ internal fun resolveLoadedLINKUSC(
     usc
 }.getOrNull()
 
+/** One loaded reciprocal CD identity for the LINK child entry request. */
+@SideOnly(Side.CLIENT)
+internal fun resolveLoadedLINKCD(world: World, link: TileUYK43_LINK): TileUYK43_CD? = runCatching {
+    if (!world.isRemote || link.isInvalid || link.mode != UYK43Type.LINK || link.worldObj !== world ||
+        !world.blockExists(link.xCoord, link.yCoord, link.zCoord) ||
+        world.getTileEntity(link.xCoord, link.yCoord, link.zCoord) !== link) return null
+    val connection = link.cdPort.connection ?: return null
+    if (!link.cdPort.accept || connection.to !== link.cdPort || connection.signalKind != SignalKind.Gray ||
+        !connection.from.accept || connection.from.connection !== connection) return null
+    val cd = connection.from.owner
+    if (cd.linkPort.connection !== connection || cd.mode != UYK43Type.CD || cd.actsMode != ActsMode.Normal ||
+        cd.isInvalid || cd.worldObj !== world || !world.blockExists(cd.xCoord, cd.yCoord, cd.zCoord) ||
+        world.getTileEntity(cd.xCoord, cd.yCoord, cd.zCoord) !== cd) return null
+    cd
+}.getOrNull()
+
 @SideOnly(Side.CLIENT)
 internal fun resolveLoadedCDUSC(
     world: World,

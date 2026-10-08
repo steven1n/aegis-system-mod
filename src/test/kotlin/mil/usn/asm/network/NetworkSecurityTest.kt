@@ -40,12 +40,12 @@ class NetworkSecurityTest {
     @Test
     fun `server policy manifest covers every current C2S discriminator`() {
         assertEquals(
-            setOf(49, 69, 71, 72, 73, 74, 98, 99, 100),
+            setOf(49, 69, 71, 72, 73, 74, 80, 83, 98, 99, 100),
             ServerPacketPolicies.active.map(ServerPacketPolicy::discriminator).toSet(),
         )
         assertTrue(ServerPacketPolicies.active.all(ServerPacketPolicy::dispatchedToMainThread))
         assertEquals(
-            setOf(49, 69, 73, 74, 98),
+            setOf(49, 69, 73, 74, 80, 98),
             ServerPacketPolicies.active
                 .filter { it.access == ServerPacketAccess.TILE_MUTATION }
                 .map(ServerPacketPolicy::discriminator)

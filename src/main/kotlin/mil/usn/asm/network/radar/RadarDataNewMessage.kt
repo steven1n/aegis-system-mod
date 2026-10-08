@@ -8,6 +8,7 @@ import cpw.mods.fml.common.network.simpleimpl.MessageContext
 import cpw.mods.fml.relauncher.Side
 import io.netty.buffer.ByteBuf
 import mil.usn.asm.TickEventManager
+import mil.usn.asm.currentWorld
 import mil.usn.asm.network.NetworkPayloadLimits
 import mil.usn.asm.network.checkedNetworkCount
 import mil.usn.asm.network.readBoundedGzip
@@ -20,6 +21,7 @@ import mil.usn.asm.vector.Vec3I
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.util.zip.GZIPOutputStream
+import net.minecraft.world.World
 
 class RadarDataNewMessage : IMessage {
     var entityList: List<ClientRadarEntityData> = emptyList()
@@ -84,15 +86,21 @@ class RadarDataNewMessage : IMessage {
     companion object : IMessageHandler<RadarDataNewMessage, IMessage> {
         override fun onMessage(message: RadarDataNewMessage, ctx: MessageContext): IMessage? {
             if (ctx.side != Side.CLIENT) return null
+            val receiptWorld = runCatching { ctx.currentWorld }.getOrNull() ?: return null
             TickEventManager.onClientTick {
-                val proxy = AegisSystemMod.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return@onClientTick
-                proxy.radarData.onRadarDataNewMessage(
-                    message.entityList,
-                    message.debugPoints,
-                    message.radarSearchPosition,
-                )
+                applyQueuedForWorld(receiptWorld, { runCatching { ctx.currentWorld }.getOrNull() }) {
+                    val proxy = AegisSystemMod.proxy as? mil.usn.asm.proxy.ASMClientProxy ?: return@applyQueuedForWorld
+                    proxy.radarData.onRadarDataNewMessage(
+                        message.entityList, message.debugPoints, message.radarSearchPosition)
+                }
             }
             return null
+        }
+
+        internal fun applyQueuedForWorld(receiptWorld: World, currentWorld: () -> World?, apply: () -> Unit): Boolean {
+            if (!receiptWorld.isRemote || runCatching(currentWorld).getOrNull() !== receiptWorld) return false
+            apply()
+            return true
         }
     }
 }
