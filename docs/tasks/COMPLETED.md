@@ -1,5 +1,15 @@
 # Accepted Milestones and Work Packages
 
+## ADR014 — NORMAL C&D powered-SPY bounded admission
+
+- **Accepted:**2026-10-08 USER `继续` directlyafter named ADR014/scope handoff. Architecture
+  only: power-qualified last-received/loadedview/Unknown and one ordinarynearby71; no new
+  protocol/NBT/registry/serverpolicy/graph/life/business/game/push from approval.
+- **Delivery gate:** ENG08352f31b1/finalQA09c8798 integrated, independent67/319 automaticPASS,
+  but packagesremainQA/PENDING USER RUNTIME and are NOT recorded as productCOMPLETE here.
+  InitialQAorderFAIL at6c3349c/4822362 preserved, targetedtwofileR1 independentlypassed.
+  Native/transport/world/textfit/dedicated/performance NOTRUN;33/50/35 unchanged.
+
 ## WP-M2-ARCH-082 — C&D powered-SPY source and receipt evidence
 
 - **Completed:**2026-10-08 one-shot02:00 Asia/Singapore; primary read-only source/notes/JDK8

@@ -1,5 +1,63 @@
 # Build and Runtime Status
 
+## Powered-SPY observation — INTEGRATED / INDEPENDENT PASS / USER RUNTIME PENDING
+
+- **Date/source:**2026-10-08; AcceptedADR014, finalsource52f31b1cfa74f2928c4300a2724f652e97273b29
+  from0c74565 via initial6c3349c and twofileR1 repair. FinalQA report09c879857036daefb2c3ade0a9285c111c490c5d
+  fast-forward integrated locally; exactmain source equality exit0, nine Kotlinpaths andsource/studied
+  map reviewed. No production edit by QA or primary.
+- **Independent gate:** distinctSol/high QA084-R1 JDK8 focused11suites67/0/0/0, cleanfull59suites319/
+  0/0/0 exit0,20tasks15executed5up-to-date. PrimarydirectcurrentXML recount59/319, nofocusedreplay.
+  Luna/high author67/319 separately; baseline305+14cases. Initialindependent66/318 greenbutcriterion3
+  FAIL preserved at4822362/oldworktree/JAR, not erased by finalpass.
+- **Final independent artifact:** QA084-R1/build/libs/Aegis-System-Mod-0.0.jar SHA256
+  e26468f737f72b75cd6a8e0a935f595d3135a4e4560787118cd09dd3e5afe42f. Sourceauthor785709...16b6
+  differsbybuildidentity, no deterministicZIP assertion. Primarysixmodel/texture/icon entriesmatch
+  sourcehashes. PackagedSPY common-side/SRGparentoverrides and69 callback865→receipt910 checked.
+- **Outcome:** original whiteCD ConnectedSPY row170,40 powergatedfromqualifiedNORMAL69; Unknown
+  beforeusablepower/graph, observedOFF→{} notarrayabsence, observedON→live loadedmetadataBitSet,
+  incompletegraph unavailable. One nearby71 perentry/terminal weakcontext/noidle/retry,8-blockguard
+  unchanged; primitive markerreset/noNBT. Notificationfailure leavesUnknown withlegacyexception,
+  exactorder nowsetter→dirty/blockupdate→receipt. Existingradar100/76/warning170,90 intact.
+- **Limits/status:** allseven scopedsource/automaticcriteria PASS, nativeGUI/textfit/resize/input/
+  GL/realNetty/world/Anvil/rejoin/multiplayer/dedicated/performance NOTRUN. No fresh/currentwindow/
+  generation/servercomplete/simultaneouspower96 promise. ENG083/QA084 QA/PENDING USER RUNTIME,
+  catalog33/50/35/18TESRs unchanged. OtherCD/LINK/ACTS/SPG/USC/VLS/Gun/weapon stillunadmitted.
+- **Safety:** resources/index/hash/archive/history/worlds preserved; dirtymain neverbuilt. Source/
+  finalQA fullymain-integrated; rejected4822362 keptseparately forhistory, notmergedoverfinalreport.
+  No server69/71/policy/bytes/registration/NBT/model/icon/rotation change, game/EULA/world/push.
+
+### Historical source/repair phases (before final independent integration)
+
+## Powered-SPY R1 source — REPAIRED / SELF PASS / INDEPENDENT REPEAT ACTIVE
+
+Repaired52f31b1 follows6c3349c: ONLY normal69 callback order and one regression in two existing
+ownedpaths. Setter→changednotification→record, failednotificationpropagatesexistingexception /
+markerUnknown. SelfJDK8 focused67/full59suites319/0/0/0 exit0, cleanassembly20tasks15/5;
+primarycurrentXML/hash/twofilediff checked. SourceJAR78570982872f21d8e11223004396482da86f5821c59a19250812fd72e43116b6.
+FreshSol/high QA084-R1 runs clean52f31b1, initialQA0844822362/ecd5b466 artifact preserved.
+No finalindependent acceptance/mainintegration/nativegame/push yet; contract/authority unchanged.
+
+## Powered-SPY initial independent QA — AUTOMATED PASS / SOURCE REJECT / repair ACTIVE
+
+IndependentSol/high QA084report4822362 on6c3349c freshlypasses focused11suites66/full59suites318,
+0fail/errors/skips; finalQAhash ecd5b466fbc7b1c88ac6a8fe1fb58ba2488250dc8766e9ab97d74ec7955a17d8.
+Primaryreadfullreport/directlyrecountedXML/hash. Criterion3FAIL: recordPowerObservation precedes
+requiredmarkDirty/block-update callback; callback failure mayleave qualifiedmarker. Staticorder
+finding, not observed gamefailure. CandidateNOTACCEPTED/notmain-integrated despitegreentests.
+ENG083-R1 onlyPowerMessage.kt/newmessageTest returnedtoauthor; fresh independentrepeat after
+repairfreeze, oldreport/artifacts preserved. No newpolicy/ADR/resource/game/push scope.
+
+## Powered-SPY source candidate — FROZEN / SELF PASS / INDEPENDENT QA ACTIVE
+
+2026-10-08 source6c3349c from0c74565, exactly4production/5tests; selfJDK8 focused11suites66/
+full59suites318/0fail/errors/skips, clean testassembleexit0/20tasks15executed5up-to-date.
+PrimarycurrentXML59/318 andartifacthash6db6fb...ad6c directlychecked, allsource/testdiffs reviewed;
+sourceworktreeclean. Sourceauthor Luna/high, distinct Sol/high QA084 nowruns frozen candidate
+in separatecleanworktree. No current independentPASS, main sourceintegration or game/product
+acceptance yet. No resource/archive/71server/protocol/security/NBT/model/rotation change.305baseline
+preserved+self13newcases; actualnativeGUI/Netty/world/save/dedicated/performance NOTRUN.
+
 ## Powered-SPY admission — ACCEPTED ARCHITECTURE / source READY, 2026-10-08
 
 USER `继续` after named ADR014/scope handoff accepts NORMAL powered-SPY loaded observation,

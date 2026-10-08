@@ -270,11 +270,18 @@ Conditional ENG083/QA084 BLOCKED USER, exact4production/5test maximum; no source
 Existing8-block ordinary71 read and originalassets/security/NBT/graph/life/33/50/35 retained.
 LINK/USC42, SPG/VLS/guns/ACTS/PPI andweapon paths remain separate later admissions.
 
-## M3 — Weapon and missile runtime (`FUTURE`)
-
 Admission update2026-10-08: USER `继续` accepts the presented ADR014 boundary. Only ENG083
 powered-SPY local view/receipt/reset/one-nearby71 is admitted, followed by independent QA084.
 Frozen contract requires JDK8 and305 baseline; no product/game/catalog advance or remote push.
+
+ENG08352f31b1/finalindependent QA084-R1 report09c8798 nowintegrated locally. DistinctQA67focused/
+full59suites319 PASS; first6c3349c criterion3REJECT despite318green preserved, callbackorder
+fixedonlytwo paths then independently repeated. PoweredSPY originalrow/qualified69/loadedBitSet/
+one-nearby71/reset only; QA/PENDING USER RUNTIME for nativeGUI/world/transport/rejoin/GL/textfit.
+No game/push/fullCD/otherbusiness orcatalogadvance;33/50/35 unchanged. Nextstep authorizedclean
+candidate gamehandoff, not new LINK/USC/weapon sourcewriter before userdirection.
+
+## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
 - Restore associated packet IDs, GUIs, persistence, renderers, and effects with each owning runtime.

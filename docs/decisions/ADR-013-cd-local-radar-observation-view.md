@@ -1,5 +1,11 @@
 # ADR-013 — C&D local radar observation view with explicit unknown state
 
+2026-10-08 limited supersession: USER `继续` after named ADR014 handoff accepts only the
+NORMAL CD powered-SPY loaded-projection addition with qualified69 receipt/reset/one-nearby71.
+ADR014 supersedes this document's exclusion of that one row, not other status/business, radar
+100/76 semantics, serverpolicy/wire/NBT/lifecycle or last-received/correlation limits. Original
+radar-only admission and verification remain historical evidence, not rewritten as SPY results.
+
 - **Status:** Accepted — USER `同意 继续`2026-10-07 after named radar-only/Unknown/LastObserved handoff
 - **Date:**2026-10-07
 - **Owners:** User / primary Architecture

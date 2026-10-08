@@ -45,6 +45,12 @@ One existing71 per child/resolvedterminal entry evaluation withinordinary8-block
 no poll/retry/fresh/complete/correlated claim. Keep SPY-mode/selector and radarwarning contracts.
 Implementation and independent QA gates remain required; approval alone is not native GUI PASS.
 
+FinalADR014 source52f31b1 and distinctQA09c8798 are integrated with independent67/319 automatic/
+sourcePASS. ExactSPY row170,40 andradarwarning170,90 retained; short/wrapped addedsupport inside
+existingchild. Nativefontfit/input/resize/GL/world/transport are NOTRUN, userhandoffpending.
+Initialnotification-before-receipt requirementfailedsource6c3349c (318green), repairedR1 then
+independent319 rerun. No productCOMPLETE/fullCD/readradius/nonce/otherpages fromautomaticPASS.
+
 ADR013 USERaccepted2026-10-07 admits only CD radar localobservation: Unknown before received76,
 explicitLastObserved/applicationage thereafter, originalwarning onobservedfalse and one100entry
 read. No fresh/correlated/current-generation guarantee or unsupportedCDSPY/otherstatus invention.

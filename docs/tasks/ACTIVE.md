@@ -6,6 +6,16 @@
 
 ## Current state
 
+### Latest candidate — 2026-10-08
+
+ENG083 repairedsource52f31b1 and finalreport-only QA084-R1 09c8798 are fast-forward integrated
+locally, exactsrc equality verified. IndependentSol/high focused67/full59suites319/0/0/0 PASS;
+Luna/high self67/319 separate. Initial6c3349cQA criterion3REJECT/4822362/JAR retained in original
+QA worktree; callbackorder repaired in exactlytwo ownedpaths, independently bytecode/test checked.
+ENG083/QA084 remain QA/PENDING USER RUNTIME, notproductCOMPLETE. NativeGUI/textfit/input/GL,
+actual71/69/world/save/rejoin/multiplayer/dedicated/performance NOTRUN.33/50/35 unchanged.
+No game/remote push; mainprotectedcfg stageddeletion/sounds/mcmod/archive unchanged.
+
 ### Current admission — 2026-10-08
 
 USER `继续` directly after the named ADR014 handoff accepts only NORMAL C&D powered-SPY
@@ -93,7 +103,7 @@ Source/tests/build/game/EULA/world/push NOT RUN/unchanged in this phase; inherit
 
 ## WP-M2-ENG-083 / WP-M2-QA-084 — Conditional powered-SPY restoration and verification
 
-- **Status:** ENG083 READY / QA084 BLOCKED SOURCE — Accepted ADR014, final contract frozen
+- **Status:** QA / PENDING USER RUNTIME — integrated52f31b1/finalQA09c8798, independent67/319 PASS
 - **Owner role:** scoped Implementation then distinct read-only QA; primary docs/integration
 - **Model / reasoning:** selected gpt-6-luna/high source; gpt-6-sol/high QA after source freeze
 - **Subsystem:** NORMAL C&D power-qualified loaded-SPY observation
@@ -101,6 +111,21 @@ Source/tests/build/game/EULA/world/push NOT RUN/unchanged in this phase; inherit
 - **Parallel group:** none; serial source then independent QA
 - **File ownership:** conditional four production/up to five test paths for ENG083 and ONLY
   `docs/reports/evidence/WP-M2-QA-084.md` for QA084, as enumerated in ARCH082
+
+Source owner `cd_spy_implementation` (gpt-6-luna/high) dispatched to clean
+`/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-eng-083`, codex/wp-m2-eng-083/base0c74565.
+Only nine named Kotlin paths; sourcefrozen6c3349c, worktreeclean. Primary directlyrecounted59/318
+XML/hash/readallsource/testdiffs and wroteENG083evidence; distinct `cd_spy_qa` Sol/high QA084
+dispatched atclean codex/wp-m2-qa-084,6c3349c. Reportonly ownership; no sourcefix/productionwrite.
+IndependentQA084report4822362 confirms66/318 automaticPASS but criterion3FAIL: receipt recorded
+before dirty/block-update callback. Source6c3349c notmain-integrated. TargetedENG083-R1 returned
+to sameLuna/high author: ONLY PowerMessage.kt and SPYPowerObservationMessageTest.kt; reorder
+notifybefore receipt, add callbackorder/failure regression, keeporiginalhistory. Fresh distinct
+QA084-R1 nowin clean codex/wp-m2-qa-084-r1 at52f31b1, same distinctSol/high reviewer; author
+fixexacttwo paths, self67/319; primaryreadtwofilediff/directfullXML/hash. InitialQAworktree/
+artifact/report retained. Finalindependent67/319/bytecode865→910 callbackorder PASS, report09c8798
+integratedwithsource52f31b1. Primaryexactsrc equality/finalXML/JAR/sixassets checked. No gameFAIL/
+newarchitecturechoice inferred; pendinguser/nativehandoff, no finalproductacceptance orpush.
 
 ### OBJECTIVE
 

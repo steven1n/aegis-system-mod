@@ -342,6 +342,12 @@ detached display shells merely to increase asset coverage.
 
 ### KI-018 — C&D powered-SPY needs receipt qualification and honest graph limits
 
+- **Current scopedsource disposition:** final52f31b1/independentQA084-R1 09c8798 integrated,
+  qualifiedNORMAL69 marker/reset/originalpowergate/loadedview/one-nearby71 nowimplemented;
+  independent67/319 PASS. Initial6c3349c callbackordercontract failure (318green) wasrejected,
+  fixedbyauthorintwo paths and independentlyrepeated; not a reproduced acceptedgame regression.
+  NativeGUI/actualtransport/world/rejoin/textfit/manual product gate remainpending. Original
+  fullgraph/freshnonce/farread limitations remain, no strongerstatus promise ornewAPI/policy.
 - **Admission update2026-10-08:** USER `继续` accepts named ADR014 after scope handoff;
   exact ENG083 source then independent QA084 admitted, not new runtime/product PASS.
 - **State:** ARCH082 source/contract audit2026-10-08; ProposedADR014 BLOCKED USER, not a

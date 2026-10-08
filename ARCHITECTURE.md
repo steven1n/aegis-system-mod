@@ -191,13 +191,25 @@ receipt/reset/loadedview/one-nearby71 extension awaits USER, no architecture cha
 Current96 cannotprove empty/complete clientgraph or correlate it to69; ordinary71 targetrange8
 and last-received limitation retained. Conditional ENG083/QA084 BLOCKED; no source/build/game/push.
 
-## Testing seams (verification ownership)
+## Accepted C&D powered-SPY observation boundary (ADR014; integrated, user runtime pending)
 
 USER `继续`2026-10-08 after named ADR014 handoff accepts the NORMAL C&D powered-SPY extension:
 exact-SPY transient69 receipt/reset, loaded reciprocal facing projection and one nearby71 read,
 last-received/clientage/loaded-only/Unknown limits. ENG083 frozen4production/5test maximum then
-distinct QA084; implementation/runtime not yet verified at admission. Serverpolicy/bytes/NBT/
+distinct QA084. Finalsource52f31b1/report09c8798 integrated, independent67/319 PASS; initial
+QA criterion3orderfinding correctedbytwofileauthorR1, historypreserved. Source/fixture/bytecode
+pass isnot nativeGUI/world/transport/product acceptance; those remainpending. Serverpolicy/bytes/NBT/
 registry/96/commonlife/detection/assets unchanged. No newcomplete/fresh correlated state promise.
+
+MarkerownedbyexactSPY only, primitivebool/tick/noNBT; setterclearspriorreceipt. NORMAL client69
+safe-loaded/currentworld/installedmodequalification retainsvalidlegacypower/dirty/blockupdate,
+thenrecordreceipt. Dirtycallbackfailure leavesUnknown andpreservesexceptionbehavior. GUI uses
+currentreciprocalloadedpeers/liveworldmetadata/BitSet, notnumericcount orserverinventory. One
+nearby71entryevaluation/weakterminalkeys, consumedout-of-range/noapproachretry; current8-block
+serverguard unchanged. Radar100/76/warning170,90, selectors/SPY-mode/models/icons/rotation retained.
+No LINK/ACTS/USC/SPG/VLS/gun/weapon/fullCD business by thissource slice;33/50/35 unchanged.
+
+## Testing seams (verification ownership)
 
 - Pure algorithms and codecs are covered under `src/test/kotlin`.
 - Packet registration/security policy manifests are compared in tests.
