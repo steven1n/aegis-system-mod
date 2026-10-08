@@ -37,6 +37,13 @@ gate because registry timing, resource manager availability, and dedicated-serve
 
 ## Change acceptance
 
+Accepted ADR-016 permits only Link11 ownedCD reconciliation/retirement plus existingWorldunload/
+serverstop hook calls, not sharedCable barriers/threads/events/phases. NBT stores current0/1/2
+raw restore intent; effective membership gates producer/replies. Exactrecorded bindings/World
+members/waiting clear on mode/invalidate/chunk/unload/stop, replacement identities protected.
+Oneproducer and weapon quiescence before local workflow; no new globalviewer/timer owner.
+FrozenENG094 specifies call order; fixtures are not actualForge/Netty/Anvil runtime proof.
+
 Accepted ADR-015 (2026-10-08) admits USC-42 and its DataLINK11/LINK route only. ENG-089 freezes
 constructor-only state, base-owned single initial Cable registration, USC dirty→client71→validate,
 child-before-parent DataLINK11 initialization and delegated mode replacement. Owned disconnect/

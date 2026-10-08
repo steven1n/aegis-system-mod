@@ -1,5 +1,13 @@
 # Build and Runtime Status
 
+## ADR-016 admitted — source READY / independent QA blocked source
+
+USER `同意`2026-10-08 accepts named radio-only outcome and adapters/guards/ownership.
+ENG-094 contract frozen from1b52384 (production7dfa8ed) before a source worktree. Current
+accepted34/50/36/19 and prior independent341 are inherited; no new build/native/source result.
+Dedicated session/rawintent-vs-effective membership/bounded restores/accessbindings/required
+GUI paths are specified; no resource mixing/game/EULA/world/push or unadmitted other business.
+
 ## Link11 next-slice audit — EVIDENCE COMPLETE / SOURCE BLOCKED USER
 
 ARCH-091 runtime/ownership and ARCH-092 GUI/wire reports plus primary ARCH-093 completed.

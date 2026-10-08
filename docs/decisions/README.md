@@ -19,4 +19,4 @@ Index:
 - `ADR-014-cd-powered-spy-observation.md` — Accepted2026-10-08 NORMAL C&D powered-SPY loaded projection, exact-SPY receipt/reset and one nearby71 read; scoped extension of ADR013, ENG083 then independent QA084.
 - `ADR-015-usc42-connected-power-observation.md` — Accepted 2026-10-08 USC local connection/power/status first; named identity/state/64/96 record/whitelist/lifecycle/qualified view. ENG-089 then independent QA-090; wireless Link11 deferred.
 - `ADR-TEMPLATE.md` — required format for new decisions.
-- `ADR-016-normal-link11-radar-sharing.md` — Proposed2026-10-08 sameWorld NORMAL public radio-only sharing, explicit80 wire/currentNBT adapter, dedicated LINK authority/bounded membership/quiescence/access cleanup. ENG-094/QA-095 BLOCKED USER.
+- `ADR-016-normal-link11-radar-sharing.md` — Accepted2026-10-08 NORMAL sameWorld public radio-only sharing, explicit80 wire/currentNBT adapter, dedicated LINK authority/bounds/quiescence/access cleanup. Frozen ENG-094 then independent QA-095.

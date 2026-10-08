@@ -38,6 +38,13 @@ not observe native window/input/GL; those remain user runtime gates before produ
 
 ## Verification (all production screens)
 
+Accepted ADR-016 hosts required original LINK controls/keypad in currentid9/200x160 child,
+no newGUI id/optimisticmap/state/PPI. Local editing is not accepted membership; qualified80
+LastReceived and one83 enrollment read perchild/CD, Unknown before reply, no newpoller/retry.
+Original81/82 text is bounded page-local notice through sided proxy, not globalToast/HUD or
+requestcorrelation proof. ExistingC&D40/50/90/selector/observation contracts retained.
+Frozen ENG-094 then independentQA-095, nativefont/GL/input/runtime not assumed from approval.
+
 ADR-015 implementation7dfa8ed/final QA6a79772 independently passes108/341. Initial340-green
 source was rejected for valid long-age wrap overlap. Renderer-used internal support layout now
 reserves radar130/140, SPY power160/age170/180 and sample note110, protecting40/50/90 anchors;

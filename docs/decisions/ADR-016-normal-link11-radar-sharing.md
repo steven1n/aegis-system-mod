@@ -1,10 +1,10 @@
 # ADR-016 — 首批 NORMAL Link11 无线雷达共享
 
-- **Status:** Proposed / BLOCKED USER；不授权生产代码
+- **Status:** Accepted — USER于2026-10-08在命名范围交付提案后回复「同意」
 - **Date:** 2026-10-08
 - **Owners:** 用户最终产品／重大架构裁决；主负责人负责冻结合同与集成
 - **Evidence:** ARCH-091、ARCH-092、主负责人 ARCH-093
-- **Conditional delivery:** ENG-094 → 独立 QA-095（尚未派发）
+- **Delivery:** 冻结 ENG-094 合同 → 一位实现作者 → 独立 QA-095
 
 ## 目标与边界
 
@@ -129,4 +129,10 @@ JDK8 focused + clean test assemble、实际XML/退出码/任务/JAR哈希、sour
 匹配新客户端／服务器构建；不保证与原Mod／旧构建混用，不新造握手或自动迁移世界。
 
 原版资料不改；用户cfg暂存删除/sounds.json/mcmod.info不覆盖、不混提交；模型／图标、
-Cable小段例外与OPS-28/SPS-49平滑旋转保持。该提案不授权推送、开游戏／服务器、EULA或存档操作。
+Cable小段例外与OPS-28/SPS-49平滑旋转保持。该决定不授权推送、开游戏／服务器、EULA或存档操作。
+
+## 接受记录
+
+USER `同意`2026-10-08接受上述同World公开radio-only范围、武器静默限制、原版wire／
+当前存档适配、专用资格、上限与生命周期／页内通知决定。不是新产品／游戏验收。
+最终实现边界以 `docs/reports/architecture/WP-M2-ENG-094-contract.md` 为准；额外重大范围仍须升级。

@@ -22,6 +22,10 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+Latest USER `同意`2026-10-08 accepts ADR-016; ENG-094 radio-only source is READY under frozen
+contract, independent QA-095 after source. Other13devices/3Items/PPI/LSD/recording/weapons/ACTS/
+crossdimension remain separate. No currentcatalog/game/test/push advance from admission.
+
 ARCH-091/092/093 now COMPLETE evidence. Proposed ADR-016 recommends next NORMAL sameWorld
 public radio-only channel/shared-radar slice, with noWCS/weapon refs, original80 wire adapter/
 unchangedcurrentNBT, dedicated authority and bounded cleanup. ENG-094/QA-095 BLOCKED USER.

@@ -314,6 +314,10 @@ original80 mapping/currentsave compatibility, quiescence and LINK capability/lif
 Proposed ADR-016. ENG-094/QA-095 BLOCKED USER; no wireless build/source/game/product result.
 Current34/50/36/19 unchanged. Full weapons/PPI/recording/crossdimension/ACTS remain separate.
 
+USER `同意`2026-10-08 accepts ADR-016 radio-only scope. ENG-094 frozen25source/16test maximum
+paths READY then independent QA-095; not permission to port full weapons/PPI/recording/ACTS.
+Prior341/user34/50/36/19 remains, no new build/game/push/product acceptance from this decision.
+
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.

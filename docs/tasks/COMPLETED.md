@@ -1,5 +1,14 @@
 # Accepted Milestones and Work Packages
 
+## ADR-016 — NORMAL sameWorld public radio-only architecture admission
+
+- **Accepted:** USER `同意`,2026-10-08 after named scope/ADR handoff.
+- **Scope:** explicit original80/currentsave adapter, dedicated LINK session,128/64/256 bounds/
+  rates, atomic shared pool/viewer cleanup, weapon quiescence/deferred restore and local notices.
+  Exact25production/16test maximum paths/ownership in immutable ENG-094 contract, then QA-095.
+- **Limits:** architecture admission only, no new tests/source/game/catalog/push completion.
+  Existing34/50/36/19 product and inherited341 independent evidence unchanged; native limits retained.
+
 ## WP-M2-ARCH-091 / ARCH-092 / ARCH-093 — Original Link11 next-slice evidence
 
 - **Complete:**2026-10-08, independent disjoint report scopes requested Sol/high and Luna/high;

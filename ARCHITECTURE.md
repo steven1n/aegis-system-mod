@@ -225,6 +225,13 @@ implemented result or new tests/product acceptance; prior 319/33-of-50/35/18 bas
 
 ## Testing seams (verification ownership)
 
+ADR-016 accepted by USER `同意`2026-10-08: NORMAL sameWorld public radio-only sharing,
+original80 wire/currentNBT adapter, dedicated enrolled LINK→exactCD capability, bounded atomic
+membership, quiescence and access/lifecycle/requiredGUI adaptations. Frozen ENG-094 contract
+names raw saved intent versus effective membership and precise source/API/restore/retirement
+ownership; one author then independent QA-095. No source or new product/runtime PASS at admission.
+This supersedes only ADR-015's wireless exclusion for this named slice; other local contracts stay.
+
 Next Link11 ARCH-091/092/093 evidence complete2026-10-08. Proposed ADR-016 requires new user
 authority for sameWorld radio-only shared pool, explicit80 wire/currentsave adapter, dedicated
 LINK→CD capability, quiescence and access/lifecycle/bounds/UI rules. No wireless source admission

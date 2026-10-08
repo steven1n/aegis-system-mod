@@ -31,6 +31,12 @@ reversed range or iterator condition must be checked against bytecode evidence b
 
 ## Verification
 
+Accepted ADR-016 adds only one-master sameWorld radio sharing over unchanged detection/IDs/
+formation engine: Open gate anyqualifiedmember localradar, Join nosecondproducer, exact access
+viewers/resnapshot/retirement. WCS/entity-targetlaunchitems/inflightrefs/recorders excludechannel
+participation; withdraw before localweaponflow. Singlelocal behavior retained; no merge/retarget/
+globaltrackcounter reset/PPI/recording. Sourcefixtures and native sharing verification separate.
+
 Focused tests cover sensor faces/horizon/obstruction, track lifecycle, formation split/merge, subscriber
 delivery, targeting bounds, and client reset. Runtime work verifies a physical connected sensor chain,
 not only construction of isolated test objects.

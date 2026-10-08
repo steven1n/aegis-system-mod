@@ -50,6 +50,14 @@ codec fixture passes independently, live delivery/ordering/mixed-build behavior 
 
 ## Work-package requirements (future messages)
 
+Accepted ADR-016 admits80 SERVER+CLIENT (NORMAL21/ACTS33, header+twoInt),83 SERVER13/25,
+81/82 CLIENT0. Explicit Open0/Join1/Single2 wire adapter preserves currentenum/NBT Single0/
+Open1/Join2; wire3/invalid/trailing/ACTS apply rejected. New exact enrolled LINK session owns
+remote addressedCD authority; mutation33/LINK11_CHANGE and read25 dedicatedhandler check,
+not genericmode/power/read permission. Window/world/loadedidentity/edit/8-blockLINK/rates
+rechecked before apply. Existing69–71/96 and50/51bytes/rates remain. Only queued50/51 receipt
+World qualification permitted, no freshnonce promise. Code and independent QA still required.
+
 ADR-015 implementation7dfa8ed and distinct finalQA6a79772 have independent108/341 automated/
 source/package PASS. Exact USC64 CLIENT decoding/queued helper and qualified69/authorized UYQ
 USC eligibility/96 finite content fixtures are verified; actual Netty/watchers/normal DataLINK

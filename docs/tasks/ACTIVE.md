@@ -6,6 +6,16 @@
 
 ## Current state
 
+### ADR-016 accepted — source READY / QA blocked source, 2026-10-08
+
+USER `同意` accepts the named NORMAL sameWorld public radio-only channel/sharing boundary.
+Frozen `docs/reports/architecture/WP-M2-ENG-094-contract.md` governs25 production/16 test
+maximum paths, original80 adapter/currentNBT, enrolled exact LINK session, deferred restore,
+quiescence, oneproducer/access subscriptions and cleanup. ENG-094 READY; distinct QA-095 waits
+frozen source SHA. One independent source worktree, no peers/concurrent source writers.
+No new build/game/product acceptance at admission; accepted34/50/36/19 and prior341 retained.
+No PPI/recording/weapon/ACTS/crossdimension/assets/world/push authorization.
+
 ### Link11 evidence complete — Proposed ADR-016 / BLOCKED USER
 
 ARCH-091/092 reports fully reviewed; primary ARCH-093 includes original/JDK8/current counterchecks
@@ -184,7 +194,7 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Conditional NORMAL radio-only Link11 slice
 
-- **Status:** BLOCKED USER — Proposed ADR-016; no source owner/worktree created
+- **Status:** ENG-094 READY under Accepted ADR-016/frozen contract; QA-095 BLOCKED SOURCE
 - **OWNER ROLE:** proposed scoped Implementation then distinct read-only QA; primary integration
 - **Model / reasoning:** requested Sol/high implementation, Luna/high QA; not dispatched
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings

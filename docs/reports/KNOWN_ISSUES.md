@@ -413,6 +413,10 @@ detached display shells merely to increase asset coverage.
 
 ### KI-020 — Link11 channel/wire/track ownership is not admitted by local USC acceptance
 
+- **Admission2026-10-08:** USER `同意` accepts separate ADR-016, clearing only ENG-094's frozen
+  radio-only protocol/authority/lifecycle/access bounds and source paths. QA-095 awaits source.
+  This is not a new implementation/native result or automatic wireless acceptance; prior findings retained.
+
 - **State:** original/current source findings, ARCH-091/092/093 COMPLETE, Proposed ADR-016
   BLOCKED USER; not a reproduced failure in an accepted wireless feature (none admitted).
 - **Evidence:** original80 Open0/Join1/Single2 differs from current enum/NBT0/1/2 meaning;
