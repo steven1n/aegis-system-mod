@@ -1,5 +1,13 @@
 # Build and Runtime Status
 
+## ENG-094 turn-interruption continuation — candidate still unfrozen
+
+Current source remains dirty at base322eb62. Previous agents are not live; no Gradleworker found.
+Sole new owner `link11_finish` requested Luna/high resumes same source paths/contract, no reset.
+Producer and subscriber tests added before interruption; current XML23/116 has2failures, not a
+complete/frozen gate. Earlier110/110 partial self run does not qualify missingbusiness evidence.
+Full8criteria/sourcefreeze/independentQA still pending. No maincode/resource/archive/world/push change.
+
 ## ENG-094 quota handoff — UNFROZEN SOURCE / verification incomplete
 
 Original requested Sol/high author reached usage limit after owned drafts/compile and partial

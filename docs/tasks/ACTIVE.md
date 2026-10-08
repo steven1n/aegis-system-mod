@@ -19,6 +19,10 @@ Quota handoff: original Sol/high owner errored (usage limit) before source freez
 owned drafts preserved. Sole resumed owner `link11_implementation_resume` requested Luna/high
 now continues the SAME dirty source worktree/allowlist, no reset or parallel writer. Early compile
 and partial packet/security tests are not final341+/independent QA evidence. QA-095 still blocked.
+Turn-interruption resume: previous agents no longer live and no Gradleworker found; sole owner
+`link11_finish` requested Luna/high continues the same dirty worktree (no reset/duplicate writer).
+New producer/subscriber tests exist but current partial XML23/116 has2failures. No final freeze,
+full acceptance or independent result; all eight criteria remain required before QA-095.
 No new build/game/product acceptance at admission; accepted34/50/36/19 and prior341 retained.
 No PPI/recording/weapon/ACTS/crossdimension/assets/world/push authorization.
 
@@ -200,7 +204,7 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Conditional NORMAL radio-only Link11 slice
 
-- **Status:** ENG-094 ACTIVE (Luna resume after Sol quota error, admission322eb62); QA-095 BLOCKED SOURCE
+- **Status:** ENG-094 ACTIVE (link11_finish after interruption, requested Luna/high); QA-095 BLOCKED SOURCE
 - **OWNER ROLE:** proposed scoped Implementation then distinct read-only QA; primary integration
 - **Model / reasoning:** requested Sol/high implementation, Luna/high QA; not dispatched
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings
