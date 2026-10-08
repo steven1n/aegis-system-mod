@@ -1,5 +1,17 @@
 # Build and Runtime Status
 
+## QA-095 REJECTED criterion7 — original-control R1 ACTIVE
+
+Distinct QA095 independently passedfocused23/128/full71/371 (0fail/error/skip; full20tasks15/5)
+but rejectedoriginalcontrolshape, not compilation. Primary directly recountedfinalXML/hash
+e2c339d44197fd14d0c3682cc5de15c677aa721ae3fe26060f27a4c7725fdd27 and reviewedfullreport.
+Originalreport1a4023b +report-only evidence correction65bba7f preserved; originalfalse-default
+C is40px at(20,60), not20pxthirdcolumn (primary andQA exactJDK8bytecode concur). No newbuild
+forreportcorrection. CleanINT094 copied ONLYreportcommits to main47aae36; failedsource684adc
+andartifactstayindependent, mainproductionstill7dfa8ed. Userindex/resourcesunchanged.
+Three-fileauthorR1 ACTIVE, immutable957847...ba7d contract/current34/50/36/19 retained. Finalself
+gates thenfresh distinctQA095-R1 mandatory; no native/game/EULA/world/push or acceptance from371green.
+
 ## ENG-094 source frozen — independent QA-095 ACTIVE
 
 Independent source review already rejects criterion7: unsupported80/100px action buttons versus

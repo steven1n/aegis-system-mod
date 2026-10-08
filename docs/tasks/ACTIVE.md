@@ -6,7 +6,19 @@
 
 ## Current state
 
-### ADR-016 candidate frozen — independent QA-095 ACTIVE, 2026-10-08
+### ADR-016 initial candidate rejected — bounded ENG-094-R1 ACTIVE, 2026-10-08
+
+Independent QA095 finished23/128 focused and71/371 full JDK8 PASS but rejectedcriterion7.
+Report1a4023b and bytecode-evidence correction65bba7f are preserved in the original clean QA tree;
+only reports integrated via clean INT094 (main47aae36), not rejected684adc source. Primary directly
+recounted fullXML/hash e2c339...fdd27 and reviewed complete report. Oldartifact/tree untouched.
+Sole author link11_finish now repairs only TileModeSelectionGui.kt/Link11ModePanel.kt/Link11GuiTest.kt
+in ENG094, requestedLuna/high: original60px actions/40px Enter,20px NGUiButton digits/40px no±Clear,
+source horizontal shape and justified hosted vertical accommodation, renderer-used layout fixtures.
+Exactfocused/full then new frozenSHA and distinct clean QA095-R1 required. No new communication/
+NBT/packet/asset scope; primaryR1 disposition inENG094. Main production stays7dfa8ed/user34/50/36/19.
+
+### Historical candidate freeze / independent QA dispatch
 
 Final source684adc29144ea290add78412d11a6ab99818325d is clean/frozen in ENG-094; exact21production/
 7test paths, no resources/docs/contract edits. Author self23/128 focused and71/371 full JDK8 PASS,
@@ -219,8 +231,8 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Accepted NORMAL radio-only Link11 slice
 
-- **Status:** ENG-094 QA (frozen684adc29); independent QA-095 ACTIVE
-- **OWNER ROLE:** author link11_finish stopped; distinct read-only QA link11_qa095; primary integration
+- **Status:** ENG-094-R1 ACTIVE; QA-095 REJECTED criterion7; QA-095-R1 BLOCKED R1 SOURCE
+- **OWNER ROLE:** sole R1 author link11_finish; independent QA095 stopped; primary integration
 - **Model / reasoning:** original Sol/high, resumed Luna/high implementation; distinct QA requested Luna/high
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings
 - **Dependencies:** COMPLETE ARCH-091/092/093; Accepted ADR-016 and immutable ENG-094 contract
