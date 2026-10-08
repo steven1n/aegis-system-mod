@@ -22,6 +22,10 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+USER `继续`2026-10-08 accepts named ADR014; ENG083 exact4production/5test maximum admitted,
+QA084 waits source freeze. Last-received power/loaded-only/Unknown/ordinary8-block71 retained;
+no fullCD/LINK/ACTS/otherdevice/weapon/96/protocol/game/push scope from this approval.
+
 Current continuation2026-10-08: ARCH082 read-only evidence COMPLETE; ProposedADR014 requires
 USER acceptance for C&D power-qualified loaded-SPY observation, internal69 receipt/reset and
 one nearby71 read. ENG083/QA084 BLOCKED, not dispatched. Rawfalse/emptyclientgraph is not

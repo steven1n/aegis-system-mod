@@ -6,6 +6,14 @@
 
 ## Current state
 
+### Current admission — 2026-10-08
+
+USER `继续` directly after the named ADR014 handoff accepts only NORMAL C&D powered-SPY
+last-received/loaded/Unknown view, transient qualified69 receipt/reset and one nearby71 read.
+ENG083 frozen four-production/five-test maximum source scope starts in an independent worktree,
+then distinct QA084 on frozen SHA. No new game/push/catalog/product acceptance from admission.
+Prior305 evidence and protected user resources retained; LINK/ACTS/otherstatus/weapon gates unchanged.
+
 ### One-shot continuation — 2026-10-08 02:00 Asia/Singapore
 
 USER reported `验收完毕` for ENG080/QA081 overall. Record that feedback separately from
@@ -85,11 +93,11 @@ Source/tests/build/game/EULA/world/push NOT RUN/unchanged in this phase; inherit
 
 ## WP-M2-ENG-083 / WP-M2-QA-084 — Conditional powered-SPY restoration and verification
 
-- **Status:** BLOCKED USER — Proposed ADR014; no source branch/worktree/agent created
-- **Owner role:** proposed scoped Implementation then distinct read-only QA; primary docs/integration
-- **Model / reasoning:** proposed gpt-6-luna/high source; gpt-6-sol/high QA, not dispatched runtimes
+- **Status:** ENG083 READY / QA084 BLOCKED SOURCE — Accepted ADR014, final contract frozen
+- **Owner role:** scoped Implementation then distinct read-only QA; primary docs/integration
+- **Model / reasoning:** selected gpt-6-luna/high source; gpt-6-sol/high QA after source freeze
 - **Subsystem:** NORMAL C&D power-qualified loaded-SPY observation
-- **Dependencies:** COMPLETE ARCH082; USER acceptance of Proposed ADR014, then exact source freeze
+- **Dependencies:** COMPLETE ARCH082; Accepted ADR014; QA requires exact ENG083 source freeze
 - **Parallel group:** none; serial source then independent QA
 - **File ownership:** conditional four production/up to five test paths for ENG083 and ONLY
   `docs/reports/evidence/WP-M2-QA-084.md` for QA084, as enumerated in ARCH082
@@ -106,7 +114,8 @@ ADR014 only after USER decision. Final bounded contract/source report before sou
 
 ### SCOPE
 
-ARCH082 exact allowlist/truth table/one71/local qualification/reset only, clean independent source
+`docs/reports/architecture/WP-M2-ENG-083-contract.md` freezes ARCH082 allowlist/truth table/one71/
+local qualification/reset only, clean independent source
 worktree after admission and separate clean frozen-source QA. Primary alone shared ledgers.
 
 ### DO NOT CHANGE

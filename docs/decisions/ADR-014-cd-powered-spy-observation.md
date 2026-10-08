@@ -1,6 +1,6 @@
 # ADR-014 — C&D power-qualified loaded-SPY observation
 
-- **Status:** Proposed — BLOCKED USER, not implementation authority
+- **Status:** Accepted — USER `继续`2026-10-08 after the named ADR014/scope handoff
 - **Date:** 2026-10-08
 - **Owners:** User / primary Architecture
 - **Affected work packages:** ARCH082; conditional ENG083 / independent QA084
@@ -15,7 +15,7 @@ An empty local graph does not prove server absence. ADR013 explicitly excluded C
 only radar observation; the scheduled continuation permits evidence but requires approval before
 expanding that scope. ARCH082 proves the exact original/current path and limitations.
 
-## Proposed decision
+## Decision
 
 1. Add only NORMAL C&D's original white Connected SPY line at child(0,10). Keep original radar
    warning at child(0,60), existing selectors/SPY-mode/power controls intact. Adjust only added
@@ -48,7 +48,7 @@ expanding that scope. ARCH082 proves the exact original/current path and limitat
    request-correlated promise. Existing aged receipt can survive reopen on the same Tile only
    with this limitation; new Tile startsUnknown, but later old reply can become LastReceived.
 
-This would supersede only ADR013's exclusion of the powered-SPY row. It adds no registry/NBT/
+This supersedes only ADR013's exclusion of the powered-SPY row. It adds no registry/NBT/
 protocol/public domain API/cross-module dependency/global cache/event/tick owner/authority change.
 The new internal receipt/reset/qualified apply/request/view are explicit necessary safety glue,
 not recovered original features. Existing source-faithful power gate/BitSet/text/position are
@@ -98,4 +98,13 @@ Git risks and unexecuted manual checks. Original ASM.jar SHA256
 66f2b77214b94259a0245f7c4d145b3261caff31e741d1018a9563cd8bf30bd8; JDK8 NormalNetworkData28–60
 plus Bootstrap19/22 confirms power gate; SPY getter/lambda/KotlinUtil helper confirms BitSet.
 ARCH078/079 and Accepted ADR002/003/011/012/013 remain authoritative. No source/test/build/game
-result exists for this proposal; current catalog33/50/35 unchanged. USER approval still required.
+result exists at admission; current catalog33/50/35 unchanged. USER `继续`2026-10-08 accepts
+the presented named scope. ENG083 frozen contract then independent QA084; no game/push inferred.
+
+Implementation lookup clarification: the69 wire has no subtype before a safe client-thread lookup.
+For NORMAL addressing, gate that initial lookup on loaded position/current receipt-world first;
+do not force-load merely to discover whether it is SPY. Other valid loaded rich-IPower/UYQ applies
+retain their existing setter/dirty/block-update behavior; only exact NORMAL SPY records the new
+observation. ACTS uses its existing resolution/apply path with no NORMAL marker. This is necessary
+loaded-lookup safety glue within the admitted69 apply work, not a C2S policy/radius or common
+context/codec change. Regression-test the actual dispatch and non-SPY valid paths.

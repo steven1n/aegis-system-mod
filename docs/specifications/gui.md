@@ -38,6 +38,13 @@ not observe native window/input/GL; those remain user runtime gates before produ
 
 ## Verification (all production screens)
 
+Accepted ADR0142026-10-08 admits only NORMAL CD powered-SPY row with qualified69 last-received
+terminalpower and live-metadata loaded reciprocal facingBitSet. Unknown beforeusablepower/peer
+data, observedOFF gates{} but doesnotprove arrayabsence; ONwithnolocalpeer unavailable, not{}.
+One existing71 per child/resolvedterminal entry evaluation withinordinary8-block targetrange;
+no poll/retry/fresh/complete/correlated claim. Keep SPY-mode/selector and radarwarning contracts.
+Implementation and independent QA gates remain required; approval alone is not native GUI PASS.
+
 ADR013 USERaccepted2026-10-07 admits only CD radar localobservation: Unknown before received76,
 explicitLastObserved/applicationage thereafter, originalwarning onobservedfalse and one100entry
 read. No fresh/correlated/current-generation guarantee or unsupportedCDSPY/otherstatus invention.

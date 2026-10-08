@@ -193,6 +193,12 @@ and last-received limitation retained. Conditional ENG083/QA084 BLOCKED; no sour
 
 ## Testing seams (verification ownership)
 
+USER `继续`2026-10-08 after named ADR014 handoff accepts the NORMAL C&D powered-SPY extension:
+exact-SPY transient69 receipt/reset, loaded reciprocal facing projection and one nearby71 read,
+last-received/clientage/loaded-only/Unknown limits. ENG083 frozen4production/5test maximum then
+distinct QA084; implementation/runtime not yet verified at admission. Serverpolicy/bytes/NBT/
+registry/96/commonlife/detection/assets unchanged. No newcomplete/fresh correlated state promise.
+
 - Pure algorithms and codecs are covered under `src/test/kotlin`.
 - Packet registration/security policy manifests are compared in tests.
 - CoreMod tests synthesize/load transformed classes so JVM verification checks bytecode frames.

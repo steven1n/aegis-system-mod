@@ -272,6 +272,10 @@ LINK/USC42, SPG/VLS/guns/ACTS/PPI andweapon paths remain separate later admissio
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
+Admission update2026-10-08: USER `继续` accepts the presented ADR014 boundary. Only ENG083
+powered-SPY local view/receipt/reset/one-nearby71 is admitted, followed by independent QA084.
+Frozen contract requires JDK8 and305 baseline; no product/game/catalog advance or remote push.
+
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
 - Restore associated packet IDs, GUIs, persistence, renderers, and effects with each owning runtime.
 - Validate disputed missile parameters against bytecode evidence before implementation.

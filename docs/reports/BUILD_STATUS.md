@@ -1,5 +1,12 @@
 # Build and Runtime Status
 
+## Powered-SPY admission — ACCEPTED ARCHITECTURE / source READY, 2026-10-08
+
+USER `继续` after named ADR014/scope handoff accepts NORMAL powered-SPY loaded observation,
+exact-SPY69 receipt/reset and one nearby71. ENG083 final frozen contract/source in cleanworktree,
+independent QA084 afterSHAfreeze. No new tests/build/game/product PASS at admission; prior305
+retained separately. User resources/index/archive unchanged; no game/EULA/world/push inferred.
+
 ## 2026-10-08 one-shot C&D powered-SPY audit — EVIDENCE COMPLETE / IMPLEMENTATION BLOCKED USER
 
 - ARCH082 originalsource/studiednotes/exactJAR/JDK8 method/bootstrap checks complete. Original

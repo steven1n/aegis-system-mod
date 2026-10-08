@@ -342,6 +342,8 @@ detached display shells merely to increase asset coverage.
 
 ### KI-018 — C&D powered-SPY needs receipt qualification and honest graph limits
 
+- **Admission update2026-10-08:** USER `继续` accepts named ADR014 after scope handoff;
+  exact ENG083 source then independent QA084 admitted, not new runtime/product PASS.
 - **State:** ARCH082 source/contract audit2026-10-08; ProposedADR014 BLOCKED USER, not a
   reproduced current gameplay defect or rejection of prior USER `验收完毕` feedback.
 - **Confirmed:** originalCD returns emptyBitSet for unpowered/missingterminal, otherwise facing
