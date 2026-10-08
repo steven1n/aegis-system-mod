@@ -23,7 +23,11 @@ class LinkUscConnectionTest {
         TickEventManager.resetCableTickUpdate(true)
     }
 
-    private class Fixture {
+    private class Fixture(
+        cdLinkCableKind: CableKind = CableKind.Gray,
+        linkBridgeCableKind: CableKind = CableKind.Gray,
+        bridgeUscCableKind: CableKind = CableKind.White,
+    ) {
         val world = UYQTestWorld()
         val parts = TickEventManager.SidedParts(Side.SERVER)
         val cd = TileUYK43_CD()
@@ -42,9 +46,9 @@ class LinkUscConnectionTest {
                 else installed.tryInitEntity()
                 parts.registerCableTickUpdate(tile)
             }
-            cable(1, CableKind.Gray)
-            cable(3, CableKind.Gray)
-            cable(5, CableKind.White)
+            cable(1, cdLinkCableKind)
+            cable(3, linkBridgeCableKind)
+            cable(5, bridgeUscCableKind)
         }
 
         fun cable(x: Int, kind: CableKind) {
@@ -75,6 +79,25 @@ class LinkUscConnectionTest {
         assertTrue(f.link.usc42Enabled)
         assertEquals(setOf(SignalKind.White), f.usc.info.connectableSignals)
         assertEquals(setOf(SignalKind.Gray, SignalKind.White), f.bridge.info.connectableSignals)
+    }
+
+    @Test fun `installed Black cable on all three legs preserves reciprocal USC power route`() {
+        val f = Fixture(CableKind.Black, CableKind.Black, CableKind.Black)
+        f.reconcile()
+
+        assertSame(f.link, f.cd.linkPort.connection?.slaveTile)
+        assertSame(f.cd, f.link.cdPort.masterTile)
+        assertSame(f.link, f.bridge.uyk43Port.connection?.slaveTile)
+        assertSame(f.bridge, f.link.uyk44Port.masterTile)
+        assertSame(f.bridge, f.usc.uykPort.connection?.slaveTile)
+        assertSame(f.usc, f.bridge.usc42Port.masterTile)
+        assertEquals(SignalKind.Gray, f.cd.linkPort.connection?.signalKind)
+        assertEquals(SignalKind.Gray, f.bridge.uyk43Port.connection?.signalKind)
+        assertEquals(SignalKind.White, f.usc.uykPort.connection?.signalKind)
+        assertSame(f.usc, f.link.tileUSC42)
+        assertEquals(listOf(f.usc), f.cd.getNormalPowerTiles())
+        f.usc.power = true
+        assertTrue(f.link.usc42Enabled)
     }
 
     @Test fun `wrong physical kind never creates the White leg and restoration follows new two-slot shape`() {
