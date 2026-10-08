@@ -45,6 +45,8 @@ import mil.usn.asm.machineO.strAntena.BlockSTR
 import mil.usn.asm.machineO.strAntena.TileSTR
 import mil.usn.asm.machineO.tacan.BlockTACAN
 import mil.usn.asm.machineO.tacan.TileTACAN
+import mil.usn.asm.machineO.usc42.BlockUSC42
+import mil.usn.asm.machineO.usc42.TileUSC42
 import mil.usn.asm.cable.BlockCable
 import mil.usn.asm.cable.ItemBlockCable
 import mil.usn.asm.cable.TileCable
@@ -101,6 +103,7 @@ object RegistryBlock {
         BlockRegistration("BMDLBlock", "TileBMDL", { BlockBMDL }, TileBMDL::class.java),
         BlockRegistration("BMDRBlock", "TileBMDR", { BlockBMDR }, TileBMDR::class.java),
         BlockRegistration("NoraBlock", "Tile_Nora", { BlockNORA }, TileNORA::class.java),
+        BlockRegistration("USC-42", "TileUSC42", { BlockUSC42 }, TileUSC42::class.java),
         BlockRegistration("HitBoxBlock", "TileHitBox", { BlockHitBox.INSTANCE }, TileHitBox::class.java),
     )
 

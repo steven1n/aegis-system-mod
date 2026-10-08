@@ -11,6 +11,9 @@ import mil.usn.asm.TickEventManager
 import mil.usn.asm.machineI.uyk43.TileUYK43_ADS
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyk43.TileUYK43_WCS
+import mil.usn.asm.machineI.uyk43.TileUYK43_LINK
+import mil.usn.asm.machineI.uyk44.TileUYK44DataLINK11
+import mil.usn.asm.machineO.usc42.TileUSC42
 import mil.usn.asm.machineI.uyq21.TileUYQ21
 import mil.usn.asm.machineI.uyq21.UYQ21Mode
 import mil.usn.asm.radar.ops20.TileOPS20
@@ -25,6 +28,35 @@ import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class CableStateCodecTest {
+    @Test fun `USC relay Packet96 categories retain original master then finite slave order`() {
+        val cd = TileUYK43_CD().apply { xCoord = 0; yCoord = 64 }
+        val link = TileUYK43_LINK().apply { xCoord = 2; yCoord = 64 }
+        val bridge = TileUYK44DataLINK11().apply { xCoord = 4; yCoord = 64 }
+        val usc = TileUSC42().apply { xCoord = 6; yCoord = 64 }
+        Connection(cd.linkPort, link.cdPort, SignalKind.Gray)
+        Connection(bridge.uyk43Port, link.uyk44Port, SignalKind.Gray)
+        Connection(usc.uykPort, bridge.usc42Port, SignalKind.White)
+        val devices: List<CableDevice> = listOf(usc, bridge, link, cd)
+        val records = parseUYQRecords(CableStateCodec.encode(devices), devices)
+        assertEquals(listOf(PortTag(1, bridge.pos)), records[0].masters)
+        assertEquals(emptyList<PortTag>(), records[0].slaves)
+        assertEquals(listOf(PortTag(1, link.pos)), records[1].masters)
+        assertEquals(listOf(PortTag(0)), records[1].slaves)
+        assertEquals(emptyList<PortTag>(), records[2].masters)
+        assertEquals(listOf(PortTag(0), PortTag(0)), records[2].slaves)
+        assertEquals(listOf(PortTag(0), PortTag(0)), records[3].slaves)
+        assertEquals(2, records[2].payloadBytes)
+
+        val oneLink = CableStateCodec.encode(listOf(link))
+        val input = DataInputStream(ByteArrayInputStream(oneLink))
+        assertEquals(-1, input.readByte().toInt())
+        assertEquals("TileUYK43_LINK", input.readUTF())
+        repeat(3) { input.readInt() }
+        assertEquals(0, input.readByte().toInt(), "old one-slot LINK reads cd slave")
+        assertEquals(0, input.readByte().toInt(), "new second slave would become old outer tag 0")
+        assertEquals(-2, input.readByte().toInt())
+    }
+
     private class Device(override val pos: Vec3I) : CableDevice {
         override val info = CableConnectableInfo(setOf(SignalKind.White))
         val slave = SlavePort<Device, Device>(this)

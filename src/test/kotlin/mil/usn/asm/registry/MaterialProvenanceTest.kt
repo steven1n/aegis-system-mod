@@ -34,20 +34,21 @@ class MaterialProvenanceTest {
             "BMDLBlock" to Material.rock,
             "BMDRBlock" to Material.rock,
             "NoraBlock" to Material.rock,
+            "USC-42" to Material.rock,
             "HitBoxBlock" to Material.rock,
             "Cable" to Material.iron,
         )
         val registrations = RegistryBlock.blockRegistrations.map { it.registryName to it.block() } +
             ("Cable" to BlockCable)
 
-        assertEquals(19, RegistryBlock.blockRegistrations.size)
-        assertEquals(20, registrations.size)
+        assertEquals(20, RegistryBlock.blockRegistrations.size)
+        assertEquals(21, registrations.size)
         assertEquals(registrations.size, registrations.map { it.first }.toSet().size)
         assertEquals(originalMaterials.map { it.first }, registrations.map { it.first })
         registrations.zip(originalMaterials).forEach { (actual, expected) ->
             assertSame(expected.second, actual.second.material, actual.first)
         }
-        assertEquals(15, registrations.count { it.second.material === Material.rock })
+        assertEquals(16, registrations.count { it.second.material === Material.rock })
         assertEquals(5, registrations.count { it.second.material === Material.iron })
 
         val spyCores = registrations.filter { it.first in setOf("SPY1D_V5", "SPY1D_V6") }
