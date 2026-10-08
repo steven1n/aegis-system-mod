@@ -6,7 +6,17 @@
 
 ## Current state
 
-### ADR-016 initial candidate rejected — bounded ENG-094-R1 ACTIVE, 2026-10-08
+### ADR-016 R1 frozen — independent QA-095-R1 ACTIVE, 2026-10-08
+
+Source9f3315fb8284f323bb7267fca1434626c88d210e (parent684adc29) is clean/frozen. Exact3GUI paths,
+originalcontrolkinds/dimensions/keypad/defaultmask and necessaryhostposition adaptation; source
+report records init-cache/list-model vs concretefactory/native limits. Author23/132 focused and
+71/375 full JDK8 PASS; primary directly recountedfull/scope/hash. No radio/core/resources changes.
+Sourcewriterstopped. Same distinct-from-author QA095 agent starts ALL8row independentrepeat in
+newclean QA095-R1 tree, onlynewreport WP-M2-QA-095-R1.md writable. OldQA095artifact/history retained.
+Main source still7dfa8ed; no user/native acceptance/catalogadvance/game/push from selfgreen.
+
+### Historical initial rejection / bounded R1 dispatch
 
 Independent QA095 finished23/128 focused and71/371 full JDK8 PASS but rejectedcriterion7.
 Report1a4023b and bytecode-evidence correction65bba7f are preserved in the original clean QA tree;
@@ -231,8 +241,8 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Accepted NORMAL radio-only Link11 slice
 
-- **Status:** ENG-094-R1 ACTIVE; QA-095 REJECTED criterion7; QA-095-R1 BLOCKED R1 SOURCE
-- **OWNER ROLE:** sole R1 author link11_finish; independent QA095 stopped; primary integration
+- **Status:** ENG-094-R1 QA (frozen9f3315f); QA-095 REJECTED criterion7; QA-095-R1 ACTIVE
+- **OWNER ROLE:** R1 author stopped; independent QA095 agent fresh R1 checkout; primary integration
 - **Model / reasoning:** original Sol/high, resumed Luna/high implementation; distinct QA requested Luna/high
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings
 - **Dependencies:** COMPLETE ARCH-091/092/093; Accepted ADR-016 and immutable ENG-094 contract

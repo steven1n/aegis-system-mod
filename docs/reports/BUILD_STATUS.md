@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## ENG094-R1 frozen9f3315f — new independent QA095-R1 ACTIVE
+
+Three GUI paths restore originalcontrolshape; unchangedradio/core/resources/957847...ba7dcontract.
+Selfexactfocused23/132/full71/375 JDK8 exit0,0fail/error/skip; full20tasks15executed5up-to-date.
+Primary recounted375/scope/hash631750355df317edb0ad0fc33bac054b07cbc9aa66375f391ab4c17905e47e72.
+OldQA095frozen684adc/371green rejection/artifact retained. Distinct-from-author QA095 now repeats
+all8rows/commands in freshclean9f3315f QA095-R1,report-only. No independent resultyet/maincode
+integration/game/remote/productacceptance. Concretefactory/layout vs modeledrebuild/nativeNOTRUN
+separated inENG094 report; current34/50/36/19 andprotecteduserresources/index unchanged.
+
 ## QA-095 REJECTED criterion7 — original-control R1 ACTIVE
 
 Distinct QA095 independently passedfocused23/128/full71/371 (0fail/error/skip; full20tasks15/5)

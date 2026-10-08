@@ -13,6 +13,41 @@
   writing production. Independent QA is a distinct requested Luna/high agent. Requested model is
   not independently exposed as actual runtime identity; primary runtime cannot be changed here.
 
+## R1 freeze — original controls repaired; independent repeat pending
+
+Source `9f3315fb8284f323bb7267fca1434626c88d210e`, parent684adc29, clean ENG094 worktree.
+Exactly3paths changed: Link11ModePanel.kt, TileModeSelectionGui.kt and Link11GuiTest.kt.
+Original WCSB actions60x20/Enter40x20; existing NGUiButton digits20x20 and no±Clear40x20,
+original keypad60x80. Original `iload_2; ifeq432` takes the false/no± branch, where offset437
+pushes40 and439loads offsetForM=(20,60); synthetic mask2/defaultfalse and Vec2D caller verified
+by primary, author and independent QA. No mistaken true-branch20pxC transplant.
+
+Renderer-used internal layout plus client-only concrete button factory lets tests instantiate
+actual widget classes/IDs/dimensions/text/positions; no new generic GUI framework/publicAPI.
+Host origin170,30; restored original horizontal positions: keypad295, Enter250, Generate230;
+Clear315. Necessary vertical accommodation retains USC50/60/70/80/90 rows: keypad100..180,
+Enter/Clear160..180, Generate150..170, left Joining Open100/Defect125 stacked to avoid keypad.
+200x160 child/400x220 host and status/input/button/notice/glyph/max-age fixtures pass. Original
+81/82 two-line text unchanged; the briefly drafted generic notice wrapper was removed before freeze.
+
+initGui resets shownLink/form cache after list clear. Rebuild filters own LinkIDs only, not all
+NGuiButton selectors. ID-list rebuild tests model ownership; concrete factory tests exercise the
+production widget creator. This is not an observed native resize/reinit or full GUI window test.
+No radio/session/Packet/NBT/registry/physics/resource/contract changes inR1.
+
+Author exactfocused23suites132 / full71suites375,0fail/error/skip, exit0. Full20tasks15executed5
+up-to-date. Net4GUI cases over initial371; original341 baseline untouched. Primary directly
+recounted full375 and checked finalscope/hash. SelfJAR SHA256
+`631750355df317edb0ad0fc33bac054b07cbc9aa66375f391ab4c17905e47e72`;
+dev `1264c9fdca59fa4fc1eb5abcf6b65121318619746295c8958c85aaa507bd296a`.
+Early R1 compile type/overload and clientreceipt-before-install fixture failures are interim self
+history; final exact gates repeated. FocusedXML was captured then finalcleanfull repeated after an
+earlier full overwrite, not inferred from output truncation. No further author edits planned.
+
+Independent QA095-R1 runs in freshclean codex/wp-m2-qa-095-r1 at9f3315f; source author stopped.
+Old QA095 source/artifact/report65bba7f remain retained, initial371green source rejectedcriterion7.
+R1 is not yet independent/native/product acceptance and main production is still7dfa8ed.
+
 ## Outcome and exclusions
 
 Independent QA review has identified **criterion7 FAIL** in684adc29: action buttons80/Generate100
