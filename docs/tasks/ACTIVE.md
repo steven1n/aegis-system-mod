@@ -6,6 +6,16 @@
 
 ## Current state
 
+### USER Link11 acceptance / next scheduled evidence phase — 2026-10-08
+
+USER `通过验收` accepts ENG094/QA095-R1 radio-only Link11 overall. Both COMPLETE; final9f3315f/
+independentfba459b already in localmainbb5a9c1;132focused/375full automatic evidence unchanged.
+Accepted34/50logical/36stacks/19TESR unchanged. No new candidate game launched here; exactuser
+runner/per-check nativeGUI/transport/Anvil/Forgephase/multiplayer/dedicated/performance not invented.
+One-shot2026-10-09 07:00 Asia/Singapore (automation7-00-aegis) resumes ARCH096 originalCIWS
+communication/control/fullruntime admission review. New CIWS source BLOCKED ARCH/USER; no
+writer tonight or new game/world/push authority. Prior nativeNOTRUN history retained.
+
 ### ADR-016 radio-only Link11 integrated — QA / PENDING USER RUNTIME, 2026-10-08
 
 Source9f3315fb8284f323bb7267fca1434626c88d210e and distinct independentQA095-R1 report179fd6d/
@@ -98,6 +108,59 @@ publication, real Netty/Anvil/multiplayer/dedicated/performance are not newly ob
 Next: report-only ARCH-091 runtime/track ownership and ARCH-092 GUI/protocol/security audits,
 then primary ARCH-093 synthesis. This continuation authorizes evidence work, NOT wireless80–83/
 channel/track/lifecycle/policy/NBT implementation beyond Accepted ADR-015. No source writer.
+
+## WP-M2-ARCH-096 — Next original CIWS communication/control/runtime admission review
+
+- **Status:** READY evidence only; one-shot2026-10-09 07:00 Asia/Singapore
+- **OWNER ROLE:** primary project owner, Architecture phase; no source writer/historical peers
+- **Model / reasoning:** optional scoped subagents only Sol or Luna, explicit effort if dispatched
+- **SUBSYSTEM:** C&D→WCS→UYK44 CIWS→CIWS plus original UYQ21 Power/projectile closure
+- **Dependencies:** USER ENG094 acceptance; ARCH042/056/058/063/064; accepted ADR002/003/007/010–016
+
+### OBJECTIVE
+
+Prove the smallest complete source-faithful real-device outcome and exact remaining approval
+gates before exposing CIWS or another renderer-only shell. Audit first, not source admission.
+
+### READ FIRST
+
+Full startup/local GUI/network/radar rules/specs/acceptedADRs; ARCH042/056/058/063/064; current
+ADR011 restricted ADS/radar Power and ADR016 radio-only/quiescence boundaries. Exact archive clean
+weapon/ciwsBlock1B/{BlockCIWSBlock1B,TileCIWSBlock1B,CIWSBlock1BModel,CIWSBlock1BRenderer}.kt,
+uykPort callback, bulletCIWS/{EntityBulletCIWS,ItemBulletCIWS,RenderBulletCIWS,DamageSourceBulletCIWS}.kt;
+gui/UYQ21PowerGui.kt, matching studied notes/originalASM.jar and ARCH063 normalizedscratch provenance.
+Current WCS/CD/UYK44CIWS/UYQ21/Power/session/registry/entity/resources/ticket/effect callers.
+
+### SCOPE
+
+Read-only production/archive/bytecode. Output ONLY
+docs/reports/architecture/WP-M2-ARCH-096-ciws-restoration-admission.md; primary owns shared ledgers.
+
+### DO NOT CHANGE
+
+Production/tests/assets/decompile_clean/archive/acceptedADRs. No localCIWS switch, guessedbullet,
+unsafe effect transplant/fake status/fullsharedweapons/newidentities/protocol/NBT/phase/sound edits.
+Preserve usercfg/sounds/mcmod/oldtrees. No build/game/server/EULA/world/remote or sourcewriter yet.
+
+### ACCEPTANCE CRITERIA
+
+Exactoriginal class/method/study/bytecode mapping with CONFIRMED/INFERENCE/UNCERTAIN; separate
+Power entry membership from autonomous firing prerequisites and current limitedPage. Prove
+ammo→target→three-round projectile→impact/cleanup and genuine dependencies, not names/assets/stubs.
+Normalized readability is not semantic/runtime acceptance. Freeze bounded Work Packages, ownership/
+tests and exact new registry/NBT/Packet/security/authority/effect/ticket/audio user decisions.
+Other13devices/Launcher/ESSM/SRBOC/PPI/recording remain gated; no major implementation before ruling.
+
+### VERIFY
+
+Read-only Git/source/study inventory, original JDK8 javap-p-c/-v/hashes andreportdiffcheck.
+No new375-test/runtime proof from audit. Later source-only freeze and independentQA required.
+
+### REPORT
+
+Named evidence report, method/document mapping, commands/exits/confidence/gaps, minimumoutcome,
+dependency/fileownership/acceptance matrix and precise userdecisions. Stop implementation for
+new API/Packet/NBT/registry/lifecycle/authority/ADR conflict. End one-shot after decision handoff.
 
 ## WP-M2-ARCH-091 — Link11 original channel/track ownership and lifecycle audit
 
@@ -254,7 +317,7 @@ surface pending user approval. Complete evidence phase only, no broad restoratio
 
 ## WP-M2-ENG-094 / WP-M2-QA-095 — Accepted NORMAL radio-only Link11 slice
 
-- **Status:** ENG-094-R1 / QA-095-R1 QA/PENDING USER RUNTIME; initial QA-095 REJECTED criterion7 retained
+- **Status:** ENG-094-R1 / QA-095-R1 COMPLETE — USER overall acceptance2026-10-08; initial rejection retained
 - **OWNER ROLE:** authors/independent QA stopped; primary accepted source/automatic evidence and integrated
 - **Model / reasoning:** original Sol/high, resumed Luna/high implementation; distinct QA requested Luna/high
 - **SUBSYSTEM:** sameWorld public channel +one radar producer/track pool and two viewer bindings

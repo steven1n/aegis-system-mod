@@ -22,6 +22,11 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+USER `通过验收`2026-10-08 closes ENG094/QA095-R1 radio-only Link11 overall. Independent132/375/
+source9f3315f retained;34/50/36/19 unchanged. Next ARCH096 evidence-only originalC&D/WCS/CIWS
+communication/Powerentry/fullammo-projectile closure review scheduledonceOct9 07:00 Asia/Singapore.
+Not new CIWS/weapon admission; other13devices/3Items/PPI/recording/fullweapons remain gated.
+
 Latest USER `同意`2026-10-08 accepts ADR-016; ENG-094 radio-only source is READY under frozen
 contract, independent QA-095 after source. Other13devices/3Items/PPI/LSD/recording/weapons/ACTS/
 crossdimension remain separate. No currentcatalog/game/test/push advance from admission.

@@ -329,6 +329,11 @@ Anvil/normalFML/globalphase/multiplayer/dedicated/performance NOT RUN, no invent
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
+USER `通过验收`2026-10-08 closes radio-only ENG094/QA095-R1 at9f3315f/mainbb5a9c1 overall;
+132/375 and nativeNOTRUN retained,34/50/36/19 unchanged. One-shotOct9 07:00 continues ARCH096
+originalCIWS communication/control/fullruntime admission review, not broad M3 source approval.
+New registry/protocol/save/effects/thread/sound or major product decisions require separate ruling.
+
 - Restore VLS, HML, naval gun, CIWS and missile entity paths in bounded vertical slices.
 - Restore associated packet IDs, GUIs, persistence, renderers, and effects with each owning runtime.
 - Validate disputed missile parameters against bytecode evidence before implementation.

@@ -7,6 +7,11 @@ in an ADR before this document is changed. Reverse-engineering evidence lives in
 
 ## Current NORMAL radio-only Link11 candidate (ADR-016)
 
+USER `通过验收`2026-10-08 accepts this implemented handoff overall; ENG094/QA095-R1 COMPLETE,
+34/50/36/19 unchanged. Supersedes pending-user labels below, not historical nativeNOTRUN evidence.
+Next ARCH096 investigates originalCIWS fullroute admission; ADR011 limitedPower/ADR016 radio-only
+acceptance does not authorize fullweapon sharing/business.
+
 Final source9f3315f and independent QA095-R1 report179fd6d/factual-coordinate clarificationfba459b
 are locally integrated atfbf862b. Distinct QA23/132 focused and71/375 full JDK8/source/package PASS;
 native/user runtime remains pending. Earlier684adc/371green candidate was rejected for originalGUI

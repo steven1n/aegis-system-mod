@@ -413,6 +413,10 @@ detached display shells merely to increase asset coverage.
 
 ### KI-020 — Link11 channel/wire/track ownership is not admitted by local USC acceptance
 
+- **USER disposition2026-10-08:** overall `通过验收` closes ENG094/QA095-R1 radio-only product
+  handoff. Independent132/375/source9f3315f/scopedlimits retained; no new per-check transport/
+  performance/runner identity evidence. Fullweapons/PPI/recording/ACTS/crossdimension remain excluded.
+
 - **Current scoped resolution2026-10-08:** AcceptedADR016 implemented at9f3315f; independent
   QA095-R1 finalfba459b passesall8source/automaticrows,23/132 focused/71/375full. Integrated
   locallyfbf862b; initialcriterion7 shape rejection65bba7f andartifact retained. This closes only

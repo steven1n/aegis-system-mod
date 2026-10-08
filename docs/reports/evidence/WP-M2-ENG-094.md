@@ -1,6 +1,6 @@
 # WP-M2-ENG-094 — Frozen NORMAL Link11 candidate
 
-- **Status:** final9f3315f locally integrated; independent QA095-R1 source/automatic PASS; native/user runtime PENDING.
+- **Status:** COMPLETE — USER overall acceptance2026-10-08; independent QA095-R1 PASS; prior nativeNOTRUN retained.
 - **Date:** 2026-10-08.
 - **Initial source (rejected GUIshape):** `684adc29144ea290add78412d11a6ab99818325d`; admission parent
   `322eb62012cd2f488abbf4f63dc1f51f1b11e180`; prior accepted source `7dfa8ed`.
@@ -14,6 +14,10 @@
   not independently exposed as actual runtime identity; primary runtime cannot be changed here.
 
 ## R1 freeze — original controls repaired; independent repeat pending
+
+USER `通过验收`2026-10-08 accepts finalradio-only handoff overall. No new game/test/log/per-check
+measurement or exactuser-testedrunner identity invented. Product gate closes while prior NOTRUN/
+history retained;34/50/36/19 unchanged. One-shotOct9 07:00 resumes ARCH096 CIWS admission review.
 
 Final independent disposition supersedes the pending dispatch notes below: all8source/automatic
 rows PASS, exactfocused23/132/full71/375 with0fail/error/skip. Report179fd6d thenreport-only

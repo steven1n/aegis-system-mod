@@ -1,5 +1,14 @@
 # Build and Runtime Status
 
+## Link11 USER OVERALL ACCEPT — 2026-10-08
+
+USER `通过验收` closes ENG094/QA095-R1 overall; final9f3315f already integratedmainbb5a9c1.
+Independent132/375/artifact2919e22...cb2129 unchanged; no newtest/game/log from feedback. Exactuser
+runner/per-check GUI/Netty/Anvil/FMLglobalphase/multiplayer/dedicated/performance not fabricated;
+prior NOT RUN retained.34/50/36/19 unchanged, usercfgstagedD/sounds/mcmod untouched/excluded,
+archiveclean/read-only/no push. One-shot7-00-aegis Oct9 07:00 Asia/Singapore resumes ARCH096
+read-only CIWS admission before new major registry/protocol/weapon implementation.
+
 ## NORMAL Link11 radio-only9f3315f — INTEGRATED / INDEPENDENT PASS / USER RUNTIME PENDING
 
 - Finalsource9f3315fb8284f323bb7267fca1434626c88d210e; QA095-R1 report179fd6d and report-only

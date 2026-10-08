@@ -1,5 +1,21 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ENG-094 / QA-095-R1 — NORMAL radio-only Link11 restoration
+
+- **Accepted:** USER `通过验收`,2026-10-08, overall presented-slice acceptance.
+- **Source/evidence:** final9f3315f, independent179fd6d/coordinateclarificationfba459b locally
+  integratedfbf862b/mainbb5a9c1. Distinct JDK8 focused23/132/full71/375,0fail/error/skip; all8
+  source/automaticcriteria PASS. Primary reviewed source/reports and directly recountedXML/hash.
+- **Outcome:** sameWorld public Open/Join/Single, sharedradar/oneproducer/exactviewers, authorized
+  LINKwindow/boundedatomic operations/restore/retirement andoriginalminimum controls/notices.
+  No PPI/recording/ACTS/crossdimension/weapon business or new catalog entries.
+- **History:** initial684adc/371green FAIL7 retained with report65bba7f/artifact; authoronlythree
+  GUI paths repaired thennewclean independentrepeat. Report-prose corrections did not rebuildsource.
+- **Attribution/limits:** feedback closes overall handoff, not newlyobserved/per-check nativeGUI/
+  resize/Netty/Anvil/S35/TileTicks/FMLglobalphase/multiplayer/dedicated/performance. No newgame
+  launch here; exactuser-testedrunner not captured. Prior NOTRUN retained;34/50/36stacks/19TESR
+  unchanged, userresourcesexcluded/nopush. Next ARCH096 evidence-only CIWS admission Oct9 07:00once.
+
 ## ADR-016 — NORMAL sameWorld public radio-only architecture admission
 
 - **Accepted:** USER `同意`,2026-10-08 after named scope/ADR handoff.
