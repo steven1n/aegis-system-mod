@@ -6,6 +6,15 @@
 
 ## Current state
 
+### ARCH104 COMPLETE scope decision; ENG105 OBJ conversion/runtime READY
+
+USER specifies UYK_43.obj / SPY_1D_V5.obj, retain missile letters and direct game migration.
+ADR018 records uppercase model-only path exception, full58-name mapping and minimal compatible
+OBJ CPU parser/existing renderer adapter (native Forge loses per-corner normals and $groups).
+Preserve device business, GL/cache owners, transforms/icons/textures, original archive and saves.
+ENG105 asset/tool and runtime authors may run in disjoint worktrees; primary alone integrates
+and updates shared docs. Independent QA106 follows frozen combined source, no game/push authority.
+
 ### ARCH104 — MQO to OBJ migration intake; naming/scope BLOCKED USER
 
 - **ID:** WP-M2-ARCH-104.
