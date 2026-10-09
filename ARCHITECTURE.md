@@ -5,14 +5,19 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
-## Admitted OBJ format migration (ADR-018; implementation in progress)
+## OBJ format migration (ADR-018; locally integrated, independent automatic PASS)
 
 USER2026-10-09 directs true OBJ conversion and full game migration, uppercase model filenames
 UYK_43/SPY_1D_V5, retained missile letters. ADR018 freezes58 exact names and minimal CPU OBJ/
 existing GL-list/cache adaptation because native Forge drops per-corner normals and rejects $groups.
 No gameplay/registry/wire/NBT/side/Forge-phase changes or new item models. Model-only API type
 adaptation is scoped; lifecycle, original groups/UV/normal/units/rotation/lightpasses remain.
-Not yet implemented/verified: source still MQO until separate ENG105 authors freeze and QA106.
+Implemented candidate1b51036 (cf258c0 assets/a20bfd0 runtime) integratedc679c1f with independent
+QA106 reportsf4b661b/4b5c517.58OBJ/0MQO and no runtime MQO handler/classes; all23 mesh paths
+use exact naming.45 models'119groups/91999triangles match original per-corner data bitwise;
+independent focused28/full405 JDK8/source/package PASS. ExistingGL caches/transform/lightpasses
+and externaltextures retain owners; no globalForgeOBJ override. Offline tool holds baselineparser
+only outside game package. Native visual/rotation/F3T/GL/performance NOT RUN, no USER product PASS.
 Archived original MQO remains read-only/recoverable; acceptedcatalog35/50 unchanged; KI022 open.
 
 ## Local CIWS — USER accepted repaired handoff; separate ADS rejoin defect open
@@ -149,7 +154,7 @@ See `docs/specifications/forge-lifecycle.md` and ADR-002.
 
 ## Rendering and resources
 
-- MQO parsing is CPU-only; OpenGL display lists are created lazily on the render thread.
+- OBJ parsing is CPU-only; OpenGL display lists are created lazily on the render thread.
 - Resource reload disposes display lists before reparsing/rebuilding.
 - Direction-aware TESRs own world rendering for twelve accepted devices, including ClearBoard
   (ENG-031 / QA-032) and the EW trio at `3192bbd` (ENG-034 / QA-035). Independent automation and

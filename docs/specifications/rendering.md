@@ -2,16 +2,18 @@
 
 ## Current supported path
 
-ADR018 admitted migration supersedes model-format/path rules only: uppercase exact-case OBJ
+ADR018 implemented migration supersedes model-format/path rules only: uppercase exact-case OBJ
 paths from `docs/model-migration/names.json`, current textures/namespace unchanged. CPU OBJ
 adapter must retain exported per-corner normals, raw runtime UV (OBJ V flips once in Double),
 group names including `$body`, block units and winding. Same GL list/cache/reload owners;
-no Forge Face flat-normal/UV-inset substitution. Source migration/independent QA pending;
-the MQO description below is the historical pre-migration contract until source integration.
+no Forge Face flat-normal/UV-inset substitution. Source1b51036/independentQA106 locallyintegrated,
+28focused/405full/bitwise45-model parity PASS; nativevisual/GL/rotation/F3T/performance NOT RUN.
+Below device-specific original MQO names remain historical provenance; current58 name mapping
+is docs/model-migration/names.json. No runtime MQO parser/model files remain.
 
-- MQO text is parsed into CPU-side groups, vertices, triangles, UVs, and normals.
-- Source centimeters convert to Minecraft block units.
-- UTF-8 and Windows-31J source assets are supported.
+- UTF-8 OBJ is parsed into CPU-side groups, vertices, triangles, UVs, and normals.
+- Converted vertices are already in Minecraft block units; runtime does not scale them again.
+- Original UTF-8/Windows-31J MQO decoding is retained only in the offline conversion tool.
 - `CustomModelLoader` caches parsed models by `ResourceLocation`.
 - Display lists compile lazily on the render thread and are deleted on resource reload.
 - `DirectionModelParallelLoad` isolates GL state, applies block direction, binds one normalized `asm:`
@@ -58,11 +60,11 @@ Registry preInit/client init boundaries stay unchanged. Implementation/QA/native
 
 ## Asset rules
 
-- Use lowercase normalized `ResourceLocation(DOMAIN, path)` paths even when historical MQO material
-  metadata contains absolute Windows paths.
+- Keep lowercase namespace/texture paths; model paths use exact ADR018 uppercase designation
+  names. Historical MQO Windows material paths are provenance, never direct resource lookup.
 - Case-sensitive file existence is part of acceptance.
 - New assets require parse/decode audit count updates and a license/provenance check.
-- OBJ models use Forge's native loader unless an accepted ADR establishes another path.
+- ADR018 models use the source-faithful local OBJ adapter; unrelated Forge native OBJ is unchanged.
 - Do not add render-only shells before the owning runtime Block/Tile/entity exists.
 
 ## Console visual-state contract (WP-M1-ARCH-001)
@@ -284,7 +286,7 @@ above describe the automatic-only phase; multiplayer/packet timing/performance r
 
 | Area | Automated | Runtime |
 |---|---|---|
-| MQO syntax/geometry/groups | all shipped MQOs parse; expected groups exist | startup emits no parse failure |
+| OBJ syntax/geometry/groups | all58OBJ parse, expected groups present;45source models match bitwise | newOBJ native startup/visual matrix NOT RUN |
 | Textures | all declared model PNGs decode | no missing-texture fallback |
 | Orientation/scale | transform helper tests where practical | four directions and model bounds observed |
 | Rotation | normalization/wrap tests | motion is smooth and stops/starts with accepted state |

@@ -148,7 +148,7 @@ user's decision. An organizational role change does not waive compatibility or e
 - OpenGL work occurs only on the client render thread. Resource reload must release client GL caches.
 - World-scoped and server-scoped references must be cleared at unload/stop boundaries.
 - Existing handheld, inventory, and dropped block items use their original texture icons; do not
-  replace them with 3D MQO item renderers without a new user-approved decision.
+  replace them with 3D model item renderers (OBJ or otherwise) without a new user-approved decision.
 - Reconstructed behavior must distinguish bytecode-confirmed facts from inference.
 
 ## Definition of done

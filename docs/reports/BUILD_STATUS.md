@@ -1,5 +1,18 @@
 # Build and Runtime Status
 
+## OBJ migration LOCAL MAIN — independent source/automatic/package PASS, native pending
+
+Frozen1b51036 integratedc679c1f, independentQA106 initialdd935f2/clarified2a19d55 cherry-picked
+f4b661b/4b5c517.45 converted+13originalbyte-renames=58OBJ/0MQO,23exactcase runtimepaths;
+noMQO gameclasses/offlinetool inJAR. Independent28focused/full83suites405 all0skip/fail/error,
+JDK8cleanassemble exit0/20tasks15executed5up-to-date/2m11s. Runtimeparser original-cornerbitparity
+45/119groups/62692vertices/91999triangles/275997corners PASS.113PNG/OGG/JSON unchanged.
+Reobf1fb87f00db8ea12454c4377e3b9154201080fd4d3a73b4f35bd0843ea1cea0ff;
+devfa77929ff282085055938d2b60aaa4328b3ecf8f437cbfc0b0c26e08dc8cbf83. Full evidence/oldfocused
+vs canonicalcached-repeat separatedinQA106; root checked preservedfullXML405/harness/output.
+No newgame/server/save/EULA/remote/reset action orUSERnativeacceptance. Modelbytes6.68→22.48MB,
+no performance conclusion. Original icons/rotation/lightpasses and usercfg/mcmod kept; KI022 open.
+
 ## OBJ combined1b51036 — primary self28/405 PASS; independent QA106 pending
 
 45MQO true-converted +13 byte-preserved OBJ renamed;58 exact names/noMQO assets or runtimeclasses

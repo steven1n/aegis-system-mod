@@ -1,5 +1,19 @@
 # Accepted Milestones and Work Packages
 
+## ARCH104 / ADR018 — OBJ scope admission and independent automatic phase only
+
+USER2026-10-09 specifiesUYK_43.obj/SPY_1D_V5.obj, retainedmissileletters anddirectOBJmigration.
+ARCH104 complete58input/mapping/scope; primarytechnicalreviewADR018 per-corner adapter/case
+exception/no-globalhandler admitted. ENG105 source1b51036 and distinctQA106dd935f2/R1 2a19d55
+locallyintegratedc679c1f/f4b661b/4b5c517. Assets45trueexports+13preservedrenames,58OBJ/0MQO;
+source/auto/package independently28/405 and rawFloat119groups/275997corners PASS. Primary
+examinedfullreports/harness/source/hash/output/fullXML/artifacts. Sol authorquotaafterfreeze,
+primarycombinedgate withoutsourceedits/reset; no parallelsharedwriter orlostwork.
+This completes architecture and automatic qualification only; ENG105/QA106 remainQA/PENDING
+USER NATIVE, notproductCOMPLETE. NativeGL/appearance/rotation/F3T/performance notrun; filenames
+notnewregistry/business. Catalog35/50/37/20 unchanged;KI022stillopen. No game/push/archive/save/
+EULA/userresource/reset changes; offlineoriginalevidence andalloldtreeartifacts preserved.
+
 ## ENG-098 / ENG-101 / QA-102 / QA-103 — local CIWS and original Smoke repair
 
 - **Accepted:** USER「验收通过」2026-10-09, overall repaired local CIWS handoff.

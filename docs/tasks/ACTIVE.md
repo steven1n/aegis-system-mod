@@ -6,6 +6,20 @@
 
 ## Current state
 
+### OBJ migration locally integrated — source/automatic QA PASS, native USER gate pending
+
+Source1b51036 and independent reportdd935f2+clarification2a19d55 integrated c679c1f/f4b661b/
+4b5c517 then localmainFF.45 MQO true converted,13 OBJ byte-preserved renames;58exactOBJ/0MQO,
+23actualmeshpaths, nooldMQO gameclasses/tool packaging. Independentruntimeparser vs pinned
+originalbitwise45models/119groups/62692vertices/91999triangles/275997corners PASS, emptygroupheld.
+IndependentJDK8focused5/28/full83/405 zero skip/fail/error;20tasks15/5/exit0,113PNG/OGG/JSONsame.
+Primaryreviewed actualreport/harness+hash/output/XML/JAR/source-scope; combinedcode/assets
+equalfrozencommittedmain. UsercfgstagedD/mcmod unchanged/excluded;archiveclean/noreset/push/game.
+ENG105/QA106 remainQA/PENDING NATIVE USER (not product COMPLETE); delivered-format report
+docs/reports/engineering/WP-M2-ENG-105-obj-migration-delivery.md holds names/artifacts/limits.
+Nativeappearance/GL/rotation/F3T/performance notrun; uncompressedmodelbytes6.68→22.48MB.
+No business/catalog change35/50/37/20, KI022stillregisteredonly; await user next direction.
+
 ### ENG105 combined source frozen1b51036 — self28/405 PASS; QA106 ACTIVE
 
 Source cf258c0 assets + a20bfd0 runtime combined1b51036 in isolated runtime tree. Sol/high author
