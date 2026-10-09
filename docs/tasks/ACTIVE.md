@@ -6,6 +6,26 @@
 
 ## Current state
 
+### QA110 — USER-authorized missile display client launch ACTIVE
+
+- **ID:** WP-M2-QA-110.
+- **OWNER ROLE:** primary runtime launch/handoff, not new implementation or independent QA.
+- **SUBSYSTEM:** six missile display visual acceptance.
+- **OBJECTIVE:** USER `要` accepts offered client launch after independent QA109; startup evidence
+  and user checklist, not automatic visual PASS.
+- **READ FIRST:** AGENTS/current architecture/roadmap/board/build/issues, ADR019/018, QA109 and
+  ENG108 delivery matrix; exact JDK8/client build configuration.
+- **SCOPE:** new clean ordinary Git runtime worktree `Aegis-System-Mod-wp-m2-display-run110`,
+  detached0604183 source equals qualified7dac6cb; ignored build/run output and primary report/docs.
+- **DO NOT CHANGE:** production/tests/assets, QA109 verification artifacts, usercfg/mcmod/input
+  folder/archive/oldtrees/saves/EULA/remotes/reset. No automatic world entry or model placement.
+- **ACCEPTANCE CRITERIA:** exact source identity/clean runner, JDK8 runClient session/startup facts,
+  fatal diagnostics distinct from manual model/facing/F3T checks. No copying old worlds.
+- **VERIFY:** source equivalence/clean tracked state, explicit AzulJDK8 `runClient --no-daemon`,
+  logs/session/exit-or-running; log pre-existing warning noise, do not claim zero-warning success.
+- **REPORT:** new runner identity, actual startup/limits, sixlabels/how-to-test checklist; manual
+  visual/GL/save-rejoin/performance remain pending unless actually observed or supplied by USER.
+
 ### Six missile exhibits LOCAL MAIN — independent27/409 PASS; USER visual pending
 
 ENG108source36a06bd/currentrulecandidate7dac6cb and independentQA1095b76c9d integrated
