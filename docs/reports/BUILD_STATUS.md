@@ -1,5 +1,28 @@
 # Build and Runtime Status
 
+## ENG098-R2 06bad9e frozen — AUTHOR PASS / independent QA099 ACTIVE
+
+Finalsource06bad9e, authorSol→Luna serializedownership inENG098tree,30production/15tests/report.
+R1 addedonly3existingtests forcanonicalCIWS/staticWCS; rejectedworkaroundsremainobsolete. R2
+restores originalPowernamegetter andbytecodeprovenance hash, notnewprotocol/registrydecision.
+ExplicitJDK8 focused15/48/full82/394 all0skip/fail/error,20tasks15executed5up-to-date,exit0.
+Dev e1f2811c4b5b670f76b08367da1008c47a05042563d049df4d99825e3929bd85;
+reobf2e816c6301c7ebdb2aabce7da5a35de90ccac007eed0f8659d762d1203c03264.
+Primaryreadfullauthorreport/currentfrozenstate; independentQA099 fresh06bad9e nowrepeats/source
+reviews, NOindependentPASS yet. Actualservervolley/ticket/partialcallbacks andnativeNetty/S35/
+Anvil/GUI/audio/GL/F3T/multiplayer/dedicated/performance NOTRUN. No maincodeintegration/game/
+remote;source9f3315f/product34/50/36/19 remainmain. USERcfgstagedD/mcmod/soundbaseline untouched.
+
+## ENG098 uncommitted draft — author full gate FAILED / R1 continuation
+
+Sol author explicitJDK8compile andfocused23 PASS; initialfull390 tests had4failures in legacy
+RegistryBlockTest/MaterialProvenanceTest/CableStateCodecTest. Primary source-review rejected
+separateCIWS registry/lazyWCS registration fixes; reverted, workaroundgreenobsolete. No frozen
+sourceSHA/independentQA/nativeacceptance. R1 explicitlyadds3testpaths only foradmitted static
+shape/canonicalidentity, preservesWCS wirefinitepayload1byte/commoncodec andotheroldguarantees.
+Quota stoppedSol afterrevert/report; sourceWIP preservedinENG098tree. No automaticreset; need
+finalfocused+cleanfullrepeat then distinctQA099. Oldsource9f3315f/product34/50/36/19 staymain.
+
 ## Oct9 ADR017 ACCEPTED — contract frozen / source NOT STARTED
 
 USER `我接受adr017` accepts local complete CIWS and named original/safety/lifecycle/sync bounds.

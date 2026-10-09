@@ -6,6 +6,30 @@
 
 ## Current state
 
+### Oct9 ENG098-R2 frozen06bad9e — independent QA099 ACTIVE
+
+Source06bad9e0b507fe0d1189ae8192a037d43011325b, cleanENG098tree;30production/15tests/one author
+report within32/15 scope. RequestedLuna/high ciws_finish098 completed the SAMEWIP afterSolquota,
+not a parallelwriter. R1normalmanifest/staticports andownGLbatch disposition retained; R2 restores
+original Power captionCIWSBlock1B (deathsenderCIWS separate) andreporthashcorrection. Authorexact
+JDK8focused15suites48/full82suites394,0skip/fail/error,20tasks15executed5up-to-date PASS; selfonly.
+DistinctrequestedLuna/high ciws_qa099 nowread-only validates exactfrozen06bad9e in
+/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-099 (detached), report-onlyscope.
+No independentresultyet/maincodeintegration/game/push/productcountadvance. Livevolley/ticket/
+partialcallback/Netty/S35/Anvil/GL/audio/F3T/multiplayer/dedicated/performance authorNOTRUN retained.
+Quota-cardpermission stilloff; no resetconsumed, maincfgstagedD/mcmodpreserved, archiveclean.
+
+### Oct9 quota-safe continuation — ENG098 R1 / unique-author handoff
+
+Sol ciws_implementation098 quota-interrupted with uncommitted ownedsource in the same isolated
+worktree, not frozen/merged. Author JDK8compile andfocused23 PASS; initialfull390 had4failures
+in3 legacyshape/material/registry tests. SeparateCIWS registry/lazyWCS-port workaround was
+rejected andreverted; its greenrun is obsolete, not acceptance. Staticoriginalports/canonical
+manifest restored. Primary approved immutableR1 adding only3existingtestpaths (12→15),32source
+unchanged; R1hash99c141b1...03005/main2dac96e is in sourceworktree too. Source mustrepeat focused/
+full on finaladmittedshape then independentQA099. No resetused orfeature re-enabled; mainuser
+cfgstagedD/mcmod intact. No sourcecandidate/game/push/productcountadvance claimed.
+
 ### Oct9 USER continuation — ENG098 ACTIVE in isolated worktree
 
 USER `继续` starts the acceptedADR017 frozencontract. Sole implementation workspace:
