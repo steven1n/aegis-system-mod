@@ -16,5 +16,6 @@ class CIWSCatalogTest {
         assertEquals(30_000_000, RegistryEntity.CIWS_TRACKING_RANGE)
         assertEquals(1, RegistryEntity.CIWS_UPDATE_FREQUENCY)
         assertEquals(4, RegistryEntity.SEAT_ID)
+        assertEquals("CIWSBlock1B", BlockCIWSBlock1B.unlocalizedName.substring(5))
     }
 }

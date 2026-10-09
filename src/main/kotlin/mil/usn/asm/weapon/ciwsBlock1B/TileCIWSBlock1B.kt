@@ -37,7 +37,7 @@ class TileCIWSBlock1B : CustomTileEntity(), CableDevice, IPowerControlledByUser 
     override val info: CableConnectableInfo get() = BlockCIWSBlock1B.getConnectableInfo(pos)
 
     override val powerCategory = PowerCategory.WeaponMissile
-    override val powerName: String = "CIWS"
+    override val powerName: String get() = getBlockType().unlocalizedName.substring(5)
     override var power = false
         set(value) {
             field = value
