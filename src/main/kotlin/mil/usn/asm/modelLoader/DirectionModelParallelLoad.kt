@@ -26,7 +26,7 @@ abstract class DirectionModelParallelLoad<T : TileEntity>(
         }
     }
 
-    protected abstract fun renderModel(tile: T, model: MetasequoiaObject, partialTicks: Float)
+    protected abstract fun renderModel(tile: T, model: ObjModel, partialTicks: Float)
 
 }
 

@@ -7,43 +7,40 @@ import net.minecraft.util.ResourceLocation
 import net.minecraftforge.client.model.IModelCustom
 import org.lwjgl.opengl.GL11
 
-/**
- * Renderable MQO model. Parsing is CPU-only; OpenGL display lists are created lazily on the
- * render thread and discarded on a resource reload.
- */
+/** CPU OBJ parsing with the original lazy client display-list and reload ownership. */
 @SideOnly(Side.CLIENT)
-class MetasequoiaObject internal constructor(
+class ObjModel internal constructor(
     val resource: ResourceLocation,
-    val data: MqoModelData,
+    val data: ObjModelData,
 ) : IModelCustom {
-    private val displayLists = linkedMapOf<String, Int>()
+    private val displayLists = linkedMapOf<Int, Int>()
 
     fun containsPart(partName: String): Boolean = data.containsPart(partName)
 
-    override fun getType(): String = "mqo"
+    override fun getType(): String = "obj"
 
-    override fun renderAll() = renderGroups(data.groups)
+    override fun renderAll() = data.groups.forEachIndexed(::renderGroup)
 
     override fun renderOnly(vararg groupNames: String) {
-        val names = groupNames.map(String::lowercase).toSet()
-        renderGroups(data.groups.filter { it.name.lowercase() in names })
+        data.groups.forEachIndexed { index, group ->
+            if (groupNames.any(group::matches)) renderGroup(index, group)
+        }
     }
 
     override fun renderPart(partName: String) = renderOnly(partName)
 
     override fun renderAllExcept(vararg excludedGroupNames: String) {
-        val names = excludedGroupNames.map(String::lowercase).toSet()
-        renderGroups(data.groups.filterNot { it.name.lowercase() in names })
-    }
-
-    private fun renderGroups(groups: List<MqoGroup>) {
-        groups.forEach { group ->
-            val displayList = displayLists[group.name] ?: compile(group).also { displayLists[group.name] = it }
-            GL11.glCallList(displayList)
+        data.groups.forEachIndexed { index, group ->
+            if (excludedGroupNames.none(group::matches)) renderGroup(index, group)
         }
     }
 
-    private fun compile(group: MqoGroup): Int {
+    private fun renderGroup(index: Int, group: ObjGroup) {
+        val displayList = displayLists[index] ?: compile(group).also { displayLists[index] = it }
+        GL11.glCallList(displayList)
+    }
+
+    private fun compile(group: ObjGroup): Int {
         val id = GL11.glGenLists(1)
         check(id != 0) { "Could not allocate an OpenGL display list for $resource/${group.name}" }
         GL11.glNewList(id, GL11.GL_COMPILE)
@@ -52,7 +49,7 @@ class MetasequoiaObject internal constructor(
             repeat(3) { corner ->
                 val normal = triangle.cornerNormals[corner]
                 val uv = triangle.textureCoordinates[corner]
-                val vertex = group.vertices[triangle.vertexIndices[corner]]
+                val vertex = data.vertices[triangle.vertexIndices[corner]]
                 GL11.glNormal3f(normal.x, normal.y, normal.z)
                 GL11.glTexCoord2f(uv.u, uv.v)
                 GL11.glVertex3f(vertex.x, vertex.y, vertex.z)
@@ -69,11 +66,10 @@ class MetasequoiaObject internal constructor(
     }
 
     companion object {
-        internal fun load(resource: ResourceLocation): MetasequoiaObject {
+        internal fun load(resource: ResourceLocation): ObjModel {
             val resourceManager = Minecraft.getMinecraft().resourceManager
             resourceManager.getResource(resource).inputStream.use { stream ->
-                val data = MqoParser.parse(stream.readBytes(), resource.toString())
-                return MetasequoiaObject(resource, data)
+                return ObjModel(resource, ObjParser.parse(stream, resource.toString()))
             }
         }
     }

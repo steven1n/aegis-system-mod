@@ -4,7 +4,7 @@ import cpw.mods.fml.relauncher.Side
 import cpw.mods.fml.relauncher.SideOnly
 import mil.usn.asm.AegisSystemMod.DOMAIN
 import mil.usn.asm.modelLoader.DirectionModelParallelLoad
-import mil.usn.asm.modelLoader.MetasequoiaObject
+import mil.usn.asm.modelLoader.ObjModel
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.OpenGlHelper
 import net.minecraft.util.ResourceLocation
@@ -13,14 +13,14 @@ import org.lwjgl.opengl.GL11
 
 @SideOnly(Side.CLIENT)
 class UYQ21Model : DirectionModelParallelLoad<TileUYQ21>(
-    ResourceLocation(DOMAIN, "models/uyq_21.mqo"),
+    ResourceLocation(DOMAIN, "models/UYQ_21.obj"),
     ResourceLocation(DOMAIN, "textures/models/uyq_21_off.png"),
 ) {
-    override fun renderModel(tile: TileUYQ21, model: MetasequoiaObject, partialTicks: Float) {
+    override fun renderModel(tile: TileUYQ21, model: ObjModel, partialTicks: Float) {
         if (tile.power) Minecraft.getMinecraft().textureManager.bindTexture(
             ResourceLocation(DOMAIN, "textures/models/uyq_21_on.png"),
         )
-        // Original asks for obj1 too, but both original and current MQO lack that group.
+        // Original asks for obj1 too, but both original and converted mesh lack that group.
         model.renderPart("obj2")
         val brightnessX = OpenGlHelper.lastBrightnessX
         val brightnessY = OpenGlHelper.lastBrightnessY

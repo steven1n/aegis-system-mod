@@ -30,7 +30,7 @@ class ClearBoardModel {
 
     companion object {
         internal val MODEL_RESOURCES = (1..3).map { variant ->
-            ResourceLocation(DOMAIN, "models/cic_clearboard_0$variant.mqo")
+            ResourceLocation(DOMAIN, "models/CIC_CLEARBOARD_0$variant.obj")
         }
         internal val TEXTURE = ResourceLocation(DOMAIN, "textures/models/uyq_21_on.png")
 

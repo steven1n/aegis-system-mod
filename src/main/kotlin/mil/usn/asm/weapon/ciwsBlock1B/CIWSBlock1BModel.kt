@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL11
 /** The original platform groups own their axes; metadata is not a second whole-model rotation. */
 @SideOnly(Side.CLIENT)
 class CIWSBlock1BModel : IParallelModelLoad {
-    private val mesh = ResourceLocation("asm", "models/ciws_block1b.mqo")
+    private val mesh = ResourceLocation("asm", "models/CIWS_BLOCK1B.obj")
     private val texture = ResourceLocation("asm", "textures/models/wgb.png")
 
     override fun loadModel() { CustomModelLoader.load(mesh) }

@@ -143,7 +143,7 @@ class ClearBoardCatalogTest {
         assertEquals(3, ClearBoardModel.MODEL_RESOURCES.size)
         assertEquals(listOf(0f, 270f, 180f, 90f), (0..3).map(::cardinalBaseAngle))
         (0..11).forEach { metadata ->
-            assertEquals("asm:models/cic_clearboard_0${metadata / 4 + 1}.mqo",
+            assertEquals("asm:models/CIC_CLEARBOARD_0${metadata / 4 + 1}.obj",
                 ClearBoardModel.MODEL_RESOURCES[metadata shr 2].toString())
         }
         assertFailsWith<IndexOutOfBoundsException> { ClearBoardModel.MODEL_RESOURCES[12 shr 2] }
