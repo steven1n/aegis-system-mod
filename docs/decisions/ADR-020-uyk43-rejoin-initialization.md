@@ -1,6 +1,6 @@
 # ADR-020 — UYK43 rejoin mode and connection initialization
 
-- **Status:** Proposed — requires USER decision; no production implementation admitted.
+- **Status:** Accepted named scope — USER2026-10-10 schedules the explained repair; ENG115 paused at feasibility review.
 - **Date:** 2026-10-10
 - **Owners:** User / primary Architecture
 - **Affected work packages:** ARCH114 → conditional ENG115 → independent QA116
@@ -27,7 +27,7 @@ MasterPort.$$setData eagerly resolves peers and drops unavailable ones. It does 
 snapshot replay guarantee. The adaptation below must be approved, not described as literal original
 code or automatically authorized by ADR012/017.
 
-## Proposed decision
+## Accepted named decision
 
 1. Add **UYK43-only** vanilla S35 initial/late-watcher mode description using its existing `mode`
    ordinal. This is a new description-packet contract, not a new saved key. Publish only mode, never
@@ -103,3 +103,44 @@ historical worktree cleanup or protected cfg/mcmod edits. Architecture approval 
   `PlayerManager$PlayerInstance.sendTileToAllPlayersWatchingChunk`, `TileEntity.getDescriptionPacket`.
 
 No USER acceptance of ADR020 or ENG115/QA116 repair evidence exists at proposal time.
+
+## USER execution instruction and feasibility stop — 2026-10-10
+
+The preceding paragraph is the proposal-time historical record. After the primary explicitly
+presented UYK43 initial mode synchronization plus one fresh connection request and asked approval,
+USER replied「定时于今天三点钟修复」. This authorizes executing the explained two-adaptation scope
+at the scheduled03:00 continuation, not any wider protocol/security/lifecycle decision or game/push.
+
+During exact ENG115 freeze, primary found existing `ServerPacketRateLimits.allowCableSnapshot`
+permits one Packet99 every40 ticks. The world-load request can consume admission before UYK
+mode installation; every later one-shot request within that interval is rejected with no retry.
+Also current Packet99 invokes `sendTo` inside the queued server action, before `updateCable`,
+rather than the existing post-update `flushRequests`. This is not yet a reliable fresh-graph barrier.
+ARCH114-R2 independently characterizes these gaps before production code. No repair is implemented.
+
+Per decision3's explicit stop condition, ENG115 remains blocked: a guaranteed follow-up may require
+a world-bound coalesced delayed request/retry contract or a separately proved watcher ordering
+contract. Such an addition is not silently admitted by the one-request initialization proposal.
+Keep existing40tick limit, all wire/security and tick owners unchanged until the user chooses.
+
+### Supplemental request contract — PROPOSED, requires new USER approval
+
+Prefer server-owned deferred admission rather than a client countdown: client ticks/world time are
+not a reliable measure of server40tick cooldown under pause/lag. A once-delayed client request can
+still be rejected; no acknowledgement exists to prove acceptance. Do not solve this by reducing
+the limiter or fabricating a successful reply.
+
+Proposed addition: an authenticated Packet99 received during cooldown keeps at most **one pending
+refresh per currently connected player and captured World**. Repeated requests coalesce, not queue
+unbounded replies. Only the existing server END flush, after its current Cable rebuild/publish,
+may send the newest snapshot when the unchanged server40tick limiter admits it. Do not retain
+old snapshot bytes or promise a client receipt belongs to a particular request. Scope the new
+pending-state bounds and exact player/World identity checks; explicitly clear at disconnect,
+world unload and server stop. No new packet IDs/payloads, interaction authority, client topology
+search, NBT/registry changes, extra thread/event bus or client periodic polling.
+
+This changes rejected-request semantics to bounded deferred delivery and introduces pending-state
+cleanup obligations. It is **not yet authorized** by the preceding one-shot request approval.
+If USER accepts this supplemental contract, freeze exact source/test/cleanup paths before ENG115,
+then independent QA116. Existing unsolicited graph/watch96 broadcasts are not retroactively claimed
+to obey Packet99's rate cap. Actual affected-save timings and native acceptance remain unobserved.

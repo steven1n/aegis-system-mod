@@ -1,5 +1,17 @@
 # Accepted Milestones and Work Packages
 
+## ARCH114-R2 — 03:00 cooldown/order diagnosis COMPLETE evidence only
+
+d687d845 test/report plus e72d8ee client-peerwording integrated locally. DistinctLuna/high
+reviewer realMP/World/40tickguard withmatchedgraph controls proves0accept/1..39deny/40accept+
+positiveclientroute recovery. FrameworkSidedParts marker proves actionsbeforerebuild, notnative
+handler/cachewire. IndependentJDK8focused27 zero failed/error/skipped/exit0; primaryrecountXML27,
+source/bytecode/loghashreview. Fixturecompile/clocksetup errors corrected, neveracceptance.
+Production unchanged; fullsuite/assemble/nativeGUI/rejoin/Netty/S35/Anvil/QA116 NOTRUN.
+OriginalADR020 namedadapters authorizedbyUSER schedulinginstruction, pendingrequest/cleanup
+supplement stillrequiresUSER; ENG115 notstarted.03-00-ads automationdeletedatgate, noreset/
+push/save/resource/archive/historicaldirtytree actions. This is not completed KI022 repair.
+
 ## ARCH114 — KI022 mechanism diagnosis COMPLETE evidence only
 
 2026-10-10 edda36b integrated locally: report plus twocharacterizations only, no production change.

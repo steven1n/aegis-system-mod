@@ -1,5 +1,18 @@
 # Build and Runtime Status
 
+## 2026-10-10 03:00 continuation — supplemental architecture gate, no repair build
+
+ARCH114-R2 source/report d687d845 andclient-peerwording e72d8ee locallyintegrated. Independent
+explicitAzulJDK8 focused27 (newdiagnostic2/codec9/UYQruntime8/powersecurity8), zero failed/error/
+skipped/exit0; primaryXML recount27, test/source/originalbytecode andloghash review. Log/tmp/
+WP-M2-ARCH-114-R2-focused-final.log SHA07e075049651ba8bfdc43b1f3f4f1dc9e0d3ca4fc9e7ecffa7b176d191e14e05.
+These assert real99 cooldown/recovery andframeworkqueue-before-update, not repaired/nativewire
+behavior. No production change, fullsuite/assemble/game/independentQA116 ormanualacceptance.
+Initialdiagnosticfixture compile/clock errors werecorrected beforepassing; not code-regression
+oracceptanceevidence. Original31 andREV6full410 remainhistorical, no newfull412/414 claim.
+NamedADR020 admittedbyUSER scheduledfix, butreliable pending-request/cleanup addition requires
+supplementalUSER approval. One-shot03-00-ads deleted atdecisiongate; noreset/push/saveoperations.
+
 ## 2026-10-10 KI022 diagnosis — focused31 PASS, repair BLOCKED USER
 
 ARCH114 edda36b adds only report and two characterization tests, now localmain. JDK8 fivefocused

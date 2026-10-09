@@ -6,7 +6,47 @@
 
 ## Current state
 
-### ARCH114 COMPLETE evidence; ENG115 / QA116 BLOCKED USER ADR020
+### ARCH114-R2 COMPLETE evidence; ENG115 BLOCKED USER supplemental ADR020
+
+Independentdiagnostic d687d845 + reportwording e72d8ee integrated locally. Actual JDK8 focused27
+(new2 +codec9 +UYQruntime8 +security8), zero failed/error/skipped/exit0. Root reviewed XML, exact
+coordinatecontrols, code/bytecode and loghash07e07504...91e14e05. True40-server-tick limiter rejects
+t1..39 aftert0; clientroute persistsmissing until admittedfreshsnapshot att40. Framework marker
+fixture characterizes queued actionbeforeupdate only, not real96cachedpayload/nativehandler.
+No productionfix/fullbuild/game/QA116. Clientdelay40 doesnotprove server40elapsed underlag.
+ProposedsupplementalADR020: boundedonepending99 perliveplayer/capturedWorld, post-rebuild END
+delivery afterunchangedcooldown; exactcleanup required. Reject-to-defer semantics/lifetime isnot
+covered byoriginalUSER namedtwo-adapter approval. Await newUSER decision, nohalf-fix release.
+One-shot03-00-ads task deleted successfully atdecisiongate; no futureautomaticruns.
+
+### 03:00 feasibility freeze history
+
+USER2026-10-10「定时于今天三点钟修复」after the explicit two-adaptation proposal admits
+UYK43-only S35modeinit plusonefresh99, not arbitrary extensions. Scheduled03:00 startup found
+existing40tick99cooldown can reject every post-mode one-shot request after the initial world-load
+request; handler sends cached96 during serverdrain beforetopologyrebuild. Exactfreeze clause3
+requires stopping rather than silently adding retries/delayed globalowners or changingrate/phase.
+No productioncode/game/save/push/reset changes. IndependentARCH114-R2 investigates actualguard
+and positivegraphcontrols; ENG115/QA116 waitfor a reliable bounded follow-up decision.
+
+- **ID:** WP-M2-ARCH-114-R2.
+- **OWNER ROLE:** independent architecture/diagnostic subagent GPT-6 Luna/high; primary owns ledgers.
+- **SUBSYSTEM:** Packet99 admission/order and KI022 initialization convergence.
+- **OBJECTIVE:** validate cooldown and cache-order blocker before implementing an ineffective fix.
+- **READ FIRST:** rules/localnetwork/specs/ADR002/003/011/012/016/017/020/ARCH114; original
+  readonly UYK43/RUYKMode/Tick/ConnectionHandlerServer+Client sources and uncertain bytecode.
+- **SCOPE:** isolated6f38d38 worktree; only new ARCH114-R2 report and new cooldown diagnostic test.
+- **DO NOT CHANGE:** production/existingtests/shareddocs/resources/archive/wire/security/NBT/API/
+  registry/lifecycle/thread/Worldfiles/game/EULA/remote/reset/historicaltrees.
+- **ACCEPTANCE CRITERIA:** real40tickguard/MP/World fixture, earlysnapshot wrongtype with matching
+  coordinates, typedclientstillmissing whenrequestdenied, positivefreshsnapshot; confirm cache
+  responsebeforeupdate vs existingflush; no fabricated native timings or guard loosening.
+- **VERIFY:** JDK8 newdiagnostic +CableStateCodecTest/UYQ21RuntimeTest/UYQ21PowerSecurityTest;
+  actualXML/exits/logs/diffcheck. No fullcandidate/game acceptance.
+- **REPORT:** mechanism/control/source map, currentcontractfailure, minimal architecture choices,
+  remaining runtimegaps and report/test-only commit; no merge/push byagent.
+
+### ARCH114 original proposal-time state (historical)
 
 Diagnostic source `edda36b` is integrated in local main; two mechanism characterizations and
 positive fresh-snapshot control, JDK8 focused31 zero failures/errors/skips. Primary reviewed source,

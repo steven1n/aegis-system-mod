@@ -8,7 +8,7 @@ implementation details do not require an ADR.
 
 Index:
 
-- `ADR-020-uyk43-rejoin-initialization.md` — Proposed2026-10-10: KI022 UYK43-only S35 mode initialization plus one existing99 fresh-snapshot request; BLOCKED USER, not repair acceptance.
+- `ADR-020-uyk43-rejoin-initialization.md` — USER scheduled repair admits named S35/one99 scope; ARCH114-R2 finds cooldown/order blocker. Server pending refresh/cleanup supplemental contract Proposed/BLOCKED USER; no implementation acceptance.
 
 - `ADR-001-repository-system-of-record.md` — current engineering state belongs in this repository.
 - `ADR-002-server-authoritative-runtime.md` — server owns mutable gameplay state.

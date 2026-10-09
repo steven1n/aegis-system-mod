@@ -43,8 +43,10 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 USER2026-10-10 returns priority to serious functional defects. ARCH114 now investigates KI022
 ADS–C&D reload / UYQ21 GUI failure; both menu rejoin and full restart reported, seat still mounts.
 ARCH114 edda36b characterizes client mode/snapshot initialization failure with positivecontrol,
-JDK8 focused31 androotrepeat31; actual affected-save ordering remainsunobserved. ProposedADR020
-UYK43-only S35 initialization plusonefresh99 requiresUSER decision before ENG115/independentQA116.
+JDK8 focused31 androotrepeat31. USERscheduledfix2026-10-10 admitsnamedADR020twoadapters, but
+ARCH114-R2 d687d845/e72d8ee independentfocused27 finds40server-tick99 cooldown/directprebuildreply
+blocks reliableone-shotrefresh. Supplementalserverpendingcoalescence/cleanup contract awaitsUSER
+before ENG115/independentQA116. Actualaffected-save ordering remainsunobserved, nofix/fullbuild/game.
 Do not bypass graph/window/range guards, replayoldgraphs or auto-change saves; repair notyetimplemented.
 Displaycollision KI024 and future modeling remain separate; no game/push permission inferred.
 
