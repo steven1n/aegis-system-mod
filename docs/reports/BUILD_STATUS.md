@@ -1,5 +1,24 @@
 # Build and Runtime Status
 
+## CIWS R3 a33fdd3 — LOCAL MAIN / INDEPENDENT SOURCE+AUTO PASS / RUNTIME PENDING
+
+Finalsourcea33fdd3775a01ed06356c65463b6c9f7b882472a, reportffc3ee637655f2092db45846fa37a0afd07ef576
+integratedvia5a745ce/a624720 andmainFF. Exactly30production/15tests/authorreport, unchangedapproved
+sound/resources/sharedradar/rotation/security/codec. Primaryconfirmed committedsource/tests/
+resources equalR3 anddirectlyrecountedindependent82suites395 (0skip/fail/error) +artifacthashes.
+DistinctrequestedLuna/high QA explicitAzulJDK8focused15/49/full82/395,exit0,20tasks15executed/
+5up-to-date. QA source12rowsPASS; automaticfullscenarios/Forge/native areNOTRUN whereunexercised.
+Dev55fec04e89c030d807ce75b8970d3f80fc139cad81616820f7ef0abfd80e934b;
+reobf1f4d6152cc02c3c264c4359a03a6749efa6806a305631decf4e5168757623d6e.
+13binaryoriginalassetcmp0 +approvedJSON608899f0...845c (14checks), notnativevisual/audioPASS.
+Old06bad9e independently48/394green SOURCEFAIL10/report12 andreportbda6b185 preserved/integrated
+report-onlye0a5077; authorcorrected3files thennewcleanfrozenQA. Initial390/4legacyFAIL andobsolete
+separateregistry/lazyportgreen remainhistory. No oldfailureresult relabeledaccepted.
+No main dirtycheckoutbuild/game/Netty/S35/Anvil/tickets/quota/fullvolley/partialcallback/audio/GL/
+F3T/multiplayer/dedicated/performance observation, noCIjob/push/world/EULA. Candidate35/50/37/20
+versus accepted34/50/36/19; onlyauthorizedcleanruntimehandoff next, notmoreweapon scope.
+USERcfgstagedD/mcmodhasha4d128a0...1ef preserved; sound5fa91c6 staysseparate, archiveclean.
+
 ## ENG098-R3 a33fdd3 — author49/395 PASS / fresh independent repeat ACTIVE
 
 OldQA06bad9e independent48/394 green rejectedSOURCE10+reportwording12; bda6b185 evidence/tree

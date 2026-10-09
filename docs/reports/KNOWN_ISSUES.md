@@ -244,6 +244,14 @@ detached display shells merely to increase asset coverage.
 
 ### KI-013 — Original CIWS projectile/source/authority/sync/ticket gaps prevent admission
 
+- **R3 source/auto resolved; runtime remainsopen:** finala33fdd3/independentffc3ee6 locallymain,
+  49focused/395full JDK8PASS and12source rowsPASS. Registeredcompleteplatform/projectile/
+  typedports/effects andsource-mappedbehavior no longerstubs inthiscandidate. Originalsource
+  normalization retained, necessaryside/ticket/S35/GL adapters explicit; newdefaultsnotguessed.
+  Prior06bad9e394-green audiochunk gate rejected and3R3files repaired/requalified; bda6b185 kept.
+  Actualfullservervolley/ticket/partialcallback/Netty/S35/Anvil/GUI/audio/GL/F3T/save/rejoin/
+  multiplayer/dedicated/performance NOTRUN; noproductclosure/counteradvance/game/push inferred.
+
 - **Oct9 acceptance:** USER explicitly accepts ADR017, clearing only namedarchitecture/USERgate.
   ENG098 READY in frozen32production/12testpath contract; platform/projectile/typedports/effects/
   sync/lifecycle stillnotimplemented/independentlyverified. QA099 BLOCKED SOURCE; nativeNetty/

@@ -6,6 +6,20 @@
 
 ## Current state
 
+### ENG098 / QA099-R3 — LOCALLY INTEGRATED / QA, PENDING USER RUNTIME
+
+Finalsourcea33fdd3 and independentQA reportffc3ee6 integrated via cleanINT098 merge5a745ce /
+reporta624720, then mainfast-forward; main committedsource/tests/resources equalfrozenR3.
+OldrejectedQA06bad9e/48/394/reportbda6b185 includedreport-onlye0a5077; source10/report12 failure
+andinitial390fourFAIL/obsoleteworkaroundgreen retained, notretroactivePASS. R3only3ownedpaths
+fixed originalrecordaudio/no loaded-source gate, tests andrequest71 prose; fullindependentrepeat.
+DistinctJDK8 focused15suites49/full82suites395,0skip/fail/error,20tasks15executed5up-to-date,
+source12rowsPASS withpartialauto/nativeNOTRUN explicitlyseparated. PrimarydirectXML395/JARhash/
+scope/14resources/contract/sourceequality review. Livevolley/ticket/partialcallback stillNOTRUN.
+Accepted34/50logical/36stacks/19TESR remains; candidate35/50/37stacks/20TESR awaitsusergame.
+No game/server/EULA/save operation/push ornextweaponwriter; onlyseparatelyauthorizedcleanruntime
+handoff next. Resetpermissionoff/zeroresetconsumed, USERcfgstagedD/mcmod unchanged/excluded.
+
 ### ENG098-R3 a33fdd3 frozen — fresh QA099-R3 ACTIVE
 
 OldQA09906bad9e independently48focused/394full green butREJECTED source10 andreportmap12;

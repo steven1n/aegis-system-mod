@@ -50,6 +50,17 @@ codec fixture passes independently, live delivery/ordering/mixed-build behavior 
 
 ## Work-package requirements (future messages)
 
+CIWS ADR017/ENG098-R3a33fdd3 islocallyintegrated withindependentsource/49focused/395full PASS,
+notnativewireconvergence.64CLIENT adds exactCIWS toexistingUSC29/41 framing;67CLIENT13/25,
+70CLIENT14/26 (NO70SERVER),75CLIENT17/29; NORMALCIWSapplicationrejectsACTS.69/71/security/
+ordinaryreadradius unchanged; exactCIWS target/receipt inexistingPower context.96 addsstatic
+typedCIWSbridge finitecontent; WCSsecondinfinityreceiver writesno extra finitepayload bytes.
+Initial/lateCIWS S35uses sixexistingTilekeys withqualifiedclientthread/World/installedidentity
+checks aroundsingleinit. Packet3CLIENTbounded singlegzip(x/y/zInt+modifiedUTF):1024compressed/
+256inflated/64UTF/CRCISIZE/trailingvalidation; onlythreeoriginalaegissystemmod events maptoasm
+playRecord. CurrentWorld/thread/side/Yvalidityguard, no inventedsource-chunk prerequisite;
+original500-blocksenderaudience retained. No nonce/freshness/runtimeproof fromthese fixtures.
+
 Accepted ADR-016 admits80 SERVER+CLIENT (NORMAL21/ACTS33, header+twoInt),83 SERVER13/25,
 81/82 CLIENT0. Explicit Open0/Join1/Single2 wire adapter preserves currentenum/NBT Single0/
 Open1/Join2; wire3/invalid/trailing/ACTS apply rejected. New exact enrolled LINK session owns

@@ -329,6 +329,13 @@ Anvil/normalFML/globalphase/multiplayer/dedicated/performance NOT RUN, no invent
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
+BoundedCIWS pilotR3a33fdd3 isnowlocalmain withindependentQA099-R3source+JDK8 49focused/395full
+PASS. Newcandidate35/50/37/20 vsaccepted34/50/36/19; ENG098/QA099-R3 QA/PENDING USER RUNTIME,
+notfullM3orweaponprogram COMPLETE. ExistingADS-onlyPower/downstreamWCS route, originalautonomous
+ammunition/triples/projectiles/presentation andnamedbounds implemented. Nextauthorizedgamehandoff
+mustobserve actualfire/hit/cleanup/GUI/save/rejoin/F3T/audio; servervolley/quota/partialcallback/
+multiplayer/dedicated/performance stillunmeasured. Noautomaticnext12devices/3Items/push/worldwork.
+
 2026-10-09 USER accepts ADR017: boundedlocalcompleteCIWS pilot admitted, ENG098 READY under
 fixed32production/12testpath contract, independentQA099 only afterfrozen completecandidate.
 Current milestone remainsM2; this isnot blanketM3/otherweapon/wirelessscope or newruntimePASS.

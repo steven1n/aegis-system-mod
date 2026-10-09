@@ -1,5 +1,20 @@
 # Accepted Milestones and Work Packages
 
+## QA-099-R3 — Independent CIWS source/automatic phase (NOT product COMPLETE)
+
+- **Phase verified:**2026-10-09, sourcea33fdd3 /distinctreportffc3ee6 locallyintegrated5a745ce/
+  a624720. ExplicitJDK8 focused15/49/full82/395,0skip/fail/error,20tasks15/5 and12source rowsPASS.
+- **Primary checks:** fullreports/source/scope/committedtree equality, actualXML395/JARhashes/
+  13binaryoriginalcmp+approvedJSON14resourcechecks, immutablecontracts anduserdirties preserved.
+- **History:** initial390fourFAIL, rejectedseparateregistry/lazyportsobsoletegreen, independent
+  06bad9e48/394SOURCEFAIL10/report12 withbda6b185 report retained. Authoronly3R3paths fixed,
+  freshclean independentrepeat; nofailretroactivelypromoted.
+- **Limits:** actualservervolley/ticket/partialcallback/Netty/S35/Anvil/GUI/audio/GL/F3T/save-rejoin/
+  multiplayer/dedicated/performance NOTRUN. ENG098/QA099-R3 stayQA/PENDING USER RUNTIME;
+  candidate35/50/37/20 versusaccepted34/50/36/19, not35completebusiness systems.
+- **Authority:** localintegration as reviewedcandidate only; noUSER runtimePASS/game/server/EULA/
+  savechanges/remote push/nextweapons/resetconsumption. Archive/oldQAartifacttrees preserved.
+
 ## ADR-017 — Local complete CIWS architecture admission
 
 - **Accepted:** USER `我接受adr017`,2026-10-09; earlier contractprep-only confirmation not retroactive.

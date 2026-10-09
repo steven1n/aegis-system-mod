@@ -22,6 +22,11 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+CIWS ENG098-R3a33fdd3/independentQA099-R3ffc3ee6 nowlocallyintegrated/source+49/395PASS;
+candidate35/50/37/20 awaitsproductruntime, accepted34/50/36/19 stays. LocalCIWS candidategate
+isruntime now, notnewmodel-onlyadmission. Other12devices/LauncherItem/ESSM/SRBOC3Items stay
+separateevidence/product/compatibility gates; no inventedicons orwirelessweaponexpansion.
+
 2026-10-09 USER `我接受adr017` promotes only complete localCIWS to READY ENG098 under frozen
 32production/12testpath contract, then QA099. Newsource stillnotstarted/productcounts unchanged.
 This supersedes CIWS USER gate inoldernotes only; other12devicesafterfutureCIWS/threeItems/full

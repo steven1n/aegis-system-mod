@@ -27,6 +27,15 @@ does not authorize item-render changes for other blocks.
 
 ## Thread and GL rules
 
+CIWS R3 restoresworldplatform/projectile MQOparts andtexture withactualbusinesspath; noitem3D.
+Originalobj0fixed/obj1yaw/obj2pitch1.5958pivot/obj3gunAng, nosecondmetadatawholeturn; flatblock
+andammo icons unchanged. Original104attemptedfireparticlecalls/per-callsettings/randomness,
+flare/dpy/scale/brightness/icon dynamics retained. Currentfire0..3provider avoidsoldsprites after
+F3T; localSmokeatlas/DarkSmokeadditivebatch flush/GLsave-ownemit/draw/restore/callerrestart in
+finally preservevanillabatch contract, notglobalEffectRenderer APIrewrite. Independentstatic13
+binaryassetchecks+approvedJSON/source pass; GL/F3T/audio/visual/performance NOTRUN. SeeADR017,
+frozenENG098+localparticlebatchdisposition andQA099-R3; runtimequalification stillrequired.
+
 Accepted ADR-015 (2026-10-08) restores USC-42 presentation only with its functional local
 endpoint/relay/power/status slice. Existing usc_42.mqo/wgb.png renderAll uses metadata facing,
 not the device's raw yaw/pitch/power. Original flat asm:usc_42 icon, unit collision/drop and

@@ -37,6 +37,17 @@ gate because registry timing, resource manager availability, and dedicated-serve
 
 ## Change acceptance
 
+CIWS ADR017/ENG098-R3a33fdd3 restoresdevice-localownedlifecycle only, independentlysource/
+automatedqualified; nativeordering NOTRUN. Forgechunkcallback registersduringexistinginit,
+entityBulletid1 duringexistinginitRegistryEntity (Seat4 unchanged), clientrenderers/icons behind
+ASMClientProxy. BulletentityInit doesnotrequest/force beforepositioning; servervolley admits
+typed tickets aftermuzzleposition andboundedexplicitload. NormalactiveWorld release checks exact
+ticket identity; WorldUnloadLOWEST afterForgeHIGHEST onlyclearslocalstate, serverStopped likewise.
+Orderedrestore callback filters exactCIWSentitytickets andlocallyretires withoutAPI callsbefore
+ticketmap insertion; no guessedshooter/age/newNBT. NBTload suppressesworld/networkeffects and
+defersinstalledsync; clientS35 checksbefore/aftersingleexistinginit. No sharedphase/threads/global
+renderer rewrite or futureweapon lifecycle permission. Livequota/save/volley/partialcases untested.
+
 Accepted ADR-016 permits only Link11 ownedCD reconciliation/retirement plus existingWorldunload/
 serverstop hook calls, not sharedCable barriers/threads/events/phases. NBT stores current0/1/2
 raw restore intent; effective membership gates producer/replies. Exactrecorded bindings/World

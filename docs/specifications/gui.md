@@ -38,6 +38,12 @@ not observe native window/input/GL; those remain user runtime gates before produ
 
 ## Verification (all production screens)
 
+LocalCIWS R3 uses existingADS-onlyseatedUYQ Power window/downstreamCD-WCS graph, noGunpage/
+newGUIid/directplatformswitch. ExactinstalledCIWS andqualified69/S35 power are required before
+ON/OFF/toggle; otherwiseUnknown/unavailable. OriginalPowernameCIWSBlock1B derivesfromblock
+unlocalizedsubstring5; deathsenderCIWS separate. Existingcapturedgraph/window/seat/edit/range/
+rates areunchanged. Independentsource/49/395 PASS isnotnativeGUI/input/font/audience acceptance.
+
 Accepted ADR-016 hosts required original LINK controls/keypad in currentid9/200x160 child,
 no newGUI id/optimisticmap/state/PPI. Local editing is not accepted membership; qualified80
 LastReceived and one83 enrollment read perchild/CD, Unknown before reply, no newpoller/retry.

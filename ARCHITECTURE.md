@@ -5,7 +5,21 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
-## Accepted next slice — local CIWS (ADR-017; NOT IMPLEMENTED)
+## Local CIWS R3 candidate — implemented, independent source/auto PASS, runtime pending
+
+Finalsourcea33fdd3 andreportffc3ee6 locallyintegrated5a745ce/a624720; independentJDK8focused49/
+full395 pass, primarysource/evidence/scope review. ActualtypedWCS/Whiteplatform/ADS-onlyPower,
+localoriginalaim/ammo/triples/projectile/serverimpact/boundedtickets/cleanup/S35/effects/models
+are implemented underADR017, notdisplay-onlyregistry. CanonicalCIWS_Block1B/TileCIWSBlock1B/
+BulletCIWSid1; sharedEntityRadar/AutoWeapon/OPS/SPS/USC algorithms untouched. CIWS-owned
+originalmethod transplants and necessarysafety/clientbatch adapters are source-mapped inENG098.
+Candidate35/50/37stacks/20TESR isnotproductacceptance; accepted34/50/36/19 unchanged. Original
+autonomousfiring maytargetneutral/friendlyeligibleentities anddoesnotrequirecontinuousCable or
+aim-ready gate. Fullservervolley/tickets/Netty/S35/Anvil/GL/audio/F3T/multiplayer/dedicated/
+performance NOTRUN; old06bad9e394-green sourceaudio rejection retained. Do not launchgame/push
+or restoreotherweapons withoutseparatenextauthority; runtimehandoff afteruserauthorization.
+
+## Accepted local CIWS architecture admission (historical pre-implementation record)
 
 USER `我接受adr017`2026-10-09 admits one complete local Single CIWS under the frozen ENG098
 contract, then independent QA099. Existing ADS-only seated Power entry reaches downstream
