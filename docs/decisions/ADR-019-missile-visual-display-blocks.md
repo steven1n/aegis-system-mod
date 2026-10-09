@@ -4,6 +4,14 @@ Status: Accepted product exception by USER2026-10-09: import supplied ASTER15/30
 missile display Blocks for visual acceptance, textures optional; explicit answer adds existing
 SM2/SM3/Tomahawk. Primary freezes the bounded names/registration/render contract below.
 
+Asset follow-up2026-10-09: USER supplies REV6 geometry fix ZIP; ENG112 admits exact root-white
+replacement only after verified six-group winding correction. Same v/vt/origin/units/bounds/
+names/display behavior; sourcezip/rootentry hashes and historicalREV5 retained inprovenance.
+GroundClearance_Test_0p015 remains an optional unadmitted experiment, notautomaticproduction
+offset. No collision/selection, renderer, identity/NBT/protocol or lifecycle change admitted here.
+Original REV5 hash/byte-identity notes below retain historical meaning; activeREV6 intake contract
+is in ACTIVE ENG112/QA113, neither newvisual acceptance nor statement thatcollision isfixed.
+
 ## Exact product scope and exception
 
 Six independent creative-tab placeable visual exhibits, not weapon platforms or restored business:

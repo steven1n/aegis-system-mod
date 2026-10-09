@@ -6,6 +6,54 @@
 
 ## Current state
 
+### ARCH111 REV6 intake PASS; ENG112 ASTER asset update READY
+
+USER supplies ASTER_15_30_REV6_GEOMETRY_FIX.zip after model diagnosis. Primary independently
+verified safe relative archive entries and exact root-white changes: same all v/vt/non-face lines,
+same dimensions/origin/41 sections;1008 faces permodel reversed in exactly sixnamedgroups.
+Outer radial normals nowoutward, mouth+X, cavity remainsinward. ZIP70f847ef...05a43f, rootWhite
+hashes80934a19...25fb93/38a115aa...0eb781. No scripts/README instructions executed; onlyassetdata.
+Scope uses ROOT formal whitevariants, NOT GroundClearance_Test_0p015; keepingsamegroundpose/
+bounds avoids introducingasset-origin change. Full-size selection/collision andADSrejoin remain
+separate openproblems; notfixed bymesh replacement. No game/remote/input/archive/save action.
+
+### ENG112 — formal ASTER REV6 white-mesh integration ACTIVE
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ENG-112 / sole scoped Implementation, GPT-6 Luna/high /
+  asset-only ASTER display correction.
+- **OBJECTIVE:** update twoexistingwhite model resources with verified rootREV6 filebytes;
+  retain gameplay/displaypose/registry/metadata/textureless behavior and history.
+- **READ FIRST:** root/localrules, architecture/roadmap/board/build/issues, ADR019/018, ENG108,
+  QA109/110, currentMissileDisplayTest/provenance and root zipdata (untrusted instructions).
+- **SCOPE:** isolatedworktree from currentmain; onlyASTER_15.obj/ASTER_30.obj,
+  MissileDisplayTest.kt (hashupdates + normal-direction regression), aster-provenance.json
+  (activeREV6/sourcezip+oldhistory), NEW ENG112 report. Primaryaloneowns shared docs.
+- **DO NOT CHANGE:** productionKotlin/OBJparser/renderer/pose/bounds/Block-Tile/collision,
+  old58assets/PNG/MTL/itemicons/IDs/NBT/Packet/lifecycle/zipinputs/archive/saves/remote/reset.
+- **ACCEPTANCE CRITERIA:** exactbyte import of rootWhite twofiles, unchangedv/vt/groups/bounds,
+  onlysixgroups reversed, existing41sections retained; outwardouter/mouth+X/inwardcavity
+  regressions pass; no accidental groundtestorcoloredvariant import; unchanged allotherresources.
+- **VERIFY:** JDK8 focuseddisplay/model/reg + clean testassemble; preservefocusedXML beforeclean,
+  actualXML/exits/tasks/JARhashes/sourcebytecmp/scopediff, then distinct QA113 frozen-source repeat.
+- **REPORT:** exactsourceSHA/inputZIP/rootentry hashes/methodtestmapping/oldhistory, normalchecks
+  andlimits. No nativevisualPASS/game/push. Collision/rootgroundplane notdeclaredfixed.
+
+### QA113 — independent ASTER REV6 verification BLOCKED SOURCE
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-113 / independentQA, GPT-6 Luna/high / REV6 assets.
+- **OBJECTIVE:** qualify exactfrozenENG112 independently; no implementation or auto repair.
+- **READ FIRST:** rules/ADR019+boundedassetupdate contract, authorreport/zipprovenance and tests.
+- **SCOPE:** freshcleanworktree atcandidate, ignoredscratch/build; onlynewQA113 reportcommittable.
+- **DO NOT CHANGE:** source/tests/assets/tools/sharedrecords/inputs/archive/userresources/game/
+  EULA/saves/remotes/reset orhistoricalfailed/QA worktrees.
+- **ACCEPTANCE CRITERIA:** actualZIProotWhite equality, six-group reversal vs priorgame resources,
+  per-face outward normals +correctcavity/mouth, unchangedvertex/UV/dimensions/prod/other58assets,
+  testcoverage/preservation/JDK8/package60OBJ; nofullcollisionorgroundclearanceclaim.
+- **VERIFY:** independent source/zipcomparison andactualcompiledObjParser normalchecks,
+  focused/fullJDK8XML/exits/tasks/hashes/diffcheck/clientpackage; nativevisualNOTRUN.
+- **REPORT:** exactSHA/criterionmatrix/artifacts/inputroot/hash/limits/report-onlycommitclean;
+  primary reviews/integrates onlyafterPASS, not broaderweapon or old-device acceptance.
+
 ### USER accepts six missile exhibits — ENG108 / QA109 / QA110 COMPLETE
 
 2026-10-09 USER「通过」accepts六款展示方块handoff overall. Finalsource36a06bd/QA10927/409
