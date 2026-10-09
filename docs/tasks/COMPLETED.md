@@ -1,5 +1,21 @@
 # Accepted Milestones and Work Packages
 
+## ENG108 / QA109 / QA110 — 六款导弹展示方块 USER ACCEPTED
+
+- **Accepted:** USER「通过」2026-10-09, scoped overall display handoff.
+- **Delivered:** ASTER15/30 supplied white meshes plus SM2Block3B/4、SM3Block1A、Tomahawk,
+  sixcreativeplaceabledisplays/shareTile/non-tick/non-weapon;60OBJ,old58 unchanged.
+- **Source/auto:** 36a06bd/currentrulecandidate7dac6cb, independentQA1095b76c9d source/package
+  JDK8focused27/full84suites4090skip/fail/error, integratede1cd5b3/86a0231; no test repeat ataccept.
+- **Runtime:** clean0604183runner/session28423,4Modinit/NewWorldprotocol2/oneentry/save/normalexit,
+  exit0,16tasks15executed1up-to-date,6m27s. Fouruser-game screenshots retained, primarytwo static
+  image observations separatedfromUSERfeedback, notreal-time orper-criterion measurements.
+- **Limits:** F3T/four-facing/multi-instance/save-rejoin/rawGL/multiplayer/dedicated/perf not
+  individuallyobserved or attributed. OlderfullOBJdevice matrixnotautomaticallyaccepted.
+- **Counts/safety:** original35/50 remains plus6 acceptedvisualextensions; notnewweaponbusiness.
+  Documentationonly update;no push/newgame/save/input/archive/userresource/reset operations.
+  KI022remainsopen andno nextimplementationauthorized bythisacceptance.
+
 ## ARCH107 / ADR019 — user visual exhibit admission and independent automatic phase only
 
 USERrequestsASTER15/30 models andexplicitlyincludesexistingSM2/SM3/Tomahawk asdisplayBlocks,

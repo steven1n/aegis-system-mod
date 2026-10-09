@@ -5,7 +5,7 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
-## User-requested missile visual displays (ADR-019; locally integrated, native pending)
+## User-requested missile visual displays (ADR-019; locally integrated, USER accepted)
 
 USER asks supplied ASTER15/30 plus existingSM2/SM3/Tomahawk as separate creative/placeable
 displayBlocks. Six newdisplay identities/shareddisplayTile, no weapon behavior/Cable/power/GUI/
@@ -15,7 +15,9 @@ separateclientTESR/init binding, no sharedphase changes. This explicit exception
 catalog restoration:35/50 remains, sixextensions separate. Source36a06bd/currentrulecandidate
 7dac6cb and independentQA109 report5b76c9d locallyintegratede1cd5b3/86a0231;27focused/409full
 JDK8/source/package PASS. Asset60OBJ includes twoexactuserwhiteinputs, old58immutable.
-Nativevisual/GL/F3T/placement/save-rejoin/performance NOTRUN; noUSER product acceptance.
+USER「通过」2026-10-09 accepts scoped displayhandoff overall; QA110 records normalclientexit,
+runtime identity and limitedstaticimage observations. GranularGL/F3T/placement/save-rejoin/
+performance tests remain unattributed/NOTRUN; no blanketacceptance ofallold-deviceOBJ orweapons.
 
 ## OBJ format migration (ADR-018; locally integrated, independent automatic PASS)
 

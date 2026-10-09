@@ -43,7 +43,9 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 USER2026-10-09 requests suppliedASTER15/30 plusSM2/SM3/Tomahawk visualdisplayBlocks. ADR019
 explicitnonbusiness/no-shell exception onlysixexhibits;source36a06bd/candidate7dac6cb with
 independentQA10927/409 locallyintegratede1cd5b3/86a0231. Sixextensions/60OBJ notoriginalcatalog
-progress;35/50 retained. Nativevisual/facing/GL/F3T/save-rejoin awaitsUSER, notproductCOMPLETE.
+progress;35/50 retained. USER「通过」2026-10-09 accepts sixexhibits overall; ENG108/QA109/QA110
+COMPLETE withscope/attribution limits. Per-stepGL/F3T/rejoin/perf remainsunmeasured; no nextbatch
+orKI022fix automaticallystarted, olderbroadOBJmatrix separate.
 
 USER2026-10-09 names UYK_43/SPY_1D_V5, retains missile letters, directs full OBJ game migration.
 ARCH104/ADR018 implemented ENG105 source1b51036, independently QA10628/405 and all45 corner

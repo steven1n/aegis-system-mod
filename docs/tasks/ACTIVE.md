@@ -6,7 +6,19 @@
 
 ## Current state
 
-### QA110 — USER-authorized missile display client launch ACTIVE
+### USER accepts six missile exhibits — ENG108 / QA109 / QA110 COMPLETE
+
+2026-10-09 USER「通过」accepts六款展示方块handoff overall. Finalsource36a06bd/QA10927/409
+unchanged. QA110 cleanrunner0604183 sourceequal7dac6cb JDK8session28423 exit0/6m27s/16tasks15/1;
+logs4Mod init/NewWorldprotocol2/oneentry/save/normalexit. Static snapshots retained; primary
+reviewedtwoof4 (sixwhiteforms/flaticons +basecloseup), notstepwiseGL/facing/F3T/rejoin proof.
+QA110 report separatesactualfacts/USERaccept/untestedlimits. Originalcatalog35/50 retained,
+sixnon-original visualextensions nowUSERaccepted;source60OBJ/sharedoneexhibitTESR.
+Broader20old-deviceOBJnative matrix notclosed bythisfeedback. KI022stillregisteredonly.
+No code/build/test rerun/game restart/push/save/input/userresource/reset changes inacceptanceturn;
+await user next instruction, do not automatically implement another work package.
+
+### QA110 — USER-authorized launch COMPLETE / overall USER acceptance recorded
 
 - **ID:** WP-M2-QA-110.
 - **OWNER ROLE:** primary runtime launch/handoff, not new implementation or independent QA.

@@ -1,5 +1,16 @@
 # Build and Runtime Status
 
+## USER2026-10-09 — six exhibits accepted; QA110 normal exit recorded
+
+USER「通过」accepts sixdisplayhandoff overall; source36a06bd/independent27/409 unchanged.
+Clean0604183runner JDK8session28423 init4Mods22:38:27/28,NewWorldprotocol2 entry22:39:09,
+save/stop22:43:34/35;exit0/6m27s/16tasks15executed1up-to-date. Final log/source/snapshot hashes
+and actual static observations inQA110 report; no409test repeat orper-stepvisual/F3T proof.
+Runtimejar506515b95a77de0e954aa4bf4bfca28a18c08e204785a72d66baebce99b43869 isrunClient output,
+notQA109 reobff463ba6e...97968d. Source/user acceptance doesnotassertzero startupERRORs or new
+multiplayer/dedicated/performance. Oneworldentrynotrejoin/F3Tmatrix; broadold-deviceOBJ remains
+unmeasured. Original35/50 plus6acceptedextensions,60OBJ. KI022stillopen, noautomaticnextwork.
+
 ## Six missile exhibits LOCAL MAIN — independent source/auto PASS, native NOT RUN
 
 Source36a06bd withcurrentrulescandidate7dac6cb/independentreport5b76c9d integratede1cd5b3/
