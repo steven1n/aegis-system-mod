@@ -40,6 +40,12 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 ## M2 — Player-triggered correctness defects (`CURRENT`)
 
+USER2026-10-10 returns priority to serious functional defects. ARCH114 now investigates KI022
+ADS–C&D reload / UYQ21 GUI failure; both menu rejoin and full restart reported, seat still mounts.
+Source/evidence/reproduction precede minimal ENG115 repair and independentQA116. Do not bypass
+graph/window/range guards or auto-change saves; compatibility/lifecycle expansions need decision.
+Displaycollision KI024 and future modeling remain separate; no game/push permission inferred.
+
 ASTERsourcecorrection83c8434/independentQA11328/410 locallyintegrated367bbfc/aed4aec. Exacttwo
 formalROOTwhite files; no changedorigin/UV/pose/prod/collision. KI023native复验pending, KI024full
 displayselection/collision needs separatearchitecture/implementationauthority;0.015testunadmitted.

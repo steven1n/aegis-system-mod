@@ -6,6 +6,36 @@
 
 ## Current state
 
+### ARCH114 — KI022 ADS/CD save-rejoin failure diagnosis ACTIVE
+
+USER2026-10-10 authorizes returning to serious defects; priority is blocked ADS–C&D / UYQ21 GUI
+before display-collision. New clarification: both menu rejoin and full client restart fail; user can
+sit on UYQ21 and sees the connection prompt. Seat/server-route availability and client mirror/
+GUI failure must be differentiated, not assumed that the whole save is corrupt.
+
+- **ID:** WP-M2-ARCH-114.
+- **OWNER ROLE:** primary Architecture plus bounded diagnostic subagent GPT-6 Luna/high.
+- **SUBSYSTEM:** UYQ21/ADS/C&D restore, Cable graph sync and GUI/seat qualification.
+- **OBJECTIVE:** produce source-backed deterministic failure evidence and minimal repair contract
+  for KI022, without bypassing guards or changing compatibility inside diagnosis.
+- **READ FIRST:** root/local rules, architecture/roadmap/board/build/issues, ADR011/012/014/015/016,
+  forge-lifecycle/networking/gui specs; original decompile_clean/studied sources and exact bytecode
+  for CustomTileEntity, TickEventManager, TileCable, UYK43/ADS/CD/UYQ21 and communication handlers.
+- **SCOPE:** isolated diagnostic worktree; read-only production and archive; new ARCH114 report
+  and exact new KI022 diagnostic test(s) only (failing tests are diagnostic, not acceptance).
+  Primary independently checks other source/evidence and alone updates shared ledgers.
+- **DO NOT CHANGE:** production/tests outsidenewdiagnostics/Packet IDs/directions/bytes/security,
+  NBT/registry/GL/lifecycle owners/oldassets/resources/saves/EULA/remote/reset. No game launch,
+  automatic rewiring or use of history peer tasks. No guessed physical-only connectivity status.
+- **ACCEPTANCE CRITERIA:** distinguish server vs client paths; investigate actual typed NBT/Tile
+  restoration, Packet72/73/74 and96 timing/loaded-peer resolution, both restart types, reach
+  guards/seat/GUI state. Deterministic RED or explicit evidence gap; exact original-source map.
+- **VERIFY:** JDK8 focused diagnostics with actual logs/XML/exit; inspect existing user logs read-only,
+  no manipulation or launching of saves. Source/bytecode conclusions CONFIRMED/INFERENCE/UNCERTAIN.
+- **REPORT:** root cause evidence/tests/proposed exact code+test paths, compatibility/lifecycle/
+  protocol gate assessment and acceptance matrix. Root reviews before ENG115/independentQA116;
+  new publicAPI/NBT/wire/phase/thread/authority or majorpolicy choices stop for USER decision.
+
 ### ASTER formal REV6 LOCAL MAIN — source/autoQA PASS, native pending
 
 Source83c8434/independentQA1136ba09aa integrated367bbfc/aed4aec andmainFF. Root formalwhite
