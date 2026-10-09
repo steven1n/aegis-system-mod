@@ -5,14 +5,17 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
-## Admitted user-requested missile visual displays (ADR-019; source in progress)
+## User-requested missile visual displays (ADR-019; locally integrated, native pending)
 
 USER asks supplied ASTER15/30 plus existingSM2/SM3/Tomahawk as separate creative/placeable
 displayBlocks. Six newdisplay identities/shareddisplayTile, no weapon behavior/Cable/power/GUI/
 Packet/customNBT; ordinary metadata carries facing. White source meshes retain bytes, display
 poses are explicitly new upright grounded exhibits, not original flight renderers. Same OBJcache,
 separateclientTESR/init binding, no sharedphase changes. This explicit exception is not original
-catalog restoration:35/50 remains, sixextensions separate. Source/QA/native outcomes not yet ready.
+catalog restoration:35/50 remains, sixextensions separate. Source36a06bd/currentrulecandidate
+7dac6cb and independentQA109 report5b76c9d locallyintegratede1cd5b3/86a0231;27focused/409full
+JDK8/source/package PASS. Asset60OBJ includes twoexactuserwhiteinputs, old58immutable.
+Nativevisual/GL/F3T/placement/save-rejoin/performance NOTRUN; noUSER product acceptance.
 
 ## OBJ format migration (ADR-018; locally integrated, independent automatic PASS)
 

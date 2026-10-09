@@ -1,5 +1,17 @@
 # Build and Runtime Status
 
+## Six missile exhibits LOCAL MAIN — independent source/auto PASS, native NOT RUN
+
+Source36a06bd withcurrentrulescandidate7dac6cb/independentreport5b76c9d integratede1cd5b3/
+86a0231. SixcreativevisualBlocks/shareTile,60OBJ (old58same,twoexactASTERwhitecopies).
+IndependentexplicitJDK8focused27/full84suites409,0skip/fail/error,20tasks15/5/exit0. Primary
+recountedXML409/reviewedreport/source/provenance/Floatbounds/client-registryhooks; package60OBJ.
+QA reobff463ba6ebf9b1ca39964ab3102f21465e8c810593dc37f29e662a3ae0497968d;
+authorreobfe652ca8e...9062aa differs, primaryexpandedentry comparisonexit0. Source/lightstates
+verifiedonlybyCPU/source/FakeGL; actualgamevisual/GL/placement/save-rejoin/F3T/dedicated/perfNOTRUN.
+No game/push/EULA/save/input/archive/userresource/reset changes. Old35/50 counts notadvanced by
+these6non-original userextensions;KI022stillopen. Handoffvisualmatrix in ENG108 delivery report.
+
 ## ENG108 missile exhibits candidate7dac6cb — author27/409 PASS, independent QA109 pending
 
 36a06bd author source frozen clean; current rules/count corrections merged isolated7dac6cb with

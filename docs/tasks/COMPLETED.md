@@ -1,5 +1,18 @@
 # Accepted Milestones and Work Packages
 
+## ARCH107 / ADR019 — user visual exhibit admission and independent automatic phase only
+
+USERrequestsASTER15/30 models andexplicitlyincludesexistingSM2/SM3/Tomahawk asdisplayBlocks,
+optionaltexture. Sixdisplay-onlycanonicalidentities/sharedTile/no weaponruntime allowedbyexact
+userexception, source36a06bd/candidate7dac6cb and independentQA1095b76c9d locallyintegrated.
+60OBJ/41gsections17differentg+oalias perASTER,byteidenticalsourcewhite;original58preserved.
+IndependentJDK8focused27/full84suites409all0skip/fail/error. PrimarydirectlyreviewedXML/source/
+provenance/actualFloatextrema/hooks; authorQAcontainershashdifferentbutexpandedentrydiff0.
+Architecture/automaticphasequalified only; ENG108/QA109 QA/PENDING USER nativevisual/GL/F3T/
+placement/save-rejoin/perf, notproductCOMPLETE. Sixnon-originalextensions separatefrom35/50,
+no originalweapon/business/Packet/NBT/itemiconchanges. No game/push/archive/input/save/EULA/
+reset/protectedresourcechanges. KI022 remainsregistered, notfixed.
+
 ## ARCH104 / ADR018 — OBJ scope admission and independent automatic phase only
 
 USER2026-10-09 specifiesUYK_43.obj/SPY_1D_V5.obj, retainedmissileletters anddirectOBJmigration.

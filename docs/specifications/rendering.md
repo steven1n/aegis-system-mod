@@ -6,7 +6,8 @@ ADR019 admits six clearly-labelled visual display Blocks for ASTER15/30 and curr
 Tomahawk, solely by explicitUSER request. Textureless render uses neutral world lighting and
 must isolate texture/active-unit/color/material/matrix state; exact-ground upright modelpose and
 renderAABB derive from samegeometry, physicalunitbase separate. SameOBJ/cache, no item3D or
-weapon business. Source implementation/independentQA and nativevisual acceptance stillpending.
+weapon business. Source36a06bd/QA109 independent27/409 locallyintegrated; old58OBJ unchanged,
+twoexactASTERwhiteinputs added(total60). Actualnativevisual/GL/F3T anduseracceptance pending.
 
 ADR018 implemented migration supersedes model-format/path rules only: uppercase exact-case OBJ
 paths from `docs/model-migration/names.json`, current textures/namespace unchanged. CPU OBJ

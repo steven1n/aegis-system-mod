@@ -6,6 +6,18 @@
 
 ## Current state
 
+### Six missile exhibits LOCAL MAIN — independent27/409 PASS; USER visual pending
+
+ENG108source36a06bd/currentrulecandidate7dac6cb and independentQA1095b76c9d integrated
+e1cd5b3/86a0231 thenmainFF. Sixseparatecreativewhite-displayBlocks/sharednon-tickTile,
+twoexactASTERsourcecopies andexisting4missilemeshes unchanged. Source60OBJ/old58unchanged;
+assetMetadata41gsections/17distinct+oalias eachASTER, nopaint/MTL. IndependentJDK8focused3/27/
+full84/4090skip/fail/error/exit0,20tasks15/5. PrimaryXML/source/extrema/provenance/hook/hashreview,
+bothauthor/QA JAR expandedentrydiff0 thoughcontainerhash differs. No newgame/nativeGL orUSER
+visual acceptance. ENG108/QA109 QA/PENDING NATIVE; report ENG108-missile-display-delivery holds
+sixlabels/visualmatrix. Original35/50 stays;6extensions separate. Userdirtyresources/archive/
+saves untouched; noremote/reset; KI022 registeredonly. Await next user instruction/game authority.
+
 ### ENG108 frozen36a06bd — author27/409 PASS; QA109 ACTIVE on7dac6cb
 
 Authorclean36a06bd (Luna/high) includes sixvisualBlocks, twoexactwhiteassets, separateextension

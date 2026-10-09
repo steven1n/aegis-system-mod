@@ -8,6 +8,7 @@ explicitly marked completed are retained only as historical scope records and ar
 
 | Candidate ID | Outcome | Dependency / architecture gate |
 |---|---|---|
+| BL-P1-MISSILE-VISUAL-DISPLAYS (QA/PENDING USER) | USER ASTER15/30+SM2Block3B/4+SM3Block1A+Tomahawk sixplaceablewhiteexhibits deliveredlocally | ADR019/ENG108/QA10927/409 source+autoPASS; gameappearance/facing/F3T/save-rejoin/GL/perf NOTRUN; no weaponbusiness/original35/50countadvance |
 | BL-P1-OBJ-MIGRATION (QA/PENDING NATIVE) | 45MQO converted +13OBJ byte-renamed;58OBJ/0MQO,23gamepaths, adapter locallyintegrated | ADR018/source1b51036/independentQA10628/405+bitparity PASS; visual/rotation/F3T/GL/performance NOTRUN, not productCOMPLETE; no icon/registry/save/business changes |
 | BL-P1-ADS-CD-REJOIN | KI-022：重进含 ADS–C&D 的存档后 ADS 显示设备失效，重放 UYQ21 仍无法进入 GUI | USER 2026-10-09 报告；仅登记，待独立复现/原版模式端口与加载清理/seat-GUI资格调查；不授权实现、改布线或存档操作，受 ADR011/012/016/017 门控 |
 | BL-P1-UYK-ORIGINAL-COMM-GUI | Restore original UYK43/UYK44 selection/state/layout plus source-backed Cable/device communication, before CIWS | USER priority2026-10-07; ARCH072/073 evidence→ARCH074 exact scope; preserve existing security/geometry/icons, unresolved direct Power UI choice and unsupported-mode/protocol/save/phase gates |
