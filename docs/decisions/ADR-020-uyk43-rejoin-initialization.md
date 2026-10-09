@@ -1,6 +1,6 @@
 # ADR-020 — UYK43 rejoin mode and connection initialization
 
-- **Status:** Accepted named scope — USER2026-10-10 schedules the explained repair; ENG115 paused at feasibility review.
+- **Status:** Accepted — USER2026-10-10「批准」also accepts the supplemental deferred-request contract.
 - **Date:** 2026-10-10
 - **Owners:** User / primary Architecture
 - **Affected work packages:** ARCH114 → conditional ENG115 → independent QA116
@@ -123,7 +123,7 @@ a world-bound coalesced delayed request/retry contract or a separately proved wa
 contract. Such an addition is not silently admitted by the one-request initialization proposal.
 Keep existing40tick limit, all wire/security and tick owners unchanged until the user chooses.
 
-### Supplemental request contract — PROPOSED, requires new USER approval
+### Supplemental request contract — ACCEPTED 2026-10-10
 
 Prefer server-owned deferred admission rather than a client countdown: client ticks/world time are
 not a reliable measure of server40tick cooldown under pause/lag. A once-delayed client request can
@@ -140,7 +140,14 @@ world unload and server stop. No new packet IDs/payloads, interaction authority,
 search, NBT/registry changes, extra thread/event bus or client periodic polling.
 
 This changes rejected-request semantics to bounded deferred delivery and introduces pending-state
-cleanup obligations. It is **not yet authorized** by the preceding one-shot request approval.
-If USER accepts this supplemental contract, freeze exact source/test/cleanup paths before ENG115,
-then independent QA116. Existing unsolicited graph/watch96 broadcasts are not retroactively claimed
+cleanup obligations. It was not authorized by the preceding one-shot request approval; USER now
+replies「批准」after that explicit supplemental request. Freeze exact source/test/cleanup paths
+before ENG115, then independent QA116. Existing unsolicited graph/watch96 broadcasts are not retroactively claimed
 to obey Packet99's rate cap. Actual affected-save timings and native acceptance remain unobserved.
+
+The accepted change is only cooldown rejection→one bounded pending refresh plus existing post-rebuild
+END delivery and world/player/stop cleanup. Existing40tick interval, custom packet IDs/directions/
+bodies, reach/edit/session guards, NBT/registry, UYK44/weapon/Link11 scope, threads/event buses and
+client-only presentation remain unchanged. Source contract is
+[ENG115](../reports/architecture/WP-M2-ENG-115-contract.md). Architecture approval is not runtime
+acceptance, game/save/push authorization or permission to consume usage resets.

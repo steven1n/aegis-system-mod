@@ -6,6 +6,30 @@
 
 ## Current state
 
+### USER approves supplemental ADR020 — ENG115 ACTIVE / QA116 BLOCKED SOURCE
+
+USER2026-10-10「批准」accepts deferred/coalesced99 andcleanup, not newreach/rate/payload/weapon
+permission. [FrozenENG115](../reports/architecture/WP-M2-ENG-115-contract.md) owns exact8production/
+4test/1report paths, sole scoped GPT-6 Sol/high author in independent worktree. Preserve current
+client/server tick owners; ordinary40tick guard unchanged, pending99 delivered afterrebuild.
+Primary alone writes shared ledgers/integration. DistinctQA116 afterfrozen candidate; no game/push/
+save/reset. Implementationadmission only, not fixed/native/resultclaim.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ENG-115 / sole Implementation GPT-6 Sol/high / KI022.
+- **OBJECTIVE:** S35 UYK43 mode convergence pluspost-rebuild40tick-coalescedfresh96 andcleanup.
+- **READ FIRST:** exactcontract/rules/specs/acceptedADR020/evidence/original map.
+- **SCOPE:** frozen13paths; independentworktree from currentcontractcommit.
+- **DO NOT CHANGE:** all contract exclusions including usercfg/mcmod/assets/archive/saves/remotes.
+- **ACCEPTANCE CRITERIA / VERIFY:** fivecriteria/exactJDK8 focused/full commands in contract;
+  newproductionhelpers/actualencodedresponses, preservedoldREDhistory, independentQA116.
+- **REPORT:** sourceSHA/ownedpaths/mapping/actualXML-exit-hash/limits; no merge/push/game byauthor.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-116 / distinct QA / frozen ENG115 (BLOCKED SOURCE).
+- **OBJECTIVE / READ FIRST:** independently qualify contract/evidence/source, notrepair production.
+- **SCOPE / DO NOT CHANGE:** freshcleancandidate; onlynewQA116report, no code/tests/assets/ledgers.
+- **ACCEPTANCE CRITERIA / VERIFY / REPORT:** samefivefrozencriteria andJDK8focused/full, independent
+  XML/log/exit/hash/scope/package, criteria+NOTRUNmatrix/report-onlycommit; nativepermission separate.
+
 ### ARCH114-R2 COMPLETE evidence; ENG115 BLOCKED USER supplemental ADR020
 
 Independentdiagnostic d687d845 + reportwording e72d8ee integrated locally. Actual JDK8 focused27
