@@ -131,6 +131,10 @@ object CIWSFireParticles {
             particleMaxAge = (8.0 / (Math.random() * .8 + .2)).toInt() * 5
         }
         override fun getFXLayer() = 2
+        override fun setParticleTextureIndex(index: Int) {
+            particleTextureIndexX = index % 16
+            particleTextureIndexY = index / 16
+        }
         override fun renderParticle(tessellator: Tessellator, partialTicks: Float,
                                     rotationX: Float, rotationXZ: Float, rotationZ: Float,
                                     rotationYZ: Float, rotationXY: Float) {
