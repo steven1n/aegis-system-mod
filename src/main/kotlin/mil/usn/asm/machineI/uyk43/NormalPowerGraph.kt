@@ -8,6 +8,7 @@ import mil.usn.asm.enums.ActsMode
 import mil.usn.asm.radar.TileSPY1D
 import mil.usn.asm.radar.TileSurfaceRadarBase
 import mil.usn.asm.machineO.usc42.TileUSC42
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
 import mil.usn.asm.toolStruct.power.IPowerControlledByUser
 import net.minecraft.tileentity.TileEntity
 import java.util.ArrayDeque
@@ -70,7 +71,7 @@ internal object NormalPowerGraph {
     }
 
     fun allowedTarget(target: IPowerControlledByUser): Boolean =
-        target is TileUYK43_SPY1D || target is TileSPY1D || target is TileSurfaceRadarBase || target is TileUSC42
+        target is TileUYK43_SPY1D || target is TileSPY1D || target is TileSurfaceRadarBase || target is TileUSC42 || target is TileCIWSBlock1B
 
     private fun live(tile: TileEntity, world: net.minecraft.world.World): Boolean =
         !tile.isInvalid && tile.worldObj === world &&

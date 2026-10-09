@@ -17,6 +17,7 @@ import mil.usn.asm.machineI.uyq21.TileUYQ21
 import mil.usn.asm.machineI.uyk43.TileUYK43_SPY1D
 import mil.usn.asm.machineI.uyk43.UYK43Type
 import mil.usn.asm.machineO.usc42.TileUSC42
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
 import mil.usn.asm.toolStruct.power.IPower
 import mil.usn.asm.toolStruct.power.IPowerControlledByUser
 import net.minecraft.entity.player.EntityPlayerMP
@@ -205,7 +206,8 @@ class PowerMessage : TileEntityMessage {
                 is IPower -> first
                 else -> return false
             }
-            val tick = if (first is TileUSC42 || first is TileUYK43_SPY1D && first.mode == UYK43Type.SPY1)
+            val tick = if (first is TileUSC42 || first is TileCIWSBlock1B ||
+                first is TileUYK43_SPY1D && first.mode == UYK43Type.SPY1)
                 runCatching(clientTick).getOrNull() else null
             val applied = when (powerTile) {
                 is TileUYQ21 -> runCatching { powerTile.power = power }.isSuccess
@@ -218,6 +220,7 @@ class PowerMessage : TileEntityMessage {
                 if (tick != null) first.recordPowerObservation(power, tick)
             }
             if (first is TileUSC42 && tick != null) first.recordPowerObservation(power, tick)
+            if (first is TileCIWSBlock1B && tick != null) first.recordPowerObservation(power, tick)
             return true
         }
     }

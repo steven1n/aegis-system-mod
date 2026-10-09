@@ -13,9 +13,12 @@ import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyk43.TileUYK43_WCS
 import mil.usn.asm.machineI.uyk43.TileUYK43_LINK
 import mil.usn.asm.machineI.uyk44.TileUYK44DataLINK11
+import mil.usn.asm.machineI.uyk44.TileUYK44CIWS
 import mil.usn.asm.machineO.usc42.TileUSC42
 import mil.usn.asm.machineI.uyq21.TileUYQ21
 import mil.usn.asm.machineI.uyq21.UYQ21Mode
+import mil.usn.asm.machineI.uyq21.UYQTestWorld
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
 import mil.usn.asm.radar.ops20.TileOPS20
 import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
 import mil.usn.asm.vector.Vec3I
@@ -176,7 +179,7 @@ class CableStateCodecTest {
             assertEquals(listOf(1, 0), portShape(server.wcs))
             assertEquals(listOf(5, 2), portShape(server.cd))
             assertEquals(2, server.ads.portContainer.allPorts().third.size, "old LSD plus new UYQ infinity receivers")
-            assertEquals(1, server.wcs.portContainer.allPorts().third.size)
+            assertEquals(2, server.wcs.portContainer.allPorts().third.size)
             assertEquals(1, server.cd.portContainer.allPorts().third.size)
 
             for (order in listOf(server.devices, server.devices.reversed())) {
@@ -208,6 +211,37 @@ class CableStateCodecTest {
                 assertTrue(client.wcs.uyq21Ports.connected().isEmpty())
                 assertEquals(null, client.console.mode, "Packet96 does not invent the separate mode S35 state")
             }
+        } finally {
+            TickEventManager.resetCableTickUpdate(false)
+        }
+    }
+
+    @Test
+    fun `CIWS Packet96 snapshot restores the exact finite Gray White bridge chain`() {
+        try {
+            val server = ciwsPeers(remote = false)
+            Connection(server.wcs.cdPort, server.cd.wcsPort, SignalKind.Gray)
+            Connection(server.bridge.wcsPort, server.wcs.ciwsPorts.availablePort(), SignalKind.Gray)
+            Connection(server.ciws.uykPort, server.bridge.ciwsPort, SignalKind.White)
+            assertEquals(2, server.wcs.portContainer.allPorts().third.size)
+
+            val encoded = CableStateCodec.encode(server.devices)
+            val records = parseUYQRecords(encoded, server.devices)
+            assertEquals(14, records.single { it.name == "TileUYK44CIWS" }.payloadBytes,
+                "one finite Gray master and one finite White slave; WCS infinity receivers add no bytes")
+            assertEquals(13, records.single { it.name == "TileCIWSBlock1B" }.payloadBytes,
+                "the CIWS platform retains one finite White master")
+
+            val client = ciwsPeers(remote = true)
+            CableStateCodec.apply(encoded, client.devices, client.devices.associateBy(CableDevice::pos)::get)
+
+            assertSame(client.cd, client.wcs.cdPort.connection?.slaveTile)
+            assertSame(client.wcs, client.cd.wcsPort.connection?.masterTile)
+            assertSame(client.wcs, client.bridge.wcsPort.connection?.slaveTile)
+            assertSame(client.bridge, client.wcs.ciwsPorts.connected().single().masterTile)
+            assertSame(client.bridge, client.ciws.uykPort.connection?.slaveTile)
+            assertSame(client.ciws, client.bridge.ciwsPort.connection?.masterTile)
+            assertEquals(2, client.wcs.portContainer.allPorts().third.size)
         } finally {
             TickEventManager.resetCableTickUpdate(false)
         }
@@ -268,6 +302,24 @@ class CableStateCodecTest {
         val console: TileUYQ21, val ads: TileUYK43_ADS, val wcs: TileUYK43_WCS, val cd: TileUYK43_CD,
     ) {
         val devices: List<CableDevice> get() = listOf(console, ads, wcs, cd)
+    }
+
+    private data class CIWSPeers(
+        val cd: TileUYK43_CD,
+        val wcs: TileUYK43_WCS,
+        val bridge: TileUYK44CIWS,
+        val ciws: TileCIWSBlock1B,
+    ) {
+        val devices: List<CableDevice> get() = listOf(cd, wcs, bridge, ciws)
+    }
+
+    private fun ciwsPeers(remote: Boolean): CIWSPeers {
+        val world = UYQTestWorld(remote)
+        val peers = CIWSPeers(TileUYK43_CD(), TileUYK43_WCS(), TileUYK44CIWS(), TileCIWSBlock1B())
+        listOf(peers.cd, peers.wcs, peers.bridge, peers.ciws).forEachIndexed { index, tile ->
+            world.installLogical(index * 2, 64, 0, tile)
+        }
+        return peers
     }
 
     private fun uyqPeers(): UYQPeers {

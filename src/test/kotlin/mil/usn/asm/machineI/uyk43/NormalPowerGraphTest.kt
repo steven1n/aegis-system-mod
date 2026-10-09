@@ -16,6 +16,8 @@ import mil.usn.asm.machineI.uyq21.UYQTestWorld
 import mil.usn.asm.machineI.uyk44.TileUYK44SurfaceRadar
 import mil.usn.asm.radar.ops20.TileOPS20
 import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
+import mil.usn.asm.machineI.uyk44.TileUYK44CIWS
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.tileentity.TileEntity
 import org.junit.jupiter.api.AfterEach
@@ -24,6 +26,23 @@ import org.junit.jupiter.api.Test
 
 class NormalPowerGraphTest {
     @AfterEach fun clearGlobalTopology() = TickEventManager.resetCableTickUpdate(false)
+
+    @Test fun `normal graph admits reciprocal gray WCS white CIWS platform only`() {
+        val world = UYQTestWorld(remote = true)
+        val cd = TileUYK43_CD()
+        val wcs = TileUYK43_WCS()
+        val bridge = TileUYK44CIWS()
+        val ciws = TileCIWSBlock1B()
+        world.install(0, 64, 0, cd)
+        world.install(1, 64, 0, wcs)
+        world.install(2, 64, 0, bridge)
+        world.install(3, 64, 0, ciws)
+        Connection(wcs.cdPort, cd.wcsPort, SignalKind.Gray)
+        Connection(bridge.wcsPort, wcs.ciwsPorts.availablePort(), SignalKind.Gray)
+        Connection(ciws.uykPort, bridge.ciwsPort, SignalKind.White)
+        assertEquals(listOf(ciws), NormalPowerGraph.collect(cd))
+        assertTrue(NormalPowerGraph.allowedTarget(ciws))
+    }
 
     @Test fun `installed physical ADS CD terminal and array are exact NORMAL power members`() {
         val fixture = Fixture()

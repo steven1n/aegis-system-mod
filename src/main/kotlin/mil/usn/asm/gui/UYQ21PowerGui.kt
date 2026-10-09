@@ -9,6 +9,7 @@ import mil.usn.asm.gui.newGui.buttons.NGuiButton
 import mil.usn.asm.block.seat.EntitySeat
 import mil.usn.asm.machineI.uyq21.TileUYQ21
 import mil.usn.asm.machineO.usc42.TileUSC42
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
 import mil.usn.asm.network.PacketHandlerASM
 import mil.usn.asm.network.tileSync.PowerMessage
 import mil.usn.asm.network.tileSync.RPowerMessage
@@ -29,13 +30,19 @@ internal fun qualifiedUSCPower(world: World, usc: TileUSC42): Boolean? {
     return usc42ObservationView(usc) { world.totalWorldTime }?.power
 }
 
+@SideOnly(Side.CLIENT)
+internal fun qualifiedCIWSPower(world: World, ciws: TileCIWSBlock1B): Boolean? =
+    ciws.takeIf { mil.usn.asm.weapon.ciwsBlock1B.CIWSClientState.installed(it, world) }
+        ?.clientState?.observed(ciws, world)
+
 /** The Power page uses this exact guarded callback before constructing a C2S 69. */
 @SideOnly(Side.CLIENT)
 internal fun dispatchQualifiedPowerToggle(world: World, target: TileEntity, send: (Boolean) -> Unit): Boolean {
     val state = target as? IPowerControlledByUser ?: return false
     val uscPower = if (target is TileUSC42) qualifiedUSCPower(world, target) ?: return false else null
+    val ciwsPower = if (target is TileCIWSBlock1B) qualifiedCIWSPower(world, target) ?: return false else null
     if (!runCatching(state::canChangePower).getOrDefault(false)) return false
-    send(if (target is TileUSC42) !uscPower!! else !state.power)
+    send(when (target) { is TileUSC42 -> !uscPower!!; is TileCIWSBlock1B -> !ciwsPower!!; else -> !state.power })
     return true
 }
 
@@ -124,7 +131,9 @@ open class UYQ21PowerGui(
             val entity = powers.getOrNull(button.id - TARGET_BASE)
             val target = entity as? IPowerControlledByUser
             val uscPower = (entity as? TileUSC42)?.let { qualifiedUSCPower(world, it) }
-            button.enabled = tile.power && target != null && (entity !is TileUSC42 || uscPower != null)
+            val ciwsPower = (entity as? TileCIWSBlock1B)?.let { qualifiedCIWSPower(world, it) }
+            button.enabled = tile.power && target != null && (entity !is TileUSC42 || uscPower != null) &&
+                (entity !is TileCIWSBlock1B || ciwsPower != null)
             if (target != null) {
                 button.pushed = !runCatching(target::canChangePower).getOrDefault(false)
                 button.displayString = powerLabel(target, uscPower)
@@ -197,7 +206,8 @@ open class UYQ21PowerGui(
                     guiLeft + 40 + column * 80, y, 80,
                     powerLabel(target, (target as? TileUSC42)?.let { qualifiedUSCPower(world, it) })).also {
                         it.clip = intArrayOf(guiLeft + 40, guiTop + 36, guiLeft + 365, guiTop + 191)
-                        if (target is TileUSC42 && qualifiedUSCPower(world, target) == null) it.enabled = false
+                        if (target is TileUSC42 && qualifiedUSCPower(world, target) == null ||
+                            target is TileCIWSBlock1B && qualifiedCIWSPower(world, target) == null) it.enabled = false
                     })
             }
         }
@@ -230,7 +240,7 @@ open class UYQ21PowerGui(
     override fun doesGuiPauseGame(): Boolean = false
 
     private fun powerLabel(target: IPowerControlledByUser, uscPower: Boolean?): String =
-        "${target.powerName}:${when { target is TileUSC42 && uscPower == null -> "Unknown"; target is TileUSC42 -> if (uscPower == true) "ON" else "OFF"; target.power -> "ON"; else -> "OFF" }}"
+        "${target.powerName}:${when { target is TileUSC42 && uscPower == null -> "Unknown"; target is TileUSC42 -> if (uscPower == true) "ON" else "OFF"; target is TileCIWSBlock1B && qualifiedCIWSPower(world, target) == null -> "Unknown"; target is TileCIWSBlock1B -> if (qualifiedCIWSPower(world, target) == true) "ON" else "OFF"; target.power -> "ON"; else -> "OFF" }}"
 
     private companion object {
         const val POWER_ON = 10_000
