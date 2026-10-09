@@ -74,3 +74,9 @@ operatingMode.Manual=マニュアル
 operatingMode.HalfAuto=半自動
 operatingMode.FullAuto=全自動
 
+tile.MissileDisplay_ASTER_15.name=ASTER 15 展示用（兵器機能なし）
+tile.MissileDisplay_ASTER_30.name=ASTER 30 展示用（兵器機能なし）
+tile.MissileDisplay_SM2_Block3B.name=SM-2 Block 3B 展示用（兵器機能なし）
+tile.MissileDisplay_SM2_Block4.name=SM-2 Block 4 展示用（兵器機能なし）
+tile.MissileDisplay_SM3_Block1A.name=SM-3 Block 1A 展示用（兵器機能なし）
+tile.MissileDisplay_Tomahawk.name=Tomahawk 展示用（兵器機能なし）
