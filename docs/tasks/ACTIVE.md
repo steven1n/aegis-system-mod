@@ -6,6 +6,16 @@
 
 ## Current state
 
+### ENG105 combined source frozen1b51036 — self28/405 PASS; QA106 ACTIVE
+
+Source cf258c0 assets + a20bfd0 runtime combined1b51036 in isolated runtime tree. Sol/high author
+quota interrupted only after clean freeze; USER继续 then primary completed gates without source
+edits/reset. JDK8 focused5/28 and cleanfull83/405,0skip/failure/error,20tasks15/5,exit0.
+Package58OBJ/0MQO/0MQOclasses; original inputs/hashes58/legacybytes13/exactruntimepaths23 checked.
+Distinct `obj_qa106` GPT-6 Luna/high now verifies same clean SHA in fresh obj-qa106 worktree,
+report-only ownership. Native/data corner parity still independent pending, not main source
+integration or user product acceptance. Docs/ENG105 combined-validation records actual evidence.
+
 ### ARCH104 COMPLETE scope decision; ENG105 OBJ conversion/runtime READY
 
 USER specifies UYK_43.obj / SPY_1D_V5.obj, retain missile letters and direct game migration.
@@ -23,7 +33,7 @@ Both basef4ce951; true independent files/worktrees, no same-file authoring. Froz
 with runtime before final self gate; distinct QA106 on combined clean SHA follows. Primary owns
 all shared rules/docs, names.json/ADR, commits and integration. No source acceptance yet.
 
-### QA106 — combined OBJ migration independent verification BLOCKED SOURCE
+### QA106 — combined OBJ migration independent verification ACTIVE
 
 - **ID:** WP-M2-QA-106.
 - **OWNER ROLE:** distinct QA subagent, GPT-6 Luna/high (to be dispatched after freeze).

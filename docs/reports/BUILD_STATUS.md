@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## OBJ combined1b51036 — primary self28/405 PASS; independent QA106 pending
+
+45MQO true-converted +13 byte-preserved OBJ renamed;58 exact names/noMQO assets or runtimeclasses
+in assembled package. Model-only source/type/path migration; transforms/icons/textures unchanged.
+Primary explicitJDK8focused5suites28/full83suites405 all0skip/fail/error; cleanassemble exit0,
+20tasks15executed5up-to-date. Artifact hashes/XML and frozen provenance in ENG105 combined report.
+Distinct fresh QA106 pending independent corner-level geometry/UV/normal and build repeat. No main
+source integration or native game/visual/F3T/rotation/GL/performance PASS. No reset despite author
+quota interruption, no protected resource/save/archive/push changes; KI022 registered only.
+
 ## USER acceptance 2026-10-09 — repaired CIWS accepted, KI-022 registered
 
 USER「验收通过」accepts the repaired CIWS handoff overall. Finalsource c61baca and independent
