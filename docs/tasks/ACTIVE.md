@@ -6,6 +6,45 @@
 
 ## Current state
 
+### ENG101 original Smoke override fix ACTIVE — USER authorizes repair/retest/relaunch
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ENG-101 / uniqueImplementationauthor / CIWS Smoke.
+- **OBJECTIVE:** USER `好` accepts restoringoriginaltextureindexoverride, truecrash regression,
+  independentQA andcleanclientrelaunch; thisdoesnotacceptpreviousruntime asPASS.
+- **READ FIRST:** AGENTS/ADR017/ENG098immutablecontract+R1/localGLdisposition/QA099-R3/QA100/
+  KI021; originalCustomParticleSmoke.func70536_a source/JDK8bytecode andvanillaEntityFX guard.
+- **SCOPE:** SAMEcleanisolatedENG098tree/sourcea33fdd3; onlyCIWSFireParticles.kt,
+  CIWSPresentationTest.kt andnew engineering/WP-M2-ENG-101-ciws-smoke-override.md.
+- **DO NOT CHANGE:** FXlayer/effectbehavior/physics/wire/NBT/registry/othermethods/shareddocs,
+  sources/testsoutsideexactscope, resources/archive/QA/saves/remote/resetpermission.
+- **ACCEPTANCE CRITERIA:** directoriginalindexX=index%16/indexY=index/16 override atlayer2;
+  actualSmoke indexsetter/onUpdate regressions failoldcandidate andpassfixed (notconstant-only),
+  no swallowingexception/layer0rewrite/droppedSmoke. Source-map inheritedAPI preconditions.
+- **VERIFY:** JDK8beforefixrepro/focused+clean testassemble afterfix, XML/exits/tasks/JARs/
+  scope/diffcheck; sourcefreeze then distinctread-onlyQA102, no fakevisualPASS.
+- **REPORT:** exactcandidateSHA/twoownedcodepaths/test/redgreen/originalmap/artifactshashes/
+  untestedlimits. Primaryreviews/integrates andonlythenrelaunchesasUSERauthorized; oldcrash/save
+  files remainunchanged, candidatecountstillnotuseraccepted.
+
+### QA102 — independent Smoke override verification BLOCKED SOURCE
+
+- **ID:** WP-M2-QA-102.
+- **OWNER ROLE:** independent QA, GPT-6 Luna/high; not the implementation author.
+- **SUBSYSTEM:** CIWS Smoke texture-index and tick regression.
+- **OBJECTIVE:** qualify the frozen ENG101 fix independently; preserve QA100's real runtime failure.
+- **READ FIRST:** AGENTS, ADR-017, ENG101, QA100, KI-021 and original Smoke/EntityFX bytecode.
+- **SCOPE:** fresh isolated worktree at exact ENG101 SHA; only new
+  `docs/reports/evidence/WP-M2-QA-102-ciws-smoke-override.md` may be committed.
+- **DO NOT CHANGE:** production/tests/resources, shared ledgers, original archive, old QA trees,
+  saves, EULA, remote, or reset settings; no runtime launch or automatic production repair.
+- **ACCEPTANCE CRITERIA:** original direct `% 16` / `/ 16` override, unchanged layer 2 and other
+  behavior, actual Smoke setter/tick exercised, old-source RED and fixed-source GREEN validated;
+  independent focused/full JDK8 gates pass, protected files untouched.
+- **VERIFY:** exact SHA and scope; original API mapping; focused CIWS tests and JDK8
+  `./gradlew clean test assemble --no-daemon`; XML totals, exits, task counts, hashes, diff check.
+- **REPORT:** frozen SHA, report commit, every criterion and evidence limits. Headless regression
+  is not native GL/audio/world acceptance. Primary integrates then performs authorized relaunch.
+
 ### QA100 launch FAILED CIWS Smoke tick — runtime gate BLOCKED REPAIR
 
 USERauthorized cleanclientlaunch; runnerQA099-R3ffc3ee6/sourcea33fdd3 JDK8session71997.
