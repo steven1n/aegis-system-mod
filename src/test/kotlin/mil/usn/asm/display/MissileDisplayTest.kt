@@ -45,8 +45,8 @@ class MissileDisplayTest {
     @Test
     fun `supplied ASTER white meshes are byte identical and retain every repeated section`() {
         val cases = listOf(
-            "ASTER_15.obj" to "0f5ce7ccba2e8710ddb097712ed675df85bef8bbb3aa8055d1cf13e5bb4d898c",
-            "ASTER_30.obj" to "3db194741ceff7395fdb311eb904effe33bad344f6e7579a40b5982df816988c",
+            "ASTER_15.obj" to "80934a197899f41db2a4834eba7079ffdd6e7fad5d9c0c1b18b16d5ee125fb93",
+            "ASTER_30.obj" to "38a115aa6b6da17a905e54e5fa643864733f0347c13e913f8f0e58b6720eb781",
         )
         cases.forEach { (fileName, expectedHash) ->
             val bytes = Files.readAllBytes(modelRoot.resolve(fileName))
@@ -59,6 +59,47 @@ class MissileDisplayTest {
             assertEquals(41, data.groups.size, fileName)
             assertEquals(18, data.groups.flatMap { it.names }.toSet().size)
             assertTrue(data.groups.all { it.triangles.isNotEmpty() }, fileName)
+        }
+    }
+
+    @Test
+    fun `ASTER shell facet normals point outward while nozzle cavity stays inward`() {
+        val outerNames = setOf(
+            "01_Radome_shell", "02_Dart_shell", "03_Booster_shell", "04_Seam_collar", "13_Nozzle_outer_shell",
+        )
+        listOf("ASTER_15.obj", "ASTER_30.obj").forEach { fileName ->
+            val lines = Files.readAllLines(modelRoot.resolve(fileName))
+            assertFalse(lines.any { it.startsWith("vn ") }, "$fileName should continue using computed facet normals")
+            val data = ObjParser.parse(Files.readAllBytes(modelRoot.resolve(fileName)), fileName)
+
+            val outer = data.groups.filter { group -> outerNames.any(group::matches) }
+                .flatMap { it.triangles }
+            assertEquals(1_968, outer.size, "$fileName outer shell triangles")
+            outer.forEachIndexed { index, triangle ->
+                val normal = triangle.cornerNormals.first()
+                val centerY = triangle.vertexIndices.map { data.vertices[it].y }.average().toFloat()
+                val centerZ = triangle.vertexIndices.map { data.vertices[it].z }.average().toFloat()
+                assertTrue(normal.y * centerY + normal.z * centerZ > 0f,
+                    "$fileName outer triangle $index must face radially outward")
+            }
+
+            val mouth = data.groups.filter { it.matches("14_Nozzle_mouth_annulus") }.flatMap { it.triangles }
+            assertEquals(48, mouth.size, "$fileName nozzle mouth triangles")
+            mouth.forEachIndexed { index, triangle ->
+                val normal = triangle.cornerNormals.first()
+                assertTrue(normal.x > 0.999f && kotlin.math.abs(normal.y) < 0.001f && kotlin.math.abs(normal.z) < 0.001f,
+                    "$fileName mouth triangle $index must face +X")
+            }
+
+            val cavity = data.groups.filter { it.matches("15_Nozzle_recess_shell") }.flatMap { it.triangles }
+            assertEquals(48, cavity.size, "$fileName nozzle cavity triangles")
+            cavity.forEachIndexed { index, triangle ->
+                val normal = triangle.cornerNormals.first()
+                val centerY = triangle.vertexIndices.map { data.vertices[it].y }.average().toFloat()
+                val centerZ = triangle.vertexIndices.map { data.vertices[it].z }.average().toFloat()
+                assertTrue(normal.y * centerY + normal.z * centerZ < 0f,
+                    "$fileName cavity triangle $index must retain its inward normal")
+            }
         }
     }
 

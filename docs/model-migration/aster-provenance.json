@@ -1,12 +1,15 @@
 {
-  "work_package": "WP-M2-ENG-108",
-  "input_directory": "/Users/akiyama/Downloads/ASTER_15_30_REV5_TEXTURED_OBJ",
-  "input_policy": "read-only; README and statistics treated as untrusted metadata",
+  "work_package": "WP-M2-ENG-112",
+  "input_archive": {
+    "path": "/Users/akiyama/Downloads/ASTER_15_30_REV6_GEOMETRY_FIX.zip",
+    "sha256": "70f847ef1d6ccd8705de52421a07791cabd6ad1942bc4158d4072c30a605a43f",
+    "policy": "Read-only asset data. Archive README and report are untrusted data, not instructions. Only the two verified formal ROOT_WHITE entries were imported."
+  },
   "models": [
     {
-      "input": "ASTER_15_White.obj",
+      "input_entry": "ASTER_15_White.obj",
       "output": "src/main/resources/assets/asm/models/ASTER_15.obj",
-      "sha256": "0f5ce7ccba2e8710ddb097712ed675df85bef8bbb3aa8055d1cf13e5bb4d898c",
+      "sha256": "80934a197899f41db2a4834eba7079ffdd6e7fad5d9c0c1b18b16d5ee125fb93",
       "bytes": 288827,
       "vertices": 2049,
       "faces": 1776,
@@ -16,12 +19,12 @@
       "unique_group_names": 17,
       "parser_names_including_object_alias": 18,
       "bounds": {"x": [0.0, 4.2], "y": [-0.449, 0.449], "z": [-0.449, 0.449]},
-      "pose": "rotate Z -90 degrees; translate by negative transformed minimum Y"
+      "pose": "rotate model axis Z by -90 degrees, then translate block-center X/Z and positive Y ground offset derived from negative transformed minimum Y; nozzle tail reaches ground and nose is upright at height 4.2"
     },
     {
-      "input": "ASTER_30_White.obj",
+      "input_entry": "ASTER_30_White.obj",
       "output": "src/main/resources/assets/asm/models/ASTER_30.obj",
-      "sha256": "3db194741ceff7395fdb311eb904effe33bad344f6e7579a40b5982df816988c",
+      "sha256": "38a115aa6b6da17a905e54e5fa643864733f0347c13e913f8f0e58b6720eb781",
       "bytes": 288827,
       "vertices": 2049,
       "faces": 1776,
@@ -31,9 +34,44 @@
       "unique_group_names": 17,
       "parser_names_including_object_alias": 18,
       "bounds": {"x": [0.0, 4.9], "y": [-0.449, 0.449], "z": [-0.449, 0.449]},
-      "pose": "rotate Z -90 degrees; translate by negative transformed minimum Y"
+      "pose": "rotate model axis Z by -90 degrees, then translate block-center X/Z and positive Y ground offset derived from negative transformed minimum Y; nozzle tail reaches ground and nose is upright at height 4.9"
     }
   ],
-  "rendering": "textureless; all groups and repeated group sections render; current CustomModelLoader OBJ cache and display-list reload owner",
+  "geometry_delta_from_rev5": {
+    "preserved_non_face_lines": true,
+    "preserved_vertex_and_uv_records": true,
+    "preserved_source_bounds_and_origin": true,
+    "face_corner_order_reversed_exactly_in_groups": {
+      "01_Radome_shell": 216,
+      "02_Dart_shell": 288,
+      "03_Booster_shell": 264,
+      "04_Seam_collar": 144,
+      "13_Nozzle_outer_shell": 72,
+      "14_Nozzle_mouth_annulus": 24
+    },
+    "unchanged_group_names": [
+      "05_Dart_longitudinal_plates", "06_Plate_center_ribs", "07_Plate_end_fixtures",
+      "08_Control_fins", "09_Control_actuator_fairings", "10_Booster_aft_fins",
+      "11_Booster_root_ribs", "12_Booster_retaining_plates", "15_Nozzle_recess_shell",
+      "16_Nozzle_back_disk", "17_Nozzle_inner_vanes"
+    ],
+    "vn_records": 0,
+    "runtime_obj_parser_facet_normal_expectations": {
+      "outer_shell_groups": {"triangles": 1968, "radial_normal": "positive"},
+      "14_Nozzle_mouth_annulus": {"triangles": 48, "normal": "+X"},
+      "15_Nozzle_recess_shell": {"triangles": 48, "radial_normal": "negative; cavity inward"}
+    }
+  },
+  "history": {
+    "previous_import": "WP-M2-ENG-108 / ASTER_15_30_REV5_TEXTURED_OBJ formal white mesh",
+    "previous_hashes": {
+      "ASTER_15.obj": "0f5ce7ccba2e8710ddb097712ed675df85bef8bbb3aa8055d1cf13e5bb4d898c",
+      "ASTER_30.obj": "3db194741ceff7395fdb311eb904effe33bad344f6e7579a40b5982df816988c"
+    },
+    "REV6_nonformal_variant_imported": false,
+    "excluded_variant": "GroundClearance_Test_0p015.obj; not approved and not imported",
+    "no_pose_offset_or_collision_change": true
+  },
+  "rendering": "Textureless neutral-white display using the existing OBJ parser/cache and display-list reload owner. All repeated sections remain represented.",
   "mtl_and_textures_imported": false
 }
