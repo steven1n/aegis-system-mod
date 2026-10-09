@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## ASTER formalREV6 candidate83c8434 — author28/410 PASS, independentQA113 pending
+
+Asset-onlytwoROOTWhite replacements +test/provenance/report; no renderer/pose/bounds/collision
+orother58OBJ changes. Verifiedsameallnonface/v/vt/sourcebounds and6groups1008face reversalsper
+model. Outward1968tri/mouth+X48/cavityinward48 permodel checks pass; oldregressionRED retained.
+AuthorAzulJDK8focused28/full84suites4100skip/fail/error/exit0,20tasks15/5; rootdirectXMLrecount410.
+IndependentfreshQA113 nowrepeats/sourcecomparesZIP, package still60OBJ. Nativevisual notrun,
+no mainassetintegration yet/no newgame/push;0.015experimentalvariant excluded. KI024unitcollision
+andKI022rejoin remainopen, noartifact/fromgameUSERacceptance impliedbyinputZIP'sfixclaims.
+
 ## USER2026-10-09 — six exhibits accepted; QA110 normal exit recorded
 
 USER「通过」accepts sixdisplayhandoff overall; source36a06bd/independent27/409 unchanged.

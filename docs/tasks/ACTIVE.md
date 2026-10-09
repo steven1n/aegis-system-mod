@@ -6,6 +6,16 @@
 
 ## Current state
 
+### ENG112 frozen83c8434 — author28/410 PASS; independent QA113 ACTIVE
+
+UniqueLuna/high author exact5paths (2rootWhiteOBJ/test/provenance/ENG112report), clean83c8434;
+REV5newnormalregression RED reproduced, REV6focused28/full84suites4100skip/fail/error/exit0,
+20tasks15/5. PrimaryrecountedfullXML410 andreadreport/scope/test/hashes; noprodKotlin changed.
+Distinct `missile_display_qa109` (Luna/high) nowchecks samecleanSHA freshaster-qa113 tree,
+report-onlyownership. No independentresult/mainassetintegration/game/visual acceptance yet.
+FormalRootREV6 only; unchangedoriginUV/bounds/pose,0.015testnotimported; KI024collision and
+KI022ADS-rejoin unchanged. Oldinputs/source/oldQAframes preserved, noreset/push/worldoperations.
+
 ### ARCH111 REV6 intake PASS; ENG112 ASTER asset update READY
 
 USER supplies ASTER_15_30_REV6_GEOMETRY_FIX.zip after model diagnosis. Primary independently
@@ -38,7 +48,7 @@ separate openproblems; notfixed bymesh replacement. No game/remote/input/archive
 - **REPORT:** exactsourceSHA/inputZIP/rootentry hashes/methodtestmapping/oldhistory, normalchecks
   andlimits. No nativevisualPASS/game/push. Collision/rootgroundplane notdeclaredfixed.
 
-### QA113 — independent ASTER REV6 verification BLOCKED SOURCE
+### QA113 — independent ASTER REV6 verification ACTIVE
 
 - **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-113 / independentQA, GPT-6 Luna/high / REV6 assets.
 - **OBJECTIVE:** qualify exactfrozenENG112 independently; no implementation or auto repair.
