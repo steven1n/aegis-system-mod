@@ -6,6 +6,16 @@
 
 ## Current state
 
+### ARCH107 / ADR019 — six user-requested missile visual displays admitted; ENG108 READY
+
+USER suppliesASTER15/30 folder andrequestsseparateplaceabledisplays, optionaltexture, thenanswers
+includeexistingSM2/SM3/Tomahawk. ADR019 freezes sixdisplayidentities/sharedTileMissileDisplay,
+separateextensionmanifest andtexturelessuprightpose. This explicituser exception doesnotrestore
+weaponbusiness/originalcatalog or authorize3D inventorymodels. Inputs/metadata read-only, no
+attached README instructionexecuted.38sections/17uniquegroups perASTER, no groupoverwrite.
+58oldOBJunchanged +2source-whiteOBJ=60; originalconversionmanifest staysfrozen. Eng108→QA109
+independent source/auto andpending USERnative; no game/push/save/reset/oldresource changes.
+
 ### OBJ migration locally integrated — source/automatic QA PASS, native USER gate pending
 
 Source1b51036 and independent reportdd935f2+clarification2a19d55 integrated c679c1f/f4b661b/
