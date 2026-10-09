@@ -8,6 +8,7 @@ import io.netty.buffer.ByteBuf
 import mil.usn.asm.TickEventManager
 import mil.usn.asm.currentWorld
 import mil.usn.asm.machineO.usc42.TileUSC42
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
 import mil.usn.asm.network.TileEntityMessage
 import mil.usn.asm.vector.Vec3I
 import net.minecraft.tileentity.TileEntity
@@ -22,6 +23,11 @@ class AngPitchYawMessage : TileEntityMessage {
 
     constructor() : super()
     constructor(tile: TileUSC42, pitch: Double, yaw: Double) : super(tile) {
+        require(pitch.isFinite() && yaw.isFinite())
+        this.pitch = pitch
+        this.yaw = yaw
+    }
+    constructor(tile: TileCIWSBlock1B, pitch: Double, yaw: Double) : super(tile) {
         require(pitch.isFinite() && yaw.isFinite())
         this.pitch = pitch
         this.yaw = yaw
@@ -67,14 +73,18 @@ class AngPitchYawMessage : TileEntityMessage {
                 runCatching(currentWorld).getOrNull() !== receiptWorld ||
                 !runCatching { receiptWorld.blockExists(position.x, position.y, position.z) }.getOrDefault(false)
             ) return false
-            val first = runCatching(resolve).getOrNull() as? TileUSC42 ?: return false
+            val first = runCatching(resolve).getOrNull() ?: return false
+            if (first !is TileUSC42 && first !is TileCIWSBlock1B) return false
             if (first.isInvalid || first.worldObj !== receiptWorld ||
                 first.xCoord != position.x || first.yCoord != position.y || first.zCoord != position.z ||
                 runCatching { receiptWorld.getTileEntity(position.x, position.y, position.z) }.getOrNull() !== first ||
                 runCatching(currentWorld).getOrNull() !== receiptWorld || runCatching(resolve).getOrNull() !== first ||
                 first.isInvalid || first.worldObj !== receiptWorld
             ) return false
-            first.applyAngles(pitch, yaw)
+            when (first) {
+                is TileUSC42 -> first.applyAngles(pitch, yaw)
+                is TileCIWSBlock1B -> first.applyClientAngles(pitch, yaw)
+            }
             return true
         }
     }

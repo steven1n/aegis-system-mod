@@ -19,6 +19,7 @@ import mil.usn.asm.proxy.ASMProxy
 import mil.usn.asm.registry.RegistryBlock
 import mil.usn.asm.registry.RegistryEntity
 import mil.usn.asm.block.seat.SeatLifecycle
+import mil.usn.asm.weapon.ciwsBlock1B.CIWSChunkTickets
 import mil.usn.asm.registry.RegistryItem
 import mil.usn.asm.radarEntity.server.ServerEntityRadarAccess
 import net.minecraft.creativetab.CreativeTabs
@@ -67,6 +68,7 @@ object AegisSystemMod {
         // World unload events live on the Forge bus, not the FML tick bus.
         MinecraftForge.EVENT_BUS.register(TickEventManager)
         MinecraftForge.EVENT_BUS.register(SeatLifecycle)
+        CIWSChunkTickets.register()
 
         proxy.callRegisterRenderer()
         proxy.init()
@@ -97,6 +99,7 @@ object AegisSystemMod {
     @Mod.EventHandler
     @Suppress("UNUSED_PARAMETER")
     fun serverStopped(event: FMLServerStoppedEvent) {
+        CIWSChunkTickets.serverStopped()
         Link11.init()
     }
 }

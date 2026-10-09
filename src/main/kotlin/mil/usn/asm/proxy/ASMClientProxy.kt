@@ -51,6 +51,14 @@ import net.minecraftforge.common.MinecraftForge
 import cpw.mods.fml.common.FMLCommonHandler
 import net.minecraft.client.Minecraft
 import mil.usn.asm.gui.UYK43ModeSelectionGui
+import mil.usn.asm.TickEventManager
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
+import mil.usn.asm.weapon.ciwsBlock1B.CIWSClientState
+import mil.usn.asm.weapon.ciwsBlock1B.client.CIWSFireParticles
+import mil.usn.asm.weapon.ciwsBlock1B.CIWSBlock1BRenderer
+import mil.usn.asm.weapon.ciwsBlock1B.bulletCIWS.EntityBulletCIWS
+import mil.usn.asm.weapon.ciwsBlock1B.bulletCIWS.RenderBulletCIWS
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity
 
 class ASMClientProxy : ASMProxy() {
     val radarData = ClientEntityRadarAccess()
@@ -58,6 +66,7 @@ class ASMClientProxy : ASMProxy() {
     override fun init() {
         FMLCommonHandler.instance().bus().register(SeatClientSync)
         MinecraftForge.EVENT_BUS.register(SeatClientSync)
+        MinecraftForge.EVENT_BUS.register(CIWSFireParticles)
     }
 
     override fun callRegisterRenderer() {
@@ -85,6 +94,8 @@ class ASMClientProxy : ASMProxy() {
         val bmdR = BMDRRenderer()
         val nora = NORARenderer()
         val usc42 = USC42Renderer()
+        val ciws = CIWSBlock1BRenderer()
+        val bulletCIWS = RenderBulletCIWS()
 
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYK43::class.java, uyk43)
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYQ21::class.java, uyq21)
@@ -105,11 +116,13 @@ class ASMClientProxy : ASMProxy() {
         ClientRegistry.bindTileEntitySpecialRenderer(TileBMDR::class.java, bmdR)
         ClientRegistry.bindTileEntitySpecialRenderer(TileNORA::class.java, nora)
         ClientRegistry.bindTileEntitySpecialRenderer(TileUSC42::class.java, usc42)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileCIWSBlock1B::class.java, ciws)
+        RenderingRegistry.registerEntityRenderingHandler(EntityBulletCIWS::class.java, bulletCIWS)
 
         // Parse all currently registered models during initialization so missing/corrupt resources
         // fail once with a useful startup error. Display lists are still created on the render thread.
         listOf<IParallelModelLoad>(clearBoard, uyk43, uyq21, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6,
-            nolq2, norq1, orq1, str, tacan, bmdL, bmdR, nora, usc42)
+            nolq2, norq1, orq1, str, tacan, bmdL, bmdR, nora, usc42, ciws, bulletCIWS)
             .forEach(IParallelModelLoad::loadModel)
     }
 
@@ -124,5 +137,32 @@ class ASMClientProxy : ASMProxy() {
         val mc = Minecraft.getMinecraft()
         if (mc.theWorld !== world) return
         (mc.currentScreen as? UYK43ModeSelectionGui)?.showLink11Notice(text)
+    }
+
+    override fun applyCIWSSnapshot(tile: TileCIWSBlock1B, packet: S35PacketUpdateTileEntity) {
+        val receiptWorld = Minecraft.getMinecraft().theWorld ?: return
+        val tag = packet.func_148857_g()?.copy() as? net.minecraft.nbt.NBTTagCompound ?: return
+        val x = packet.func_148856_c()
+        val y = packet.func_148855_d()
+        val z = packet.func_148854_e()
+        if (tile.xCoord != x || tile.yCoord != y || tile.zCoord != z || !CIWSClientState.validSnapshot(tag)) return
+        TickEventManager.onClientTick {
+            val minecraft = Minecraft.getMinecraft()
+            if (minecraft.theWorld !== receiptWorld || !CIWSClientState.installed(tile, receiptWorld) ||
+                tile.xCoord != x || tile.yCoord != y || tile.zCoord != z) return@onClientTick
+            // A chunk S35 can beat the first local updateEntity call. Run the
+            // one-shot installed initialization before the snapshot writes angles.
+            tile.tryInitEntity()
+            if (minecraft.theWorld !== receiptWorld || !CIWSClientState.installed(tile, receiptWorld) ||
+                tile.xCoord != x || tile.yCoord != y || tile.zCoord != z) return@onClientTick
+            tile.applyClientSnapshot(tag, receiptWorld.totalWorldTime)
+        }
+    }
+
+    override fun showCIWSFire(tile: TileCIWSBlock1B) = CIWSFireParticles.fire(tile)
+
+    override fun playCIWSSound(world: World, x: Int, y: Int, z: Int, event: String) {
+        if (Minecraft.getMinecraft().theWorld === world)
+            world.playRecord(event, x, y, z)
     }
 }

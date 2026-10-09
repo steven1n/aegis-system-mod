@@ -62,6 +62,8 @@ import mil.usn.asm.radar.spy1d_V5.BlockSPY1DV5
 import mil.usn.asm.radar.spy1d_V5.TileSPY1DV5
 import mil.usn.asm.radar.spy1d_V6.BlockSPY1DV6
 import mil.usn.asm.radar.spy1d_V6.TileSPY1DV6
+import mil.usn.asm.weapon.ciwsBlock1B.BlockCIWSBlock1B
+import mil.usn.asm.weapon.ciwsBlock1B.TileCIWSBlock1B
 import net.minecraft.block.Block
 import net.minecraft.tileentity.TileEntity
 
@@ -104,6 +106,7 @@ object RegistryBlock {
         BlockRegistration("BMDRBlock", "TileBMDR", { BlockBMDR }, TileBMDR::class.java),
         BlockRegistration("NoraBlock", "Tile_Nora", { BlockNORA }, TileNORA::class.java),
         BlockRegistration("USC-42", "TileUSC42", { BlockUSC42 }, TileUSC42::class.java),
+        BlockRegistration("CIWS_Block1B", "TileCIWSBlock1B", { BlockCIWSBlock1B }, TileCIWSBlock1B::class.java),
         BlockRegistration("HitBoxBlock", "TileHitBox", { BlockHitBox.INSTANCE }, TileHitBox::class.java),
     )
 
