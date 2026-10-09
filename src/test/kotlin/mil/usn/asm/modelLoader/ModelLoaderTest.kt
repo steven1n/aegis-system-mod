@@ -26,84 +26,106 @@ class ModelLoaderTest {
     private val textureRoot: Path = Paths.get("src/main/resources/assets/asm/textures/models")
 
     @Test
-    fun `quad is scaled triangulated and keeps UV winding`() {
-        val model = MqoParser.parse(StringReader(
+    fun `OBJ quad retains render units winding and inverted V`() {
+        val model = ObjParser.parse(StringReader(
             """
-            Metasequoia Document
-            Format Text Ver 1.1
-            Object "panel" {
-              shading 0
-              vertex 4 {
-                0 0 0
-                100 0 0
-                100 100 0
-                0 100 0
-              }
-              face 1 {
-                4 V(0 1 2 3) M(0) UV(0 0 1 0 1 1 0 1)
-              }
-            }
-            Eof
+            o panel
+            v 0 0 0
+            v 1 0 0
+            v 1 1 0
+            v 0 1 0
+            vt 0 1
+            vt 1 1
+            vt 1 0
+            vt 0 0
+            f 1/1 2/2 3/3 4/4
             """.trimIndent()
-        ), "quad.mqo")
+        ), "quad.obj")
 
         assertEquals(1, model.groups.size)
         assertEquals(4, model.vertexCount)
         assertEquals(2, model.triangleCount)
-        assertEquals(1f, model.groups.single().vertices[1].x)
+        assertEquals(1f, model.vertices[1].x)
         assertTrue(model.containsPart("PANEL"))
-        assertEquals(listOf(MqoUv(1f, 1f), MqoUv(1f, 0f), MqoUv(0f, 0f)),
+        assertEquals(listOf(ObjUv(0f, 0f), ObjUv(1f, 0f), ObjUv(1f, 1f)),
             model.groups.single().triangles.first().textureCoordinates)
+        assertTrue(model.groups.single().triangles.first().vertexIndices.contentEquals(intArrayOf(0, 1, 2)))
     }
 
     @Test
-    fun `every shipped MQO asset parses into nonempty geometry`() {
+    fun `every shipped OBJ asset parses into nonempty geometry`() {
         val models = Files.list(modelRoot).use { paths ->
-            paths.filter { it.fileName.toString().lowercase().endsWith(".mqo") }
+            paths.filter { it.fileName.toString().endsWith(".obj") }
                 .sorted()
                 .toArray()
                 .map { it as Path }
         }
-        assertEquals(45, models.size, "Update the audited asset count when models are added or removed")
+        assertEquals(58, models.size, "Update the audited asset count when models are added or removed")
+        assertEquals(0, Files.list(modelRoot).use { paths ->
+            paths.filter { it.fileName.toString().endsWith(".mqo") }.count()
+        })
 
         models.forEach { path ->
-            val model = MqoParser.parse(Files.readAllBytes(path), path.fileName.toString())
+            val model = ObjParser.parse(Files.readAllBytes(path), path.fileName.toString())
             assertTrue(model.vertexCount > 0, "$path has no vertices")
             assertTrue(model.triangleCount > 0, "$path has no triangles")
-            assertEquals(model.groups.size, model.groups.map { it.name.lowercase() }.distinct().size,
-                "$path has duplicate object names")
+            assertTrue(model.groups.all { it.names.isNotEmpty() }, "$path has unnamed geometry")
         }
     }
 
     @Test
     fun `P0 render models expose every animated group expected by renderers`() {
         val expectedGroups = mapOf(
-            "ops_20.mqo" to setOf("obj1"),
-            "ops_24b.mqo" to setOf("obj1"),
-            "ops_28d.mqo" to setOf("obj1", "obj2"),
-            "an_sps_49.mqo" to setOf("obj1", "obj2", "obj3"),
-            "spy_1d_v_5block.mqo" to setOf("obj1", "obj2"),
-            "spy_1d_v_6block.mqo" to setOf("obj1", "obj2"),
-            "uyk_43.mqo" to setOf("obj1", "obj2"),
-            "uyk_44.mqo" to setOf("obj1", "obj2", "obj3"),
-            "cic_clearboard_01.mqo" to setOf("obj1", "obj2", "obj3"),
-            "cic_clearboard_02.mqo" to setOf("obj1", "obj2", "obj3"),
-            "cic_clearboard_03.mqo" to setOf("obj1", "obj2", "obj3"),
-            "nolq_2_ecm.mqo" to setOf("obj1"),
-            "norq_1.mqo" to setOf("\$body"),
-            "orq_1.mqo" to setOf("obj1"),
-            "str_antenna.mqo" to setOf("obj1", "obj2"),
-            "tacan.mqo" to setOf("obj1"),
-            "bmd_antenna_left.mqo" to setOf("obj2"),
-            "bmd_antenna_right_uhf.mqo" to setOf("obj1"),
-            "nora_1.mqo" to setOf("obj1", "obj2"),
+            "OPS_20.obj" to setOf("obj1"),
+            "OPS_24B.obj" to setOf("obj1"),
+            "OPS_28D.obj" to setOf("obj1", "obj2"),
+            "SPS_49.obj" to setOf("obj1", "obj2", "obj3"),
+            "SPY_1D_V5.obj" to setOf("obj1", "obj2"),
+            "SPY_1D_V6.obj" to setOf("obj1", "obj2"),
+            "UYK_43.obj" to setOf("obj1", "obj2"),
+            "UYK_44.obj" to setOf("obj1", "obj2", "obj3"),
+            "CIC_CLEARBOARD_01.obj" to setOf("obj1", "obj2", "obj3"),
+            "CIC_CLEARBOARD_02.obj" to setOf("obj1", "obj2", "obj3"),
+            "CIC_CLEARBOARD_03.obj" to setOf("obj1", "obj2", "obj3"),
+            "NOLQ_2.obj" to setOf("obj1"),
+            "NORQ_1.obj" to setOf("\$body"),
+            "ORQ_1.obj" to setOf("obj1"),
+            "STR_ANTENNA.obj" to setOf("obj1", "obj2"),
+            "TACAN.obj" to setOf("obj1"),
+            "BMD_L.obj" to setOf("obj2"),
+            "BMD_R_UHF.obj" to setOf("obj1"),
+            "NORA_1.obj" to setOf("obj1", "obj2"),
         )
 
         expectedGroups.forEach { (fileName, expected) ->
-            val actual = MqoParser.parse(Files.readAllBytes(modelRoot.resolve(fileName)), fileName)
-                .groups.map { it.name.lowercase() }.toSet()
+            val actual = ObjParser.parse(Files.readAllBytes(modelRoot.resolve(fileName)), fileName)
+                .groups.flatMap { it.names }.map(String::lowercase).toSet()
             assertTrue(actual.containsAll(expected), "$fileName missing ${expected - actual}")
         }
+    }
+
+    @Test
+    fun `converted OBJ declarations preserve all source groups including empty sections`() {
+        val mapping = String(Files.readAllBytes(Paths.get("docs/model-migration/names.json")), Charsets.UTF_8)
+        val fileNames = Regex("\"[^\"]+\\.mqo\"\\s*:\\s*\"([^\"]+\\.obj)\"")
+            .findAll(mapping).map { it.groupValues[1] }.toList()
+        assertEquals(45, fileNames.size)
+        var vertices = 0
+        var triangles = 0
+        var groups = 0
+        fileNames.forEach { fileName ->
+            val path = modelRoot.resolve(fileName)
+            val declarations = Files.readAllLines(path).asSequence()
+                .filter { it.startsWith("g ") }.map { it.substringAfter("g ").trim() }.toList()
+            val model = ObjParser.parse(Files.readAllBytes(path), fileName)
+            assertEquals(declarations, model.groups.map { it.name }, "$fileName group order")
+            vertices += model.vertexCount
+            triangles += model.triangleCount
+            groups += model.groups.size
+        }
+        assertEquals(119, groups)
+        assertEquals(62_692, vertices)
+        assertEquals(91_999, triangles)
     }
 
     @Test
