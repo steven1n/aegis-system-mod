@@ -6,6 +6,25 @@
 
 ## Current state
 
+### QA103 — repaired client replay READY AFTER QA102
+
+- **ID:** WP-M2-QA-103.
+- **OWNER ROLE:** primary project owner, runtime verification/handoff.
+- **SUBSYSTEM:** CIWS Smoke crash replay.
+- **OBJECTIVE:** USER `好` authorizes relaunch only after qualified ENG101/QA102 integration.
+- **READ FIRST:** AGENTS, ADR-017, QA100, ENG101, QA102 and KI-021.
+- **SCOPE:** retained clean QA099-R3 runtime checkout, explicit detached source update to the
+  qualified revision; ignored build/run outputs and new QA103 report plus primary shared ledgers.
+- **DO NOT CHANGE:** source/tests/resources, old QA102 verification outputs, EULA, user saves,
+  original archive, remote or reset settings. Do not automatically enter a world or alter wiring.
+- **ACCEPTANCE CRITERIA:** prelaunch save/crash hashes preserved; exact fixed source identity,
+  JDK8 runClient session/startup evidence. Actual Smoke replay and visual acceptance remain pending
+  until observed or supplied by USER; startup alone is not a CIWS runtime PASS.
+- **VERIFY:** clean tracked runner, source equivalence, retained QA100 log/crash hashes and
+  New World level.dat hash; explicit Azul JDK8 `./gradlew runClient --no-daemon`; logs/exit/state.
+- **REPORT:** runner role change, qualified source, launch session, observed facts, untested items
+  and user checklist. No copying/deleting/migrating saves; original crash evidence remains retained.
+
 ### ENG101 original Smoke override fix ACTIVE — USER authorizes repair/retest/relaunch
 
 - **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ENG-101 / uniqueImplementationauthor / CIWS Smoke.
