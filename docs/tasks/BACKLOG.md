@@ -8,6 +8,8 @@ explicitly marked completed are retained only as historical scope records and ar
 
 | Candidate ID | Outcome | Dependency / architecture gate |
 |---|---|---|
+| BL-P1-ASTER-REV6 (ACTIVE) | USER修正版：更新两款正式rootWhite网格，修正六类面朝向 | KI023/ENG112→独立QA113；同原点尺寸/UV/pose，0.015试验不自动启用；原生效果待测 |
+| BL-P1-MISSILE-DISPLAY-COLLISION | KI024：让模型上部具有对应选中/碰撞能力，不仅是底座 | 源码确认六款单位底座简化；另需空间代理/生命周期/存档架构门控及用户准入；REV6资产替换不修本项 |
 | BL-P1-MISSILE-VISUAL-DISPLAYS (COMPLETE) | USER「通过」2026-10-09 accepts ASTER15/30+SM2Block3B/4+SM3Block1A+Tomahawk sixexhibits | ADR019/ENG108/QA10927/409+QA110normalclientexit; scopeoverallaccept, notper-stepGL/F3T/rejoin/perf; no weaponbusiness/original35/50countadvance |
 | BL-P1-OBJ-MIGRATION (QA/PENDING NATIVE) | 45MQO converted +13OBJ byte-renamed;58OBJ/0MQO,23gamepaths, adapter locallyintegrated | ADR018/source1b51036/independentQA10628/405+bitparity PASS; visual/rotation/F3T/GL/performance NOTRUN, not productCOMPLETE; no icon/registry/save/business changes |
 | BL-P1-ADS-CD-REJOIN | KI-022：重进含 ADS–C&D 的存档后 ADS 显示设备失效，重放 UYQ21 仍无法进入 GUI | USER 2026-10-09 报告；仅登记，待独立复现/原版模式端口与加载清理/seat-GUI资格调查；不授权实现、改布线或存档操作，受 ADR011/012/016/017 门控 |
