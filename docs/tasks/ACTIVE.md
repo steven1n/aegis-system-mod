@@ -6,6 +6,34 @@
 
 ## Current state
 
+### Oct9 ARCH097 source recovery / CIWS contract — COMPLETE PROPOSAL, BLOCKED USER
+
+ARCH097-A exactly reproduces old helper/class/map/decompiler hashes; helper and64-row TSV now
+retained under docs/reports/evidence/ciws-source-recovery097, not archive or production edits.
+ARCH097-B reviews actual Forge1614 chunk/query/ticket/initialsync paths; primary ProposedADR017
+names original localADS/CD/WCS/CIWS targeting, serverauthority, permanentIDs/sixNBTkeys/64/67/70/
+75/3/69 scope, exact localmethod owners, S35 and ticket/exception/no-resume adaptations.
+forceChunk does notload: proposal only explicit bounded synchronous load of admittedchunks.
+NoAcceptedADR/newsourceGO: USER `要继续` accepted contractprep only. ENG098 BLOCKED USER/
+finalimmutablefreeze; QA099 BLOCKED SOURCE. USER separatelyapproved existing9soundnamespace
+fixes committedalone5fa91c6 (JSON/9OGG refs verified, nativeaudioNOTRUN); cfgstagedD/mcmod
+remainpreserved. Primary owns synthesis/ADR/sharedledgers, Sol/high A
+andLuna/high B disjoint evidence, separatezero-writeSol counterreview; not production QA.
+FinalSol recheck quota-interrupted; primary verifiedfinalcorrectedcontract, nofinalindependentPASS.
+NoGradle/game/server/push/world/EULA;34/50/36/19,9f3315f and inherited132/375 unchanged.
+
+### Oct9 USER continuation — ARCH097 ACTIVE contract preparation only
+
+USER `要 继续` authorizes the explicitly offered CIWS exact admission-contract preparation,
+not production implementation or acceptance of a new ADR. Primary owns synthesis/Proposed ADR
+and shared ledgers. Disjoint evidence writers: requested Sol/high `ciws_source_recovery097`
+owns only ARCH097-A source-recovery report plus fresh scratch; requested Luna/high
+`ciws_contract097` owns only ARCH097-B lifecycle/sync report plus fresh scratch.
+No source/tests/resources/accepted ADR changes, builds, runtime, remote or world operations.
+ENG098 remains BLOCKED USER/accepted contract; QA099 BLOCKED SOURCE. Sound-resource permission
+was asked separately and is pending explicit reply; protected cfg/sounds/mcmod remain untouched.
+Current source9f3315f/catalog34/50/36/19 and inherited Link11 independent132/375 unchanged.
+
 ### Oct9 07:00 continuation COMPLETE evidence — CIWS implementation BLOCKED USER
 
 ARCH096 source/notes/originalJDK8/currentgraph review COMPLETE; primary report and Sol/high

@@ -1,5 +1,22 @@
 # Build and Runtime Status
 
+## Oct9 ARCH097 — RECOVERED SOURCE EVIDENCE / PROPOSED CIWS CONTRACT ONLY
+
+Exact source-recovery outputs reproduce historical hashes: 43 indexed/64 physical calls,
+15methods/8fields; independent ASM9.8 structural diagnostic15+15 PASS (notMod linkage/runtime).
+Helper/map now retained in active evidence directory. Primary directly checked hashes/helper/
+sourcebranches; B Forge1614 lifecycle evidence and separate zero-write counterreview support
+ProposedADR017, not Accepted. CIWS ENG098/QA099 remain blocked on USER/frozen source.
+FinalSol counterreview turn stopped onusage; primary directlyverified finalcorrections/Forge
+unload/release bytecode, notfinal independentreviewPASS andnotCIWSQA.
+No source/tests ornewresource edits; USER separatelyauthorized existing9soundsnamespacefixes
+committedalone5fa91c6, JSON/9OGG references/diffcheck verified. No Modbuild/test/runtime rerun;
+inherited Link11132/375 only, resourcevalidation notnativeaudioPASS.
+Actual CIWS/Netty/S35/Anvil/tickets/effects/multiplayer/dedicated/performance NOT RUN.
+Current source9f3315f/34logicalof50/36stacks/19TESR unchanged. Active/archive main/remotes and56
+activeworktree inventory rechecked locally; no fetch/push/integration/cleanup. ProtectedcfgstagedD,
+sounds608899f0...845c bytes retainedinuser-approvedseparatecommit;mcmoda4d128a0...1ef untouched.
+
 ## Oct9 07:00 CIWS continuation — EVIDENCE COMPLETE / SOURCE BLOCKED USER
 
 ARCH096 primarysource/study/currentPowergraph/JDK8 review plusSol/high zero-write counterreview

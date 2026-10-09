@@ -1,5 +1,19 @@
 # Accepted Milestones and Work Packages
 
+## WP-M2-ARCH-097 — Exact CIWS recovery and Proposed admission contract
+
+- **Completed:**2026-10-09 source/evidence/proposal phase only, following USER `要继续` contractprep.
+- **Outputs:** primary ARCH097 synthesis and ProposedADR017, disjoint Sol/high A recovery and
+  Luna/high B lifecycle evidence, exact preserved NormalizeBullet.java/64-row occurrences.tsv.
+- **Verified:** historical helper/class/map/decompiler hashes exactlyreproduced;15+15 method
+  BasicVerifier diagnostic; primary directhash/helper/sourcebytecode checks and separatezero-write
+  architecturecounterreview. Forge force isnotload; proposedadmitted-set explicitload/server-only
+  effects/finitepairs/no-resume/S35/typedlocalcontrol allnamed, notsilentlyaccepted.
+- **Limits:** no production/Gradle/game/runtime acceptance orcatalogadvance. USER finalADR
+  pending; ENG098 BLOCKED/QA099 BLOCKED SOURCE; old132/375/34/50/36/19 preserved.
+  USER separatelyallowed existing9soundsnamespacefixesalone5fa91c6;JSON/9OGG checksPASS, no
+  nativeaudioPASS. cfgstagedD/mcmodexcluded. Completion ofproposal isnot AcceptedADR017.
+
 ## WP-M2-ARCH-096 — Original CIWS complete-route admission evidence
 
 - **Completed:**2026-10-09 one-shot07:00 Asia/Singapore; evidence only, not CIWS production/product acceptance.

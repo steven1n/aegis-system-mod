@@ -22,6 +22,12 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+2026-10-09 ARCH097 exactsource recovery/ProposedADR017 nowprepared afterexplicitcontractprep
+confirmation. No remaininglost-helper blocker: exacthelper and64-rowmap retained, originalclass/
+generated hashes reproduced. Full localCIWS remains BLOCKED USER/finalfreeze;
+existing9soundnamespacefixes independentlyapproved andcommitted5fa91c6, notnativeaudioPASS;
+other12devices aftera futureCIWS acceptance and3missingItems not admitted. No productcountadvance.
+
 2026-10-09 ARCH096 evidence COMPLETE: recommend complete localSingleCIWS via existingADS Power
 window/downstreamCD→WCS→UYK44CIWS, not WCS-onlyGunpage/newlocaltoggle/radio weapons. Exactsource
 recovery/registry/NBT/sync/authority/ticket/audio choices BLOCKEDUSER; ARCH097/ENG098/QA099

@@ -244,6 +244,15 @@ detached display shells merely to increase asset coverage.
 
 ### KI-013 — Original CIWS projectile/source/authority/sync/ticket gaps prevent admission
 
+- **Oct9 ARCH097 update:** lostscratch reproduction gap resolved: exacthistorical helper/class/
+  map/generatedsource hashes matched andhelper/64-rowmap retained. ReadableJava remainsnot
+  directlycompiledproduction; originalpresuper/side/ticket/sourcequirks named. ProposedADR017
+  specifies localcontrol andsafety/sync/identity/resource choices, not Accepted. Forceonlymarks
+  tickets; explicitadmittedchunkload proposal avoidsmistakingforceforready. USER finaladmission
+  andcandidate/independentQA/nativechecks stillpending; noCIWS runtimePASS.
+  Existing9soundnamespacefixes separatelyapproved/committed5fa91c6, JSON/9OGGreferences checked;
+  cfgstagedD/mcmod retained, originalaudio play NOTRUN.
+
 - **Oct9 scopedre-audit:** ARCH096 evidence complete, source stillBLOCKEDUSER forserver-owned
   damage/explosion/finite ticket/identity/NBT/sync/effect/audio admission. ReadableARCH063scratch
   isno longeravailableforhash/source review; originalJAR/cleanfileunchanged, no newcompile/game.

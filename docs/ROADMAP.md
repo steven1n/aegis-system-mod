@@ -329,6 +329,13 @@ Anvil/normalFML/globalphase/multiplayer/dedicated/performance NOT RUN, no invent
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
+Oct9 ARCH097 completes exact CIWS source recovery and ProposedADR017 localcomplete-runtime
+contract preparation. Historicalhelper/map/class/source hashes reproduced, helper/map retained;
+exactsafechunkloading/serverauthority/IDs/NBT/messages/S35/localownership/exceptions named for
+USER decision. This is boundedM3 pilot preparation under currentM2, not blanket M3 admission.
+ENG098/QA099 blocked pending AcceptedADR/frozen source;34/50/36/19 andold375 unchanged.
+USER separatelyapproved existing9soundnamespacefixesalone5fa91c6; no nativeaudioPASS implied.
+
 Oct9 07:00 ARCH096 evidence completed: smallestproposednextfullCIWS route uses existingADS-only
 Powerwindow anddownstreamCD/WCS/typedCIWS, noGunpage orradio weaponexpansion. Originalautonomous
 fire/neutral-target/sourcequirks plusnewregistry/NBT/entity/sync/serverauthority/ticket/audio gates
