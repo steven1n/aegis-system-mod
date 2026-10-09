@@ -5,7 +5,14 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
-## Local CIWS R3 candidate — implemented, independent source/auto PASS, runtime pending
+## Local CIWS — USER accepted repaired handoff; separate ADS rejoin defect open
+
+USER「验收通过」2026-10-09 accepts the repaired local CIWS slice overall (finalsource c61baca,
+independent17/397, QA103). Accepted coverage35/50 logical entries,37 stacks,20 TESR; no new
+architecture admission or per-check native proof. The simultaneous ADS–C&D reload/ UYQ21 GUI
+report is KI-022, pending independent reproduction/diagnosis, not silently fixed or dismissed.
+Earlier pending/count paragraphs below describe historical handoffs and are superseded by this
+acceptance only; original failures and unmeasured internal/runtime checks remain retained.
 
 Runtime correction: QA100 observed a real layer-2 Smoke tick crash on R3. ENG101 `c61baca`
 restores the omitted original `setParticleTextureIndex` override (direct `%16` / `/16` fields),

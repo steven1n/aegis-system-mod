@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## USER acceptance 2026-10-09 — repaired CIWS accepted, KI-022 registered
+
+USER「验收通过」accepts the repaired CIWS handoff overall. Finalsource c61baca and independent
+17/397 remain unchanged; no new tests/build. QA103 session11508 completed exit0,16tasks4executed/
+12up-to-date,2m12s; two New World entries/save/normal shutdown logged, not per-check visual proof.
+Accepted coverage35/50 logical entries,37 stacks,20 TESR. The same message reports ADS–C&D
+save-rejoin display failure and UYQ21 replacement failing to restore GUI entry: KI-022 / P1 backlog,
+USER REPORTED, not independently reproduced/diagnosed. Overall CIWS acceptance is not a blanket
+ADS reload PASS. This turn changes docs only; no fix, game launch, resource/save/reset/push action.
+
 ## ENG101 / QA102 — repaired Smoke source locally integrated; runtime replay pending
 
 QA103 authorized clean retained runner `cd5bf2c`/source `c61baca`, JDK8 session11508 running;

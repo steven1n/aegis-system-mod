@@ -8,6 +8,7 @@ explicitly marked completed are retained only as historical scope records and ar
 
 | Candidate ID | Outcome | Dependency / architecture gate |
 |---|---|---|
+| BL-P1-ADS-CD-REJOIN | KI-022：重进含 ADS–C&D 的存档后 ADS 显示设备失效，重放 UYQ21 仍无法进入 GUI | USER 2026-10-09 报告；仅登记，待独立复现/原版模式端口与加载清理/seat-GUI资格调查；不授权实现、改布线或存档操作，受 ADR011/012/016/017 门控 |
 | BL-P1-UYK-ORIGINAL-COMM-GUI | Restore original UYK43/UYK44 selection/state/layout plus source-backed Cable/device communication, before CIWS | USER priority2026-10-07; ARCH072/073 evidence→ARCH074 exact scope; preserve existing security/geometry/icons, unresolved direct Power UI choice and unsupported-mode/protocol/save/phase gates |
 | BL-P1-CREATIVE-CATALOG | Restore every evidence-confirmed original item/device to the ASM creative inventory in bounded batches before filling remaining business runtimes | Requires complete original/current catalog, exact registration/save compatibility, and user/Architect ruling for placeable-but-not-yet-functional devices; no invented shells |
 | BL-P1-ESSM | Resolve the historical ESSM entry before restoring any current player-selectable path, by implementing it or explicitly accepting unsupported behavior | Requires audit evidence and user product decision |
@@ -16,11 +17,16 @@ explicitly marked completed are retained only as historical scope records and ar
 | BL-P1-VLA | Resolve VLA selectable entries and the UYK44 VLA mode against a bounded runtime outcome | Requires ASW target/effect decision and Architect/User acceptance |
 | BL-P1-HARPOON-TOMAHAWK | Resolve Harpoon and Tomahawk UYK44 selectable modes against bounded launcher/entity/effect paths | Requires launcher ownership, packet, NBT, and product decision; no detached mode-only implementation |
 | BL-P1-GUN-SELECTION | Resolve the four historical naval-gun entries before restoring a current selectable gun GUI, against concrete platform/projectile/fire paths | Requires Gun LI protocol and gun/CIWS ownership decision |
-| BL-P1-CIWS | Resolve the selectable CIWS mode and bullet stub into a complete bounded runtime outcome | Requires autonomous targeting, projectile/effect, registration, and persistence contract |
+| BL-P1-CIWS (COMPLETE scoped local slice) | ADR017 complete local CIWS source, Smoke repair and independent QA delivered; USER accepts overall QA103 handoff 2026-10-09 | Final source c61baca, independent17/397; broader weapons/wireless/ticket/performance remain separately gated; new ADS rejoin defect tracked as KI-022 |
 | BL-P1-COEFF | Recover/verify failed `Coefficients` decompilation before dependent physics work | Bytecode evidence required |
 | BL-P1-MATERIAL-MAP (COMPLETE) | BO047/ARCH049/ENG050/QA051 restore12 confirmed original Material values across18 registered Blocks | source1bdd738/reportd88f3b5 integrated; independent230/230 PASS, scoped primary acceptance; actual game impact NOT RUN |
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
+
+Latest USER `验收通过`2026-10-09 accepts repaired local CIWS overall (ENG098/ENG101/QA102/QA103).
+Accepted catalog now35/50 logical entries,37 stacks,20 TESR, not35 complete business systems.
+The accompanying ADS–C&D rejoin / UYQ21 GUI report is separate KI-022, registered only.
+Older pending CIWS/count notes below are historical; other12 devices/3 Items remain gated.
 
 CIWS ENG098-R3a33fdd3/independentQA099-R3ffc3ee6 nowlocallyintegrated/source+49/395PASS;
 candidate35/50/37/20 awaitsproductruntime, accepted34/50/36/19 stays. LocalCIWS candidategate

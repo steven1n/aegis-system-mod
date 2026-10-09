@@ -1,5 +1,23 @@
 # Accepted Milestones and Work Packages
 
+## ENG-098 / ENG-101 / QA-102 / QA-103 — local CIWS and original Smoke repair
+
+- **Accepted:** USER「验收通过」2026-10-09, overall repaired local CIWS handoff.
+- **Source:** final `c61baca`; original omitted Smoke index override restored, layer2 unchanged;
+  independent QA102 report `f1bc91c`, integrated `0bb2638` / `cd5bf2c`.
+- **Verification:** actual old Smoke setter/update RED (2 failures) retained; independent JDK8
+  focused9 suites/17 tests, full82 suites/397 tests, zero skip/failure/error. No new test run at acceptance.
+- **Runtime:** retained clean runner `cd5bf2c`/source `c61baca`, session11508 exit0,16tasks4/12,
+  2m12s; two existing New World entries, saves and normal shutdown logged. No agent UI operation.
+- **Attribution:** USER overall acceptance, not newly measured individual GL/F3T/audio/GUI,
+  raw Netty/S35/Anvil/ticket/quota/partial-failure/multiplayer/dedicated/performance results.
+  Old QA100 real crash and earlier source/QA rejections remain historical, never relabeled PASS.
+- **Coverage:** accepted35/50 logical entries,37 stacks,20 TESR; other12 devices/3 Items still gated.
+- **Separate open defect:** USER also reports ADS–C&D save-rejoin/ UYQ21 GUI failure, KI-022.
+  Registered only; no diagnosis/fix or blanket rejoin acceptance inferred from CIWS acceptance.
+- **Safety:** documentation-only acceptance update; no source/save/resource/push/reset changes,
+  cfg staged deletion and mcmod bytes remain protected.
+
 ## QA-099-R3 — Independent CIWS source/automatic phase (NOT product COMPLETE)
 
 - **Phase verified:**2026-10-09, sourcea33fdd3 /distinctreportffc3ee6 locallyintegrated5a745ce/

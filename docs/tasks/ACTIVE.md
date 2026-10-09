@@ -6,6 +6,21 @@
 
 ## Current state
 
+### USER accepts repaired CIWS; ADS–C&D rejoin defect registered only
+
+2026-10-09 USER「验收通过」accepts ENG098 + ENG101 repair / independent QA102 / QA103 handoff
+overall. Final source `c61baca`, independent17 focused/397 full remain unchanged; no new test/build.
+Accepted catalog advances to35/50 logical entries,37 stacks,20 TESR, not35 full business systems.
+QA103 session11508 ended normally (exit0,16tasks4executed12up-to-date,2m12s); logs show two
+New World entries, saves and normal shutdown, not per-check native GL/Netty/ticket/GUI proof.
+
+USER separately reports KI-022: ADS display stops working after rejoining an ADS–C&D save;
+breaking/replacing UYQ21 still does not allow GUI entry. Added to KNOWN_ISSUES and P1 backlog
+`BL-P1-ADS-CD-REJOIN`, USER REPORTED / pending independent reproduction and diagnosis.
+This request authorizes registration only: no source fix, agent dispatch, game launch, save/wiring
+change, new feature or remote push. Future investigation requires its own bounded work package.
+Historical pending/failed notes below retain their evidence context; KI-021 closed by USER acceptance.
+
 ### QA103 — repaired client replay ACTIVE; ENG101/QA102 locally integrated
 
 Source `c61baca` and independent report `f1bc91c` integrated via `0bb2638` / `cd5bf2c`;

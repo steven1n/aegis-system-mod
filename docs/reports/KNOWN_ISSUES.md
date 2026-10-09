@@ -2,13 +2,35 @@
 
 ## Active product defects
 
+### KI-022 — 重进含 ADS–C&D 系统的存档后 ADS 显示与 UYQ21 GUI 失效
+
+- **登记日期 / 优先级：** 2026-10-09 / P1（已存在系统的控制入口失效）。
+- **状态：** USER REPORTED / 待独立复现、待根因调查；本次仅登记，不实施修复。
+- **用户原始反馈：**「一个存档存在ADS- C&D的系统时，退出重进该存档ADS的显示设备无法工作，
+  拆除UYQ21方块重新放置UYQ21也无法进入GUI」。
+- **复现概述（用户报告，非 QA 实测）：** 已有 ADS–C&D 系统 → 退出存档 → 重进同一存档 →
+  ADS 显示设备无法工作 → 拆除并重放 UYQ21 → 仍无法进入 GUI。
+- **预期：** 既有系统重载后恢复合格连接与控制入口；满足原有就座、模式、权限等条件时可打开
+  UYQ21 GUI。不得通过放宽服务端检查来掩盖问题。
+- **影响 / 已知限制：** 重放 UYQ21 不是用户本次测试中的有效恢复办法；尚不确定其他存档、
+  完整客户端重启、其他设备/模式是否同样受影响。不能据此认定存档损坏或所有 ADS 系统失效。
+- **证据边界：** 用户同时接受本轮 CIWS 总体交付，此缺陷单独保留。QA103 runner 为 `cd5bf2c`
+  （源码等于 `c61baca`），日志记录两次 New World 进入及 `Please Connect UYK43 C&D and ADS
+  or WCS by Cable!!` 提示；提示只支持当时连接入口未满足，不能证明具体显示/GUI 操作或根因。
+  用户报告尚未独立匹配逐项运行操作。没有新增复现测试或修复。
+- **后续调查候选（未执行）：** 按原版精读证据核对存档载入后的模式/端口恢复、Cable 重连、
+  World/Tile 身份与卸载清理、UYQ21 seat/GUI 资格；遵守 ADR-011/012/016/017。
+  如需变更 NBT、wire、生命周期/线程或权限合同，先走架构门控。禁止自动改布线、迁移/删除存档。
+- **看板：** `BL-P1-ADS-CD-REJOIN`；登记不授权实现或启动游戏。
+
 ### KI-021 — CIWS Smoke layer2 tick calls vanilla layer0 texture setter and crashes
 
 - **State:** CONFIRMED actualclient crash2026-10-09, sourcea33fdd3/QA100session71997.
 - **Current disposition:** original override restored in `c61baca` and integrated locally with
   independent QA102 source/automatic PASS (17 focused / 397 full). Actual Smoke regressions
-  reproduce old failure and pass fixed source. QA103 native replay / USER acceptance still pending;
-  startup alone cannot close this runtime issue. The prior real crash remains retained evidence.
+  reproduce old failure and pass fixed source. USER 于2026-10-09回复「验收通过」，接受本轮
+  修复后的 CIWS 总体交付；本项关闭为 USER ACCEPTED。不是代理逐项 GL/粒子实测，
+  也不消除新报 KI-022。先前真实崩溃及自动覆盖缺口保留为历史证据。
 - **Cause:** nestedSmoke returnsFXlayer2 butomitsoriginalCustomParticleSmoke.func70536_a override;
   inheritedEntityFX.setParticleTextureIndex throwsInvalidcalltoParticle.setMiscTex (layer0only).
   Originaloverride directlysetsindexX=index%16/indexY=index/16, sourceandbytecodeconfirmed.
@@ -17,7 +39,7 @@
 - **Next:** boundedoriginaloverride restoreandactualsmoke tick/index regression, thenindependent
   JDK8/sourceQA andauthorizedcleanruntime. Do notdisable/swapSmoke/layer orswallowexception.
   Production fix is now locally integrated; game/crashsave retained, no world cleanup/resource/
-  push/reset changes. Required actual runtime replay remains separate from the headless tests.
+  push/reset changes. 用户总体验收与自动测试、原生内部未测项保持分开。
 
 ### KI-001 — Historical ESSM entry has no current runtime path
 

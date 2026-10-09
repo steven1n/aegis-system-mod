@@ -3,6 +3,27 @@
 Date: 2026-10-09 Asia/Singapore. Owner: primary runtime handoff; no native visual observation.
 USER `好` accepted the offered original Smoke repair, regression, independent repeat and relaunch.
 
+## Follow-up: USER acceptance and separate reported defect
+
+USER 于2026-10-09回复「验收通过」，接受本轮 repaired CIWS 总体交付。Final source c61baca /
+independent17/397 unchanged; acceptance is not a new automatic test run or agent-per-check visual
+measurement. Accepted catalog35/50 logical entries,37 stacks,20 TESR. Prior pending statements
+below describe the launch snapshot; they are not the current USER gate.
+
+Session11508 subsequently completed exit0, BUILD SUCCESSFUL 2m12s,16tasks4executed12up-to-date.
+Logs show second New World entry18:07:49, save/stop18:08:38, client shutdown18:08:39; no new
+Ticking Particle / Invalid call / FATAL matches in this final log snapshot. This does not alone
+prove that Smoke fired, nor every raw packet/GUI/GL condition. Final latest.log SHA256
+`c4ceef3da58b708c5aeb50d97738ca1186f66829537d48a37ce8cb4940cce12b`;
+game-saved level.dat SHA256 `9c1e2139c153f1d74b4a3c620ba1dac6e0b0c97ba2043cbb6885d13688e6ced9`.
+Original crash SHA256 a609f728...938bf unchanged; no save copying/deletion/migration.
+
+USER simultaneously reports that rejoining a save with ADS–C&D disables ADS display and replacing
+UYQ21 does not restore GUI entry. Registered separately as KI-022 / BL-P1-ADS-CD-REJOIN only;
+not independently reproduced, no assumed cause or fix. Logged connection-unavailable chat at
+18:08:11/19 is supporting context, not proof of exact UI behavior or diagnosis. Do not turn CIWS
+overall acceptance into an ADS reload PASS. Internal native NOT RUN limits below remain.
+
 ## Qualified source and runner
 
 ENG101 source `c61baca63aac805cbc1c4f6e93a375423292e9c5`; independent QA102 report
