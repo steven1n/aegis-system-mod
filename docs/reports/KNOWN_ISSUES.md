@@ -244,6 +244,11 @@ detached display shells merely to increase asset coverage.
 
 ### KI-013 — Original CIWS projectile/source/authority/sync/ticket gaps prevent admission
 
+- **Oct9 acceptance:** USER explicitly accepts ADR017, clearing only namedarchitecture/USERgate.
+  ENG098 READY in frozen32production/12testpath contract; platform/projectile/typedports/effects/
+  sync/lifecycle stillnotimplemented/independentlyverified. QA099 BLOCKED SOURCE; nativeNetty/
+  S35/Anvil/tickets/multiplayer/dedicated/performance NOTRUN. Not a runtimeclosure orcatalogadvance.
+
 - **Oct9 ARCH097 update:** lostscratch reproduction gap resolved: exacthistorical helper/class/
   map/generatedsource hashes matched andhelper/64-rowmap retained. ReadableJava remainsnot
   directlycompiledproduction; originalpresuper/side/ticket/sourcequirks named. ProposedADR017

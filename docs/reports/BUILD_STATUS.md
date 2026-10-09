@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## Oct9 ADR017 ACCEPTED — contract frozen / source NOT STARTED
+
+USER `我接受adr017` accepts local complete CIWS and named original/safety/lifecycle/sync bounds.
+ENG098 READY under fixed32production/12test path contract, QA099 BLOCKED SOURCE; no writer
+dispatched/source/test/resource edits orModtest/build/game/push from this acceptance. Product
+34/50/36/19 andoldindependentLink11132/375 remain unchanged, not CIWS evidence.
+Agent usage reset permission disabled indesktopconfig; no resetredeemed, otherconfiglines hash
+unchanged. This is savedconfiguration, not an observedliveUI/reload/weeklyquota reset test.
+cfgstagedD/mcmod retained; soundonly5fa91c6 remains separateapprovedbaseline. Archives read-only.
+
 ## Oct9 ARCH097 — RECOVERED SOURCE EVIDENCE / PROPOSED CIWS CONTRACT ONLY
 
 Exact source-recovery outputs reproduce historical hashes: 43 indexed/64 physical calls,

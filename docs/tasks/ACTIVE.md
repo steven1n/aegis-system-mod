@@ -6,6 +6,19 @@
 
 ## Current state
 
+### Oct9 USER accepts ADR017 — ENG098 READY / QA099 BLOCKED SOURCE
+
+USER explicitly `我接受adr017` accepts the named complete NORMAL local Single CIWS slice.
+Frozen contract: docs/reports/architecture/WP-M2-ENG-098-contract.md; one writer owns exactly
+32production Kotlin paths/12test paths/one author report, separateworktree before source writes.
+No source writer dispatched/ACTIVE yet. QA099 requires frozen complete source then independentQA.
+Existing9soundfixes5fa91c6 integrated. No otherweapons/wireless/new product or runtime acceptance.
+Original34/50/36/19 andsource9f3315f/inherited132/375 remainunchanged; no game/server/push.
+USER also disables agentresetpermission: desktop agent-usage-reset-enabled=false saved/readback,
+otherconfiglines unchanged; no resetconsumed and no matchingreset automation found. Quota cannot
+authorize re-enabling/automaticcards; AGENTS records this rule. cfgstagedD/mcmod untouched.
+Earlier proposal/blocked records below are history, superseded only for this exact ADR017 gate.
+
 ### Oct9 ARCH097 source recovery / CIWS contract — COMPLETE PROPOSAL, BLOCKED USER
 
 ARCH097-A exactly reproduces old helper/class/map/decompiler hashes; helper and64-row TSV now

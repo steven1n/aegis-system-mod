@@ -22,6 +22,11 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ### BL-P1-TIER-C — audited 2026-10-06, not admitted implementation
 
+2026-10-09 USER `我接受adr017` promotes only complete localCIWS to READY ENG098 under frozen
+32production/12testpath contract, then QA099. Newsource stillnotstarted/productcounts unchanged.
+This supersedes CIWS USER gate inoldernotes only; other12devicesafterfutureCIWS/threeItems/full
+wirelessweapons remainseparate, no broadTierC/weaponadmission or missingicon substitution.
+
 2026-10-09 ARCH097 exactsource recovery/ProposedADR017 nowprepared afterexplicitcontractprep
 confirmation. No remaininglost-helper blocker: exacthelper and64-rowmap retained, originalclass/
 generated hashes reproduced. Full localCIWS remains BLOCKED USER/finalfreeze;

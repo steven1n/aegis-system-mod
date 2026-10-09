@@ -5,6 +5,16 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
+## Accepted next slice — local CIWS (ADR-017; NOT IMPLEMENTED)
+
+USER `我接受adr017`2026-10-09 admits one complete local Single CIWS under the frozen ENG098
+contract, then independent QA099. Existing ADS-only seated Power entry reaches downstream
+CD/WCS/typedUYK44CIWS; original autonomous fire/ammo/impact/presentation plus named server,
+bounded-ticket, transient-projectile restore and initial/late-viewer sync adaptations are admitted.
+Shared radar/AutoWeapon/rotation/USC/OPS/SPS algorithms and radio-only ADR016 remain unchanged.
+Admission is not implemented architecture or product PASS; no new runtime/catalog/test count.
+Current source9f3315f and34/50/36/19 accepted product stay intact until complete candidate QA.
+
 ## Current NORMAL radio-only Link11 candidate (ADR-016)
 
 USER `通过验收`2026-10-08 accepts this implemented handoff overall; ENG094/QA095-R1 COMPLETE,

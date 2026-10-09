@@ -1,5 +1,17 @@
 # Accepted Milestones and Work Packages
 
+## ADR-017 — Local complete CIWS architecture admission
+
+- **Accepted:** USER `我接受adr017`,2026-10-09; earlier contractprep-only confirmation not retroactive.
+- **Scope:** existingADS-only seatedPower→CD/WCS/typedCIWS; originaltargeting/ammo/volley/state/
+  realprojectile/model/effects plus named serverauthority/identity/wire/S35/finitechunk/exception/
+  no-resume/lifecycle adaptations. Otherweapons/wirelesssharedweapons remain outside.
+- **Delivery:** exact frozen ENG09832production/12testpaths, unique author/worktree; then independent
+  QA099. ENG098 READY, no implementationsource dispatched orproduct/game/QA completion.
+- **Evidence unchanged:** source9f3315f/old132/375/product34/50/36/19; no newbuild/game/push.
+  Approvedsoundonly5fa91c6 retained; cfgstagedD/mcmodexcluded. Resetpermission separatelydisabled,
+  zeroresetconsumed; this acceptance doesnot authorize autonomous quota-card redemption.
+
 ## WP-M2-ARCH-097 — Exact CIWS recovery and Proposed admission contract
 
 - **Completed:**2026-10-09 source/evidence/proposal phase only, following USER `要继续` contractprep.

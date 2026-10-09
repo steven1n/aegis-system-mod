@@ -1,10 +1,10 @@
 # ADR-017 — 本地 CIWS 完整业务与必要安全适配
 
-- **Status:** Proposed — 尚未获得用户最终准入；不是 Accepted，不授权生产实现。
+- **Status:** Accepted — USER于2026-10-09明确回复「我接受adr017」。
 - **Date:** 2026-10-09
 - **Owners:** 用户裁决产品／重大架构；主负责人冻结合同、源码整合和验收。
 - **Affected work packages:** ARCH-097 → ENG-098 → 独立 QA-099；声音资源授权单独记录。
-- **Authority:** USER「要 继续」只接受此前明确提供的准入合同准备。
+- **Authority:** 前次USER「要 继续」只批准合同准备；本次「我接受adr017」接受本文件命名范围。
 
 ## Context
 
@@ -13,10 +13,10 @@ ARCH-096 证明现有 ADS-only UYQ21 Power 窗口能遍历下游 C&D/WCS 分支�
 ARCH-097-A 已精确复现原版炮弹机械恢复：43 indexed／64 physical callsites、15 methods／
 8 fields；保留可重现 helper/map。可读 Java 不是可直接编译的生产源码或游戏运行证明。
 
-本批建议交付一个完整本地 Single CIWS，而不是创造栏展示壳。以下全部是**待批准决定**；
-预算、异常路径、恢复和同步是明确的适配提案，不冒充原版常量／行为／性能测量。
+本次准入一个完整本地Single CIWS，而不是创造栏展示壳。以下为用户接受的决定；
+预算、异常路径、恢复和同步是明确的必要适配，不冒充原版常量／行为／性能测量。
 
-## Decision proposed
+## Accepted decision
 
 ### 1. 真实本地控制与原版自主行为
 
@@ -97,7 +97,7 @@ impact前还要把实际Explosion候选实体boundingBox到命中点的density�
 大型原版实体也不能假定半径≤2；超限先退役，不调用伤害／爆炸造成隐式加载。
 25是硬上限，不是任意实体／外部Explosion事件扩大后的完整路径都天然≤25的保证。
 
-| Proposed upper bound | 值 |
+| Accepted application upper bound | 值 |
 | --- | --- |
 | 每弹 ticket / forced chunks | 1 / 最多25 |
 | 每 World live tickets / ticket-chunk pairs | 128 / 512 |
@@ -115,7 +115,7 @@ WorldEvent.Unload选择LOWEST：Forge HIGHEST先清World表之后只做本mod本
 引用清理，**不再调用unforceChunk或releaseTicket**；不能猜同优先级注册次序。
 serverStopped也只清本地残留，不访问已撤销World表。保存时仍可能写出当时在途票据；
 下一次加载按下述exact CIWS callback丢弃，不声称本轮已观察save/stop的原生次序。
-预算是安全提案，不是负载容量保证；高并发可能安全抑制射击，必须如实诊断。
+预算是已接受的安全限额，不是负载容量保证；高并发可能安全抑制射击，必须如实诊断。
 
 拟将原power-only NBT炮弹视为瞬态：重进不恢复旧炮弹射击、不重新伤害。
 OrderedLoadingCallback只从返回列表排除本Mod exact CIWS ENTITY tickets，本地标死恢复弹
@@ -127,7 +127,7 @@ OrderedLoadingCallback只从返回列表排除本Mod exact CIWS ENTITY tickets�
 预先取得三弹预算后保留原正常 interleaved 顺序；意外 spawn 失败或 firstUpdate 异常
 发生于已有真实命中之后，不能伪称可回滚：按成功 spawn 数收费、停止剩余、释放未发者，
 同步实际弹药；已发者对应一次 fire 展示。firstUpdate 用 finally 恢复 motion 并安全退役
-异常弹。此异常路径是待批准的行为适配；不得免费已发弹或自动重复副作用。
+异常弹。此异常路径是已接受的行为适配；不得免费已发弹或自动重复副作用。
 
 ### 5. 展示和声音资源独立准入
 
@@ -151,7 +151,7 @@ JSON九事件及九个OGG引用核对通过，文件字节未另改；只有声�
 
 ## Consequences, compatibility and rollout
 
-批准本ADR后，先冻结唯一作者的确切文件合同，再ENG098独立worktree实现、
+本ADR已接受；按冻结唯一作者合同进入ENG098独立worktree实现、
 独立 QA099。ARCH097 精读／字节码与最终方法映射仍是每个行为的依据；不得因 ADR 批准
 绕过发现的新证据缺口。JDK8 focused + clean test assemble，计数/hash/exit/side／scope
 证据分别记录；原生 Netty／S35／Anvil／tickets／GUI／声音／多人／专用服／性能另验。
@@ -167,4 +167,8 @@ JSON九事件及九个OGG引用核对通过，文件字节未另改；只有声�
 - [ARCH097-B](../reports/architecture/WP-M2-ARCH-097-B-ciws-lifecycle-sync-contract.md)：Forge生命周期／同步证据。
 - [ARCH097](../reports/architecture/WP-M2-ARCH-097-ciws-exact-admission-contract.md)：主负责人裁决提案与后续包。
 
-**接受记录：无。USER 最新确认是准备合同；本文件保持 Proposed。**
+USER于2026-10-09回复「关闭周额度消耗完毕自动使用重制卡 然后我接受adr017」，接受本地
+完整CIWS、原版自主目标/断线/三连发/存档quirks和本文件命名的identity/wire/初始同步/
+serverauthority/finitechunk/异常/瞬态restore适配。声音资源单独授权5fa91c6继续有效。
+冻结实施范围见[ENG098合同](../reports/architecture/WP-M2-ENG-098-contract.md)，随后独立QA099。
+架构准入不是CIWS生产完成/游戏验收；本次没有自动消耗重置卡、重跑测试、启动游戏或推送。

@@ -63,6 +63,10 @@ previous peer-task and hierarchical-role dispatch rules; historical package reco
   task's runtime cannot be changed by the agent, disclose that limitation rather than claiming it was.
 - Optional subagent parallelism is limited to genuinely independent work packages; no parallel peer
   task orchestration.
+- User decision (2026-10-09): do not automatically consume usage resets on weekly or short-window
+  exhaustion. Agent usage-reset permission is disabled. Do not re-enable it or create a reset
+  automation; stop safely/report the handoff when quota prevents work. A later reset requires fresh
+  explicit per-use user authorization and the product's own permission gate.
 
 ## Delegation and worktrees
 

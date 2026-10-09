@@ -329,6 +329,11 @@ Anvil/normalFML/globalphase/multiplayer/dedicated/performance NOT RUN, no invent
 
 ## M3 — Weapon and missile runtime (`FUTURE`)
 
+2026-10-09 USER accepts ADR017: boundedlocalcompleteCIWS pilot admitted, ENG098 READY under
+fixed32production/12testpath contract, independentQA099 only afterfrozen completecandidate.
+Current milestone remainsM2; this isnot blanketM3/otherweapon/wirelessscope or newruntimePASS.
+No source yet;34/50/36/19/old375 unchanged. Agentquota-card automaticuse disabled separately.
+
 Oct9 ARCH097 completes exact CIWS source recovery and ProposedADR017 localcomplete-runtime
 contract preparation. Historicalhelper/map/class/source hashes reproduced, helper/map retained;
 exactsafechunkloading/serverauthority/IDs/NBT/messages/S35/localownership/exceptions named for
