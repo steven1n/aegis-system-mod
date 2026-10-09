@@ -21,8 +21,8 @@ test, asset, tool, shared ledger, archive, save, or user resource was changed.
 
 Azul OpenJDK `1.8.0_502` was selected explicitly through `JAVA_HOME` and `PATH`.
 
-- Focused command: `./gradlew test --no-daemon --tests 'mil.usn.asm.modelLoader.*' --tests 'mil.usn.asm.machineI.cicClearBoard.ClearBoardCatalogTest' --tests 'mil.usn.asm.weapon.ciwsBlock1B.CIWSPresentationTest'` — exit 0; 5 suites, 28 tests, 0 failures, 0 errors, 0 skipped; 12 tasks, 1 executed and 11 up-to-date.
-- Full command: `./gradlew clean test assemble --no-daemon` — exit 0; 83 suites, 405 tests, 0 failures, 0 errors, 0 skipped; 20 tasks, 15 executed and 5 up-to-date; 2m11s. Separate XML snapshots were captured under `/tmp/wp-m2-qa106-focused-xml` and `/tmp/wp-m2-qa106-full-xml` during this run.
+- Focused command: `./gradlew test --no-daemon --tests 'mil.usn.asm.modelLoader.*' --tests 'mil.usn.asm.machineI.cicClearBoard.ClearBoardCatalogTest' --tests 'mil.usn.asm.weapon.ciwsBlock1B.CIWSPresentationTest'` — exit 0; 5 suites, 28 tests, 0 failures, 0 errors, 0 skipped. It ran twice: the pre-clean run reported 12 tasks (11 executed, 1 up-to-date); its XML was later removed by `clean`. The post-clean canonical repeat reported 12 tasks (1 executed, 11 up-to-date); its retained XML is under `/tmp/wp-m2-qa106-focused-xml`.
+- Full command: `./gradlew clean test assemble --no-daemon` — exit 0; 83 suites, 405 tests, 0 failures, 0 errors, 0 skipped; 20 tasks, 15 executed and 5 up-to-date; 2m11s. Its separate XML snapshot is under `/tmp/wp-m2-qa106-full-xml`.
 - `git diff --check` — exit 0. Candidate source remained at the frozen SHA throughout verification.
 - Runtime `build/libs/Aegis-System-Mod-0.0.jar` SHA-256: `1fb87f00db8ea12454c4377e3b9154201080fd4d3a73b4f35bd0843ea1cea0ff`.
 - Runtime `build/libs/Aegis-System-Mod-0.0-dev.jar` SHA-256: `fa77929ff282085055938d2b60aaa4328b3ecf8f437cbfc0b0c26e08dc8cbf83`.
@@ -35,6 +35,26 @@ The checked-in conversion manifest pins the 58-way mapping and the SHA of the of
 The converter independently re-read the exact baseline Git blobs and generated matching outputs on
 both runs. The runtime parity harness exercised the compiled production OBJ parser itself rather
 than using the converter's readback routine.
+
+The independent parity harness source is `/tmp/wp-m2-qa106-parity.yjpwwh/Parity.java`, SHA-256
+`4735c99c267553918ba2d87287afd8693cde7b4921fccfd63aaad23cc5b22275`. Its preserved output is
+`/tmp/wp-m2-qa106-parity.yjpwwh/output.txt`, SHA-256
+`6bb1f503a469f3a086155eb2b5a73d3979ff34088170713003f66c90c5b1febb`. The classpath used the
+harness directory, production Kotlin classes, offline migration-tool Kotlin classes, and Kotlin
+1.7.0 stdlib at these exact paths:
+
+```text
+/tmp/wp-m2-qa106-parity.yjpwwh:/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-obj-qa106/build/classes/kotlin/main:/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-obj-qa106/tools/model-migration/build/classes/kotlin/main:/Users/akiyama/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.7.0/a5f42c684ad9003160ef0d0f693ecf0ba7b13549/kotlin-stdlib-1.7.0.jar
+```
+
+Exact Azul JDK 8 compile and execution commands:
+
+```sh
+export JAVA_HOME=/Users/akiyama/Library/Java/JavaVirtualMachines/azul-1.8.0_502/Contents/Home
+export PATH="$JAVA_HOME/bin:$PATH"
+javac -cp '/tmp/wp-m2-qa106-parity.yjpwwh:/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-obj-qa106/build/classes/kotlin/main:/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-obj-qa106/tools/model-migration/build/classes/kotlin/main:/Users/akiyama/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.7.0/a5f42c684ad9003160ef0d0f693ecf0ba7b13549/kotlin-stdlib-1.7.0.jar' -d /tmp/wp-m2-qa106-parity.yjpwwh /tmp/wp-m2-qa106-parity.yjpwwh/Parity.java
+java -Dqa.root=/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-obj-qa106 -cp '/tmp/wp-m2-qa106-parity.yjpwwh:/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-obj-qa106/build/classes/kotlin/main:/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-obj-qa106/tools/model-migration/build/classes/kotlin/main:/Users/akiyama/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.7.0/a5f42c684ad9003160ef0d0f693ecf0ba7b13549/kotlin-stdlib-1.7.0.jar' Parity
+```
 
 The original archive renderer evidence was reviewed for `MetasequoiaObject`, `Face`, `GroupObject`,
 `CustomModelLoader`, OPS-28, SPS-49, ClearBoard, and CIWS model group/transform ownership. The model
