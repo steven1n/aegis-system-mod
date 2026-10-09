@@ -138,6 +138,10 @@ user's decision. An organizational role change does not waive compatibility or e
   decision may choose behavior that intentionally departs from the original Mod.
 - If no original evidence exists, do not invent a feature contract from the rewrite alone. Record the
   gap and obtain a documented architecture or user ruling before production implementation.
+- ADR-019 is a user-requested extension exception: six explicitly labelled missile visual display
+  Blocks, including supplied ASTER15/30 meshes, may exist without weapon business. They are not
+  original restoration entries or launch-capable devices. No broader display-shell/weapon or
+  3D item-model exception is implied; retain existing item icons and original catalog counts.
 
 ## Engineering invariants
 

@@ -16,6 +16,42 @@ attached README instructionexecuted.38sections/17uniquegroups perASTER, no group
 58oldOBJunchanged +2source-whiteOBJ=60; originalconversionmanifest staysfrozen. Eng108→QA109
 independent source/auto andpending USERnative; no game/push/save/reset/oldresource changes.
 
+### ENG108 — missile exhibit implementation ACTIVE
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ENG-108 / sole `missile_display108`, GPT-6 Luna/high /
+  six visual missile display Blocks and supplied ASTER import.
+- **OBJECTIVE:** separate creative/placeable non-weapon displays under user-approved ADR019.
+- **READ FIRST:** root/local rules, architecture/roadmap/board/build/issues, ADR019/018/006/007,
+  rendering spec, registry/proxy/OBJ guard source and clean archive evidence; supplied files as data.
+- **SCOPE:** isolated codex/missile-display108 tree fromae10b3e; new display Kotlin/tests;
+  RegistryBlock separatehook, ASMClientProxy bind/preload, ModelLoaderTest count60; two ASTER
+  whiteOBJ copies/provenance, additive display labels in languagefiles and owned ENG108 report.
+- **DO NOT CHANGE:** old model/icon/texture/audio/JSON bytes, names58/manifest45/parser/cacheAPI,
+  domain/Packet/NBT/registry identities, ports/Cable/GUI/flight, userdirtyfiles/archive/saves/remotes.
+- **ACCEPTANCE CRITERIA:** six display identities/share noarg non-ticking Tile; vanilla metadata,
+  pure sixmodel selection, exact poses/all-vertex renderbounds, repeatedgroups, isolatedwhiteGL,
+  flat icons/clear non-weapon labels, no originalcatalog advancement.
+- **VERIFY:** explicit JDK8 focuseddisplay/model/registry plus clean testassemble; XML/hash/
+  source/input byte checks/scope; native display and GL claims remain unmeasured.
+- **REPORT:** frozen clean SHA, new source/glue versus original evidence, verified tests/artifacts,
+  unsupported/native limits and provenance. Primary alone merges/docs; no authorlaunch/push/reset.
+
+### QA109 — independent missile exhibit qualification BLOCKED SOURCE
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-109 / distinct QA, GPT-6 Luna/high / display exhibits.
+- **OBJECTIVE:** read-only independently qualify frozen ENG108, no production fixes.
+- **READ FIRST:** rules/ADR019/018, source/inputprovenance andauthorreport, registry/GL/render specs.
+- **SCOPE:** new worktree exact candidate, ignored scratch/build, only new QA109 report committed.
+- **DO NOT CHANGE:** source/tests/assets/tools/docs(other than report), user inputs/resources,
+  archive/oldtrees/game/server/EULA/saves/remote/reset. Do not manipulate user's test world.
+- **ACCEPTANCE CRITERIA:** six correct additive identities and no-business contract, copiedASTER
+  byte-equivalence/60assets/old58unchanged, exactground/bounds/face mapping/group repeat, flaticons,
+  staticclient/common isolation andGLstate ownership; no originalbusiness count orvisual inference.
+- **VERIFY:** independent JDK8 focused/full cleanassemble, XML/hashes/exits/tasks, source/provenance
+  andallvertices/pose/GLseam criteria, protectedpaths; actualnativevisual checks NOTRUN.
+- **REPORT:** source/auto criterionmatrix, exactSHA/reportcommit, failure diagnosis withoutfix,
+  native/performance/visual/save-rejoin pending separated from tests. Primary handles handoff.
+
 ### OBJ migration locally integrated — source/automatic QA PASS, native USER gate pending
 
 Source1b51036 and independent reportdd935f2+clarification2a19d55 integrated c679c1f/f4b661b/

@@ -2,6 +2,12 @@
 
 ## Current supported path
 
+ADR019 admits six clearly-labelled visual display Blocks for ASTER15/30 and currentSM2/SM3/
+Tomahawk, solely by explicitUSER request. Textureless render uses neutral world lighting and
+must isolate texture/active-unit/color/material/matrix state; exact-ground upright modelpose and
+renderAABB derive from samegeometry, physicalunitbase separate. SameOBJ/cache, no item3D or
+weapon business. Source implementation/independentQA and nativevisual acceptance stillpending.
+
 ADR018 implemented migration supersedes model-format/path rules only: uppercase exact-case OBJ
 paths from `docs/model-migration/names.json`, current textures/namespace unchanged. CPU OBJ
 adapter must retain exported per-corner normals, raw runtime UV (OBJ V flips once in Double),
