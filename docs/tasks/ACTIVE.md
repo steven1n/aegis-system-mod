@@ -6,6 +6,18 @@
 
 ## Current state
 
+### ASTER formal REV6 LOCAL MAIN — source/autoQA PASS, native pending
+
+Source83c8434/independentQA1136ba09aa integrated367bbfc/aed4aec andmainFF. Root formalwhite
+twohashes80934a19...25fb93/38a115aa...0eb781; NOTshifted0.015test/coloredvariants. Sameallnonface/
+vertexUV/metadata/dimensions/pose; exactly6groups1008f reversal permodel. Runtimeparser normal
+1968outerout/48mouth+X/48cavityin eachPASS. DistinctJDK8focused28/full84suites4100skip/fail/error,
+20tasks15/5/exit0; primaryrecountedfullXML andexpandedauthor/QA JARentrydiff0, oldREDpreserved.
+Only5ownedsourcepaths; gameprod/collision/other58models/icons/resources unaffected. ENG112/QA113
+QA/PENDING NATIVE, notnewUSERvisualPASS; deliveryreportrecordsZIP/provenance/history/limits.
+KI024selection/collision andKI022rejoin stillopen;groundplane/A-Brisknotclaimedfixed. No game/
+push/input/archive/save/reset oruserdirtyresourcechange. Await nextuserdirection.
+
 ### ENG112 frozen83c8434 — author28/410 PASS; independent QA113 ACTIVE
 
 UniqueLuna/high author exact5paths (2rootWhiteOBJ/test/provenance/ENG112report), clean83c8434;

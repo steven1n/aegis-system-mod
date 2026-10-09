@@ -1,5 +1,17 @@
 # Build and Runtime Status
 
+## ASTER formalREV6 LOCAL MAIN — independent28/410 PASS, native NOT RUN
+
+83c8434 source/6ba09aa QA113 locallyintegrated367bbfc/aed4aec; exactlyrootWhite2OBJ files
+with6group windingfix, samev/vt/origin/bounds/pose andold58models;60OBJ package. Independent
+AzulJDK8focused28/full84suites4100skip/fail/error/exit0,20tasks15executed5up-to-date.
+Source-direction1968outside/48mouth+X/48cavityin permeshPASS; oldfacet-regressionRED retained.
+Reobf064fd41d98507a5cec49fad7f69f5f37910fe765117b22bd53973dc10a3ff96f;
+devc26691d99e8e432ec95436b5701bb4f9addaf240b0d4860dd9bf08bf4ee3ef6d.
+Primaryreadreports/ZIP/perfacechecks/fullXML410 andauthorQAexpandedentrydiff0. No newgame or
+visual/render/F3T/perf evidence;0.015experimentaltestexcluded, collisionandgroundoffsetuntouched.
+KI023assetfixnativepending;KI024/KI022open. Olduseracceptance remainshistorical, notREV6 native.
+
 ## ASTER formalREV6 candidate83c8434 — author28/410 PASS, independentQA113 pending
 
 Asset-onlytwoROOTWhite replacements +test/provenance/report; no renderer/pose/bounds/collision

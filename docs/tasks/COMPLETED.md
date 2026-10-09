@@ -1,5 +1,15 @@
 # Accepted Milestones and Work Packages
 
+## ARCH111 / ENG112 / QA113 — REV6 intake and automatic source phase only
+
+Verified USER ZIP/rootWhite geometryfix, directnonface/UV/vertex equality and6group1008face
+reversal permesh. source83c8434/report6ba09aa integrated367bbfc/aed4aec; originalREV5 inputs/
+oldacceptance/RED evidence preserved. IndependentJDK8focused28/full84suites4100skip/fail/error,
+Package60OBJ/exactsourcehashes,primaryreport/XML/perface/ZIP/JARexpandedentry comparisonPASS.
+Automaticqualificationonly; ENG112/QA113 QA/PENDING NATIVE, notfullproductCOMPLETE. No new
+game/visualF3T/perf/groundA-B orcollisionfix. KI023nativepending,KI024/KI022open;original35/50
++6displaycounts unchanged. Input/archive/userdirtyresources/saves untouched, noreset/remote.
+
 ## ENG108 / QA109 / QA110 — 六款导弹展示方块 USER ACCEPTED
 
 - **Accepted:** USER「通过」2026-10-09, scoped overall display handoff.

@@ -40,6 +40,10 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 ## M2 — Player-triggered correctness defects (`CURRENT`)
 
+ASTERsourcecorrection83c8434/independentQA11328/410 locallyintegrated367bbfc/aed4aec. Exacttwo
+formalROOTwhite files; no changedorigin/UV/pose/prod/collision. KI023native复验pending, KI024full
+displayselection/collision needs separatearchitecture/implementationauthority;0.015testunadmitted.
+
 USER2026-10-09 requests suppliedASTER15/30 plusSM2/SM3/Tomahawk visualdisplayBlocks. ADR019
 explicitnonbusiness/no-shell exception onlysixexhibits;source36a06bd/candidate7dac6cb with
 independentQA10927/409 locallyintegratede1cd5b3/86a0231. Sixextensions/60OBJ notoriginalcatalog

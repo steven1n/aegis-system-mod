@@ -7,6 +7,12 @@ in an ADR before this document is changed. Reverse-engineering evidence lives in
 
 ## User-requested missile visual displays (ADR-019; locally integrated, USER accepted)
 
+Asset correction follow-up: USER-supplied formal REV6 rootWhite source83c8434 and independent
+QA1136ba09aa integrated367bbfc/aed4aec;28focused/410full andoutward-facet regressions PASS.
+OnlytwoASTER meshresources/test/provenance/report changed; samegeometrybounds/UV/pose/registry/
+metadata/collision/render APIs. OldREV5 useracceptance below stays historical; newREV6native
+appearance pending. KI024unit-base collision stillopen,0.015offsetexperiment notadmitted.
+
 USER asks supplied ASTER15/30 plus existingSM2/SM3/Tomahawk as separate creative/placeable
 displayBlocks. Six newdisplay identities/shareddisplayTile, no weapon behavior/Cable/power/GUI/
 Packet/customNBT; ordinary metadata carries facing. White source meshes retain bytes, display

@@ -2,6 +2,11 @@
 
 ## Current supported path
 
+ASTER activeassetrevision nowformalREV6 (source83c8434/QA1136ba09aa), twoexactrootWhite meshes;
+samev/vt/pose/bounds,onlysixgroup winding correction. Source/independent28/410PASS,nativepending.
+Existingdisplay-collision/unitbase unchanged;0.015clearanceexperiment notactive. REV5 inputhash
+notes elsewhere are historical and retained inprovenance, notcurrentmodel-file hash requirements.
+
 ADR019 admits six clearly-labelled visual display Blocks for ASTER15/30 and currentSM2/SM3/
 Tomahawk, solely by explicitUSER request. Textureless render uses neutral world lighting and
 must isolate texture/active-unit/color/material/matrix state; exact-ground upright modelpose and
