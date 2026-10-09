@@ -26,7 +26,14 @@
   untestedlimits. Primaryreviews/integrates andonlythenrelaunchesasUSERauthorized; oldcrash/save
   files remainunchanged, candidatecountstillnotuseraccepted.
 
-### QA102 — independent Smoke override verification BLOCKED SOURCE
+### QA102 — independent Smoke override verification ACTIVE
+
+ENG101 is frozen at `c61baca63aac805cbc1c4f6e93a375423292e9c5`; clean author worktree,
+exactly two code/test files and one author report. Author RED reproduced both runtime exceptions;
+GREEN focused 9 suites/17 tests and full 82 suites/397 tests, zero skips/failures/errors.
+Independent `ciws_qa099` (GPT-6 Luna/high) now verifies the new clean detached QA102 worktree.
+No independent result or native replay yet. Existing QA100 logs/crash were copied to its ignored
+`run/qa100-retained-evidence`; the original crash and New World save hashes remain unchanged.
 
 - **ID:** WP-M2-QA-102.
 - **OWNER ROLE:** independent QA, GPT-6 Luna/high; not the implementation author.
