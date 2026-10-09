@@ -40,6 +40,11 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 ## M2 — Player-triggered correctness defects (`CURRENT`)
 
+New USER task2026-10-09: prepare replacing MQO with OBJ and device/missile renaming.
+ARCH104 read-only intake45MQO/13OBJ/23runtime mesh paths complete; naming semantics and
+asset-only versus full game-loader scope need clarification before edits. This format direction
+does not admit new business/3D item icons or close KI-022; accepted35/50 catalog unchanged.
+
 USER「验收通过」2026-10-09 accepts local CIWS and original Smoke repair ENG101/QA102/QA103
 overall; independent17 focused/397 full JDK8 PASS remains distinct from user feedback.
 Accepted catalog35/50 (37 stacks,20 TESR). New P1 KI-022 records ADS–C&D save-rejoin display

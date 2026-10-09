@@ -6,6 +6,29 @@
 
 ## Current state
 
+### ARCH104 — MQO to OBJ migration intake; naming/scope BLOCKED USER
+
+- **ID:** WP-M2-ARCH-104.
+- **OWNER ROLE:** Primary owner, Architecture/Evidence; no source subagent dispatched.
+- **SUBSYSTEM:** model assets, naming and potential client loading migration.
+- **OBJECTIVE:** USER requests all MQO converted to OBJ and named by device/number/block rule;
+  freeze exact mapping and delivery scope before changing assets or shared renderer contracts.
+- **READ FIRST:** AGENTS, ARCHITECTURE, ROADMAP, ACTIVE, BUILD/ISSUES; modelLoader AGENTS,
+  rendering specification, ADR006/007 and device presentation contracts; current parser/cache,
+  original CustomModelLoader and OPS28/SPS49 model evidence.
+- **SCOPE:** primary-only ARCH104 intake report and shared ledgers; read-only active45MQO/13OBJ
+  inventory, current23 expanded runtime model references; archive evidence read-only.
+- **DO NOT CHANGE:** source/tests/assets until scope/naming frozen; user resources, business,
+  Packet/NBT/registry, GL/Forge lifecycle, original icons/rotation, archive, saves/remotes/resets.
+- **ACCEPTANCE CRITERIA:** complete58-file intake, collision/MTL/group hazards identified;
+  naming examples/letter variants/no-number devices and asset-only versus runtime scope decided.
+- **VERIFY:** file/name counts, literal refs with ClearBoard expansion, cached diff/protected hashes;
+  static evidence only; later implementation requires its own exact scope and JDK8/independent QA.
+- **REPORT:** `docs/reports/architecture/WP-M2-ARCH-104-obj-migration-intake.md`.
+  Inventory done; user questions outstanding. Conversion NOT STARTED, not format migration PASS.
+
+New model task takes precedence over further restoration; KI-022 remains registered, no repair.
+
 ### USER accepts repaired CIWS; ADS–C&D rejoin defect registered only
 
 2026-10-09 USER「验收通过」accepts ENG098 + ENG101 repair / independent QA102 / QA103 handoff
