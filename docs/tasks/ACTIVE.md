@@ -6,6 +6,34 @@
 
 ## Current state
 
+### QA100 launch FAILED CIWS Smoke tick — runtime gate BLOCKED REPAIR
+
+USERauthorized cleanclientlaunch; runnerQA099-R3ffc3ee6/sourcea33fdd3 JDK8session71997.
+Logs17:36:45 initialization4Mods,17:36:57 protocol2/worldplayerjoin,17:37:52 Smokeage1/itemtexture
+crashInvalidcalltoParticle.setMiscTex. Exit255/runClientexit1,16tasks5/11; gamerun ended.
+OriginalSmoke hasfunc70536_a override settingindexX/Y directly; reconstructedlayer2 Smoke omitted
+it andhitsvanilla layer0 guard. Causeconfirmedoriginalsource/bytecode, notJava25/testgreen.
+QA100report/runnercrash/worldfiles preserved, no codefix/relaunch/savecleanup/push/reset; user
+runtime notPASS. Candidate35/50/37/20 remainsunaccepted; accepted34/50/36/19 retained.
+Next requires boundedrestoreoriginaloverride +realregression/independentverification/authorized
+runtime; QA launch taskdoesnot silentlyfixproduction. MainUSERcfgstagedD/mcmod remainunchanged.
+
+### QA100 — authorized CIWS clean client launch ACTIVE
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-100 / Primary runtime-launch handoff / CIWS R3.
+- **OBJECTIVE:** USER `要` authorizes launching the already-independent-qualified clean client,
+  not automatic acceptance/game actions/server/world copying.
+- **READ FIRST:** AGENTS/currentarchitecture/roadmap/board/build/issues/ADR017/frozenENG098/
+  QA099-R3 report; exactJDK8/runtimebuild configuration.
+- **SCOPE:** cleanQA099-R3tree detachedffc3ee6 (committedsource equala33fdd3), ignoredrun/build
+  output andmainlaunchreport/ledgers; no source/test/resource edits.
+- **DO NOT CHANGE:** maincfgstagedD/mcmod, archive, oldQA/runner/save files, EULA, remote,
+  no autoReset/game-world entry/rewiring/creation/copy/delete/migration withoutuser action.
+- **ACCEPTANCE CRITERIA:** actualJDK8runClient launch/startup logs/session identity, fatalerrors
+  separatedfrommanualsource/mode/model/fire/effects tests; no fakegamePASS.
+- **VERIFY:** Java8 identity, clean sourceequivalence, runClient/logs/exit-or-running state.
+- **REPORT:** source/runner/session/startuplogs/userchecklist, allunobservedruntime checksNOTRUN.
+
 ### ENG098 / QA099-R3 — LOCALLY INTEGRATED / QA, PENDING USER RUNTIME
 
 Finalsourcea33fdd3 and independentQA reportffc3ee6 integrated via cleanINT098 merge5a745ce /

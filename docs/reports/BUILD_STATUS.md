@@ -1,5 +1,17 @@
 # Build and Runtime Status
 
+## QA100 actualclient — initialization/worldentry PASS, CIWS particle runtime FAIL
+
+USER `要` authorizedJDK8cleanQA099-R3runner(sourcea33fdd3,headffc3ee6). Session71997 logged4Mod
+init17:36:45/protocol2/playerjoin17:36:57 thenTickingParticle crash17:37:52, Smoke layer2/age1.
+MissingoriginalsetParticleTextureIndex override tripsEntityFXlayer0 guard: source/bytecodecause
+confirmed. Exit255/runClientexit1/16tasks5executed11up-to-date/1m30s; gameended, noauto-relaunch.
+Independent49/395 remainshistoricalautomatedPASS, notruntimePASS; thiswasnot atestrepeat.
+Crash a609f728...938bf/latestlog5f65e6b5...7a748 retained withNewWorld save(noagentcopy/deletion/
+migration). Morethanstartup waslogged butnotallmanualcriteria: entity/effect presence, notfull
+fire/hit/quota/cleanup/UI/audio/F3T/multiplayer/dedicated/performanceacceptance. No productionfix,
+server/EULA/remote/reset/resourcechange; protectedmaincfg/mcmod intact. QA100report ownsdetail.
+
 ## CIWS R3 a33fdd3 — LOCAL MAIN / INDEPENDENT SOURCE+AUTO PASS / RUNTIME PENDING
 
 Finalsourcea33fdd3775a01ed06356c65463b6c9f7b882472a, reportffc3ee637655f2092db45846fa37a0afd07ef576

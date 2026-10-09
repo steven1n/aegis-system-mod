@@ -2,6 +2,18 @@
 
 ## Active product defects
 
+### KI-021 — CIWS Smoke layer2 tick calls vanilla layer0 texture setter and crashes
+
+- **State:** CONFIRMED actualclient crash2026-10-09, sourcea33fdd3/QA100session71997.
+- **Cause:** nestedSmoke returnsFXlayer2 butomitsoriginalCustomParticleSmoke.func70536_a override;
+  inheritedEntityFX.setParticleTextureIndex throwsInvalidcalltoParticle.setMiscTex (layer0only).
+  Originaloverride directlysetsindexX=index%16/indexY=index/16, sourceandbytecodeconfirmed.
+- **Evidence:** QA100report/crash17.37.52 hash a609f728...938bf; init4Mods andworldjoin logged,
+  noUSERpass. Earlierindependent49/395 lackedthisliveinheritance/layer combination.
+- **Next:** boundedoriginaloverride restoreandactualsmoke tick/index regression, thenindependent
+  JDK8/sourceQA andauthorizedcleanruntime. Do notdisable/swapSmoke/layer orswallowexception.
+  No productionfix yet; game/crashsave retained, no worldcleanup/resource/push/resetchanges.
+
 ### KI-001 — Historical ESSM entry has no current runtime path
 
 - **Severity:** deferred; becomes player-facing only if the historical UYQ-21 GUI is restored
