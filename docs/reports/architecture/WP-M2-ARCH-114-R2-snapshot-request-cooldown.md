@@ -12,7 +12,7 @@ The new headless fixture allocates a real `EntityPlayerMP` subclass and uses the
 
 1. At server world tick 0, the world-load request is accepted and its matching Packet 96 graph is applied while the client endpoints are base `TileUYK43` placeholders. The server graph resolves C&D; the client does not.
 2. The placeholders consume their saved ADS/CD modes and install typed replacements. The client route remains absent because replacement does not replay the missed snapshot.
-3. The real limiter rejects one installed-mode request at each tick 1 through 39. The same exact server graph snapshot applied after acceptance at tick 40 restores `clientConsole.tileCD` to the exact installed server C&D peer.
+3. The real limiter rejects one installed-mode request at each tick 1 through 39. The same exact server graph snapshot applied after acceptance at tick 40 restores `clientConsole.tileCD` to the exact installed client C&D peer.
 
 This proves the limiter conflict without relying on mismatched coordinates or a stubbed rate helper. It does not claim native packet delivery timing. The test uses the real `CableStateCodec` graph and positive control; application is the headless codec seam, not `CableConnectionSyncClient.receive` through Minecraft's live client singleton.
 
