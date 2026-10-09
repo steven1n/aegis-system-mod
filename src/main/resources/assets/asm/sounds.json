@@ -3,7 +3,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:launch_missile4"
+        "name": "asm:launch_missile4"
       }
     ]
   },
@@ -11,7 +11,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:launch_missile_tctm"
+        "name": "asm:launch_missile_tctm"
       }
     ]
   },
@@ -19,7 +19,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:ciws01"
+        "name": "asm:ciws01"
       }
     ]
   },
@@ -27,7 +27,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:ciws02"
+        "name": "asm:ciws02"
       }
     ]
   },
@@ -35,7 +35,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:ciws03"
+        "name": "asm:ciws03"
       }
     ]
   },
@@ -43,7 +43,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:127mm_1"
+        "name": "asm:127mm_1"
       }
     ]
   },
@@ -51,7 +51,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:127mm_2"
+        "name": "asm:127mm_2"
       }
     ]
   },
@@ -59,7 +59,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:127mm_3"
+        "name": "asm:127mm_3"
       }
     ]
   },
@@ -67,7 +67,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "aegissystemmod:127mm_4"
+        "name": "asm:127mm_4"
       }
     ]
   }
