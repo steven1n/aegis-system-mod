@@ -6,6 +6,18 @@
 
 ## Current state
 
+### ENG108 frozen36a06bd — author27/409 PASS; QA109 ACTIVE on7dac6cb
+
+Authorclean36a06bd (Luna/high) includes sixvisualBlocks, twoexactwhiteassets, separateextension
+registry/sharednon-tickTile, isolatedtexturelessGL/facing/ground/AABB,labels/provenance. Initial
+focusedcompile/testfixture count mismatches corrected before finalgreen; no nativePASS inferred.
+JDK8focused27/full84suites409,0skip/fail/error,20tasks15/5,exit0. PrimarydirectlyrecountedXML409,
+reviewed exactbounds/metadata/rootAssethash/registry-proxyhook deltas and all58oldassets untouched.
+Merged currentprimaryrules/41countcorrection into isolatedcandidate7dac6cb, NOTmaincode yet;
+source/tests/resources equal36a06bd. Distinct `missile_display_qa109` GPT-6 Luna/high independently
+verifies clean7dac6cb infreshQA worktree,report-onlyscope. No game/push/save/reset/userresource
+action;originalcatalog35/50 stays, sixexhibits separate;source60OBJ/nativevisual pending.
+
 ### ARCH107 / ADR019 — six user-requested missile visual displays admitted; ENG108 READY
 
 USER suppliesASTER15/30 folder andrequestsseparateplaceabledisplays, optionaltexture, thenanswers
@@ -38,7 +50,7 @@ independent source/auto andpending USERnative; no game/push/save/reset/oldresour
 - **REPORT:** frozen clean SHA, new source/glue versus original evidence, verified tests/artifacts,
   unsupported/native limits and provenance. Primary alone merges/docs; no authorlaunch/push/reset.
 
-### QA109 — independent missile exhibit qualification BLOCKED SOURCE
+### QA109 — independent missile exhibit qualification ACTIVE
 
 - **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-109 / distinct QA, GPT-6 Luna/high / display exhibits.
 - **OBJECTIVE:** read-only independently qualify frozen ENG108, no production fixes.
