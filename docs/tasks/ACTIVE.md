@@ -15,6 +15,12 @@ reviewed exact four-line original override, two actual Smoke regressions, RED XM
 skips/failures/errors; JDK8 exit 0. QA100 runtime failure remains historical, not relabeled PASS.
 Catalog remains accepted 34/50, candidate 35/50; repaired client replay/USER acceptance pending.
 
+QA103 clean retained runner now detached `cd5bf2c` (source equals `c61baca`), JDK8 session11508
+running. Logs18:06:50 show 4-Mod initialization; 18:06:54 existing New World/protocol2/player join,
+then game saving/pausing. Prelaunch save/crash hashes were preserved; subsequent game save changed
+level.dat, not agent file manipulation. No actual Smoke/GL/audio PASS inferred; USER replay pending.
+Historical QA100 crash/log copies retained and old QA source commit named by an evidence branch.
+
 - **ID:** WP-M2-QA-103.
 - **OWNER ROLE:** primary project owner, runtime verification/handoff.
 - **SUBSYSTEM:** CIWS Smoke crash replay.

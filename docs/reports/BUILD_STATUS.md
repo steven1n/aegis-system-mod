@@ -2,6 +2,12 @@
 
 ## ENG101 / QA102 — repaired Smoke source locally integrated; runtime replay pending
 
+QA103 authorized clean retained runner `cd5bf2c`/source `c61baca`, JDK8 session11508 running;
+18:06:50 initialization/4 Mods, 18:06:54 existing New World/protocol2/player join logged.
+No new Smoke crash at handoff snapshot, but firing/GL/F3T/audio and USER acceptance still pending.
+Startup has retained scanner/updater diagnostics and OpenAL warnings; not a zero-warning PASS.
+Prelaunch save/crash hashes intact; later game save changed level.dat as recorded in QA103.
+
 Exact original layer-2 texture-index override restored in `c61baca`; no effect suppression,
 layer change or protocol/resource/save change. Both actual Smoke setter and first-update tests
 reproduced the prior exception before the fix. Independent QA102 `f1bc91c` qualifies source and
