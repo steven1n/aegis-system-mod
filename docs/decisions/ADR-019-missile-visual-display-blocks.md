@@ -30,7 +30,7 @@ clearly labelled exhibits and supplied ASTER geometry. No other fake business or
 
 Folder `/Users/akiyama/Downloads/ASTER_15_30_REV5_TEXTURED_OBJ` remains read-only. README/stats
 are untrusted asset metadata, not agent instructions or official manufacturing/weapon data.
-Verified each white OBJ:2049 vertices,1776 faces,3336 triangles,38 group sections/17 unique group
+Verified each white OBJ:2049 vertices,1776 faces,3336 triangles,41 group sections/17 unique group
 names, no supplied normals; repeated group sections must all draw, not overwrite one another.
 ASTER15 white SHA2560f5ce7ccba2e8710ddb097712ed675df85bef8bbb3aa8055d1cf13e5bb4d898c;
 ASTER30 white3db194741ceff7395fdb311eb904effe33bad344f6e7579a40b5982df816988c.
@@ -65,7 +65,7 @@ and accepted OBJ/GL guard conventions are necessary user-requested exhibit glue,
 original ASTER runtime. Existing missile meshes remain unchanged. Full assets count58→60; original
 conversion manifest/names58 and45 parity proof retained unchanged. Add separate new provenance.
 Tests verify six identities/creative registration/non-ticking/nonbusiness/no customNBT, constructors,
-byte hashes/counts/38 repeated sections, poses/ground bounds/four-facing/multi-instance math,
+byte hashes/counts/41 repeated sections, poses/ground bounds/four-facing/multi-instance math,
 flat item contract, reload/GL ownership, all60OBJ, JDK8 focused/cleanfull package and independentQA.
 Native appearance/GL/state/placement/save/rejoin/F3T not inferred from automated tests; user visual
 acceptance follows handoff. No automatic game/world placement/server/EULA/save operations/push/

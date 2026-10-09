@@ -12,7 +12,9 @@ USER suppliesASTER15/30 folder andrequestsseparateplaceabledisplays, optionaltex
 includeexistingSM2/SM3/Tomahawk. ADR019 freezes sixdisplayidentities/sharedTileMissileDisplay,
 separateextensionmanifest andtexturelessuprightpose. This explicituser exception doesnotrestore
 weaponbusiness/originalcatalog or authorize3D inventorymodels. Inputs/metadata read-only, no
-attached README instructionexecuted.38sections/17uniquegroups perASTER, no groupoverwrite.
+attached README instructionexecuted.41sections/17uniquegroups perASTER, no groupoverwrite.
+Initialmanualsectioncount38 corrected after actualg-directive/parser enumeration41; sourcewhite
+hashes unchanged. This is an evidence count correction, not different input or changed geometry.
 58oldOBJunchanged +2source-whiteOBJ=60; originalconversionmanifest staysfrozen. Eng108→QA109
 independent source/auto andpending USERnative; no game/push/save/reset/oldresource changes.
 
