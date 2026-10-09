@@ -23,6 +23,27 @@ Both basef4ce951; true independent files/worktrees, no same-file authoring. Froz
 with runtime before final self gate; distinct QA106 on combined clean SHA follows. Primary owns
 all shared rules/docs, names.json/ADR, commits and integration. No source acceptance yet.
 
+### QA106 — combined OBJ migration independent verification BLOCKED SOURCE
+
+- **ID:** WP-M2-QA-106.
+- **OWNER ROLE:** distinct QA subagent, GPT-6 Luna/high (to be dispatched after freeze).
+- **SUBSYSTEM:** converted assets, OBJ CPU/render adapter and packaging.
+- **OBJECTIVE:** qualify exact combined ENG105 source independently, not implement/fix it.
+- **READ FIRST:** AGENTS/local modelLoader+radar rules, ADR018/names.json/ARCH104,
+  ENG105A/B reports, rendering/specifications and original model/renderer evidence.
+- **SCOPE:** fresh worktree at frozen combined SHA; only new evidence/WP-M2-QA-106-obj-migration.md
+  may change; ignored independent build and scratch diagnostics allowed, no source changes.
+- **DO NOT CHANGE:** source/tests/assets/tools/shared ledgers/archive/user resources, saves,
+  game/EULA/remote/reset; no cleanup of earlier worktrees or automatic production repair.
+- **ACCEPTANCE CRITERIA:**58 exact OBJ/noMQO,45 original-MQO geometry/group/UV/normal parity,
+  13 legacy byte-preserving renames,23 runtime mesh paths (ClearBoard expansion), same transforms/
+  icons/textures/GL-cache owners, no global Forge OBJ handler interception; scope and isolation.
+- **VERIFY:** JDK8 focused and clean test assemble, separate XML snapshots/counts/exits/tasks/
+  JAR hashes, conversion reproducibility/manifest vs baseline, package resources/common-side,
+  protected byte hashes and diffcheck. Re-read original evidence, not author tests alone.
+- **REPORT:** frozen SHA, criteria/evidence limits/report-only commit. Native GL/appearance/rotation/
+  F3T remains NOT RUN absent separate user game authorization and observation.
+
 ### ARCH104 — MQO to OBJ migration intake; naming/scope BLOCKED USER
 
 - **ID:** WP-M2-ARCH-104.

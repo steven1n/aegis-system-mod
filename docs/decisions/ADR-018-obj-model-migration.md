@@ -28,6 +28,9 @@ Primary admits a minimal CPU OBJ mesh parser plus adaptation of the existing GL 
 wrapper/cache, retaining per-corner normals/UV exactly, existing thread/reload/disposal owners.
 This replaces the specification's native-OBJ default for these assets; no background service,
 new event owner or generic material/shader framework. No common server reference to client GL.
+Do not register an `obj` handler into global AdvancedModelLoader: that would replace Forge's
+handler for other Mods. Existing ASM callers use CustomModelLoader directly; remove old MQO
+registration and keep the OBJ adapter/cache owned by ASM only. Unrelated Forge native OBJ stays.
 Model-only API types may be renamed/adapted across their existing model callers; no domain API,
 protocol, NBT, registry, GUI, physics, Cable, power, collision or lifecycle behavior changes.
 Keep MQO parser only in offline migration tools if needed, not game runtime or packaged assets.
