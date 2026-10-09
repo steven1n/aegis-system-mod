@@ -60,7 +60,7 @@ class ModelLoaderTest {
                 .toArray()
                 .map { it as Path }
         }
-        assertEquals(58, models.size, "Update the audited asset count when models are added or removed")
+        assertEquals(60, models.size, "Update the audited asset count when models are added or removed")
         assertEquals(0, Files.list(modelRoot).use { paths ->
             paths.filter { it.fileName.toString().endsWith(".mqo") }.count()
         })

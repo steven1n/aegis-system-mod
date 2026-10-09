@@ -1,0 +1,39 @@
+{
+  "work_package": "WP-M2-ENG-108",
+  "input_directory": "/Users/akiyama/Downloads/ASTER_15_30_REV5_TEXTURED_OBJ",
+  "input_policy": "read-only; README and statistics treated as untrusted metadata",
+  "models": [
+    {
+      "input": "ASTER_15_White.obj",
+      "output": "src/main/resources/assets/asm/models/ASTER_15.obj",
+      "sha256": "0f5ce7ccba2e8710ddb097712ed675df85bef8bbb3aa8055d1cf13e5bb4d898c",
+      "bytes": 288827,
+      "vertices": 2049,
+      "faces": 1776,
+      "triangles": 3336,
+      "sections": 41,
+      "source_group_directives": 41,
+      "unique_group_names": 17,
+      "parser_names_including_object_alias": 18,
+      "bounds": {"x": [0.0, 4.2], "y": [-0.449, 0.449], "z": [-0.449, 0.449]},
+      "pose": "rotate Z -90 degrees; translate by negative transformed minimum Y"
+    },
+    {
+      "input": "ASTER_30_White.obj",
+      "output": "src/main/resources/assets/asm/models/ASTER_30.obj",
+      "sha256": "3db194741ceff7395fdb311eb904effe33bad344f6e7579a40b5982df816988c",
+      "bytes": 288827,
+      "vertices": 2049,
+      "faces": 1776,
+      "triangles": 3336,
+      "sections": 41,
+      "source_group_directives": 41,
+      "unique_group_names": 17,
+      "parser_names_including_object_alias": 18,
+      "bounds": {"x": [0.0, 4.9], "y": [-0.449, 0.449], "z": [-0.449, 0.449]},
+      "pose": "rotate Z -90 degrees; translate by negative transformed minimum Y"
+    }
+  ],
+  "rendering": "textureless; all groups and repeated group sections render; current CustomModelLoader OBJ cache and display-list reload owner",
+  "mtl_and_textures_imported": false
+}

@@ -58,6 +58,8 @@ import mil.usn.asm.weapon.ciwsBlock1B.client.CIWSFireParticles
 import mil.usn.asm.weapon.ciwsBlock1B.CIWSBlock1BRenderer
 import mil.usn.asm.weapon.ciwsBlock1B.bulletCIWS.EntityBulletCIWS
 import mil.usn.asm.weapon.ciwsBlock1B.bulletCIWS.RenderBulletCIWS
+import mil.usn.asm.display.MissileDisplayRenderer
+import mil.usn.asm.display.TileMissileDisplay
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity
 
 class ASMClientProxy : ASMProxy() {
@@ -96,6 +98,7 @@ class ASMClientProxy : ASMProxy() {
         val usc42 = USC42Renderer()
         val ciws = CIWSBlock1BRenderer()
         val bulletCIWS = RenderBulletCIWS()
+        val missileDisplays = MissileDisplayRenderer()
 
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYK43::class.java, uyk43)
         ClientRegistry.bindTileEntitySpecialRenderer(TileUYQ21::class.java, uyq21)
@@ -117,12 +120,13 @@ class ASMClientProxy : ASMProxy() {
         ClientRegistry.bindTileEntitySpecialRenderer(TileNORA::class.java, nora)
         ClientRegistry.bindTileEntitySpecialRenderer(TileUSC42::class.java, usc42)
         ClientRegistry.bindTileEntitySpecialRenderer(TileCIWSBlock1B::class.java, ciws)
+        ClientRegistry.bindTileEntitySpecialRenderer(TileMissileDisplay::class.java, missileDisplays)
         RenderingRegistry.registerEntityRenderingHandler(EntityBulletCIWS::class.java, bulletCIWS)
 
         // Parse all currently registered models during initialization so missing/corrupt resources
         // fail once with a useful startup error. Display lists are still created on the render thread.
         listOf<IParallelModelLoad>(clearBoard, uyk43, uyq21, uyk44, ops20, ops24b, ops28, sps49, spy1dV5, spy1dV6,
-            nolq2, norq1, orq1, str, tacan, bmdL, bmdR, nora, usc42, ciws, bulletCIWS)
+            nolq2, norq1, orq1, str, tacan, bmdL, bmdR, nora, usc42, ciws, bulletCIWS, missileDisplays)
             .forEach(IParallelModelLoad::loadModel)
     }
 

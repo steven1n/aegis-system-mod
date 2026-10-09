@@ -74,3 +74,10 @@ CIWS\ remaining\ bullet=CIWS remaining bullet
 operatingMode.Manual=Manual
 operatingMode.HalfAuto=HalfAuto
 operatingMode.FullAuto=FullAuto
+
+tile.MissileDisplay_ASTER_15.name=ASTER 15 Visual Display (No Weapon Function)
+tile.MissileDisplay_ASTER_30.name=ASTER 30 Visual Display (No Weapon Function)
+tile.MissileDisplay_SM2_Block3B.name=SM-2 Block 3B Visual Display (No Weapon Function)
+tile.MissileDisplay_SM2_Block4.name=SM-2 Block 4 Visual Display (No Weapon Function)
+tile.MissileDisplay_SM3_Block1A.name=SM-3 Block 1A Visual Display (No Weapon Function)
+tile.MissileDisplay_Tomahawk.name=Tomahawk Visual Display (No Weapon Function)

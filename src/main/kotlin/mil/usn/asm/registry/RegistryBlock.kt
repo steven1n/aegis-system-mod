@@ -47,6 +47,7 @@ import mil.usn.asm.machineO.tacan.BlockTACAN
 import mil.usn.asm.machineO.tacan.TileTACAN
 import mil.usn.asm.machineO.usc42.BlockUSC42
 import mil.usn.asm.machineO.usc42.TileUSC42
+import mil.usn.asm.display.MissileDisplayCatalog
 import mil.usn.asm.cable.BlockCable
 import mil.usn.asm.cable.ItemBlockCable
 import mil.usn.asm.cable.TileCable
@@ -143,6 +144,7 @@ object RegistryBlock {
         }
         GameRegistry.registerBlock(BlockCable, ItemBlockCable::class.java, "Cable")
         GameRegistry.registerTileEntity(TileCable::class.java, "TileCable")
+        MissileDisplayCatalog.registerAll()
     }
 
     fun legacyBlockFor(registryName: String): Block? = when (registryName) {
