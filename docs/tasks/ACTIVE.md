@@ -6,6 +6,17 @@
 
 ## Current state
 
+### QA099 rejects06bad9e criterion10 SOURCE — ENG098-R3 ACTIVE
+
+IndependentLuna/high confirmed originalWorld.playRecord/RenderGlobal.playRecord do not need
+loadedsourcechunk; currentPacket3blockExists gate suppresses legitimateoriginalaudience.
+Criterion10 SOURCE FAIL evenif394tests green; no maincodeintegration. OldQA06bad9e remains
+immutable/report-only andfinishesotherchecks; soleLuna/high ciws_finish098 nowrepairs ONLY
+ownedPositionSoundMessage/test/report inENG098tree, preservingwire/currentWorld/side/bounds/
+clientthread andoriginal500serveraudience. R3 needsnewfreeze/JDK8focused+full thenfreshQA.
+RPower69-request prose typo alsochanges to71request/69response; codealreadycorrect.
+NoNativeaudio/game/push/reset/productacceptance fromthisdiagnosis; protectedmainresourcesintact.
+
 ### Oct9 ENG098-R2 frozen06bad9e — independent QA099 ACTIVE
 
 Source06bad9e0b507fe0d1189ae8192a037d43011325b, cleanENG098tree;30production/15tests/one author
