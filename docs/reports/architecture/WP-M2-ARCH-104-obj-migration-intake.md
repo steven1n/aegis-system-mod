@@ -3,6 +3,17 @@
 日期：2026-10-09。负责人：当前主负责人（Architecture / Evidence 阶段）。
 状态：只读清点完成；正式转换、最终重命名及游戏端替换等待命名/交付范围确认。
 
+## 后续裁决（当前有效，取代下方初始待决项）
+
+USER2026-10-09明确：`UYK_43.obj`、`SPY_1D_V5.obj`；导弹字母版本保留；直接迁移游戏至OBJ。
+ARCH104命名/范围阶段完成，ADR018冻结必要适配及 `docs/model-migration/names.json` 全58项映射。
+不补0/发明Block；保留特殊变型和独立SPG62 legacy资产。Forge1614 Face字节码证明native
+render只用面法线并有.0005UV inset；Wavefront group regex不接受$body，故使用保持原GL列表/
+缓存生命周期的局部OBJ读取适配。ResourceLocation1.7.10构造器原样保留resourcePath，已用
+JDK8 javap核对；大小写按用户例子、命名空间/贴图不改。原设备算法/视觉合同不扩大。
+独立资产与运行时作者在分离worktree，文件所有权不重叠；合并后的冻结源码须独立QA106。
+下面为原始清点记录，不代表当前仍等用户答复，也不代表已经转换/测试完成。
+
 ## 用户指令与边界
 
 用户要求抛弃 MQO、迁移 OBJ，由负责人转换并重命名；设备命名为

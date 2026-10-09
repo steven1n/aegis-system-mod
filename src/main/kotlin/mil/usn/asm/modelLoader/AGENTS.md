@@ -5,6 +5,10 @@ Read root `AGENTS.md`, `ARCHITECTURE.md`, and `docs/specifications/rendering.md`
 - OpenGL calls and display-list creation/deletion occur only on the client render thread.
 - Resource reload must dispose GL caches and leave models safe for lazy rebuild.
 - Preserve GL state isolation and normalized lowercase `asm:` resource paths.
+- ADR-018/user naming exception: model filenames use exact uppercase designation tokens from
+  `docs/model-migration/names.json`; namespace and texture paths remain lowercase. Preserve this
+  case in cache/load calls. OBJ migration keeps existing GL/reload owners and per-corner data;
+  do not use native Forge Face rendering that discards normals or alters UVs.
 - Update full-asset parse/decode and expected-group tests when assets/contracts change.
 - Keep handheld, inventory, and dropped items on original texture icons; no 3D MQO item renderer.
 - Move OBJ or remaining MQO renderers with their owning runtime; do not create detached shells.

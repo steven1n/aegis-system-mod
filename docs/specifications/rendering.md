@@ -2,6 +2,13 @@
 
 ## Current supported path
 
+ADR018 admitted migration supersedes model-format/path rules only: uppercase exact-case OBJ
+paths from `docs/model-migration/names.json`, current textures/namespace unchanged. CPU OBJ
+adapter must retain exported per-corner normals, raw runtime UV (OBJ V flips once in Double),
+group names including `$body`, block units and winding. Same GL list/cache/reload owners;
+no Forge Face flat-normal/UV-inset substitution. Source migration/independent QA pending;
+the MQO description below is the historical pre-migration contract until source integration.
+
 - MQO text is parsed into CPU-side groups, vertices, triangles, UVs, and normals.
 - Source centimeters convert to Minecraft block units.
 - UTF-8 and Windows-31J source assets are supported.

@@ -15,6 +15,14 @@ Preserve device business, GL/cache owners, transforms/icons/textures, original a
 ENG105 asset/tool and runtime authors may run in disjoint worktrees; primary alone integrates
 and updates shared docs. Independent QA106 follows frozen combined source, no game/push authority.
 
+ENG105A ACTIVE: `obj_assets105`, GPT-6 Sol/high, isolated `codex/obj-assets105`; sole owner of
+model assets, offline tools/model-migration, conversion-manifest.json and its105A report.
+ENG105B ACTIVE: `obj_runtime105`, GPT-6 Sol/high, isolated `codex/obj-runtime105`; sole owner
+modelLoader/caller model Kotlin and related tests plus its105B report, never assets/tools.
+Both basef4ce951; true independent files/worktrees, no same-file authoring. Frozen assets combine
+with runtime before final self gate; distinct QA106 on combined clean SHA follows. Primary owns
+all shared rules/docs, names.json/ADR, commits and integration. No source acceptance yet.
+
 ### ARCH104 — MQO to OBJ migration intake; naming/scope BLOCKED USER
 
 - **ID:** WP-M2-ARCH-104.

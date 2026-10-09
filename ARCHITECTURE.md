@@ -5,6 +5,16 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
+## Admitted OBJ format migration (ADR-018; implementation in progress)
+
+USER2026-10-09 directs true OBJ conversion and full game migration, uppercase model filenames
+UYK_43/SPY_1D_V5, retained missile letters. ADR018 freezes58 exact names and minimal CPU OBJ/
+existing GL-list/cache adaptation because native Forge drops per-corner normals and rejects $groups.
+No gameplay/registry/wire/NBT/side/Forge-phase changes or new item models. Model-only API type
+adaptation is scoped; lifecycle, original groups/UV/normal/units/rotation/lightpasses remain.
+Not yet implemented/verified: source still MQO until separate ENG105 authors freeze and QA106.
+Archived original MQO remains read-only/recoverable; acceptedcatalog35/50 unchanged; KI022 open.
+
 ## Local CIWS — USER accepted repaired handoff; separate ADS rejoin defect open
 
 USER「验收通过」2026-10-09 accepts the repaired local CIWS slice overall (finalsource c61baca,
