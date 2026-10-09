@@ -109,14 +109,31 @@ class PositionSoundMessage : IMessage {
             "aegissystemmod:ciws_stop" to "asm:ciws_stop",
         )
 
+        /** Apply the queued client effect without requiring its source chunk to be loaded. */
+        internal fun dispatchQueued(
+            receiptWorld: net.minecraft.world.World,
+            currentWorld: () -> net.minecraft.world.World?,
+            side: Side,
+            event: String,
+            x: Int,
+            y: Int,
+            z: Int,
+            play: (net.minecraft.world.World, Int, Int, Int, String) -> Unit,
+        ): Boolean {
+            if (side != Side.CLIENT || !receiptWorld.isRemote ||
+                runCatching(currentWorld).getOrNull() !== receiptWorld || y !in 0..255) return false
+            val sound = EVENTS[event] ?: return false
+            if (runCatching(currentWorld).getOrNull() !== receiptWorld) return false
+            play(receiptWorld, x, y, z, sound)
+            return true
+        }
+
         override fun onMessage(message: PositionSoundMessage, ctx: MessageContext): IMessage? {
             if (ctx.side != Side.CLIENT) return null
             val receiptWorld = runCatching { ctx.currentWorld }.getOrNull() ?: return null
             TickEventManager.onClientTick {
-                if (!receiptWorld.isRemote || runCatching { ctx.currentWorld }.getOrNull() !== receiptWorld ||
-                    !receiptWorld.blockExists(message.x, message.y, message.z)) return@onClientTick
-                val sound = EVENTS[message.event] ?: return@onClientTick
-                AegisSystemMod.proxy.playCIWSSound(receiptWorld, message.x, message.y, message.z, sound)
+                dispatchQueued(receiptWorld, { runCatching { ctx.currentWorld }.getOrNull() }, ctx.side,
+                    message.event, message.x, message.y, message.z, AegisSystemMod.proxy::playCIWSSound)
             }
             return null
         }
