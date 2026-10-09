@@ -1,5 +1,15 @@
 # Build and Runtime Status
 
+## 2026-10-10 KI022 diagnosis — focused31 PASS, repair BLOCKED USER
+
+ARCH114 edda36b adds only report and two characterization tests, now localmain. JDK8 fivefocused
+classes31 tests, zero failures/errors/skips/exit0; root reviewed exactXML and matched coordinates/
+positivecontrol, reranwithrerun-tasks: exit0/65s/12tasks11executed1up-to-date, same31green.
+This verifies a failure mechanism, not a fixed build or affected-save packet order. No fullsuite/
+assemble/native/game/push performed for diagnosis; prior84suites410 REV6 qualification remains
+historical. ProposedADR020 awaits USER; production unchanged, ENG115/QA116 notstarted.
+Protectedcfg deletion/mcmod preserved; no reset/archive/save action.
+
 ## ASTER formalREV6 LOCAL MAIN — independent28/410 PASS, native NOT RUN
 
 83c8434 source/6ba09aa QA113 locallyintegrated367bbfc/aed4aec; exactlyrootWhite2OBJ files

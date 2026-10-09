@@ -8,6 +8,8 @@ implementation details do not require an ADR.
 
 Index:
 
+- `ADR-020-uyk43-rejoin-initialization.md` — Proposed2026-10-10: KI022 UYK43-only S35 mode initialization plus one existing99 fresh-snapshot request; BLOCKED USER, not repair acceptance.
+
 - `ADR-001-repository-system-of-record.md` — current engineering state belongs in this repository.
 - `ADR-002-server-authoritative-runtime.md` — server owns mutable gameplay state.
 - `ADR-003-wire-and-save-compatibility.md` — packet IDs, NBT, registry names are contracts.

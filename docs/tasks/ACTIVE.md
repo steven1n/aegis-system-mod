@@ -6,7 +6,48 @@
 
 ## Current state
 
-### ARCH114 — KI022 ADS/CD save-rejoin failure diagnosis ACTIVE
+### ARCH114 COMPLETE evidence; ENG115 / QA116 BLOCKED USER ADR020
+
+Diagnostic source `edda36b` is integrated in local main; two mechanism characterizations and
+positive fresh-snapshot control, JDK8 focused31 zero failures/errors/skips. Primary reviewed source,
+original/Forge bytecode and exact XML, then reran all31 with rerun-tasks (exit0,65s,12tasks11/1).
+Historical user-world packet ordering/server graph still unobserved; not repaired KI022 or game
+acceptance. No production change, game or push. [ProposedADR020](../decisions/ADR-020-uyk43-rejoin-initialization.md)
+admits nothing yet: UYK43-only S35 mode init plus one existing99 request after installed client init.
+Shared-cache replay/security widening/GUI bypass excluded. Await USER decision before ENG115.
+
+- **ID:** WP-M2-ENG-115 (conditional, BLOCKED USER).
+- **OWNER ROLE:** sole Implementation owner, primary or bounded GPT-6 Sol/Luna agent after freeze.
+- **SUBSYSTEM:** KI022 UYK43 client mode and fresh Cable mirror initialization.
+- **OBJECTIVE:** recover ADS/CD client route after rejoin without weakening authoritative guards.
+- **READ FIRST:** rules/local network rules, ARCH114, ProposedADR020, ADR002/003/011/012/016/017,
+  networking/Forge specs and exact original UYK mode/connection sources named in ARCH114.
+- **SCOPE:** conditional device-local UYK43 S35/init and necessary current client delivery qualification;
+  exact production/test/report ownership frozen only after USER approval. Separate worktree preferred.
+- **DO NOT CHANGE:** custom wire/security/NBT persistence/registry, UYK44/weapon/Link11 business,
+  shared tick phase/thread/authority, saved worlds, resources/models/icons, remotes/reset/historicaltrees.
+- **ACCEPTANCE CRITERIA:** ADR020 early/late ordering, distant watcher, identity/World/ordinal,
+  intentional None/disconnect/reconnect and unchanged GUI/security checks; no retained stale graph.
+- **VERIFY:** JDK8 frozen targeted initialization/codec/UYQ/security list then
+  `./gradlew clean test assemble --no-daemon`; independent QA116 and authorized native matrix.
+- **REPORT:** exact source/evidence/adaptation mapping, SHA/ownedpaths/actual XML/log/exit/hash,
+  regression evidence, limits and new gates. No merge/push/game by subagent.
+
+- **ID:** WP-M2-QA-116 (conditional, BLOCKED ENG115).
+- **OWNER ROLE:** independent QA, distinct GPT-6 Sol/Luna agent after candidate freeze.
+- **SUBSYSTEM:** KI022 initialization and preserved seated Power authority.
+- **OBJECTIVE:** independently reject/qualify frozen ENG115 against ADR020, not fix production.
+- **READ FIRST:** accepted decision if approved, frozen ENG115 contract/report, ARCH114, rules/specs.
+- **SCOPE:** fresh clean candidate worktree, ignored diagnostics/build; one new QA116 report only.
+- **DO NOT CHANGE:** production/tests/resources/sharedledgers/archive/saves/EULA/remotes/reset.
+- **ACCEPTANCE CRITERIA:** old failure/new convergence; unchanged schemas, guard/identity/World/None
+  coverage and common-side safety; native unobserved cases labelled NOT RUN.
+- **VERIFY:** exact frozen focused list plus JDK8 `./gradlew clean test assemble --no-daemon`,
+  XML/exit/artifact/diff checks; no game without separate USER authority.
+- **REPORT:** exactSHA/criterionmatrix/counts/artifacts/provenance/limits/report-only commit;
+  primary integrates after evidence review; USER runtime acceptance separate.
+
+### ARCH114 — diagnostic work-package historical scope
 
 USER2026-10-10 authorizes returning to serious defects; priority is blocked ADS–C&D / UYQ21 GUI
 before display-collision. New clarification: both menu rejoin and full client restart fail; user can

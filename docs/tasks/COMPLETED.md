@@ -1,5 +1,17 @@
 # Accepted Milestones and Work Packages
 
+## ARCH114 — KI022 mechanism diagnosis COMPLETE evidence only
+
+2026-10-10 edda36b integrated locally: report plus twocharacterizations only, no production change.
+Exactmatching server/clientcoordinates, independentlyassertedserverroute, typedreplacement and
+freshsnapshot positivecontrol identify a client initialization/snapshot-loss mechanism. Factory
+None/null-description and original/Forgebytecode reviewed. Authorfocused31/zeroerrors+failures+
+skips/exit0; primarysame31 forcedrepeat exit0/65s/12tasks11/1 andXMLreview. Initialincorrect
+fixturecoords were rejected/corrected before commit; notused asacceptance. Actualuser-world
+packetordering/serverqualification/nativeADSrender remainunobserved; not KI022 repaircomplete.
+ProposedADR020 needsUSER approval before ENG115 anddistinctQA116. No game/push/save/archive/
+protectedresource/reset action, originalcatalog35/50 andsixextensions unchanged.
+
 ## ARCH111 / ENG112 / QA113 — REV6 intake and automatic source phase only
 
 Verified USER ZIP/rootWhite geometryfix, directnonface/UV/vertex equality and6group1008face
