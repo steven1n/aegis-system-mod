@@ -7,6 +7,12 @@ in an ADR before this document is changed. Reverse-engineering evidence lives in
 
 ## Local CIWS R3 candidate — implemented, independent source/auto PASS, runtime pending
 
+Runtime correction: QA100 observed a real layer-2 Smoke tick crash on R3. ENG101 `c61baca`
+restores the omitted original `setParticleTextureIndex` override (direct `%16` / `/16` fields),
+without changing accepted particle behavior or architecture. Independent QA102 17 focused / 397
+full PASS is locally integrated; actual replay/GL/user acceptance remains pending. Old R3's
+395-green result did not exercise this inheritance precondition and is not runtime acceptance.
+
 Finalsourcea33fdd3 andreportffc3ee6 locallyintegrated5a745ce/a624720; independentJDK8focused49/
 full395 pass, primarysource/evidence/scope review. ActualtypedWCS/Whiteplatform/ADS-onlyPower,
 localoriginalaim/ammo/triples/projectile/serverimpact/boundedtickets/cleanup/S35/effects/models

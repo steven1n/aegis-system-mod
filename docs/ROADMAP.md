@@ -40,6 +40,11 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 ## M2 — Player-triggered correctness defects (`CURRENT`)
 
+Current immediate gate: CIWS QA100 exposed a real Smoke tick crash. Original override repair
+ENG101 and independent QA102 are locally integrated (17 focused / 397 full JDK8 PASS);
+authorized QA103 replay with the retained test world precedes any next restoration batch.
+Accepted catalog stays 34/50 (36 stacks, 19 TESR); CIWS candidate 35/50 is not yet USER accepted.
+
 - Restore the original creative-tab catalog before filling the remaining device/item business
   runtimes. Admission is evidence-first: original clean decompilation, bytecode and researched
   documentation define names, variants and behavior; current rewrite code may only preserve

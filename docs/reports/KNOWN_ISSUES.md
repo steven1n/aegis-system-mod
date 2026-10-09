@@ -5,6 +5,10 @@
 ### KI-021 — CIWS Smoke layer2 tick calls vanilla layer0 texture setter and crashes
 
 - **State:** CONFIRMED actualclient crash2026-10-09, sourcea33fdd3/QA100session71997.
+- **Current disposition:** original override restored in `c61baca` and integrated locally with
+  independent QA102 source/automatic PASS (17 focused / 397 full). Actual Smoke regressions
+  reproduce old failure and pass fixed source. QA103 native replay / USER acceptance still pending;
+  startup alone cannot close this runtime issue. The prior real crash remains retained evidence.
 - **Cause:** nestedSmoke returnsFXlayer2 butomitsoriginalCustomParticleSmoke.func70536_a override;
   inheritedEntityFX.setParticleTextureIndex throwsInvalidcalltoParticle.setMiscTex (layer0only).
   Originaloverride directlysetsindexX=index%16/indexY=index/16, sourceandbytecodeconfirmed.
@@ -12,7 +16,8 @@
   noUSERpass. Earlierindependent49/395 lackedthisliveinheritance/layer combination.
 - **Next:** boundedoriginaloverride restoreandactualsmoke tick/index regression, thenindependent
   JDK8/sourceQA andauthorizedcleanruntime. Do notdisable/swapSmoke/layer orswallowexception.
-  No productionfix yet; game/crashsave retained, no worldcleanup/resource/push/resetchanges.
+  Production fix is now locally integrated; game/crashsave retained, no world cleanup/resource/
+  push/reset changes. Required actual runtime replay remains separate from the headless tests.
 
 ### KI-001 — Historical ESSM entry has no current runtime path
 

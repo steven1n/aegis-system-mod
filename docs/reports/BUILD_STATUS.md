@@ -1,5 +1,16 @@
 # Build and Runtime Status
 
+## ENG101 / QA102 — repaired Smoke source locally integrated; runtime replay pending
+
+Exact original layer-2 texture-index override restored in `c61baca`; no effect suppression,
+layer change or protocol/resource/save change. Both actual Smoke setter and first-update tests
+reproduced the prior exception before the fix. Independent QA102 `f1bc91c` qualifies source and
+JDK8 focused 9 suites/17 tests, full 82 suites/397 tests; zero skips/failures/errors, exit 0,
+20 tasks (15 executed, 5 up-to-date). Source/report integrated locally via `0bb2638` / `cd5bf2c`.
+Independent artifacts and headless construction limits are recorded in QA102, not native GL proof.
+USER `好` authorizes QA103 relaunch with the retained New World save and original crash evidence;
+QA100's observed failure remains historical. No remote push/reset or protected resource changes.
+
 ## QA100 actualclient — initialization/worldentry PASS, CIWS particle runtime FAIL
 
 USER `要` authorizedJDK8cleanQA099-R3runner(sourcea33fdd3,headffc3ee6). Session71997 logged4Mod

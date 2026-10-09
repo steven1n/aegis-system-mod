@@ -6,7 +6,14 @@
 
 ## Current state
 
-### QA103 — repaired client replay READY AFTER QA102
+### QA103 — repaired client replay ACTIVE; ENG101/QA102 locally integrated
+
+Source `c61baca` and independent report `f1bc91c` integrated via `0bb2638` / `cd5bf2c`;
+main fast-forwarded with USER cfg staged deletion and mcmod bytes unchanged. Primary independently
+reviewed exact four-line original override, two actual Smoke regressions, RED XML and independent
+82 suites/397 GREEN XML and JAR hashes. Focused independent 9 suites/17, full 82/397, all zero
+skips/failures/errors; JDK8 exit 0. QA100 runtime failure remains historical, not relabeled PASS.
+Catalog remains accepted 34/50, candidate 35/50; repaired client replay/USER acceptance pending.
 
 - **ID:** WP-M2-QA-103.
 - **OWNER ROLE:** primary project owner, runtime verification/handoff.
@@ -25,7 +32,7 @@
 - **REPORT:** runner role change, qualified source, launch session, observed facts, untested items
   and user checklist. No copying/deleting/migrating saves; original crash evidence remains retained.
 
-### ENG101 original Smoke override fix ACTIVE — USER authorizes repair/retest/relaunch
+### ENG101 original Smoke override fix — source/automatic QA PASS, native replay pending
 
 - **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ENG-101 / uniqueImplementationauthor / CIWS Smoke.
 - **OBJECTIVE:** USER `好` accepts restoringoriginaltextureindexoverride, truecrash regression,
@@ -45,7 +52,7 @@
   untestedlimits. Primaryreviews/integrates andonlythenrelaunchesasUSERauthorized; oldcrash/save
   files remainunchanged, candidatecountstillnotuseraccepted.
 
-### QA102 — independent Smoke override verification ACTIVE
+### QA102 — independent Smoke override verification PASS (source/automatic only)
 
 ENG101 is frozen at `c61baca63aac805cbc1c4f6e93a375423292e9c5`; clean author worktree,
 exactly two code/test files and one author report. Author RED reproduced both runtime exceptions;
