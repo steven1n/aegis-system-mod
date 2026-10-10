@@ -6,6 +6,38 @@
 
 ## Current state
 
+### QA117 client RUNNING — actual initialization/World-entry logs, USER tests pending
+
+USER「要」authorizes clienthandoff. Retainedqa099-r3/QA103 runner clean sourceFFcd5bf2c→8ad64d0,
+sourceequald53; pre/postFF NewWorldlevel9c1e2139...8e6ced9 andoptions34aa2804...4181e7 identical.
+Oldlatestlog preservedignoredqa117-retained-evidence.60c3uV. ExplicitJDK8session84348 currently
+running: 09:26:15init4Mods,09:26:24existingNewWorld/protocol2/login. RuntimeJAR7d921cd3...dcdadc,
+not independentQA116release; no finalexit/tasks ornew424run. No agentWorld/visual/UI actions;
+ADS/GUI/menu-rejoin/fullrestart stillUSERpending. ReportQA117 recordsattribution/limits.
+No savecopy/migration/EULA/config edits/remote/reset; ordinarygame/user savingmaychangebytes.
+
+### QA117 — USER-authorized KI022 runtime handoff ACTIVE
+
+USER2026-10-10「要」authorizes launching the offered fixedclient, not remote/server/EULA or
+agentworld operations. Retainedqa099-r3 runner clean detachedcd5bf2c holds sameQA103 NewWorld
+level.dat9c1e2139...8e6ced9; no existinggameprocess. Main8ad64d0/sourceequald53 qualifies43/424.
+Reuse thatrunner withnon-destructive FFsourceupgrade; no worldcopy/delete/rewire orconfig edits.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-117 / primary runtimehandoff / KI022 ADS/CD rejoin.
+- **OBJECTIVE:** launchqualifiedsource withretainedaffected save available forUSER manualacceptance.
+- **READ FIRST:** rules/currentarchitecture/roadmap/board/build/issues, ADR020, ENG115/QA116,
+  lifecycle specs and QA103 runner/log/save attribution.
+- **SCOPE:** retainedcleanrunner sourceFF to frozen main8ad64d0, ignoredbuild/launch/log retention;
+  primaryonlynewQA117runtime report/sharedledgers. JDK8 runClient, no agentUI/world edits.
+- **DO NOT CHANGE:** production/config/options/EULA/saves/metadata/wiring/usercfg-mcmod-sounds/
+  archive/remotes/reset/oldQA artifacts; no other restores ordedicatedserver.
+- **ACCEPTANCE CRITERIA:** pre/postupgrade save/optionshash equality; sourceequald53; actualclient
+  launchlog4Mod init orhonestfailure. USER performs worldentry/ADS/GUI/two restarttests; nofakePASS.
+- **VERIFY:** explicitAzulJDK8 ./gradlew runClient --no-daemon; observe session/log/exit honestly,
+  source/hash/state checks and oldlog retention. No full424 rerun neededforlaunch.
+- **REPORT:** exactrunner/source/session/runtimeartifact/log facts, USER-vs-unobservedmatrix,
+  protectedchanges/limits. No UI screenshot/visual/Worldaction claim fromlogs alone.
+
 ### ENG115 / QA116 LOCAL MAIN — automatic PASS, KI022 PENDING NATIVE
 
 Source/testd53be61, authorreport61d12d6/wording1c3d0bb, distinctQA116909dd9c/289e45c integrated

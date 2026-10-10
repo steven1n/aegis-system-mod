@@ -1,5 +1,14 @@
 # Build and Runtime Status
 
+## QA117 authorized client RUNNING — no manual KI022 acceptance yet
+
+Retainedqa099-r3runner sourceFF8ad64d0/d53-equivalent, unaffectedNewWorld/options prelaunch hashes;
+oldlogretained. ExplicitAzulJDK8runClientsession84348 running. Actual09:26:15init4Mods and
+09:26:24existingNewWorld/protocol2/playerjoin logs, noagentUI/worldactionorvisualproof.
+RuntimeJAR7d921cd3c1d168aa1b8916e61b4f03f14e9f056ae2196ebe76765ca9eadcdadc, notQA116reobf.
+No finalexit/tasks/fulltestrerun/ADS-GUI-rejoin PASS. Knownstartupwarningnoise retained, nozero-error
+claim. USERmenu-rejoin/fullrestart checks pending; seeQA117report. No push/reset/EULA/worldcopy.
+
 ## ENG115 / independentQA116 LOCAL MAIN — 43/424 PASS, native pending
 
 d53be61 source/61d12d6+1c3d0bb authorreport/909dd9c+289e45c QA integrated516abcb/mainFF.
