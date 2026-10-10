@@ -6,6 +6,34 @@
 
 ## Current state
 
+### ENG115 / QA116 LOCAL MAIN — automatic PASS, KI022 PENDING NATIVE
+
+Source/testd53be61, authorreport61d12d6/wording1c3d0bb, distinctQA116909dd9c/289e45c integrated
+clean516abcb andmainFF. Eightproduction/fourtest paths; integratedsrc exactlyequalsd53 and
+trackedresources unchanged. IndependentAzulJDK8focused9suites43/full89suites424, zero skip/fail/
+error/exit0,20tasks15/5. Root reviewedmatrix/recountedXML/log+JARhashes. QA63085be6...bcf673d
+andauthor97bb92ae...e02ef7a differasarchives, expandedentrydiff0. NewS35typedinit/once99/server
+40tickpost-rebuildpendingreply/cleanup/clientWorldguards qualifiedheadless. Old424/1NoraAPI
+orderfailure/fixretained. NativeNetty/S35/Anvil/rejoin/GUI/ADS/dedicated/multiplayer/performance
+NOTRUN, USERproductacceptance pending, KI022notclosed. No game/push/save/reset/historicalcleanup;
+usercfgstagedD+mcmodunchanged, archiveclean. Nextonlyauthorizedgame/manualhandoff, notnewrestoration.
+Manual: existingADS/CDsave, allowinitialsync, menu rejoin/fullrestart; ADSdisplay, mountthenown
+secondclickUYQGUI withoutbreakingUYQ, downstreamPower, None/disconnect/reconnect, distantterminal,
+another-savecontrol. No currentgame/runneridentityinvented.
+
+### ENG115 frozen d53be61 — author43/424 PASS; independent QA116 ACTIVE
+
+SoleSol/high author completed exact13paths: source/testd53be61 +report61d12d6/wording1c3d0bb;
+cleanisolatedeng115tree. FinalJDK8focused9suites43/full89suites424 allzero skipped/fail/error,
+exit0/82s/20tasks15executed5up-to-date; primaryfullXMLrecount424 andscope/readreview.
+ReleaseJAR97bb92ae...e02ef7a. Initialfull424/1 Nora publicreceivercompatibility failurepreserved,
+originalaccumulation-first orderrestoredwithouteditingoldNora test; new96handler staysWorldbound.
+Fullpipeline S35→typedinit→onepending99→40tickadmission→encoded96→exactclientCD testedheadless.
+No nativegame/Netty/S35/Anvil/USER acceptance andno maincodeintegration yet.
+DistinctSol/high QA116 in fresh61d12d6 cleanworktree nowindependentlyreviews/runsfrozencontract;
+onlynewQA116report ownership. Authorreportfixturewording correctedtoNetworkManageroverride,
+notEmbeddedChannel; compiledsource unchanged. Primaryalone integrates after reviewedQA verdict.
+
 ### USER approves supplemental ADR020 — ENG115 ACTIVE / QA116 BLOCKED SOURCE
 
 USER2026-10-10「批准」accepts deferred/coalesced99 andcleanup, not newreach/rate/payload/weapon

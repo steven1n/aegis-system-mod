@@ -42,12 +42,13 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 USER2026-10-10 returns priority to serious functional defects. ARCH114 now investigates KI022
 ADS–C&D reload / UYQ21 GUI failure; both menu rejoin and full restart reported, seat still mounts.
-ARCH114 edda36b characterizes client mode/snapshot initialization failure with positivecontrol,
-JDK8 focused31 androotrepeat31. USERscheduledfix2026-10-10 admitsnamedADR020twoadapters, but
-ARCH114-R2 d687d845/e72d8ee independentfocused27 finds40server-tick99 cooldown/directprebuildreply
-blocks reliableone-shotrefresh. Supplementalserverpendingcoalescence/cleanup contract awaitsUSER
-before ENG115/independentQA116. Actualaffected-save ordering remainsunobserved, nofix/fullbuild/game.
-Do not bypass graph/window/range guards, replayoldgraphs or auto-change saves; repair notyetimplemented.
+ARCH114/114-R2 ledtoADR020original+supplement, USER「批准」admitscoalesceddeferred99/cleanup.
+ENG115d53be61+distinctQA116289e45c locallyintegrated516abcb; independentJDK8focused43/full
+89suites424 pass, rootresource/scope/source/expandedJARentryparityreview. UYK43S35modeinit plus
+onefresh99 perinstalledinstance andserver40tickpost-rebuildpendingreply implemented. Actualuser-
+saveordering/ADS/GUI/two restartpaths andnativewire remainunobserved: KI022PENDINGNATIVE, not
+USERproductcomplete. No game/push/save/reset permission. Do not bypass guards/replayoldgraphs/
+auto-change saves; manualhandoff isnext, notnewrestoration.
 Displaycollision KI024 and future modeling remain separate; no game/push permission inferred.
 
 ASTERsourcecorrection83c8434/independentQA11328/410 locallyintegrated367bbfc/aed4aec. Exacttwo

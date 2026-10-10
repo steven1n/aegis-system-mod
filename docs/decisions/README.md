@@ -8,7 +8,7 @@ implementation details do not require an ADR.
 
 Index:
 
-- `ADR-020-uyk43-rejoin-initialization.md` — USER scheduled repair admits named S35/one99 scope; ARCH114-R2 finds cooldown/order blocker. Server pending refresh/cleanup supplemental contract Proposed/BLOCKED USER; no implementation acceptance.
+- `ADR-020-uyk43-rejoin-initialization.md` — Accepted2026-10-10 original+USER批准supplement; d53be61 implementation/independentQA11643/424 locallyintegrated516abcb; KI022PENDINGNATIVE, no game/save/push permission.
 
 - `ADR-001-repository-system-of-record.md` — current engineering state belongs in this repository.
 - `ADR-002-server-authoritative-runtime.md` — server owns mutable gameplay state.

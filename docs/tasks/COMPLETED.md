@@ -1,5 +1,19 @@
 # Accepted Milestones and Work Packages
 
+## ENG115 / QA116 — KI022 implementation+automatic phase accepted, native pending
+
+USER「批准」2026-10-10 acceptsADR020pending/coalescence/cleanup supplement. SoleSol/highauthor
+d53be61 source/61d12d6+1c3d0bb report; distinctSol/highQA909dd9c+289e45c independently43focused/
+89suites424full JDK8 PASS, zero skipped/fail/errors/exit0/20tasks15+5. Primaryreadreports/recounted
+bothXMLsets/comparedownedpaths/sourceequal andunchangedtrackedresources. Integration516abcb/mainFF.
+Eightproduction/fourtest exactscope; actualS35→init→pending40→encoded96→clientroute fixture,
+serverowner/channel-stateoverride, boundary cleanup andoldAPI/Nora compatibility coveredheadless.
+QA release63085be6...bcf673d vsauthor97bb92ae...e02ef7a; archivehashdifferencebut expandedentrydiff0.
+Firstauthor424/1Nora failedbuild/compatorderfix retained; no oldtesteditedtohideit. PacketIDs/custom
+bodies/NBT/registry/radius/40interval/GUIseatPowerauthority/assets/model/rotation unchanged.
+NativeNetty/S35/Anvil/rejoin/ADS/GUI/dedicated/multiplayer/perf/USERproduct NOTRUN: KI022notcomplete.
+No game/push/save/reset/historicalcleanup; mainusercfgD+mcmod preserved, archiveclean.
+
 ## ARCH114-R2 — 03:00 cooldown/order diagnosis COMPLETE evidence only
 
 d687d845 test/report plus e72d8ee client-peerwording integrated locally. DistinctLuna/high

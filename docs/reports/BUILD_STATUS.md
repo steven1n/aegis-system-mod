@@ -1,5 +1,20 @@
 # Build and Runtime Status
 
+## ENG115 / independentQA116 LOCAL MAIN — 43/424 PASS, native pending
+
+d53be61 source/61d12d6+1c3d0bb authorreport/909dd9c+289e45c QA integrated516abcb/mainFF.
+DistinctSol/high fresh61d12d6 QA(sourceequald53), AzulJDK8focused9suites43/full89suites424,
+zero failed/error/skipped/exit0,20tasks15executed5up-to-date. RootXMLrecount/scope/matrix review,
+8production4test exactcontract/trackedresourcesunchanged. FullQAlog /tmp/WP-M2-QA-116.JGp5KH/full.log
+SHAfcf207a64f9e6b6f5c7a4caa6314147ced797ce5f5e3da0ca15afb9a11cf5196.
+QA release63085be69d00142bc5e023e2305e66fed10010a2971e8ca953ca36e94bcf673d;
+author97bb92aeb48c3e2528c4703bd9f7d4e71078f7e90fd25a326ca0dc846e02ef7a.
+Expandedallentrydiffexit0 in/tmp/aegis-eng115-artifact-parity.eg6kdV; source/JAR60OBJ unchanged.
+Initialauthorfull424/1Nora publicaccumulatororder regressionfixed/scoped/preserved; oldtestuntouched.
+Not zero-warning or nativeNetty/S35/Anvil/ticks/rejoin/ADS/GUI/dedicated/multiplayer/perf evidence.
+Native/USER acceptance NOTRUN, no game/push/EULA/save/cfg-mcmod-sounds/archive/reset/historycleanup.
+Mainuserdirtyresources wereexcludedfromthesecleanbuilds; dirtylocalbuild isnotnewlyqualified.
+
 ## 2026-10-10 03:00 continuation — supplemental architecture gate, no repair build
 
 ARCH114-R2 source/report d687d845 andclient-peerwording e72d8ee locallyintegrated. Independent

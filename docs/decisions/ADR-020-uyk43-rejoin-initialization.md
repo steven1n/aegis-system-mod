@@ -151,3 +151,13 @@ bodies, reach/edit/session guards, NBT/registry, UYK44/weapon/Link11 scope, thre
 client-only presentation remain unchanged. Source contract is
 [ENG115](../reports/architecture/WP-M2-ENG-115-contract.md). Architecture approval is not runtime
 acceptance, game/save/push authorization or permission to consume usage resets.
+
+## Implementation and independent automatic qualification — 2026-10-10
+
+ENG115 source d53be61 (8 production/4test paths), authorreport61d12d6+1c3d0bb andindependent
+QA116909dd9c+289e45c integratedlocally516abcb. IndependentJDK8focused43/full89suites424 PASS;
+root checkedsource equality/resources/XML/logs andauthor-vs-QAexpandedJARentrydiff0. Initial
+author424/1Nora legacypublicreceiveorder regressionwasfixedwithoutalteringoldtest andhistory
+retained. This qualifies the frozen source/headless contract only. Realchunk/Netty/S35/Anvil/
+ADSdisplay/GUI/rejoin/fullrestart/dedicated/performance andUSERproductacceptance remainNOTRUN.
+KI022PENDINGNATIVE, no newgame/save/push authority; originalcatalog35/50 andsixextensionsunchanged.

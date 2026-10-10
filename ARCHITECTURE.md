@@ -5,6 +5,20 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
+## KI022 UYK43 initialization repair — local source/automatic qualification only
+
+AcceptedADR020+USER2026-10-10「批准」supplement implementedinsource d53be61, locallyintegrated
+516abcb withdistinctQA116289e45c. UYK43-only action0 S35 exports existingmodeInt; strictclient
+World/coords/loadedBlock/exactTile/type/ordinal/own-threadqueue, concreteinstallation/init then
+one99 perinstance. Server99 coalescesoneidentityplayer/capturedWorld slot, retainsduringunchanged
+40server-tickcooldown andsendslatestcache fromexistingpost-rebuildENDflush. Closedchannel/world
+change/unload/stop clearpending; existingwatch/graphbroadcasts remainseparate.96World/loadedlive
+peer checks andunloadfragmentreset, no oldgraphreplay. Oldpublicreceive signature/accumulation-
+firstcompat retained; no customwire/NBT/registry/ordinal/radius/GUIseatPower/otherdevice/resource/
+sharedphase/thread changes. IndependentJDK8focused43/full424 source/headless PASS; actualNetty/
+S35/chunk/Anvil/ADS/GUI/two-restartcases/dedicated/multiplayer/performanceNOTRUN. No USERruntime
+acceptance ornonce/mixed-build/wholecross-dimensiongraph qualification; KI022PENDINGNATIVE.
+
 ## User-requested missile visual displays (ADR-019; locally integrated, USER accepted)
 
 Asset correction follow-up: USER-supplied formal REV6 rootWhite source83c8434 and independent

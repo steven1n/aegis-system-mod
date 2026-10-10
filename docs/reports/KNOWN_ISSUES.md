@@ -30,9 +30,15 @@
 ### KI-022 — 重进含 ADS–C&D 系统的存档后 ADS 显示与 UYQ21 GUI 失效
 
 - **登记日期 / 优先级：** 2026-10-09 / P1（已存在系统的控制入口失效）。
-- **状态：** 初始化／补查冷却失效机制已复现；用户存档时序未观测，修复待USER ADR020补充合同批准。
+- **状态：** 修复实现已整合本地main、独立自动43/424通过；KI022仍PENDING NATIVE／USER验收。
 - **用户原始反馈：**「一个存档存在ADS- C&D的系统时，退出重进该存档ADS的显示设备无法工作，
   拆除UYQ21方块重新放置UYQ21也无法进入GUI」。
+- **当前交付2026-10-10：** USER「批准」补充ADR020后，ENG115d53be61实现UYK43mode-only
+  S35/init/一次99，server有界合并pending、保持40ticks冷却并在重建后回复、边界清理和
+  clientWorldqualified96。独立QA116289e45c43focused/89suites424full通过，整合516abcb。
+  Root源码/资源/实际XML/解包JARentrydiff0审核；初始Nora424/1兼容入口回归/fix保留。
+  这些是source/headless证据；实际存档两种重进、ADS显示与UYQGUI/Netty/S35/Anvil仍未测，
+  不提前关闭KI022。没有新game/runner/save/push/reset；usercfg/mcmod和archive原样保留。
 - **后续反馈2026-10-10：** 主菜单重进和完整关闭游戏重启两种均失败；还能坐下，出现所询问
   的连接提示。提示位于客户端BlockUYQ21检查，但能坐下不能单独证明整个服务器GUI资格有效。
   ARCH114 edda36b复现客户端默认UYK类型错过96快照后不恢复的机制；匹配坐标与
