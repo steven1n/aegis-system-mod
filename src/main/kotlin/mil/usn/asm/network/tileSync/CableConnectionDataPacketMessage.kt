@@ -10,6 +10,7 @@ import mil.usn.asm.cable.serializer.CableConnectionSyncClient
 import mil.usn.asm.network.NetworkPayloadLimits
 import mil.usn.asm.network.readRemainingBytes
 import mil.usn.asm.network.requireReadableBytes
+import net.minecraft.client.Minecraft
 
 /** Packet 96: one ordered chunk of the GZIP-compressed cable snapshot. */
 class CableConnectionDataPacketMessage() : IMessage {
@@ -39,7 +40,8 @@ class CableConnectionDataPacketMessage() : IMessage {
             if (ctx.side != Side.CLIENT) return null
             val id = message.packetId
             val bytes = message.data.copyOf()
-            TickEventManager.onClientTick { CableConnectionSyncClient.receive(id, bytes) }
+            val receiptWorld = Minecraft.getMinecraft().theWorld ?: return null
+            TickEventManager.onClientTick { CableConnectionSyncClient.receive(receiptWorld, id, bytes) }
             return null
         }
     }

@@ -84,11 +84,14 @@ class KI022RejoinDiagnosticTest {
     }
 
     @Test
-    fun `normal client block factory makes None tile without a description packet`() {
+    fun `normal client block factory makes None tile with mode only description`() {
         val clientWorld = UYQTestWorld(remote = true)
         val tile = BlockUYK43.createNewTileEntity(clientWorld, 0) as TileUYK43
 
         assertEquals(UYK43Type.None, tile.mode)
-        assertNull(tile.getDescriptionPacket(), "base TileEntity has no mode description sync")
+        val description = tile.descriptionPacket as net.minecraft.network.play.server.S35PacketUpdateTileEntity
+        assertEquals(0, description.func_148853_f())
+        assertEquals(setOf("mode"), description.func_148857_g().func_150296_c())
+        assertEquals(UYK43Type.None.ordinal, description.func_148857_g().getInteger("mode"))
     }
 }

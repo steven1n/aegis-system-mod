@@ -7,7 +7,6 @@ import cpw.mods.fml.relauncher.Side
 import io.netty.buffer.ByteBuf
 import mil.usn.asm.TickEventManager
 import mil.usn.asm.cable.serializer.CableConnectionSyncServer
-import mil.usn.asm.network.ServerPacketRateLimits
 
 /** Packet 99: client request for the latest complete cable snapshot. */
 class RequestCableConnectionDataMessage : IMessage {
@@ -20,10 +19,9 @@ class RequestCableConnectionDataMessage : IMessage {
         override fun onMessage(message: RequestCableConnectionDataMessage, ctx: MessageContext): IMessage? {
             if (ctx.side != Side.SERVER) return null
             val player = ctx.serverHandler.playerEntity
+            val receiptWorld = player.worldObj ?: return null
             TickEventManager.onServerTick {
-                if (ServerPacketRateLimits.allowCableSnapshot(player)) {
-                    CableConnectionSyncServer.sendTo(player)
-                }
+                CableConnectionSyncServer.requestPacket99(player, receiptWorld)
             }
             return null
         }

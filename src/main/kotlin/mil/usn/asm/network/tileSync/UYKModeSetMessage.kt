@@ -12,6 +12,7 @@ import mil.usn.asm.network.ServerTileAction
 import mil.usn.asm.network.TileEntityMessage
 import mil.usn.asm.tileentity.sendToLoadingPlayers
 import cpw.mods.fml.relauncher.Side
+import net.minecraft.client.Minecraft
 
 class UYKModeSetMessage : TileEntityMessage {
     var mode: UYK43Type = UYK43Type.None
@@ -48,9 +49,27 @@ class UYKModeSetMessage : TileEntityMessage {
                     if (installed.mode == message.mode) installed.sendToLoadingPlayers(message)
                 }
             } else if (ctx.side == Side.CLIENT) {
+                val receiptWorld = Minecraft.getMinecraft().theWorld ?: return null
+                val position = message.pos
+                val mode = message.mode
                 TickEventManager.onClientTick {
+                    if (Minecraft.getMinecraft().theWorld !== receiptWorld) return@onClientTick
                     val tile = message.getTileEntity(ctx) as? TileUYK43 ?: return@onClientTick
-                    tile.mode = message.mode
+                    val targetWorld = tile.worldObj ?: return@onClientTick
+                    if (tile.isInvalid || !targetWorld.blockExists(tile.xCoord, tile.yCoord, tile.zCoord) ||
+                        targetWorld.getTileEntity(tile.xCoord, tile.yCoord, tile.zCoord) !== tile) return@onClientTick
+                    tile.installPendingModeReplacement()
+                    val current = targetWorld.getTileEntity(position.x, position.y, position.z) as? TileUYK43
+                        ?: return@onClientTick
+                    if (current.isInvalid || current.worldObj !== targetWorld) return@onClientTick
+                    current.mode = mode
+                    val live = targetWorld.getTileEntity(tile.xCoord, tile.yCoord, tile.zCoord) as? TileUYK43
+                    if (live != null && live.mode == mode && !live.isInvalid) {
+                        live.tryInitEntity()
+                        if (live.worldObj === targetWorld && !live.isInvalid &&
+                            targetWorld.getTileEntity(live.xCoord, live.yCoord, live.zCoord) === live)
+                            live.requestInstalledSnapshot()
+                    }
                 }
             }
             return null

@@ -8,20 +8,25 @@ import mil.usn.asm.network.tileSync.UYKModeSetMessage
 import mil.usn.asm.tileentity.CustomTileEntity
 import mil.usn.asm.tileentity.sendToLoadingPlayers
 import net.minecraft.nbt.NBTTagCompound
+import net.minecraft.network.NetworkManager
+import net.minecraft.network.Packet
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity
 import net.minecraft.util.AxisAlignedBB
 import net.minecraft.util.EnumFacing
 import net.minecraft.world.World
 import cpw.mods.fml.relauncher.Side
 import cpw.mods.fml.relauncher.SideOnly
+import mil.usn.asm.network.tileSync.RequestCableConnectionDataMessage
 
 open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity(), mil.usn.asm.cable.CableDevice {
     private var currentMode: UYK43Type = initialMode
     private var pendingModeNbt: NBTTagCompound? = null
+    private var requestedInstalledSnapshot = false
 
     var mode: UYK43Type
         get() = currentMode
         set(value) {
-            if (currentMode == value) return
+            if (currentMode == value && runtimeMatchesMode(value)) return
 
             currentMode = value
             val world = worldObj ?: return
@@ -44,11 +49,37 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
         if (this.init) {
             if (this.worldObj.isRemote) {
                 PacketHandlerASM.sendPacketServer(RUYKMode(this))
+                requestInstalledSnapshot()
             } else {
                 this.sendToLoadingPlayers(UYKModeSetMessage(this, this.mode))
             }
             this.init = false
         }
+    }
+
+    override fun getDescriptionPacket(): Packet {
+        val tag = NBTTagCompound()
+        tag.setInteger("mode", mode.ordinal)
+        return S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, tag)
+    }
+
+    @SideOnly(Side.CLIENT)
+    override fun onDataPacket(network: NetworkManager?, packet: S35PacketUpdateTileEntity) {
+        if (worldObj?.isRemote == true) UYK43ClientSync.receive(this, packet)
+    }
+
+    internal fun requestInstalledSnapshot(send: () -> Unit = {
+        PacketHandlerASM.sendPacketServer(RequestCableConnectionDataMessage())
+    }): Boolean {
+        val world = worldObj ?: return false
+        if (!world.isRemote || !isInited || isInvalid || requestedInstalledSnapshot ||
+            !runtimeMatchesMode(mode) ||
+            !world.blockExists(xCoord, yCoord, zCoord) ||
+            world.getBlock(xCoord, yCoord, zCoord) !== BlockUYK43 ||
+            world.getTileEntity(xCoord, yCoord, zCoord) !== this) return false
+        requestedInstalledSnapshot = true
+        send()
+        return true
     }
 
     @SideOnly(Side.CLIENT)
@@ -84,7 +115,7 @@ open class TileUYK43(initialMode: UYK43Type = UYK43Type.None) : CustomTileEntity
      * their NBT. Normal saves already carry the concrete TileEntity id, but
      * early rewrite worlds only persisted `mode` on `TileUYK43`.
      */
-    private fun installPendingModeReplacement(): Boolean {
+    internal fun installPendingModeReplacement(): Boolean {
         val world = worldObj ?: return false
         val pending = pendingModeNbt ?: return false
         val x = xCoord

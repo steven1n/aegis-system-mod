@@ -99,6 +99,7 @@ object AegisSystemMod {
     @Mod.EventHandler
     @Suppress("UNUSED_PARAMETER")
     fun serverStopped(event: FMLServerStoppedEvent) {
+        mil.usn.asm.cable.serializer.CableConnectionSyncServer.serverStopped()
         CIWSChunkTickets.serverStopped()
         Link11.init()
     }
