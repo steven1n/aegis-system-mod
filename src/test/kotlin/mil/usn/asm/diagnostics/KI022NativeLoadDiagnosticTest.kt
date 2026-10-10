@@ -8,6 +8,7 @@ import mil.usn.asm.cable.TileCable
 import mil.usn.asm.machineI.uyk43.TileUYK43_ADS
 import mil.usn.asm.machineI.uyk43.TileUYK43_CD
 import mil.usn.asm.machineI.uyq21.TileUYQ21
+import mil.usn.asm.machineI.uyq21.UYQ21Mode
 import mil.usn.asm.machineI.uyq21.UYQTestWorld
 import net.minecraft.nbt.NBTTagCompound
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -16,10 +17,10 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-/** Characterizes the real-save coordinates/metadata without loading or modifying that World. */
+/** Recreates the saved Cable route without loading or modifying that World. */
 class KI022NativeLoadDiagnosticTest {
     @Test
-    fun `loaded default cable reads cached field not saved black metadata`() {
+    fun `cold loaded black cable restores saved ADS CD route and original mode selection`() {
         TickEventManager.resetCableTickUpdate(false)
         val world = UYQTestWorld()
         val console = TileUYQ21()
@@ -34,6 +35,8 @@ class KI022NativeLoadDiagnosticTest {
                 it.setInteger("mode", 0)
                 it.setBoolean("power", true)
             })
+            assertEquals(null, console.mode)
+            assertTrue(console.power)
             fun restoreCable(tile: TileCable, x: Int, y: Int, z: Int) {
                 tile.readFromNBT(NBTTagCompound().also {
                     it.setInteger("x", x)
@@ -55,9 +58,10 @@ class KI022NativeLoadDiagnosticTest {
 
             assertEquals(-1, nearCable.blockMetadata)
             assertEquals(-1, farCable.blockMetadata)
-            assertEquals(CableKind.White, nearCable.kind)
-            assertEquals(CableKind.White, farCable.kind)
-            assertTrue(SignalKind.Gray !in nearCable.carriedSignals)
+            assertEquals(CableKind.Black, nearCable.kind)
+            assertEquals(CableKind.Black, farCable.kind)
+            assertTrue(SignalKind.Gray in nearCable.carriedSignals)
+            assertTrue(SignalKind.Gray in farCable.carriedSignals)
 
             parts.registerCable(nearCable)
             parts.registerCable(farCable)
@@ -65,20 +69,22 @@ class KI022NativeLoadDiagnosticTest {
             parts.registerCableTickUpdate(ads)
             parts.registerCableTickUpdate(cd)
             parts.updateCable()
-            assertNull(console.tileCD)
-            assertTrue(!console.adsPort.hasConnection)
-            assertTrue(!cd.adsPort.hasConnection)
-
-            // Control: Forge's metadata getter populates the same Tile cache.
-            assertEquals(CableKind.Black.ordinal, nearCable.getBlockMetadata())
-            assertEquals(CableKind.Black.ordinal, farCable.getBlockMetadata())
-            assertEquals(CableKind.Black, nearCable.kind)
-            assertEquals(CableKind.Black, farCable.kind)
-            parts.setUpdate()
-            parts.updateCable()
             assertSame(ads, console.adsPort.connection?.slaveTile)
             assertSame(ads, cd.adsPort.connection?.slaveTile)
             assertSame(cd, console.tileCD)
+            assertTrue(console.setModeWithConnecting())
+            assertEquals(UYQ21Mode.Missile, console.mode)
+
+            // Same physical route with White cable metadata cannot carry Gray.
+            world.metadata(1160, 56, -174, CableKind.White.ordinal)
+            world.metadata(1162, 56, -174, CableKind.White.ordinal)
+            nearCable.updateContainingBlockInfo()
+            farCable.updateContainingBlockInfo()
+            parts.setUpdate()
+            parts.updateCable()
+            assertNull(console.adsPort.connection)
+            assertNull(cd.adsPort.connection)
+            assertNull(console.tileCD)
         } finally {
             TickEventManager.resetCableTickUpdate(false)
         }

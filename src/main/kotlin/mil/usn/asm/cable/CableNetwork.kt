@@ -49,7 +49,9 @@ class TileCable() : CustomTileEntity(), ICableConnectableTile {
         get() = detachedPos ?: super.pos
 
     val kind: CableKind
-        get() = detachedKind ?: CableKind.values().getOrElse(blockMetadata) { CableKind.White }
+        get() = detachedKind ?: CableKind.values().getOrElse(
+            if (worldObj == null) -1 else getBlockMetadata()
+        ) { CableKind.White }
 
     override val info: CableConnectableInfo
         get() = CableConnectableInfo(carriedSignals)
