@@ -6,6 +6,28 @@
 
 ## Current state
 
+### ARCH118 evidence COMPLETE — ENG119 Cable getter repair ACTIVE / QA120 BLOCKED SOURCE
+
+Actualread-onlysave/control confirmscolddefaultTileCable rawmetadatafield-1→White, while disk
+Black2 mustcarryGray. Productiontopology realcoords fails thenrestores whengetterpositivecontrol
+primescache. OriginallambdaBSM func145832_p getter verified; noWCS dualinput inthisscene.
+ARCH118a3cc578 report/newdiagnostic only, focused11. Primary review freezes
+[ENG119](../reports/architecture/WP-M2-ENG-119-cable-metadata-contract.md) fourownedpaths,
+onlyproductionkindaccessor; no newADR/protocol/NBT/phase/GUI permission. USERfailure remainsvalid.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ENG-119 / sole scoped GPT-6 Sol/high Implementation /
+  loadedCable metadata/Gray path. **OBJECTIVE:** restoreoriginalgetter, coldloadrealroute.
+- **READ FIRST / SCOPE / DO NOT CHANGE:** exactfourpath/source mapping/exclusions in frozencontract.
+- **ACCEPTANCE CRITERIA / VERIFY:** recordedRED→GREEN/defaultctors/savedBlack/Whitecontrol/
+  noWorld/detached/reload, explicitJDK8focused/full/hash/bytecode; independentQA120 afterward.
+- **REPORT:** exactSHA/paths/methodmap/logXMLexit/hash/limits, ownedreport only; no merge/push/game.
+- **ID / OWNER ROLE:** WP-M2-QA-120 / distinct scoped QA after frozen source (BLOCKED SOURCE).
+  **SUBSYSTEM / OBJECTIVE:** independentlyverify samefrozenmetadata contract, no productionfix.
+  **READ FIRST:** rules/contract/ARCH118/authorreport. **SCOPE:** freshcleanworktree/ignoredprobes,
+  onlynewQA120report. **DO NOT CHANGE:** allcode/tests/assets/sharedledgers/archives/saves/remotes.
+  **ACCEPTANCE CRITERIA / VERIFY / REPORT:** samecontractJDK8focused/full+source/getterbytecode,
+  exactcounts/hashes/matrix/NOTRUN, report-onlycommit; primaryintegrates afterevidence review.
+
 ### USER confirms QA117 FAIL — KI022 still blocks UYQ21 UI; ARCH118 ACTIVE
 
 USER2026-10-10「是和以前一样，UYQ21无法进入UI」confirms unchangedfailure, notintentional
