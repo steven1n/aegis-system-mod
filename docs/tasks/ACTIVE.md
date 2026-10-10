@@ -6,6 +6,32 @@
 
 ## Current state
 
+### USER confirms QA117 FAIL — KI022 still blocks UYQ21 UI; ARCH118 ACTIVE
+
+USER2026-10-10「是和以前一样，UYQ21无法进入UI」confirms unchangedfailure, notintentional
+disconnect/None. QA117logs/source/runtimeartifact match thisrun:8ad64d0/source d53; repeated
+PleaseConnect afterrejoin, exit0. Source/headless43/424 remainhistorical PASS, notnativecompletion.
+No new productionfix/rollback/game/push/save operations. PriorfixdoesnotcloseKI022.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-ARCH-118 / bounded Architecture+primary / native rejoin.
+- **OBJECTIVE:** determine remainingreal-save/runtime gap, notrepeat manualconnectedfixtures.
+- **READ FIRST:** root/currentrules/specs/ADR011/012/016/017/020, ENG115/QA116/QA117/ARCH114-R2;
+  exactarchive UYK43/CD/ADS/UYQ21/Cable/seat/GUI andForge bytecode foruncertain lifecycle.
+- **SCOPE:** read-onlyproduction/archive andclosedrunner logs/Anvil/NBT ofexistingNewWorld;
+  onlynewARCH118 report andoneboundeddiagnostic test ifneeded inisolatedworktree. Primary owns
+  sharedledgers andindependentlychecks S35/client queue / GUI qualification.
+- **DO NOT CHANGE:** production/existingtests/API/Packet/NBT/registry/threads/phases/GUIguards/
+  renderer/resources/archive/decompile_clean/userconfigs/saves/EULA/remotes/reset/oldtrees.
+  No game/server launch, savecopy/write/migrate, rewiring orforcedUI shortcut.
+- **ACCEPTANCE CRITERIA:** real saveddeviceid/mode/metadata/wiring evidence nearfailedconsole;
+  inspect default-ctor loadedCable ratherthandetachedkind fixtures; mode/port registration,
+  onChunkUnload/reload/isInited/World cleanup, actualForgeS35 dispatch. Reproduction with matching
+  source/evidence orhonestgap; distinguish saved intent from actualserver/client runtimegraph.
+- **VERIFY:** read-onlyNBT/regiondecode withbefore/afterhashes andJDK8production-core diagnostics,
+  XML/exits/diffcheck, archivebytecode. No invented nativeobservations fromclosedsave.
+- **REPORT:** preciseevidence/CONFIRMED-INFERENCE-UNCERTAIN, missedtestcondition, proposedminimal
+  contract/gates, paths/hash/log/probe results; no codefix beforeprimaryarchitecture review.
+
 ### QA117 session EXIT0 — repeated connection prompt, awaiting USER clarification
 
 84348 endednormally09:27:43/exit0/2m10s/16tasks5executed11up-to-date. NewWorld enteredthree

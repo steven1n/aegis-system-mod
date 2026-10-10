@@ -1,5 +1,12 @@
 # Build and Runtime Status
 
+## QA117 USER FAIL — UYQ21 UI still unavailable after rejoin
+
+USER2026-10-10「是和以前一样，UYQ21无法进入UI」confirmssamefailure in qualifiedd53runtime.
+43/424 automaticPASS andexit0 remainvalid scopedfacts, notfunctionalacceptance. No source rollback/
+newfix oradditionalgame/push/save action. ARCH118 readonlyreal-save/defaultCable/Forge lifecycle
+investigation ACTIVE; retain originalfailed log4b92e102...86e4b andpriorcandidate/source evidence.
+
 ## QA117 final EXIT0 — native prompt still logged; no functional acceptance
 
 Session84348exit0/BUILD SUCCESSFUL2m10s/16tasks5executed11up-to-date; init4Mods then3same-save

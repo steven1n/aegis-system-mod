@@ -30,9 +30,12 @@
 ### KI-022 — 重进含 ADS–C&D 系统的存档后 ADS 显示与 UYQ21 GUI 失效
 
 - **登记日期 / 优先级：** 2026-10-09 / P1（已存在系统的控制入口失效）。
-- **状态：** 修复实现已整合本地main、独立自动43/424通过；KI022仍PENDING NATIVE／USER验收。
+- **状态：** QA117 USER FAIL：原UI故障仍存在；自动43/424不构成原生通过，ARCH118继续调查。
 - **用户原始反馈：**「一个存档存在ADS- C&D的系统时，退出重进该存档ADS的显示设备无法工作，
   拆除UYQ21方块重新放置UYQ21也无法进入GUI」。
+- **最新确认2026-10-10：** USER「是和以前一样，UYQ21无法进入UI」；QA117后两次提示确属
+  本轮未解决问题，不是主动None／断线验收。记录功能FAIL，保留source43/424和失败日志。
+  ARCH118读取真实保存设备/元数据与原生加载路径，禁止靠强开GUI或改布线掩盖。
 - **当前交付2026-10-10：** USER「批准」补充ADR020后，ENG115d53be61实现UYK43mode-only
   S35/init/一次99，server有界合并pending、保持40ticks冷却并在重建后回复、边界清理和
   clientWorldqualified96。独立QA116289e45c43focused/89suites424full通过，整合516abcb。

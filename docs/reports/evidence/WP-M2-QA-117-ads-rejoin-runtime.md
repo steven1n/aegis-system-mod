@@ -3,6 +3,14 @@
 Date: 2026-10-10 Asia/Singapore. Primary runtime handoff, no agent visual/UI operation.
 USER「要」accepts the offer to launch the fixed client for manual ADS/UYQ21 rejoin acceptance.
 
+## USER result — FAIL, original UYQ21 UI symptom persists
+
+USER confirms「是和以前一样，UYQ21无法进入UI」after finalrun prompt clarification. This
+qualifies the manual UYQ21 outcome as FAILED; do not reinterpret it as intentional disconnect/None.
+The earlier uncertainty below is the pre-feedback snapshot. Exact native packet/graph failure
+mechanism remains unobserved, but successful startup/exit and424green cannot override this failure.
+ARCH118 diagnoses real saved state/lifecycle next, without another automatic launch/save operation.
+
 ## Final session follow-up — exited normally, repeated prompt observed
 
 Session84348 completed **exit0**, BUILD SUCCESSFUL2m10s,16tasks5executed11up-to-date.
