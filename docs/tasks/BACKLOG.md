@@ -6,6 +6,21 @@ explicitly marked completed are retained only as historical scope records and ar
 
 ## Priority 1 — Reachable correctness
 
+Project priority now includes PRJ-RENEWAL-001 planning. ARCH122 charter delivered; brand acceptance,
+ADR021 and ARCH123 exact contract are pending. NeoForge1.21.1/new identity implementation is not
+authorized by these backlog entries; old runtime/source remains protected.
+
+| Renewal candidate | Status / dependency |
+|---|---|
+| BL-P3-IDENTITY-CONTRACT | BLOCKED USER: choose candidate identity/accept ADR021 → ARCH123 exact mappings |
+| BL-P3-NEOFORGE-BOOTSTRAP | BLOCKED ARCH123 + execution approval: ENG124 → independent QA125 |
+| BL-P3-RENDER-PARITY | BLOCKED QA125 + exact contract: ENG126 → QA127; OBJ/icon/rotation fidelity |
+| BL-P3-CONTROL-CHAIN | BLOCKED QA127 + exact contract: ENG128 → QA129; real Cable/ADS/CD/UYQ behavior |
+| BL-P3-FEATURE-PARITY | BLOCKED QA129: ARCH130 measured reestimate then bounded remaining current features |
+| BL-P3-OLD-SAVE-IMPORT | OUT OF SCOPE: legacy retained, new target initially new saves; no migration commitment |
+
+Existing correctness backlog below remains historical/open by its own scope; new branding does not fix it.
+
 | Candidate ID | Outcome | Dependency / architecture gate |
 |---|---|---|
 | BL-P1-ASTER-REV6 (QA/PENDING NATIVE) | 两款正式rootWhite已本地整合，六类面朝外，独立28/410通过 | KI023/ENG11283c8434/QA1136ba09aa；原点尺寸/UV/pose不变，0.015试验未采用；原生效果待复验，碰撞另KI024 |

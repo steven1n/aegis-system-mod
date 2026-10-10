@@ -1,5 +1,15 @@
 # Accepted Milestones and Work Packages
 
+## WP-P3-ARCH-122 — project renewal charter COMPLETE, no implementation acceptance
+
+2026-10-10 USER requests full project identity renewal and chooses primary naming proposal,
+NeoForge1.21.1 in scope/separate execution approval, legacy retained/new saves. Delivered charter
+PRJ-RENEWAL-001, candidate identity table, ProposedADR021 and gated work-package roadmap.
+This accepts planning completion only. Pelagos names, ADR021 and execution are NOT accepted;
+no code/resource/Gradle/package/modid/remote/save change, no new build or dispatched agent.
+Static inventory/document/diff/protected-path checks only. Current c8/QA12045/428 remains legacy
+evidence. USER QA121「通过」accepts previous ADS/UYQ/menu handoff overall, not new-platform parity.
+
 ## ARCH118 / ENG119 / QA120 — evidence, implementation and automatic phases accepted only
 
 2026-10-10: ARCH118 `a3cc578` confirms original Forge metadata accessor and cold default/NBT

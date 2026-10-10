@@ -1,5 +1,14 @@
 # Build and Runtime Status
 
+## Renewal planning only / QA121 USER overall PASS
+
+2026-10-10 USER「通过」accepts the prior ADS/UYQ/menu-rejoin handoff overall; complete restart,
+per-step agent visual/live graph/packet/Anvil, multiplayer/dedicated/performance remain unconfirmed.
+No new launch/session-exit or automatic test run is claimed. Earlier runtime lines are snapshots.
+PRJ-RENEWAL-001 charter/ProposedADR021 prepared: NeoForge1.21.1 new-identity project, legacy
+retained/new saves first, implementation separate USER gate. No NeoForge build/runtime artifact
+exists; JDK21 only a proposed future target, oldJDK8 rules remain. No production/resource changes.
+
 ## QA121 authorized ENG119 client RUNNING — USER functional acceptance pending
 
 USER「要」2026-10-10 authorizes new candidate launch. Clean retained qa099-r3 runner fast-forwarded

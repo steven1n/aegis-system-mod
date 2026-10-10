@@ -7,6 +7,20 @@
 - `NEXT`: ordered but not admitted to active implementation.
 - `FUTURE`: direction only; requires later decomposition.
 
+## P3 — New identity + NeoForge 1.21.1 renewal (`CURRENT` planning only)
+
+USER2026-10-10 requests full product/package/modid renewal and explicitly includes NeoForge1.21.1
+with separate execution approval; retain legacy and use new saves first. ARCH122 charter complete:
+`projects/PROJECT-RENEWAL-001.md`; ADR021 Proposed. Pelagos Naval Systems/pelagos_naval/
+dev.pelagos.naval is the recommended candidate, not adopted. No current source, resources, Gradle,
+remote or saves renamed. This planning priority does not qualify or implement a new platform.
+Gate order: USER brand/ADR → ARCH123 exact identity/contracts → ENG124 bootstrap/QA125 →
+ENG126 rendering/QA127 → ENG128 Cable/ADS/CD/UYQ complete chain/QA129 → ARCH130 reestimate.
+Old1.7.10/JDK8 remains runtime reference. NeoForge target JDK21 is scoped to a future approved
+new engineering contract, not a global rule change. Full old-save import/new weapon business excluded.
+Budget remains static70–120person-days for current-feature parity including contingency, not a deadline.
+Do not erase original credits/evidence or silently override ADR003/018; see charter and proposed ADR.
+
 ## M0 — Minimum playable runtime (`COMPLETE`)
 
 Delivered: Forge lifecycle and registration, Cable world topology and synchronization, radar detection
@@ -38,7 +52,7 @@ Acceptance evidence: JDK 8 `clean test assemble` passed 173/173 tests at integra
 Packet 71 rejoin convergence, resource reload, original 2D item icons, GL isolation, and independent
 OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-003.md`.
 
-## M2 — Player-triggered correctness defects (`CURRENT`)
+## M2 — Player-triggered correctness defects (legacy maintenance baseline)
 
 USER2026-10-10 returns priority to serious functional defects. ARCH114 investigated KI022
 ADS–C&D reload / UYQ21 GUI failure; both menu rejoin and full restart reported, seat still mounts.

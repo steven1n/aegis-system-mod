@@ -2,9 +2,43 @@
 
 ## Current milestone
 
-`M2 — Player-triggered correctness defects`
+`P3 — Project renewal planning (CURRENT, documents only)`; legacy M2 remains the qualified runtime
+baseline, not silently retired or ported. NeoForge implementation is BLOCKED USER/architecture.
 
 ## Current state
+
+### PRJ-RENEWAL-001 — planning COMPLETE; brand/implementation approval pending
+
+USER2026-10-10 requests full package/Mod/modid renewal; follow-up explicitly chooses primary-name
+proposal, NeoForge1.21.1 in project scope with separate execution approval, legacy retained/new saves.
+Charter: `docs/projects/PROJECT-RENEWAL-001.md`; ADR021 Proposed. Recommend Pelagos Naval Systems /
+pelagos_naval / dev.pelagos.naval, not selected or implemented. No production/assets/build/remote/
+World changes. Old source c8/independent45/428 remains baseline; no NeoForge build exists.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-P3-ARCH-122 / primary Architecture-planning / project identity.
+- **OBJECTIVE:** deliver an auditable renewal charter, candidate identity map and gated roadmap.
+- **READ FIRST:** root rules/architecture/roadmap/board/build/issues/template; ADR003/018/019/020;
+  current entry/Gradle/registry/network/model specs; archive remains readonly evidence.
+- **SCOPE / file ownership:** primary-only charter, ProposedADR021/index and shared roadmap/ledgers.
+- **DO NOT CHANGE:** production/test/generator/build/resources/archives/saves/config/EULA/user
+  cfg-mcmod-sounds/remotes/repository names/worktrees; no global rename, new target or agent dispatch.
+- **ACCEPTANCE CRITERIA:** explicit USER choices recorded; candidate vs accepted names separated;
+  all identity surfaces, source attribution, dependencies/QA/rollout, current evidence and limits named.
+- **VERIFY:** current manifests/reflection/namespace text inventory, document references, diffcheck,
+  frozen source/resource and protected dirty-path checks; no new build/runtime claim.
+- **REPORT:** charter + ProposedADR + dependencies/estimates/blockers; planning COMPLETE only.
+
+Next package **WP-P3-ARCH-123 BLOCKED USER**: select brand/accept ADR021 then freeze exact mapping
+and new-target implementation contract. ENG124 and independent QA125 are blocked descendants;
+ENG126/QA127 rendering → ENG128/QA129 first complete control chain → ARCH130 measured reestimate.
+Later exact write scopes are not yet authorized; no parallel implementation dispatch.
+
+### QA121 latest USER feedback — scoped overall PASS, full restart remains unconfirmed
+
+USER「通过」accepts the prior offered ADS/UYQ21/menu-rejoin overall handoff. This is USER evidence,
+not agent-observed granular visuals or proof of full restart/Netty/Anvil/multiplayer/performance.
+Earlier running/unknown-feedback entries below are launch snapshots. No fresh exit/log observation
+is claimed here; no game stop/relaunch. Retain QA117 FAIL for d53 and QA12045/428 source evidence.
 
 ### QA121 — USER-authorized ENG119 client launch ACTIVE
 
