@@ -1,5 +1,13 @@
 # Build and Runtime Status
 
+## QA117 final EXIT0 — native prompt still logged; no functional acceptance
+
+Session84348exit0/BUILD SUCCESSFUL2m10s/16tasks5executed11up-to-date; init4Mods then3same-save
+entries andnormal09:27:43stop. RepeatedPleaseConnect aftersecond/thirdentry isruntimeevidence
+thatdoesnotacceptKI022; actualdevice/wiring/mode/operationunobserved, USERclarificationpending.
+No automaticrelaunch/worldrewire/UI byagent. FinalLog4b92e102...86e4b andgameSavedlevel0a191ac4...
+bd6e recordedinQA117report; sourceequald53/independent43/424 unchanged, notretro-nativePASS.
+
 ## QA117 authorized client RUNNING — no manual KI022 acceptance yet
 
 Retainedqa099-r3runner sourceFF8ad64d0/d53-equivalent, unaffectedNewWorld/options prelaunch hashes;

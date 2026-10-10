@@ -3,6 +3,22 @@
 Date: 2026-10-10 Asia/Singapore. Primary runtime handoff, no agent visual/UI operation.
 USER「要」accepts the offer to launch the fixed client for manual ADS/UYQ21 rejoin acceptance.
 
+## Final session follow-up — exited normally, repeated prompt observed
+
+Session84348 completed **exit0**, BUILD SUCCESSFUL2m10s,16tasks5executed11up-to-date.
+The running statements below describe the earlier launch snapshot, not the final state.
+Latestlog records sameNewWorld entries09:26:24,09:27:12/13 and09:27:37; client stop09:27:43.
+Client connection prompt `Please Connect UYK43 C&D and ADS or WCS by Cable!!` appears at
+09:27:14/15/33/34 and09:27:38/41. Repeated prompt after reentry is relevant negative runtime
+evidence, but without UI/wiring/mode observation or USER feedback it cannot identify the same
+device/operation or distinguish an intentional disconnect/None test. **Not native KI022 PASS.**
+Do not automatically relaunch after the session closes or change wiring to hide the prompt.
+
+Final latestlog SHA256 `4b92e102cc3a88576c79c25711921fa39afe045d6ce0cca3935f9b17b6e86e4b`;
+game-saved level.dat `0a191ac439941f9109855bfc4ebbe94fd870249fd2519ff22111ef102d57bd6e`.
+Options remain `34aa2804...4181e7`. The save change follows normal runtime saving; no agent
+save edit/copy/rewire or UI action. USER manual classification/acceptance remains pending.
+
 ## Source and runner
 
 Retained `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-qa-099-r3` was clean detached

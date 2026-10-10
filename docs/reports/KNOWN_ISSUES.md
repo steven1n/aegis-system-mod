@@ -39,6 +39,10 @@
   Root源码/资源/实际XML/解包JARentrydiff0审核；初始Nora424/1兼容入口回归/fix保留。
   这些是source/headless证据；实际存档两种重进、ADS显示与UYQGUI/Netty/S35/Anvil仍未测，
   不提前关闭KI022。没有新game/runner/save/push/reset；usercfg/mcmod和archive原样保留。
+- **QA117运行后续：** USER「要」授权启动保留runner升级至8ad64d0(source=d53)。4Mod初始化、
+  三次原NewWorld进入／protocol2／正常exit0记录；后两次再出现PleaseConnect提示，不能
+  判定NativePASS。无agentUI／布线／模式操作，也未知道是否用户主动None／断线测试。
+  待用户确认是否原bug仍存在；不从源测试绿色否认这条运行证据，不自动重启或强开GUI。
 - **后续反馈2026-10-10：** 主菜单重进和完整关闭游戏重启两种均失败；还能坐下，出现所询问
   的连接提示。提示位于客户端BlockUYQ21检查，但能坐下不能单独证明整个服务器GUI资格有效。
   ARCH114 edda36b复现客户端默认UYK类型错过96快照后不恢复的机制；匹配坐标与

@@ -6,6 +6,15 @@
 
 ## Current state
 
+### QA117 session EXIT0 — repeated connection prompt, awaiting USER clarification
+
+84348 endednormally09:27:43/exit0/2m10s/16tasks5executed11up-to-date. NewWorld enteredthree
+times(09:26:24,09:27:12/13,09:27:37); second/thirdentries logPleaseConnect at14/15/33/34 and
+38/41. Actualnegativeprompt evidence, notproofspecificdevice/wiring/cause andnotNativePASS.
+No agentUI/worldactions, norautomaticrestartafterexit. USER mustsay ifsamebugpersists orprompt
+wasfromintentionalNone/disconnecttests. FinalLog4b92e102...86e4b, gamelevel0a191ac4...bd6e;
+normalgamesavingchangedbytes, no agentworldedit. KI022pendingUSER, source43/424 stillqualified.
+
 ### QA117 client RUNNING — actual initialization/World-entry logs, USER tests pending
 
 USER「要」authorizes clienthandoff. Retainedqa099-r3/QA103 runner clean sourceFFcd5bf2c→8ad64d0,
