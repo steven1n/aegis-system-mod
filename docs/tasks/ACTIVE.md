@@ -6,7 +6,38 @@
 
 ## Current state
 
-### ARCH118 evidence COMPLETE — ENG119 Cable getter repair ACTIVE / QA120 BLOCKED SOURCE
+### ENG119 / independent QA120 LOCAL MAIN — 45/428 PASS; KI022 pending native retest
+
+2026-10-10: source `c8deeeda`, author report `c228b6d`, and independent QA report `b008a53`
+are integrated by fast-forward into local main. Only `TileCable.kind` changes in production:
+attached Tiles use the original Forge `getBlockMetadata()` accessor, not the cold raw cache.
+ARCH118 confirmed the saved Black2 cables could otherwise resolve as White and lose Gray control
+routes. Default-constructor/NBT/real-coordinate regression coverage now exercises this path.
+Independent Azul JDK8 focused 6 suites/45 tests and full 91 suites/428 tests passed, zero skipped,
+failures or errors, both exit0. Primary reviewed the final report, recounted full XML, verified log
+and release hashes, source equality and unchanged tracked resources before integration.
+Fresh QA release SHA256: `3a49611f4543856d7328fd038347b91e93cf57b3de4c0dcaaefc8745c6f5c699`.
+Logs persist in the QA120 worktree's ignored `run/qa120-evidence/`, outside Gradle clean outputs.
+
+ENG119 implementation and QA120 automated phases are COMPLETE; ARCH118 evidence is COMPLETE.
+KI022 is NOT closed: QA117's USER FAIL remains valid for the earlier d53 build. No new native run
+has tested c8. The retained qa099-r3 runner still has source d53; it is not this repaired candidate.
+Next: separately authorized same-save menu rejoin/full restart, ADS display and mounted second-click
+UYQ21 GUI checks without breaking/replacing devices or rewiring. Netty/S35/Anvil/live TileTicks,
+multiplayer/dedicated/performance remain NOT RUN. No game, push, save, EULA or reset action taken;
+user staged cfg deletion, mcmod.info and committed sounds.json bytes remain untouched.
+
+### Historical ENG119 source freeze — superseded by completed QA120 and local integration
+
+Exactsource3paths c8deeeda, reportc228b6d cleaneng119tree. ONLYproductionchange TileCable.kind
+World-attached getBlockMetadata accessor, detached/noWorld/invalid behavior retained. Colddefault
+NBT+realcoords BlackGrayroute+originalMissile selection andWhite negative/invalidation/reload tests.
+Pre-fixRED45/3, focusedGREEN45/full91suites428 zero skip/fail/error/exit0/87s/20tasks15+5; root
+fullXMLrecount428/sourcediffread. AuthorJAR8ec03657...eedb20. DistinctSol/highQA120 freshc228b6d
+nowindependentlyverifies frozencontract; onlynewQA120report. Maincode notintegratedyet/native
+newretake notrun. QA117USERFAIL remainshistory; no game/push/save/GUIauthority changes.
+
+### Historical ARCH118 contract admission — ENG119 and QA120 now complete automatically
 
 Actualread-onlysave/control confirmscolddefaultTileCable rawmetadatafield-1→White, while disk
 Black2 mustcarryGray. Productiontopology realcoords fails thenrestores whengetterpositivecontrol
@@ -28,7 +59,7 @@ onlyproductionkindaccessor; no newADR/protocol/NBT/phase/GUI permission. USERfai
   **ACCEPTANCE CRITERIA / VERIFY / REPORT:** samecontractJDK8focused/full+source/getterbytecode,
   exactcounts/hashes/matrix/NOTRUN, report-onlycommit; primaryintegrates afterevidence review.
 
-### USER confirms QA117 FAIL — KI022 still blocks UYQ21 UI; ARCH118 ACTIVE
+### Historical USER confirms QA117 FAIL — preserved negative evidence for the d53 candidate
 
 USER2026-10-10「是和以前一样，UYQ21无法进入UI」confirms unchangedfailure, notintentional
 disconnect/None. QA117logs/source/runtimeartifact match thisrun:8ad64d0/source d53; repeated

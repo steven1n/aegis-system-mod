@@ -1,5 +1,23 @@
 # Accepted Milestones and Work Packages
 
+## ARCH118 / ENG119 / QA120 — evidence, implementation and automatic phases accepted only
+
+2026-10-10: ARCH118 `a3cc578` confirms original Forge metadata accessor and cold default/NBT
+Black2→White failure mechanism using the affected save's read-only inputs and production graph.
+ENG119 source `c8deeeda` changes only the production `TileCable.kind` getter; two test paths cover
+cold metadata, saved-coordinate positive routes, White negative, detached/fallback and reload.
+Author report `c228b6d` retains pre-fix RED45/3 and final GREEN45/428. Distinct Sol/high QA120
+`b008a53` independently passes JDK8 focused6suites45/full91suites428, no skips/failures/errors,
+exit0; full20tasks15executed5up-to-date. Fresh release SHA256
+`3a49611f4543856d7328fd038347b91e93cf57b3de4c0dcaaefc8745c6f5c699`.
+Primary reviewed the report, recounted full XML, verified fresh log/artifact hashes, frozen source
+equality and unchanged tracked resources; fast-forwarded source and both reports to local main.
+QA logs/XML are retained under ignored `run/qa120-evidence/` in the independent QA worktree.
+This accepts the bounded automated work only, NOT KI022 functional completion. QA117 USER FAIL for
+earlier d53 is preserved; c8 same-save menu/full restart, ADS display/GUI and live Anvil/network
+acceptance are NOT RUN. No game/server/push/reset/EULA/save operations, resource or archive edits.
+User cfg staged deletion/mcmod.info and committed sounds.json bytes remain protected.
+
 ## ENG115 / QA116 — KI022 implementation+automatic phase accepted, native pending
 
 USER「批准」2026-10-10 acceptsADR020pending/coalescence/cleanup supplement. SoleSol/highauthor

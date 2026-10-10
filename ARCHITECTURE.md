@@ -5,7 +5,20 @@
 This document describes the implemented rewrite, not the full original mod. Proposed changes belong
 in an ADR before this document is changed. Reverse-engineering evidence lives in `ASM-Recovere`.
 
-## KI022 UYK43 initialization repair — local source/automatic qualification only
+## KI022 cold-loaded Cable metadata repair — locally integrated, native retest pending
+
+ARCH118 verified the original `TileCable.cableKind` lambda calls Forge `getBlockMetadata()`;
+constructor/NBT/chunk attachment leave the raw Tile cache at -1. The rewrite's raw-field read
+therefore classified saved Black2 cables as White, removing Gray control routes in the affected
+save's logical production-graph reproduction. ENG119 source `c8deeeda` restores that accessor for
+World-attached Tiles only, preserving detached precedence and no-World/invalid White fallbacks.
+The original permanent lazy cache is not transplanted. No new API, wire, NBT, registry, topology
+phase/thread, GUI/seat/Power authority or resource changes are authorized by this repair.
+Independent QA120 `b008a53` qualifies JDK8 focused45/full428; source and reports are in local main.
+QA117 USER FAIL on prior d53 remains history. Same-save native rejoin/GUI acceptance for c8 is
+NOT RUN; this verified mechanism is not a captured live-graph diagnosis or native acceptance.
+
+## KI022 UYK43 initialization repair — earlier scoped automatic qualification
 
 AcceptedADR020+USER2026-10-10「批准」supplement implementedinsource d53be61, locallyintegrated
 516abcb withdistinctQA116289e45c. UYK43-only action0 S35 exports existingmodeInt; strictclient
@@ -17,7 +30,8 @@ peer checks andunloadfragmentreset, no oldgraphreplay. Oldpublicreceive signatur
 firstcompat retained; no customwire/NBT/registry/ordinal/radius/GUIseatPower/otherdevice/resource/
 sharedphase/thread changes. IndependentJDK8focused43/full424 source/headless PASS; actualNetty/
 S35/chunk/Anvil/ADS/GUI/two-restartcases/dedicated/multiplayer/performanceNOTRUN. No USERruntime
-acceptance ornonce/mixed-build/wholecross-dimensiongraph qualification; KI022PENDINGNATIVE.
+acceptance ornonce/mixed-build/wholecross-dimensiongraph qualification. Subsequent QA117 USER FAIL
+showed this initialization change alone did not solve the reported issue; see Cable repair above.
 
 ## User-requested missile visual displays (ADR-019; locally integrated, USER accepted)
 

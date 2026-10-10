@@ -1,5 +1,27 @@
 # Build and Runtime Status
 
+## ENG119 / independent QA120 LOCAL MAIN — 45/428 automatic PASS; native retest pending
+
+2026-10-10: frozen source `c8deeeda`, author report `c228b6d` and QA report `b008a53` are integrated
+in local main. One production getter now uses original Forge `getBlockMetadata()` for attached
+Cable Tiles; no tracked resource diff. Clean independent Azul JDK8 focused6suites45/full91suites428
+passed with zero skips/failures/errors, exit0; full20tasks15executed5up-to-date. Primary verified
+source equality, reviewed the report, recounted full XML and checked current evidence hashes.
+QA worktree: `/Users/akiyama/IdeaProjects/Aegis-System-Mod-wp-m2-cable-qa120`.
+Fresh focused/full logs are in ignored `run/qa120-evidence/` (outside cleaned build outputs):
+focused SHA256 `62272a25f0fec93a225645850dd69616a4b01fc5645b900b33edcce7402c1092`;
+full SHA256 `480fccc205c130e97e0f003f04d74de87176e92c33721adfe7640a61383e26fd`.
+Release JAR SHA256 `3a49611f4543856d7328fd038347b91e93cf57b3de4c0dcaaefc8745c6f5c699`.
+Earlier interrupted QA and author RED temporary logs no longer exist; report labels these as
+historical observations, not current artifacts or newly rerun pre-fix QA.
+KI022 remains OPEN pending native retest. QA117's USER FAIL applies to earlier d53; retained
+qa099-r3 runner remains d53, not c8. No new client/server launch, push, save or config action.
+Same-save menu/full restart, ADS/GUI, live Netty/S35/Anvil/TileTicks, multiplayer/dedicated and
+performance are NOT RUN for ENG119. No zero-warning/binary reproducibility claim; 60 OBJ unchanged.
+Dirty main's user cfg deletion/mcmod.info were excluded from clean QA; that dirty build is not qualified.
+
+## Historical runtime and earlier candidate records (superseded status, evidence retained)
+
 ## QA117 USER FAIL — UYQ21 UI still unavailable after rejoin
 
 USER2026-10-10「是和以前一样，UYQ21无法进入UI」confirmssamefailure in qualifiedd53runtime.

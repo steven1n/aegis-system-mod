@@ -40,15 +40,19 @@ OPS-28/SPS-49 smooth start/stop. Details are in `docs/reports/evidence/WP-M1-QA-
 
 ## M2 — Player-triggered correctness defects (`CURRENT`)
 
-USER2026-10-10 returns priority to serious functional defects. ARCH114 now investigates KI022
+USER2026-10-10 returns priority to serious functional defects. ARCH114 investigated KI022
 ADS–C&D reload / UYQ21 GUI failure; both menu rejoin and full restart reported, seat still mounts.
 ARCH114/114-R2 ledtoADR020original+supplement, USER「批准」admitscoalesceddeferred99/cleanup.
 ENG115d53be61+distinctQA116289e45c locallyintegrated516abcb; independentJDK8focused43/full
 89suites424 pass, rootresource/scope/source/expandedJARentryparityreview. UYK43S35modeinit plus
 onefresh99 perinstalledinstance andserver40tickpost-rebuildpendingreply implemented. Actualuser-
-saveordering/ADS/GUI/two restartpaths andnativewire remainunobserved: KI022PENDINGNATIVE, not
-USERproductcomplete. No game/push/save/reset permission. Do not bypass guards/replayoldgraphs/
-auto-change saves; manualhandoff isnext, notnewrestoration.
+save ordering/native wire were not captured; QA117 subsequently received USER FAIL for that build.
+ARCH118 then verified cold-loaded Cable raw metadata -1 incorrectly selects White instead of saved
+Black2. ENG119 `c8deeeda` restores the original Forge getter; independent QA120 `b008a53` focused45/
+full91suites428 passed and source/reports are in local main. KI022 remains PENDING NATIVE RETEST,
+not USER product complete. Next is separately authorized same-save menu rejoin/full restart and
+ADS/UYQ21 GUI acceptance, not new restoration. Do not bypass guards, replay old graphs, auto-change
+saves or infer game/push/reset permission. Actual Netty/S35/Anvil/multiplayer/performance stay untested.
 Displaycollision KI024 and future modeling remain separate; no game/push permission inferred.
 
 ASTERsourcecorrection83c8434/independentQA11328/410 locallyintegrated367bbfc/aed4aec. Exacttwo
