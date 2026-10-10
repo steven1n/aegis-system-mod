@@ -6,6 +6,34 @@
 
 ## Current state
 
+### QA121 — USER-authorized ENG119 client launch ACTIVE
+
+Launch snapshot: retained runner clean source FF8ad64d0→dc00691/source=c8; pre/post-upgrade save/
+region/options hashes identical, QA117 log retained without save copying. Explicit Azul JDK8
+session81015 running: 14:14:10 initialization/4mods, 14:14:14 New World/protocol2/playerjoin.
+Runtime JAR ec714daf...43ecb9f is runner-specific, not QA120 release. No agent UI/World actions,
+final exit or USER functional acceptance claimed. See QA121 runtime report; KI022 stays OPEN.
+
+USER「要」2026-10-10 authorizes the offered new-candidate client launch, not remote push or
+agent World/save operations. This current runtime state supersedes the no-new-launch snapshot below.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-M2-QA-121 / primary runtime handoff / KI022 native retest.
+- **OBJECTIVE:** launch independently qualified ENG119 source c8deeeda with the same affected save.
+- **READ FIRST:** root rules/current architecture/roadmap/board/build/issues; ENG119 contract,
+  ARCH118, QA120 and QA117 runtime failure/runner evidence; accepted ADR020.
+- **SCOPE:** clean retained qa099-r3 runner source-only fast-forward to dc00691 (source=c8),
+  ignored build/launch and old-log retention; primary owns QA121 report and shared status.
+- **DO NOT CHANGE:** production/tests/resources/config/options/EULA/saves/wiring/GUI/archives/
+  remotes/reset permission/historical worktrees. No agent World-entry or UI actions.
+- **ACCEPTANCE CRITERIA:** pre/post-source-upgrade save/region/options hashes equal; frozen
+  source equality; explicit JDK8 client startup observed or honest failure. USER manually checks
+  same-save ADS display, first mount/second click UYQ21 GUI, menu rejoin and full restart.
+- **VERIFY:** explicit Azul JDK8 `./gradlew runClient --no-daemon`, actual session/log/source/
+  artifact/exit attribution. Independent 45/428 is prior QA120 evidence, not a new launch test run.
+- **REPORT:** exact runner/source/session/log/hash facts; separate startup observations from
+  USER acceptance and NOT RUN live network/Anvil/multiplayer/performance. Retain QA117 FAIL;
+  do not close KI022 based on startup. No automatic relaunch after game exit.
+
 ### ENG119 / independent QA120 LOCAL MAIN — 45/428 PASS; KI022 pending native retest
 
 2026-10-10: source `c8deeeda`, author report `c228b6d`, and independent QA report `b008a53`

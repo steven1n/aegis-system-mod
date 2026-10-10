@@ -1,5 +1,16 @@
 # Build and Runtime Status
 
+## QA121 authorized ENG119 client RUNNING — USER functional acceptance pending
+
+USER「要」2026-10-10 authorizes new candidate launch. Clean retained qa099-r3 runner fast-forwarded
+8ad64d0→dc00691 (source/tests=c8) with unchanged pre/post-upgrade level/region/options hashes.
+Explicit Azul JDK8 session81015: 14:14:10 Aegis initialization/4mods, 14:14:14 existing New World
+entry/protocol2/playerjoin observed in logs. No agent UI/World action or visual acceptance claim.
+Runtime JAR SHA256 `ec714dafbecfe4854b0178bc2b5c8b5a21153d8a16dc0954f7098565943ecb9f`;
+not QA120 release. No final exit/task count/new test run claimed. QA117 USER FAIL preserved;
+KI022 OPEN until same-save native functional feedback. No automatic restart/save/config/push/reset.
+See `docs/reports/evidence/WP-M2-QA-121-cable-repair-runtime.md` for attribution and pending checks.
+
 ## ENG119 / independent QA120 LOCAL MAIN — 45/428 automatic PASS; native retest pending
 
 2026-10-10: frozen source `c8deeeda`, author report `c228b6d` and QA report `b008a53` are integrated
