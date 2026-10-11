@@ -1,5 +1,16 @@
 # Build and Runtime Status
 
+## 2026-10-11 isolated renewal environment PASS — not migrated gameplay
+
+New `/Users/akiyama/IdeaProjects/Naval-Systems-Renewal` localmain source/configdaf4169,
+report/IDE XMLc70d9b8; no remote. FixedMC1.21.1/NeoForge21.1.256/MDG2.0.148/Gradle9.2.1/
+Kotlin2.3.20, explicitTemurin21.0.11. Clean test build exit0/4m34s/one suite3tests allzero skip/
+fail/error/10tasks9+1. Java+Kotlin class major65, JAR metadata/std lib2.3.20 embedding validated.
+Artifact b04e0276...a68259; actual full hashes/log/XML in new BUILD_STATUS and ENG131 report.
+Only primary self-check, not independent QA; native client/server/IDE GUI/Kotlin FML NOTRUN.
+Legacy45/428 and USER ADS acceptance remain separate; no new platform feature parity implied.
+No old source/build/assets or protecteduserfiles modified, no push/game/server/EULA/save/reset action.
+
 ## Renewal planning only / QA121 USER overall PASS
 
 2026-10-10 USER「通过」accepts the prior ADS/UYQ/menu-rejoin handoff overall; complete restart,

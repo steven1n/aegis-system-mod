@@ -2,10 +2,37 @@
 
 ## Current milestone
 
-`P3 — Project renewal planning (CURRENT, documents only)`; legacy M2 remains the qualified runtime
-baseline, not silently retired or ported. NeoForge implementation is BLOCKED USER/architecture.
+`P3 — Isolated renewal development environment (CURRENT, ENG131 only)`; legacy M2 remains the
+qualified runtime baseline. Final-brand/business implementation remains BLOCKED USER/architecture.
 
 ## Current state
+
+### WP-P3-ENG-131 — isolated IdeaProjects development environment COMPLETE (self-check only)
+
+Delivered standalone Naval-Systems-Renewal local main/no remote: source/configdaf4169,
+report/IDE profilesc70d9b8, neutralnaval_renewal_dev/dev.navalrenewal.bootstrap. ExplicitTemurin21
+clean test build exit0/4m34s/3tests zero skip/fail/error/10tasks9+1; metadata/Jar-in-Jar/classmajor65/
+wrapper/task inventory/XML verified. Four shared IDEA Gradle run configs and project-local SDK21.
+New repo clean. Native/client/server/IDE GUI import and independent QA NOT RUN. Old source/build/
+resources/archive/saves protected; no remote or launch. See reports/engineering/ENG131 report.
+Next final-brand/ARCH123 gate remains; ENG124 migration is not implicitly admitted by this setup.
+
+- **ID / OWNER ROLE / SUBSYSTEM:** WP-P3-ENG-131 / primary environment implementation / renewal bootstrap.
+- **OBJECTIVE:** configure an independent local NeoForge1.21.1 project/repository ready for IDEA import.
+- **READ FIRST:** root/architecture/roadmap/board/reports, PRJ-RENEWAL-001, ProposedADR021,
+  AcceptedADR022 limited USER2026-10-11 environment request, pinned official MDK and Kotlin docs.
+- **SCOPE / file ownership:** primary sole owner of new `/Users/akiyama/IdeaProjects/Naval-Systems-Renewal`
+  project files/local Git/project-local IDE settings; old active repo primary-only handoff documents.
+- **DO NOT CHANGE:** old code/build/resources/registries/protocol/NBT/archives/GUI/saves/EULA/global
+  SDK/tool config/remotes/reset/historical trees; no final brand adoption, game/server launch or domain port.
+- **ACCEPTANCE CRITERIA:** neutral provisional identity; pinned NeoForge/JDK21/Kotlin/Gradle toolchain;
+  standalone wrapper/local Git/no remote, IDEA import/run config, clean build/test/package verification;
+  old state unchanged; factual environment report, no independent-QA/native/feature-parity claims.
+- **VERIFY:** new-project explicit JDK21 wrapper clean test build/tasks/metadata/bytecode/hash checks;
+  docs diffcheck and protected dirty-path/hash review. Exact commands/evidence recorded in new report.
+- **REPORT:** paths/versions/local commits/results/limits and pending brand/architecture decisions.
+
+Current USER request allows this isolated bootstrap via ADR022, not full ENG124 or ARCH123 rename.
 
 ### PRJ-RENEWAL-001 — planning COMPLETE; brand/implementation approval pending
 

@@ -6,6 +6,19 @@
 - 基线：本地 main `d132d7c`，运行源码等于 ENG119 `c8deeeda`。
 - 配套决策：`../decisions/ADR-021-project-renewal-and-neoforge-identity.md`，Proposed。
 
+### 2026-10-11 环境授权补充（不接受候选品牌）
+
+用户新增「在idea的项目文件夹中立项 把项目仓库环境配置好」，授权独立本地工程与仓库。
+已建立 `/Users/akiyama/IdeaProjects/Naval-Systems-Renewal`；临时身份naval_renewal_dev /
+dev.navalrenewal.bootstrap，不采用Pelagos。AcceptedADR022仅放行WP-P3-ENG-131工具链/
+IDEA/本地Git及bootstrap验证；完整ADR021、品牌、业务合同仍待批准。新工程的实际环境
+状态在其docs/reports/BUILD_STATUS.md，后续精确交付更新共享看板。下方未建工程文字是
+2026-10-10规划快照，不代表这个后来获准的环境步骤也未执行。没有远端或业务迁移授权。
+
+环境交付完成：新仓库main source/configdaf4169、报告/IDE配置c70d9b8，本地无remote。
+JDK21 clean test build成功，3项环境测试通过，未运行游戏或IDEA图形导入；详见ENG131
+交付报告。这不是品牌确认、业务迁移或新版功能验收。
+
 ## 1. 授权和目标
 
 用户要求：「你先立个项 把整个项目改头换面 包名 mod名 modid 之类的全部翻新 给我最终报告」。

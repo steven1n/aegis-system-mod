@@ -8,6 +8,8 @@ implementation details do not require an ADR.
 
 Index:
 
+- `ADR-022-isolated-development-environment.md` — Accepted limited USER2026-10-11 environment request; independent IdeaProjects local repository, neutral temporary identity, NeoForge1.21.1/JDK21/Kotlin; no brand/business/remote/game authority.
+
 - `ADR-021-project-renewal-and-neoforge-identity.md` — Proposed2026-10-10; new-brand/NeoForge1.21.1 planning authorized, retain legacy and use new saves; Pelagos identity and implementation await USER approval.
 
 - `ADR-020-uyk43-rejoin-initialization.md` — Accepted2026-10-10 original+USER批准supplement; d53be61 implementation/independentQA11643/424 locallyintegrated516abcb; KI022PENDINGNATIVE, no game/save/push permission.

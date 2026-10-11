@@ -10,6 +10,11 @@ Project priority now includes PRJ-RENEWAL-001 planning. ARCH122 charter delivere
 ADR021 and ARCH123 exact contract are pending. NeoForge1.21.1/new identity implementation is not
 authorized by these backlog entries; old runtime/source remains protected.
 
+2026-10-11 separately authorized environment ENG131 COMPLETE: neutral standalone local
+Naval-Systems-Renewal/3environmenttests/build PASS, no brand adoption or business migration.
+The ENG124 rows below still require final identity/contracts; do not re-dispatch ENG131 or infer full
+ADR021 acceptance from environment creation. No remote/client/server/native acceptance yet.
+
 | Renewal candidate | Status / dependency |
 |---|---|
 | BL-P3-IDENTITY-CONTRACT | BLOCKED USER: choose candidate identity/accept ADR021 → ARCH123 exact mappings |

@@ -1,5 +1,14 @@
 # Accepted Milestones and Work Packages
 
+## WP-P3-ENG-131 — isolated repository/environment setup COMPLETE only
+
+USER2026-10-11 explicitly authorizes IdeaProjects local environment. ADR022 scopes neutral new
+Naval-Systems-Renewal/localmain/no remote, source/configdaf4169/report+sharedIDEc70d9b8. Primary
+authored/self-verified JDK21 clean test build exit0/3tests allzero/4m34s/10tasks9+1; major65,
+wrapper/license/metadata/stdlib packaging/task availability/XML/source scope checked. Not independent
+QA or native IDEA/client/server/KotlinFML acceptance; no migrated equipment. Legacy/source/save/
+resource/userdirty state preserved. Formalbrand/ADR021/ARCH123 still pending, no migration/push/launch.
+
 ## WP-P3-ARCH-122 — project renewal charter COMPLETE, no implementation acceptance
 
 2026-10-10 USER requests full project identity renewal and chooses primary naming proposal,

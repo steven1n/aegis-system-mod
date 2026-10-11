@@ -7,7 +7,16 @@
 - `NEXT`: ordered but not admitted to active implementation.
 - `FUTURE`: direction only; requires later decomposition.
 
-## P3 — New identity + NeoForge 1.21.1 renewal (`CURRENT` planning only)
+## P3 — New identity + NeoForge 1.21.1 renewal (`CURRENT` isolated environment bootstrap)
+
+2026-10-11 USER authorizes IdeaProjects local environment setup only. ADR022/ENG131 creates
+Naval-Systems-Renewal with neutral provisional identity, fixed modern tools and project-local IDEA
+settings; verify build separately. Brand/ADR021/ARCH123 and business migration remain gated.
+ENG131 now COMPLETE: new source/configdaf4169/reportIDEc70d9b8, author JDK21 clean build and
+3environmenttests PASS; major65 and packaged metadata/stdlib confirmed. Native/IDEGUI/independent
+QA remain NOTRUN. This is a local environment milestone, not restored gameplay or final branding.
+Old main/resources/saves and archive remain unchanged. The next paragraph is the earlier planning
+snapshot; its no-new-engineering status is superseded only by this bounded environment step.
 
 USER2026-10-10 requests full product/package/modid renewal and explicitly includes NeoForge1.21.1
 with separate execution approval; retain legacy and use new saves first. ARCH122 charter complete:
