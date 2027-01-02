@@ -59,7 +59,7 @@ configurations.implementation.get().extendsFrom(shade)
 
 dependencies {
     shade(kotlin("stdlib-jdk8"))
-    generator.implementationConfigurationName("com.squareup:kotlinpoet:1.12.0")
+    generator.implementationConfigurationName("com.squareup:kotlinpoet:2.4.0")
 
     // 测试只在 test source set 里，不会被 shade 进发布 jar。
     testImplementation(kotlin("test"))
